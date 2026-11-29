@@ -683,6 +683,9 @@ html[data-menu-mobilne="otwarte"] .okno-czatu {
 .menu-rozwijane {
   opacity: 0;
   transform: translate(-50%, -6px);
+  /* Zanikająca lista nie może łapać kursora: wchodzi nad domek, a mouseenter
+     otwierał ją z powrotem i menu migało w pętli. */
+  pointer-events: none;
   transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -690,6 +693,7 @@ html[data-menu-mobilne="otwarte"] .okno-czatu {
 .menu-rozwijane[data-widoczny="tak"] {
   opacity: 1;
   transform: translate(-50%, 0);
+  pointer-events: auto;
 }
 
 /* Menu na telefonie — zjazd z góry. */
