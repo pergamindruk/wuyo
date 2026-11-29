@@ -11,8 +11,14 @@ import { ReceiptDocument } from '@/components/lab/ReceiptDocument'
 import { ClientDocuments } from './ClientDocuments'
 import { KIND_LABEL, SELLER, parseReceipt, type ReceiptData, type ReceiptKind } from '@/lib/lab/receipt'
 
-/** Limit działalności nierejestrowanej od 1.01.2026: 225% płacy minimalnej (4806 zł) na KWARTAŁ (art. 5 ust. 1 Prawa przedsiębiorców). */
-const QUARTER_LIMIT = 10813.5
+/**
+ * Limit działalności nierejestrowanej: 225% płacy minimalnej na KWARTAŁ (art. 5 ust. 1 Prawa przedsiębiorców).
+ * Płaca minimalna: 2026 = 4806 zł, 2027 = 4950 zł (rozporządzenie RM z 14.09.2026, Dz.U. 2026 poz. 1213).
+ * Stan sprawdzony 29.11.2026. Co roku we wrześniu dopisać kolejny rok.
+ */
+const MIN_WAGE: Record<number, number> = { 2026: 4806, 2027: 4950 }
+const minWage = (year: number) => MIN_WAGE[year] ?? MIN_WAGE[Math.max(...Object.keys(MIN_WAGE).map(Number))]
+const quarterLimit = (year: number) => Math.round(minWage(year) * 225) / 100
 
 async function savePdf(elementId: string, filename: string) {
     const html2pdf = (await import('html2pdf.js')).default
@@ -86,6 +92,7 @@ export default function FinancesLab() {
         .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
     let running = 0
     const rows = inQuarter.map((e, i) => { running += e.amount; return { ...e, lp: i + 1, runningTotal: running } })
+    const QUARTER_LIMIT = quarterLimit(year)
     const pct = Math.min(100, (running / QUARTER_LIMIT) * 100)
     const quarterLabel = `${['I', 'II', 'III', 'IV'][quarter]} kwartał ${year}`
 
@@ -151,7 +158,7 @@ export default function FinancesLab() {
                         </p>
                     )}
                     <p className="mt-4 text-[11px] leading-relaxed text-zinc-500">
-                        225% płacy minimalnej (4806 zł) na kwartał, od 1.01.2026. Liczy się kwota należna według daty wykonania usługi, także niezapłacona.
+                        225% płacy minimalnej ({minWage(year).toLocaleString('pl-PL')} zł w {year} r.) na kwartał. Liczy się kwota należna według daty wykonania usługi, także niezapłacona.
                         Przychód wykazujesz w PIT-36 jako przychód z innych źródeł.
                     </p>
                 </section>
@@ -197,6 +204,17 @@ export default function FinancesLab() {
                             </tbody>
                         </table>
                     )}
+                </section>
+
+                <section className="lab-card border-yellow-400/25 p-5 sm:p-6 xl:col-span-5">
+                    <SectionTitle icon={AlertTriangle} title="Od 1 stycznia 2027: faktury tylko w KSeF" />
+                    <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-zinc-300">
+                        <li>Kończy się zwolnienie z KSeF dla sprzedaży do 10 000 zł miesięcznie (art. 145m ustawy o VAT). Od 2027 r. każdą fakturę dla firmy wystawiasz w KSeF, także bez VAT (zwolnienie z art. 113).</li>
+                        <li>Zwolniony z VAT wystawia fakturę na żądanie nabywcy. Ministerstwo Finansów stoi na stanowisku, że rachunek nie zastępuje faktury przy sprzedaży zwolnionej z VAT (pismo do SKwP ze stycznia 2026 r.). Gdy firma prosi o fakturę, nie dawaj rachunku stąd.</li>
+                        <li>Faktury dla osób prywatnych nie muszą iść przez KSeF.</li>
+                        <li>Po rejestracji firmy (grudzień 2026) rachunek stąd przestaje pasować: ma dopisek o działalności nierejestrowanej. Faktury wystawiaj w programie połączonym z KSeF, a dane sprzedawcy podmień w <code>lib/lab/receipt.ts</code>.</li>
+                    </ul>
+                    <p className="mt-3 text-[11px] text-zinc-500">Stan na 29.11.2026, z artykułów i pisma MF. To nie porada podatkowa. Przed pierwszą fakturą w 2027 r. potwierdź z księgową.</p>
                 </section>
             </div>
 
