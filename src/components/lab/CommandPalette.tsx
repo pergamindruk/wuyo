@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation'
 import {
     BarChart3, Bot, Briefcase, Building2, Calendar, Clock, CornerDownLeft, FileSignature, FileText,
     FolderOpen, Inbox, Hourglass, Kanban, LogOut, Mail, Phone, Plus, Radar, Search, Shield,
-    User, Wallet, Wand2,
+    Sparkles, User, Wallet, Wand2,
     SearchCheck, Sun,
 } from 'lucide-react'
 import { searchLab, type SearchResult } from '@/app/lab/search/actions'
@@ -52,6 +52,7 @@ const PAGES: { id: string; label: string; href: string; icon: IconType; keys?: s
     { id: 'p-doradca', label: 'Doradca: koszty, terminy, pamięć', href: '/lab/doradca', icon: Wallet },
     { id: 'p-legal-docs', label: 'Umowy i dokumenty dla klienta', href: '/lab/finances#dokumenty', icon: FileText },
     { id: 'p-ai', label: 'AI Studio', href: '/lab/ai-studio', icon: Bot },
+    { id: 'p-pomysly', label: 'Pomysły dnia (gotowe posty od automatu)', href: '/lab/pomysly', icon: Sparkles },
     { id: 'p-post', label: 'Generator postów (research + okładka)', href: '/lab/post', icon: Wand2 },
     { id: 'p-calendar', label: 'Posty i kalendarz', href: '/lab/calendar', icon: Calendar },
     { id: 'p-analytics', label: 'Analityka', href: '/lab/analytics', icon: BarChart3 },

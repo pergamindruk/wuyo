@@ -46,6 +46,7 @@ export const navGroups: { label: string; items: NavItem[] }[] = [
     {
         label: 'Treści i dane',
         items: [
+            { href: '/lab/pomysly', label: 'Pomysły dnia', icon: Sparkles },
             { href: '/lab/post', label: 'Generator postów', icon: Wand2 },
             { href: '/lab/calendar', label: 'Posty (plan)', icon: Calendar },
             { href: '/lab/publikuj', label: 'Publikuj', icon: Send },
