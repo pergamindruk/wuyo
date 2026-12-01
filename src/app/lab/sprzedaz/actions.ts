@@ -13,9 +13,9 @@ export async function getSalesTips(period: number): Promise<{ ok: true; text: st
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return { ok: false, error: 'Brak dostępu.' }
 
-    const days = parsePeriod(String(period))
-    const [input, goal] = await Promise.all([loadSalesInput(supabase, days), getMonthGoal(supabase)])
-    const summary = salesSummaryText(computeSalesStats(input, days), goal)
+    const months = parsePeriod(String(period))
+    const [input, goal] = await Promise.all([loadSalesInput(supabase, months), getMonthGoal(supabase)])
+    const summary = salesSummaryText(computeSalesStats(input, months), goal)
 
     const prompt = `${VOICE}\n\n${RULES}
 
@@ -27,7 +27,7 @@ ${summary}
 
 ZADANIE: markdown, krótko.
 "## Co mówią liczby": 3 zdania tylko z liczb wyżej. Jeśli jest UWAGA o małej próbie, powiedz to wprost i nie wyciągaj wniosków z procentów.
-"## Gdzie stoi sprzedaż": jedno miejsce w lejku, gdzie ginie najwięcej (z liczb).
+"## Gdzie stoi sprzedaż": skąd przychodzi najwięcej kontaktów i jedno miejsce w lejku, gdzie ginie najwięcej (z liczb).
 "## 3 pomysły na ten miesiąc": każdy = co zrobić, z kim (np. zlecenia z etapu X), ile czasu, po czym poznasz, że działa.
 Nie wymyślaj liczb, klientów ani wyników. Jeśli danych brakuje, napisz czego.`
     try {
