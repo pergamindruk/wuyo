@@ -13,8 +13,8 @@ import { BUSINESS_REF, BUSINESS_RATING } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
-    title: "Strony internetowe Rzeszów — cennik 2026, od 1 990 zł",
-    description: "Strony internetowe w Rzeszowie: one-page od 1 990 zł, do 5 podstron 2 990 zł, sklep od 6 900 zł. Domena i hosting na rok w cenie. Wycena w 24h.",
+    title: "Strony internetowe i WordPress Rzeszów: cennik od 1 990 zł",
+    description: "Cennik stron w Rzeszowie: jedna strona od 1 990 zł, do 5 podstron 2 990 zł, sklep od 6 900 zł netto. WordPress albo strona pisana od zera w tej samej cenie. Domena i serwer na rok w cenie.",
     keywords: [
         "strony internetowe Rzeszów",
         "strony internetowe Rzeszów cennik",

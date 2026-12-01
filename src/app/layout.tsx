@@ -81,7 +81,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
     metadataBase: new URL("https://wuyo.pl"),
     title: {
-        default: "WUYO – Logo, Strony WWW & Grafika | Rzeszów",
+        default: "Grafika Rzeszów: logo, strony internetowe i druk | WUYO",
         // Sama „WUYO" zamiast „WUYO – Dobra Grafa": Google pokazuje około 60 znaków,
         // a dłuższa końcówka zjadała je podstronom i wpisom blogowym.
         template: "%s | WUYO",

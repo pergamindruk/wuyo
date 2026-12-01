@@ -13,7 +13,7 @@ import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
-    title: "Nadruk na koszulki Rzeszów — DTF od 1 sztuki",
+    title: "Koszulki z nadrukiem Rzeszów: nadruk DTF od 1 sztuki",
     description: "Nadruk DTF na koszulki i bluzy w Rzeszowie. Bez minimum: 1 koszulka 79 zł, przy 20+ szt. 49 zł/szt. Nadruk na Twojej odzieży od 45 zł. 1–4 dni robocze →",
     openGraph: {
         title: "Nadruki na Odzieży – koszulki, bluzy, personalizacja | WUYO",
