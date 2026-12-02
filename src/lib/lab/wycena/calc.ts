@@ -41,6 +41,10 @@ export type QuoteResult = {
     ekspresGrosze: number
     klientGrosze: number
     materialyGrosze: number
+    /** Folia DTF z rozkładu na rolce, z VAT. Wliczona w materialyGrosze. */
+    filmGrosze: number
+    /** Czy w wycenie jest odzież / nadruk DTF. */
+    maDtf: boolean
     dochodGrosze: number
     pitGrosze: number
     zdrowotnaGrosze: number
@@ -66,7 +70,7 @@ export function lineCost(l: QuoteLine, costs: CostMap): number {
     return Math.round((zKatalogu + l.kosztWlasnyGrosze) * l.ilosc)
 }
 
-export function calcQuote(lines: QuoteLine[], costs: CostMap, opts: QuoteOptions): QuoteResult {
+export function calcQuote(lines: QuoteLine[], costs: CostMap, opts: QuoteOptions, filmGrosze = 0): QuoteResult {
     const sumaGrosze = lines.reduce((s, l) => s + lineTotal(l), 0)
     const sumaDrukGrosze = lines.filter((l) => KAT_RABAT.includes(l.kat)).reduce((s, l) => s + lineTotal(l), 0)
     const rabatPct = Math.min(Math.max(opts.rabatDruk, 0), RABAT_MAX)
@@ -75,7 +79,7 @@ export function calcQuote(lines: QuoteLine[], costs: CostMap, opts: QuoteOptions
     const ekspresGrosze = opts.ekspres ? doZlotowki(poRabacie * EKSPRES) : 0
     const klientGrosze = poRabacie + ekspresGrosze
 
-    const materialyGrosze = lines.reduce((s, l) => s + lineCost(l, costs), 0)
+    const materialyGrosze = lines.reduce((s, l) => s + lineCost(l, costs), 0) + filmGrosze
     const dochodGrosze = Math.max(0, klientGrosze - materialyGrosze)
     const pitGrosze = Math.round(dochodGrosze * PIT)
     const zdrowotnaGrosze = opts.zdrowotna ? Math.round(dochodGrosze * ZDROWOTNA) : 0
@@ -88,7 +92,8 @@ export function calcQuote(lines: QuoteLine[], costs: CostMap, opts: QuoteOptions
     const brakujaceKoszty = [...uzyte].filter((k) => !costs[k])
 
     return {
-        sumaGrosze, sumaDrukGrosze, rabatGrosze, ekspresGrosze, klientGrosze, materialyGrosze,
+        sumaGrosze, sumaDrukGrosze, rabatGrosze, ekspresGrosze, klientGrosze, materialyGrosze, filmGrosze,
+        maDtf: lines.some((l) => l.kat === 'dtf'),
         dochodGrosze, pitGrosze, zdrowotnaGrosze, naRekeGrosze, godziny, naRekeHGrosze, brakujaceKoszty,
     }
 }
@@ -116,6 +121,9 @@ export function quoteWarnings(lines: QuoteLine[], r: QuoteResult): Warning[] {
     for (const l of lines) {
         if (!l.catalogId && l.godziny <= 0) w.push({ level: 'info', text: `„${l.nazwa || 'Pozycja własna'}”: wpisz godziny, bez tego zł/h będzie zawyżone.` })
         if (l.ilosc <= 0) w.push({ level: 'warn', text: `„${l.nazwa}”: ilość 0.` })
+    }
+    if (r.maDtf && r.filmGrosze === 0) {
+        w.push({ level: 'info', text: 'Odzież bez folii: dodaj nadruki w „Folia DTF”, inaczej koszt folii liczy się jako 0.' })
     }
     if (r.brakujaceKoszty.length > 0) {
         w.push({ level: 'info', text: `Brak kosztu zakupu: ${r.brakujaceKoszty.join(', ')}. Uzupełnij w „Koszty zakupu”, inaczej zysk jest zawyżony.` })

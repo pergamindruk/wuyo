@@ -112,16 +112,16 @@ const ROWS: Row[] = [
     ['d-kop-50', 'druk', 'Koperty z nadrukiem 50 szt.', 'nakład', 119, 0.5],
 
     // 2.9 Odzież DTF: ceny końcowe z części 3B. Czas: wgrzanie + pakowanie.
-    ['dtf-koszulka-1', 'dtf', 'Koszulka z nadrukiem DTF (1–4 szt.)', 'szt.', 79, 0.25, { cena: 9_900, koszt: [{ key: 'koszulka', ile: 1 }, { key: 'folia_dtf', ile: 1 }] }],
-    ['dtf-koszulka-5', 'dtf', 'Koszulka z nadrukiem DTF (od 5 szt.)', 'szt.', 65, 0.2, { cena: 8_000, koszt: [{ key: 'koszulka', ile: 1 }, { key: 'folia_dtf', ile: 1 }] }],
-    ['dtf-koszulka-20', 'dtf', 'Koszulka z nadrukiem DTF (od 20 szt.)', 'szt.', 49, 0.15, { cena: 6_000, koszt: [{ key: 'koszulka', ile: 1 }, { key: 'folia_dtf', ile: 1 }] }],
-    ['dtf-bluza-1', 'dtf', 'Bluza z nadrukiem DTF (1–4 szt.)', 'szt.', 199, 0.25, { cena: 24_900, koszt: [{ key: 'bluza', ile: 1 }, { key: 'folia_dtf', ile: 1 }] }],
-    ['dtf-bluza-5', 'dtf', 'Bluza z nadrukiem DTF (od 5 szt.)', 'szt.', 169, 0.2, { cena: 21_000, koszt: [{ key: 'bluza', ile: 1 }, { key: 'folia_dtf', ile: 1 }] }],
-    ['dtf-bluza-20', 'dtf', 'Bluza z nadrukiem DTF (od 20 szt.)', 'szt.', 139, 0.15, { cena: 17_000, koszt: [{ key: 'bluza', ile: 1 }, { key: 'folia_dtf', ile: 1 }] }],
-    ['dtf-czapka', 'dtf', 'Czapka z nadrukiem', 'szt.', 69, 0.2, { koszt: [{ key: 'czapka', ile: 1 }, { key: 'folia_dtf', ile: 1 }] }],
-    ['dtf-maly', 'dtf', 'Nadruk na odzieży klienta, mały wzór (do A5)', 'szt.', 45, 0.15, { od: true, koszt: [{ key: 'folia_dtf', ile: 1 }] }],
-    ['dtf-duzy', 'dtf', 'Nadruk na odzieży klienta, duży wzór (cały przód)', 'szt.', 65, 0.2, { od: true, koszt: [{ key: 'folia_dtf', ile: 2 }] }],
-    ['dtf-imie', 'dtf', 'Imię / numer na odzieży (dopłata)', 'szt.', 15, 0.1, { od: true, koszt: [{ key: 'folia_dtf', ile: 0.5 }] }],
+    ['dtf-koszulka-1', 'dtf', 'Koszulka z nadrukiem DTF (1–4 szt.)', 'szt.', 79, 0.25, { cena: 9_900, koszt: [{ key: 'koszulka', ile: 1 }] }],
+    ['dtf-koszulka-5', 'dtf', 'Koszulka z nadrukiem DTF (od 5 szt.)', 'szt.', 65, 0.2, { cena: 8_000, koszt: [{ key: 'koszulka', ile: 1 }] }],
+    ['dtf-koszulka-20', 'dtf', 'Koszulka z nadrukiem DTF (od 20 szt.)', 'szt.', 49, 0.15, { cena: 6_000, koszt: [{ key: 'koszulka', ile: 1 }] }],
+    ['dtf-bluza-1', 'dtf', 'Bluza z nadrukiem DTF (1–4 szt.)', 'szt.', 199, 0.25, { cena: 24_900, koszt: [{ key: 'bluza', ile: 1 }] }],
+    ['dtf-bluza-5', 'dtf', 'Bluza z nadrukiem DTF (od 5 szt.)', 'szt.', 169, 0.2, { cena: 21_000, koszt: [{ key: 'bluza', ile: 1 }] }],
+    ['dtf-bluza-20', 'dtf', 'Bluza z nadrukiem DTF (od 20 szt.)', 'szt.', 139, 0.15, { cena: 17_000, koszt: [{ key: 'bluza', ile: 1 }] }],
+    ['dtf-czapka', 'dtf', 'Czapka z nadrukiem', 'szt.', 69, 0.2, { koszt: [{ key: 'czapka', ile: 1 }] }],
+    ['dtf-maly', 'dtf', 'Nadruk na odzieży klienta, mały wzór (do A5)', 'szt.', 45, 0.15, { od: true }],
+    ['dtf-duzy', 'dtf', 'Nadruk na odzieży klienta, duży wzór (cały przód)', 'szt.', 65, 0.2, { od: true }],
+    ['dtf-imie', 'dtf', 'Imię / numer na odzieży (dopłata)', 'szt.', 15, 0.1, { od: true }],
 
     // 4.1 Strony
     ['www-landing', 'www', 'Landing page / one-page (Next.js, SEO, responsywna)', 'szt.', 1990, 18, { od: true, koszt: [{ key: 'domena_hosting', ile: 1 }] }],

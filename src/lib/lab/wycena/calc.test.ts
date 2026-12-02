@@ -43,7 +43,7 @@ describe('calcQuote', () => {
         const r = calcQuote([line('dtf-koszulka-20', 20)], { koszulka: 1930 }, DEFAULT_OPTIONS)
         expect(r.klientGrosze).toBe(120_000)
         expect(r.materialyGrosze).toBe(47_478)
-        expect(r.brakujaceKoszty).toEqual(['folia_dtf'])
+        expect(r.brakujaceKoszty).toEqual([])
     })
 
     it('ekspres +30% w górę do złotówki', () => {

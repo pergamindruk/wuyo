@@ -15,6 +15,8 @@ import { calcQuote, DEFAULT_OPTIONS, lineTotal, quoteWarnings, type CostMap, typ
 import { PROG_NA_REKE_H } from '@/lib/lab/wycena/settings'
 import { draftEmail, draftFromBrief, saveQuote, type SavedQuote } from './actions'
 import { CostsEditor } from './CostsEditor'
+import { FilmPlanner } from './FilmPlanner'
+import { DEFAULT_FILM, filmCost, layoutFilm, type FilmSettings, type PrintSpec } from '@/lib/lab/wycena/film'
 
 export type CostRow = { key: string; label: string; unit: string; costGrosze: number; note: string }
 export type LeadOption = { id: string; name: string; type: string; details: string; at: string }
@@ -59,10 +61,15 @@ export function QuoteStudio({ costs, recent, leads }: { costs: CostRow[]; recent
     const [zalozenia, setZalozenia] = useState<string[]>([])
     const [mail, setMail] = useState('')
     const [query, setQuery] = useState('')
+    const [prints, setPrints] = useState<PrintSpec[]>([])
+    const [film, setFilm] = useState<FilmSettings>(DEFAULT_FILM)
     const [pending, start] = useTransition()
     const [offerNo] = useState(() => { const d = todayPl(); return `${d.slice(2, 4)}${d.slice(5, 7)}/W${uid().slice(0, 3).toUpperCase()}` })
 
-    const result = useMemo(() => calcQuote(lines, costMap, opts), [lines, costMap, opts])
+    const layout = useMemo(() => layoutFilm(prints, film), [prints, film])
+    const fCost = useMemo(() => filmCost(layout.dlugoscCm, film, costMap), [layout.dlugoscCm, film, costMap])
+    const dtfQty = useMemo(() => lines.filter((l) => l.kat === 'dtf').reduce((n, l) => n + l.ilosc, 0), [lines])
+    const result = useMemo(() => calcQuote(lines, costMap, opts, fCost.kosztGrosze), [lines, costMap, opts, fCost.kosztGrosze])
     const warnings = useMemo(() => quoteWarnings(lines, result).map((w) => ({
         ...w, text: w.text.replace(/Brak kosztu zakupu: ([^.]+)\./, (_, keys: string) => `Brak kosztu zakupu: ${keys.split(', ').map((k) => costLabel[k] ?? k).join(', ')}.`),
     })), [lines, result, costLabel])
@@ -107,7 +114,7 @@ export function QuoteStudio({ costs, recent, leads }: { costs: CostRow[]; recent
     })
 
     const save = () => start(async () => {
-        const r = await saveQuote({ title, clientName, clientCompany, brief, leadId, lines, options: opts, intro, cta })
+        const r = await saveQuote({ title, clientName, clientCompany, brief, leadId, lines, options: opts, intro, cta, prints, film })
         if (r.ok) toast.success(`Wycena zapisana: ${formatPln(r.data)}.`)
         else toast.error(r.error)
     })
@@ -116,6 +123,7 @@ export function QuoteStudio({ costs, recent, leads }: { costs: CostRow[]; recent
         const s = q.quote
         setTitle(s.title); setClientName(s.clientName); setClientCompany(s.clientCompany); setBrief(s.brief)
         setLeadId(s.leadId); setLines(s.lines); setOpts({ ...DEFAULT_OPTIONS, ...s.options }); setIntro(s.intro); setCta(s.cta)
+        setPrints(s.prints ?? []); setFilm({ ...DEFAULT_FILM, ...s.film })
         setPytania([]); setZalozenia([]); setMail('')
         toast.success('Wycena wczytana.')
     }
@@ -253,6 +261,10 @@ export function QuoteStudio({ costs, recent, leads }: { costs: CostRow[]; recent
                             <span className="text-xs text-zinc-500">Na projekt rabatu nie dajesz.</span>
                         </div>
                     </section>
+
+                    {(dtfQty > 0 || prints.length > 0) && (
+                        <FilmPlanner prints={prints} setPrints={setPrints} settings={film} setSettings={setFilm} layout={layout} cost={fCost} dtfQty={dtfQty} />
+                    )}
                 </div>
 
                 {/* Na rękę: tylko dla Ciebie, nie trafia do oferty */}
@@ -266,7 +278,7 @@ export function QuoteStudio({ costs, recent, leads }: { costs: CostRow[]; recent
                         <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 text-sm">
                             {result.rabatGrosze > 0 && <><dt className="text-zinc-400">Rabat na druk</dt><dd className="text-right tabular-nums text-zinc-300">−{formatPln(result.rabatGrosze)}</dd></>}
                             {result.ekspresGrosze > 0 && <><dt className="text-zinc-400">Ekspres</dt><dd className="text-right tabular-nums text-zinc-300">+{formatPln(result.ekspresGrosze)}</dd></>}
-                            <dt className="text-zinc-400">Materiały (z VAT)</dt><dd className="text-right tabular-nums text-zinc-300">−{formatPln(result.materialyGrosze)}</dd>
+                            <dt className="text-zinc-400">Materiały (z VAT){result.filmGrosze > 0 ? `, w tym folia ${formatPln(result.filmGrosze)}` : ''}</dt><dd className="text-right tabular-nums text-zinc-300">−{formatPln(result.materialyGrosze)}</dd>
                             <dt className="text-zinc-400">PIT 12%</dt><dd className="text-right tabular-nums text-zinc-300">−{formatPln(result.pitGrosze)}</dd>
                             <dt className="text-zinc-400">
                                 <label className="flex items-center gap-1.5"><input type="checkbox" checked={opts.zdrowotna} onChange={(e) => setOpts((o) => ({ ...o, zdrowotna: e.target.checked }))} /> Zdrowotna 9%</label>

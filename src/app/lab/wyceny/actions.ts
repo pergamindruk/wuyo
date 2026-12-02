@@ -8,6 +8,7 @@ import { extractJson } from '@/lib/lab/call-note'
 import { formatPln } from '@/lib/lab/receipt'
 import { CATALOG, CATALOG_BY_ID, KAT_LABEL, STAWKA_H_GROSZE } from '@/lib/lab/wycena/catalog'
 import { calcQuote, type CostMap, type QuoteLine, type QuoteOptions } from '@/lib/lab/wycena/calc'
+import { DEFAULT_FILM, filmCost, layoutFilm, type FilmSettings, type PrintSpec } from '@/lib/lab/wycena/film'
 
 type R<T = undefined> = { ok: true; data: T } | { ok: false; error: string }
 
@@ -140,6 +141,9 @@ export type SavedQuote = {
     options: QuoteOptions
     intro: string
     cta: string
+    /** Nadruki DTF do rozkładu na rolce (starsze zapisy ich nie mają). */
+    prints?: PrintSpec[]
+    film?: FilmSettings
 }
 
 /** Zapis wyceny. Wynik liczy serwer od nowa z aktualnych kosztów. */
@@ -148,7 +152,9 @@ export async function saveQuote(q: SavedQuote): Promise<R<number>> {
     if (!supabase) return { ok: false, error: 'Brak dostępu.' }
     if (q.lines.length === 0) return { ok: false, error: 'Wycena nie ma pozycji.' }
     const costs = await loadCosts(supabase)
-    const result = calcQuote(q.lines, costs, q.options)
+    const film = { ...DEFAULT_FILM, ...q.film }
+    const layout = layoutFilm((q.prints ?? []).slice(0, 50), film)
+    const result = calcQuote(q.lines, costs, q.options, filmCost(layout.dlugoscCm, film, costs).kosztGrosze)
     const { error } = await supabase.from('ai_generations').insert({
         type: 'quote',
         input_data: { kind: 'wycena', leadId: q.leadId, title: q.title, clientName: q.clientName, klientGrosze: result.klientGrosze },
