@@ -15,7 +15,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "T-shirt printing in Rzeszów: DTF from 1 piece",
-    description: "DTF printing on T-shirts and hoodies in Rzeszów, Poland. No minimum: 1 T-shirt 79 PLN, 20+ pcs 49 PLN each. Printing on your own clothes from 45 PLN. 1–4 working days.",
+    description: "DTF printing on T-shirts and hoodies in Rzeszów, Poland. No minimum: 1 T-shirt 99 PLN, 20+ pcs 60 PLN each. Printing on your own clothes from 59 PLN. 1–4 working days.",
     alternates: alternatesFor("apparel", "en"),
     openGraph: {
         title: "Apparel printing: T-shirts, hoodies, personalisation | WUYO",
@@ -44,21 +44,21 @@ const clothingSchema = {
     "areaServed": [{ "@type": "City", "name": "Rzeszów" }, { "@type": "Country", "name": "Poland" }],
     "inLanguage": "en",
     "offers": [
-        { "@type": "Offer", "name": "DTF-printed T-shirt, 20+ pcs", "price": "49", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "DTF-printed hoodie, 20+ pcs", "price": "139", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "Print on the customer's own clothing, small design up to A5", "price": "45", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "DTF-printed T-shirt, 1 pc", "price": "79", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "DTF-printed hoodie, 1 pc", "price": "199", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "DTF-printed T-shirt, 20+ pcs", "price": "60", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "DTF-printed hoodie, 20+ pcs", "price": "170", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Print on the customer's own clothing, small design up to A5", "price": "59", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "DTF-printed T-shirt, 1 pc", "price": "99", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "DTF-printed hoodie, 1 pc", "price": "249", "priceCurrency": "PLN" },
     ],
 };
 
 const products = [
-    { name: "Printed T-shirts", desc: "Your logo, slogan or artwork on a T-shirt. Full-colour DTF print that lasts and doesn't crack or fade in the wash.", price: "from 79 PLN/pc", details: ["Full-colour DTF print", "100% cotton, 205 g, unisex", "No minimum: 1 pc 79 PLN, 5+ pcs 65 PLN, 20+ pcs 49 PLN", "Your design or one made from scratch", "2–4 days"] },
-    { name: "Printed hoodies", desc: "Hooded or not, a logo on the chest or a big design on the back. Great for company events and gifts.", price: "from 199 PLN/pc", details: ["Full-colour DTF print", "280 g hoodie, with or without hood", "No minimum: 1 pc 199 PLN, 5+ pcs 169 PLN, 20+ pcs 139 PLN", "Your design or one made from scratch", "2–4 days"] },
-    { name: "Printing on your clothes", desc: "Already have company T-shirts, hoodies or bags? Bring them in and I'll press your design onto them.", price: "from 45 PLN/pc", details: ["DTF transfer on supplied clothing", "Small (up to A5) or large (full front) design", "No minimum order", "1–2 days"] },
-    { name: "Name personalisation", desc: "A number, first name or surname on a shirt. Good for teams, events, company trips and one-off gifts.", price: "from 15 PLN/pc extra", details: ["Add-on to any print from the offer", "Name, number, initials", "Font matched to the rest of the design", "Single pieces possible"] },
-    { name: "Lettering and numbers (flex/flock)", desc: "Single-colour lettering or numbers cut from vinyl. A good choice for simple logos and team numbers.", price: "from 35 PLN/pc", details: ["Flex (smooth) or flock (velvet) vinyl", "One colour, simple shapes", "Great for short text and numbers", "1–2 days"] },
-    { name: "Embroidery", desc: "Caps, polo shirts, workwear. Embroidery lasts for years and looks more solid than print, at the cost of a longer turnaround.", price: "from 45 PLN/pc", details: ["Caps, polos, jackets, workwear", "More durable than print", "Minimum 5 pcs", "Turnaround agreed individually"] },
+    { name: "Printed T-shirts", desc: "Your logo, slogan or artwork on a T-shirt. Full-colour DTF print that lasts and doesn't crack or fade in the wash.", price: "from 99 PLN/pc", details: ["Full-colour DTF print", "100% cotton, 205 g, unisex", "No minimum: 1 pc 99 PLN, 5+ pcs 80 PLN, 20+ pcs 60 PLN", "Your design or one made from scratch", "2–4 days"] },
+    { name: "Printed hoodies", desc: "Hooded or not, a logo on the chest or a big design on the back. Great for company events and gifts.", price: "from 249 PLN/pc", details: ["Full-colour DTF print", "280 g hoodie, with or without hood", "No minimum: 1 pc 249 PLN, 5+ pcs 210 PLN, 20+ pcs 170 PLN", "Your design or one made from scratch", "2–4 days"] },
+    { name: "Printing on your clothes", desc: "Already have company T-shirts, hoodies or bags? Bring them in and I'll press your design onto them.", price: "from 59 PLN/pc", details: ["DTF transfer on supplied clothing", "Small (up to A5) or large (full front) design", "No minimum order", "1–2 days"] },
+    { name: "Name personalisation", desc: "A number, first name or surname on a shirt. Good for teams, events, company trips and one-off gifts.", price: "from 19 PLN/pc extra", details: ["Add-on to any print from the offer", "Name, number, initials", "Font matched to the rest of the design", "Single pieces possible"] },
+    { name: "Lettering and numbers (flex/flock)", desc: "Single-colour lettering or numbers cut from vinyl. A good choice for simple logos and team numbers.", price: "from 49 PLN/pc", details: ["Flex (smooth) or flock (velvet) vinyl", "One colour, simple shapes", "Great for short text and numbers", "1–2 days"] },
+    { name: "Embroidery", desc: "Caps, polo shirts, workwear. Embroidery lasts for years and looks more solid than print, at the cost of a longer turnaround.", price: "from 59 PLN/pc", details: ["Caps, polos, jackets, workwear", "More durable than print", "Minimum 5 pcs", "Turnaround agreed individually"] },
 ];
 
 const steps = [
@@ -97,7 +97,7 @@ export default function ApparelPrintingPage() {
                     <AnimatedSection className="text-center mb-16">
                         <p className="eyebrow mb-4">What I do</p>
                         <h2 className="text-3xl md:text-5xl font-bold text-white">From one T-shirt<br />to the whole team</h2>
-                        <p className="text-white/50 mt-4 text-sm">Prices net, plus 23% VAT.</p>
+                        <p className="text-white/50 mt-4 text-sm">Prices are final, what you pay.</p>
                     </AnimatedSection>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {products.map((product, i) => (
@@ -130,12 +130,12 @@ export default function ApparelPrintingPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Need a logo to print?</p>
                                 <Link href={route("logo", "en")} className="font-bold text-white hover:text-gold transition-colors text-sm">Logo design →</Link>
-                                <p className="text-white/60 text-xs mt-1">from 890 PLN · 7–10 days</p>
+                                <p className="text-white/60 text-xs mt-1">from 1,099 PLN · 7–10 days</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Business cards too?</p>
                                 <Link href={route("print", "en")} className="font-bold text-white hover:text-gold transition-colors text-sm">Print & stationery →</Link>
-                                <p className="text-white/60 text-xs mt-1">business cards from 99 PLN</p>
+                                <p className="text-white/60 text-xs mt-1">business cards from 129 PLN</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">In Rzeszów?</p>

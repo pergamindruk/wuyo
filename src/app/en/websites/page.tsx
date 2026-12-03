@@ -13,12 +13,12 @@ import { alternatesFor } from "@/lib/i18n";
 // Ceny i zakresy 1:1 z polskiej strony /strony-www. Zmiana ceny = zmiana w obu plikach.
 
 export const metadata: Metadata = {
-    title: "Websites from 1,990 PLN: Next.js and WordPress, SEO",
-    description: "Business websites built with Next.js or WordPress: fast, with SEO from day one. WooCommerce shops too. One-page from 1,990 PLN, multi-page 2,990 PLN. Quote within 24h.",
+    title: "Websites from 2,449 PLN: Next.js and WordPress, SEO",
+    description: "Business websites built with Next.js or WordPress: fast, with SEO from day one. WooCommerce shops too. One-page from 2,449 PLN, multi-page 3,679 PLN. Quote within 24h.",
     alternates: alternatesFor("websites", "en"),
     openGraph: {
-        title: "Websites from 1,990 PLN | Next.js, WordPress, SEO | WUYO",
-        description: "Fast websites on Next.js or WordPress, with SEO built in. From 1,990 PLN. Rzeszów, Poland and remote.",
+        title: "Websites from 2,449 PLN | Next.js, WordPress, SEO | WUYO",
+        description: "Fast websites on Next.js or WordPress, with SEO built in. From 2,449 PLN. Rzeszów, Poland and remote.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/en/websites",
         type: "website",
@@ -27,11 +27,11 @@ export const metadata: Metadata = {
 };
 
 const faqs: FaqEntry[] = [
-    { q: "How much does a website cost?", a: "A one-page site starts at 1,990 PLN and a multi-page business website at 2,990 PLN. The price is fixed: you get the exact amount before work starts, and it does not change. Prices net, plus 23% VAT." },
+    { q: "How much does a website cost?", a: "A one-page site starts at 2,449 PLN and a multi-page business website at 3,679 PLN. The price is fixed: you get the exact amount before work starts, and it does not change. Prices are final, what you pay." },
     { q: "How long does it take to build a website?", a: "7–14 working days, for both one-page and multi-page sites. It mostly depends on how quickly you send me your texts and comments." },
     { q: "Will I be able to edit the content myself?", a: "Yes. If you want to add posts, projects or offers yourself, I build the site on WordPress and show you how to use the dashboard. With a Next.js site you can simply message me: small changes are part of Website Care." },
     { q: "Next.js or WordPress: which should I choose?", a: "Next.js if the site is a fast business card and I make the changes. WordPress if you want to edit content yourself in a dashboard. I build both. WordPress needs regular updates, so I hand it over together with a care plan." },
-    { q: "Do you build WooCommerce shops?", a: "Yes. A WooCommerce shop where you add products and handle orders yourself. I connect payments (PayU, Przelewy24, Tpay or Stripe) and InPost shipping. Shops start at 6,900 PLN." },
+    { q: "Do you build WooCommerce shops?", a: "Yes. A WooCommerce shop where you add products and handle orders yourself. I connect payments (PayU, Przelewy24, Tpay or Stripe) and InPost shipping. Shops start at 8,489 PLN." },
 ];
 
 const serviceSchema = {
@@ -48,7 +48,7 @@ const serviceSchema = {
 const packages = [
     {
         name: "One-page website",
-        price: "from 1,990 PLN",
+        price: "from 2,449 PLN",
         desc: "One page with one goal: getting customers to call or write. Good for freelancers, coaches and new businesses.",
         includes: ["Custom design made for your business", "Next.js + React (fast loading)", "Easy to use on a phone", "Contact form", "Basic Google setup (SEO)", "Light images that load fast", "Domain and server for the first year included"],
         time: "7–14 working days",
@@ -56,7 +56,7 @@ const packages = [
     },
     {
         name: "Multi-page business website",
-        price: "2,990 PLN",
+        price: "3,679 PLN",
         desc: "A website with subpages and a blog, set up for many Google searches. For businesses that want customers to find them through search.",
         includes: ["Everything in One-Page, plus:", "Page addresses set up for Google", "A separate page for each service", "Blog ready to publish", "Structured data for Google (schema)", "Site map for Google (sitemap)", "Google Search Console connected"],
         time: "7–14 working days",
@@ -64,7 +64,7 @@ const packages = [
     },
     {
         name: "Design only",
-        price: "from 100 PLN / section",
+        price: "from 129 PLN / section",
         desc: "The look of the website without the coding. For when you have your own developer or only want the design priced.",
         includes: ["Design in Figma", "Desktop and phone versions", "Style set: colours, fonts, buttons", "Files handed to your developer", "Graphics ready to use"],
         time: "Individual quote",
@@ -198,7 +198,7 @@ export default function WebsitesPage() {
                     <AnimatedSection className="text-center mb-14">
                         <p className="eyebrow mb-4">Pricing</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Packages and prices</h2>
-                        <p className="text-white/50 max-w-xl mx-auto">The quote is the final price. No hidden costs, no surprises on the invoice. Prices net, plus 23% VAT.</p>
+                        <p className="text-white/50 max-w-xl mx-auto">The quote is the final price. No hidden costs, no surprises on the invoice. Prices are final, what you pay.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-3 gap-6">
                         {packages.map((pkg, i) => (

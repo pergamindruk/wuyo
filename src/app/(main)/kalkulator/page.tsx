@@ -8,7 +8,7 @@ const metadata: Metadata = {
     description: "Sprawdź orientacyjną wycenę projektu w 60 sekund. Logo, strona WWW, druk, social media — wybierz usługę i zobacz, czego się spodziewać.",
     alternates: alternatesFor("calculator", "pl"),
     openGraph: {
-        title: "Kalkulator wyceny WUYO – Logo, Strona, Druk, Social",
+        title: "Kalkulator wyceny WUYO: logo, strona, druk, social",
         description: "Interaktywny kalkulator cen. Dowiedz się ile może kosztować Twój projekt przed pierwszym kontaktem.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/kalkulator",

@@ -1,5 +1,6 @@
 // Dane cennika — sekcja pakietów (jednorazowo + abonament).
 // Źródło: CENNIK.md w katalogu głównym repo — to jedyny obowiązujący cennik.
+// Kwoty brutto, czyli do zapłaty (CENNIK.md, część 3C).
 // Nie zmieniaj kwot bez równoległej zmiany w CENNIK.md.
 
 export interface PricingCardData {
@@ -8,9 +9,9 @@ export interface PricingCardData {
     tagline: string;
     price: string;
     priceSuffix: string;
-    /** Ile to samo kosztuje kupowane osobno, np. "2 119 zł". Opcjonalne. */
+    /** Ile to samo kosztuje kupowane osobno, np. "2 616 zł". Opcjonalne. */
     listPrice?: string;
-    /** Różnica na korzyść klienta, np. "379 zł". Renderowana obok listPrice. */
+    /** Różnica na korzyść klienta, np. "777 zł". Renderowana obok listPrice. */
     saving?: string;
     features: string[];
     delivery: string;
@@ -36,8 +37,8 @@ export const sectionHeader = {
 
 // Linijka à la carte — kwoty wyróżnione w komponencie.
 export const aLaCarte = {
-    siteFrom: "1 990 zł",
-    logoFrom: "890 zł",
+    siteFrom: "2 449 zł",
+    logoFrom: "1 099 zł",
 };
 
 export const perks = [
@@ -62,7 +63,7 @@ export const pricingFaqs = [
     },
     {
         q: "Chcę tylko stronę albo tylko logo. Da się?",
-        a: "Tak. Strona indywidualna od 1 990 zł, logo od 890 zł. Napisz po wycenę.",
+        a: "Tak. Strona indywidualna od 2 449 zł, logo od 1 099 zł. Napisz po wycenę.",
     },
     {
         q: "Czy mogę zrezygnować z abonamentu?",
@@ -88,10 +89,10 @@ export const pricingGroups: PricingGroupData[] = [
                 name: "Marka Mini",
                 tagline:
                     "Najmniejszy krok, żeby przestać działać bez logo i wizytówki w ręce.",
-                price: "1 090 zł",
+                price: "1 349 zł",
                 priceSuffix: "jednorazowo",
-                listPrice: "1 239 zł",
-                saving: "149 zł",
+                listPrice: "1 538 zł",
+                saving: "189 zł",
                 features: [
                     "Dokładny brief na starcie, żeby pierwsza koncepcja logo trafiła od razu. Do tego 2 zapasowe kierunki",
                     "Logo w 3 wersjach: pozioma, pionowa, mono",
@@ -107,10 +108,10 @@ export const pricingGroups: PricingGroupData[] = [
                 name: "Marka Start",
                 tagline:
                     "Wszystko, czego nowa firma potrzebuje, żeby od pierwszego dnia wyglądać poważnie.",
-                price: "1 490 zł",
+                price: "1 839 zł",
                 priceSuffix: "jednorazowo",
-                listPrice: "2 119 zł",
-                saving: "629 zł",
+                listPrice: "2 616 zł",
+                saving: "777 zł",
                 features: [
                     "Dokładny brief na starcie, żeby pierwsza koncepcja logo trafiła od razu. Do tego 2 zapasowe kierunki",
                     "Logo w 3 wersjach: pozioma, pionowa, mono",
@@ -128,10 +129,10 @@ export const pricingGroups: PricingGroupData[] = [
                 name: "Firma w Internecie",
                 tagline:
                     "Strona, która przynosi zapytania, a nie tylko ładnie wygląda.",
-                price: "3 490 zł",
+                price: "4 299 zł",
                 priceSuffix: "jednorazowo",
-                listPrice: "5 308 zł",
-                saving: "1 818 zł",
+                listPrice: "6 544 zł",
+                saving: "2 245 zł",
                 features: [
                     "Wszystko z pakietu Marka Start",
                     "Strona do 5 podstron, pisana od zera, bez szablonu",
@@ -152,10 +153,10 @@ export const pricingGroups: PricingGroupData[] = [
                 name: "Pełny Start",
                 tagline:
                     "Marka, strona i widoczność w Google. Cały start pod klucz.",
-                price: "5 900 zł",
+                price: "7 259 zł",
                 priceSuffix: "jednorazowo",
-                listPrice: "8 268 zł",
-                saving: "2 368 zł",
+                listPrice: "10 200 zł",
+                saving: "2 941 zł",
                 features: [
                     "Wszystko z pakietu Firma w Internecie",
                     "Wizytówki 300 szt. zamiast 150 + ulotka A5",
@@ -183,7 +184,7 @@ export const pricingGroups: PricingGroupData[] = [
                 name: "Opieka Strony",
                 tagline:
                     "Twoja strona po prostu działa, a Ty nie musisz o niej myśleć.",
-                price: "199 zł",
+                price: "249 zł",
                 priceSuffix: "/ miesiąc",
                 features: [
                     "Strona działa non stop (serwer w cenie)",
@@ -201,7 +202,7 @@ export const pricingGroups: PricingGroupData[] = [
                 name: "Widoczność i Opieka",
                 tagline:
                     "Strona pod opieką + jesteś widoczny w Google, gdy ktoś szuka takiej firmy jak Twoja.",
-                price: "690 zł",
+                price: "849 zł",
                 priceSuffix: "/ miesiąc",
                 features: [
                     "Wszystko z Opieki Strony (strona działa i jest chroniona)",
@@ -220,7 +221,7 @@ export const pricingGroups: PricingGroupData[] = [
                 name: "Stały Opiekun",
                 tagline:
                     "Masz grafika i marketing na stałe, bez zatrudniania kogokolwiek i bez czekania w kolejce.",
-                price: "1 290 zł",
+                price: "1 589 zł",
                 priceSuffix: "/ miesiąc",
                 features: [
                     "Wszystko z Widoczności i Opieki",
@@ -259,43 +260,43 @@ export const priceRanges: PriceRangeGroup[] = [
         title: "Projekt graficzny",
         note: "Sam projekt. Druk liczony osobno. Masz gotowe logo, zdjęcia i teksty? To skład, a nie projekt, więc taniej.",
         items: [
-            { name: "Logo i identyfikacja wizualna", price: "890 – 1 490 zł" },
-            { name: "Materiały do druku (wizytówka, ulotka, plakat, menu)", price: "160 – 480 zł" },
-            { name: "Projekt reklamy zewnętrznej (baner, roll-up, szyld)", price: "330 – 650 zł" },
-            { name: "Skład baneru z kompletnych materiałów", price: "od 260 zł" },
-            { name: "Opakowania i etykiety", price: "od 180 zł" },
-            { name: "Grafiki do mediów społecznościowych", price: "90 – 1 350 zł" },
-            { name: "Skład z Twoich gotowych materiałów", price: "od 200 zł" },
+            { name: "Logo i identyfikacja wizualna", price: "1 099 – 1 839 zł" },
+            { name: "Materiały do druku (wizytówka, ulotka, plakat, menu)", price: "199 – 599 zł" },
+            { name: "Projekt reklamy zewnętrznej (baner, roll-up, szyld)", price: "409 – 809 zł" },
+            { name: "Skład baneru z kompletnych materiałów", price: "od 329 zł" },
+            { name: "Opakowania i etykiety", price: "od 229 zł" },
+            { name: "Grafiki do mediów społecznościowych", price: "119 – 1 669 zł" },
+            { name: "Skład z Twoich gotowych materiałów", price: "od 249 zł" },
         ],
     },
     {
         title: "Druk i papeteria",
-        note: "Sam druk z gotowego pliku. Z projektem: wizytówki od 299 zł, ulotki od 449 zł, naklejki od 219 zł. Zamawiasz 2 lub więcej produktów? Każdy kolejny jest 15% taniej.",
+        note: "Sam druk z gotowego pliku. Z projektem: wizytówki od 369 zł, ulotki od 519 zł, naklejki od 279 zł. Zamawiasz 2 lub więcej produktów? Każdy kolejny jest 15% taniej.",
         items: [
-            { name: "Wizytówki, sam druk (50–300 szt.)", price: "99 – 299 zł" },
-            { name: "Ulotki A5, sam druk (50–300 szt.)", price: "119 – 359 zł" },
-            { name: "Naklejki i etykiety, sam druk (50–200 szt.)", price: "89 – 229 zł" },
-            { name: "Vouchery, magnesy, koperty", price: "69 – 379 zł" },
-            { name: "Plakaty", price: "od 29 zł / szt." },
+            { name: "Wizytówki, sam druk (50–300 szt.)", price: "129 – 369 zł" },
+            { name: "Ulotki A5, sam druk (50–300 szt.)", price: "149 – 449 zł" },
+            { name: "Naklejki i etykiety, sam druk (50–200 szt.)", price: "119 – 289 zł" },
+            { name: "Vouchery, magnesy, koperty", price: "89 – 469 zł" },
+            { name: "Plakaty", price: "od 39 zł / szt." },
         ],
     },
     {
         title: "Odzież z nadrukiem",
         note: "DTF, pełny kolor, bez minimum. Od jednej sztuki.",
         items: [
-            { name: "Koszulki", price: "49 – 79 zł / szt." },
-            { name: "Bluzy", price: "139 – 199 zł / szt." },
-            { name: "Nadruk na Twojej odzieży", price: "od 45 zł" },
+            { name: "Koszulki", price: "60 – 99 zł / szt." },
+            { name: "Bluzy", price: "170 – 249 zł / szt." },
+            { name: "Nadruk na Twojej odzieży", price: "od 59 zł" },
         ],
     },
     {
         title: "Strony internetowe",
         note: "Next.js, SEO lokalne, dopracowana wersja mobilna. Domena i hosting na pierwszy rok w cenie. Zakres, liczba podstron i funkcje są ustalane w ofercie; nowe podstrony i funkcje wyceniamy osobno.",
         items: [
-            { name: "Strona jednostronicowa (one-page)", price: "od 1 990 zł" },
-            { name: "Strona firmowa do 5 podstron", price: "2 990 zł" },
-            { name: "Sklep internetowy", price: "od 6 900 zł" },
-            { name: "Stała opieka miesięczna", price: "199 – 1 290 zł / mc" },
+            { name: "Strona jednostronicowa (one-page)", price: "od 2 449 zł" },
+            { name: "Strona firmowa do 5 podstron", price: "3 679 zł" },
+            { name: "Sklep internetowy", price: "od 8 489 zł" },
+            { name: "Stała opieka miesięczna", price: "249 – 1 589 zł / mc" },
         ],
     },
 ];

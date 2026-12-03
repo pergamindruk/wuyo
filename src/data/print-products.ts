@@ -1,10 +1,10 @@
 // Produkty druku z konfiguratora na /druk. Jedno źródło dla widoku i dla
 // /api/order: serwer liczy cenę pozycji stąd, a nie z tego, co przysłała
-// przeglądarka. Kwoty w złotych, tak jak w CENNIK.md.
+// przeglądarka. Kwoty brutto w złotych (do zapłaty), z CENNIK.md CZĘŚĆ 3B/3C.
 //
-// designFee = dopłata za projekt przy danym nakładzie. Tam, gdzie CENNIK.md
-// (CZĘŚĆ 3) ma gotowy zestaw projekt + druk, wariant nadpisuje ją tak, żeby
-// suma równała się cenie zestawu. Bez zestawu: cena projektu z CZĘŚCI 1.2.
+// designFee = dopłata za projekt przy danym nakładzie. Wariant nadpisuje ją tak,
+// żeby suma równała się kwocie „z projektem” z CZĘŚCI 3B. Domyślna wartość
+// produktu: cena projektu z CZĘŚCI 1.2 w brutto (3C).
 
 export type PrintVariant = { qty: string; price: string; priceNum: number; designFee?: number };
 
@@ -18,58 +18,58 @@ export type PrintProductData = {
 
 export const PRINT_PRODUCTS: PrintProductData[] = [
     {
-        id: "wizytowki", name: "Wizytówki", note: "dwustronne, 300g błysk", designFee: 190,
+        id: "wizytowki", name: "Wizytówki", note: "dwustronne, 300g błysk", designFee: 239,
         variants: [
-            { qty: "50 szt.", price: "99 zł", priceNum: 99, designFee: 200 },
-            { qty: "100 szt.", price: "159 zł", priceNum: 159 },
-            { qty: "150 szt.", price: "199 zł", priceNum: 199 },
-            { qty: "300 szt.", price: "299 zł", priceNum: 299, designFee: 180 },
+            { qty: "50 szt.", price: "129 zł", priceNum: 129, designFee: 240 },
+            { qty: "100 szt.", price: "199 zł", priceNum: 199, designFee: 240 },
+            { qty: "150 szt.", price: "249 zł", priceNum: 249, designFee: 230 },
+            { qty: "300 szt.", price: "369 zł", priceNum: 369, designFee: 230 },
         ],
     },
     {
-        id: "ulotki", name: "Ulotki A5", note: "dwustronne, pełny kolor", designFee: 300,
+        id: "ulotki", name: "Ulotki A5", note: "dwustronne, pełny kolor", designFee: 369,
         variants: [
-            { qty: "50 szt.", price: "119 zł", priceNum: 119 },
-            { qty: "100 szt.", price: "189 zł", priceNum: 189, designFee: 260 },
-            { qty: "150 szt.", price: "239 zł", priceNum: 239 },
-            { qty: "300 szt.", price: "359 zł", priceNum: 359, designFee: 230 },
+            { qty: "50 szt.", price: "149 zł", priceNum: 149, designFee: 370 },
+            { qty: "100 szt.", price: "239 zł", priceNum: 239, designFee: 320 },
+            { qty: "150 szt.", price: "299 zł", priceNum: 299, designFee: 370 },
+            { qty: "300 szt.", price: "449 zł", priceNum: 449, designFee: 280 },
         ],
     },
     {
-        id: "vouchery", name: "Vouchery / bony", note: "", designFee: 180,
+        id: "vouchery", name: "Vouchery / bony", note: "", designFee: 229,
         variants: [
-            { qty: "50 szt.", price: "109 zł", priceNum: 109 },
-            { qty: "100 szt.", price: "179 zł", priceNum: 179 },
+            { qty: "50 szt.", price: "139 zł", priceNum: 139, designFee: 220 },
+            { qty: "100 szt.", price: "229 zł", priceNum: 229, designFee: 220 },
         ],
     },
     {
-        id: "naklejki", name: "Naklejki i etykiety", note: "", designFee: 160,
+        id: "naklejki", name: "Naklejki i etykiety", note: "", designFee: 199,
         variants: [
-            { qty: "50 szt.", price: "89 zł", priceNum: 89, designFee: 130 },
-            { qty: "100 szt.", price: "149 zł", priceNum: 149, designFee: 130 },
-            { qty: "200 szt.", price: "229 zł", priceNum: 229 },
+            { qty: "50 szt.", price: "119 zł", priceNum: 119, designFee: 160 },
+            { qty: "100 szt.", price: "189 zł", priceNum: 189, designFee: 160 },
+            { qty: "200 szt.", price: "289 zł", priceNum: 289, designFee: 190 },
         ],
     },
     {
-        id: "plakaty", name: "Plakaty", note: "", designFee: 350,
+        id: "plakaty", name: "Plakaty", note: "", designFee: 439,
         variants: [
-            { qty: "A4", price: "od 29 zł/szt.", priceNum: 29 },
-            { qty: "A3", price: "od 39 zł/szt.", priceNum: 39 },
+            { qty: "A4", price: "od 39 zł/szt.", priceNum: 39 },
+            { qty: "A3", price: "od 49 zł/szt.", priceNum: 49 },
             { qty: "10+ szt.", price: "wycena indywidualna", priceNum: 0 },
         ],
     },
     {
-        id: "magnesy", name: "Magnesy reklamowe", note: "z laminatem, format wizytówki", designFee: 130,
+        id: "magnesy", name: "Magnesy reklamowe", note: "z laminatem, format wizytówki", designFee: 169,
         variants: [
-            { qty: "50 szt.", price: "229 zł", priceNum: 229 },
-            { qty: "100 szt.", price: "379 zł", priceNum: 379 },
+            { qty: "50 szt.", price: "289 zł", priceNum: 289, designFee: 160 },
+            { qty: "100 szt.", price: "469 zł", priceNum: 469, designFee: 160 },
         ],
     },
     {
-        id: "koperty", name: "Koperty z nadrukiem", note: "", designFee: 110,
+        id: "koperty", name: "Koperty z nadrukiem", note: "", designFee: 139,
         variants: [
-            { qty: "25 szt.", price: "69 zł", priceNum: 69 },
-            { qty: "50 szt.", price: "119 zł", priceNum: 119 },
+            { qty: "25 szt.", price: "89 zł", priceNum: 89, designFee: 140 },
+            { qty: "50 szt.", price: "149 zł", priceNum: 149, designFee: 140 },
         ],
     },
 ];

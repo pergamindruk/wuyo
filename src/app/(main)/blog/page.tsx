@@ -8,7 +8,7 @@ const metadata: Metadata = {
     title: "Blog: porady o grafice i stronach WWW",
     description: "Praktyczne porady o projektowaniu logo, tworzeniu stron internetowych i identyfikacji wizualnej. Bez lania wody — konkretna wiedza od projektanta z Rzeszowa.",
     openGraph: {
-        title: "Blog WUYO – grafika i strony WWW bez ściemy",
+        title: "Blog WUYO: grafika i strony WWW bez ściemy",
         description: "Ile kosztuje logo? Kiedy strona one-page wystarczy? Odpowiadam konkretnie.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/blog",

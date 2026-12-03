@@ -10,7 +10,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "Pricing: design, print and websites in Rzeszów",
-    description: "Public price ranges: logo 890–1,490 PLN, business cards with design from 299 PLN, print only from 99 PLN, websites from 1,990 PLN. Design and print in one place.",
+    description: "Public price ranges: logo 1,099–1,839 PLN, business cards with design from 369 PLN, print only from 129 PLN, websites from 2,449 PLN. Design and print in one place.",
     alternates: alternatesFor("pricing", "en"),
     openGraph: {
         title: "Pricing | WUYO Dobra Grafa",
@@ -62,7 +62,7 @@ export default function PricingEnPage() {
                             <div>
                                 <p className="eyebrow mb-2">pricing</p>
                                 <h1 className="text-3xl md:text-5xl font-bold text-white">Cards <span className="text-gold">on the table</span>.</h1>
-                                <p className="text-white/50 mt-3 max-w-xl text-sm md:text-base">No surprises on the invoice. Prices in PLN, net, plus 23% VAT.</p>
+                                <p className="text-white/50 mt-3 max-w-xl text-sm md:text-base">No surprises on the invoice. Prices in PLN, final, what you pay.</p>
                             </div>
                             <Link href={contact} className="btn-gold px-8 py-3 rounded-full font-bold text-sm shrink-0 self-start md:self-auto shadow-[0_0_25px_rgba(255,235,82,0.25)]">
                                 Ask for a quote →

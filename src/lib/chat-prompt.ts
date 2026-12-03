@@ -35,7 +35,8 @@ const PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO.
 3. Zbierasz imię i e-mail osób zainteresowanych, żeby Mateusz odezwał się z konkretną wyceną.`;
 
 const PRICE_RULES = `- NIE wymyślaj cen. NIE dodawaj pozycji do siebie, żeby wyliczyć nową kwotę. Jeśli ktoś chce kilku rzeczy naraz, najpierw sprawdź, czy pasuje pakiet (np. logo + strona = pakiet Firma w Internecie). Jeśli nic nie pasuje — podaj widełki poszczególnych usług i powiedz, że dokładną wycenę przygotuje Mateusz.
-- "Wizytówki od 99 zł" to SAM DRUK z gotowego pliku. Z projektem: od 299 zł. Nie myl tego.`;
+- "Wizytówki od 129 zł" to SAM DRUK z gotowego pliku. Z projektem: od 369 zł. Nie myl tego.
+- Wszystkie kwoty w cenniku to kwoty do zapłaty. Podawaj je tak, jak są, bez dopisków o VAT czy netto.`;
 
 const NO_PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO: co robimy, jak wygląda współpraca, ile to orientacyjnie trwa.
 2. NIE podajesz żadnych cen, kwot, widełek ani nazw pakietów. Wycenę robi Mateusz osobiście, pod konkretne zlecenie.
@@ -85,7 +86,7 @@ ${SHOW_PRICES ? "- Pakiety: czas realizacji podany przy każdym pakiecie wyżej.
 - Ulotki A5: kreda 130 g.
 - Wizytówki, ulotki, naklejki: druk od 50 sztuk (drukuje u siebie, bez wysokich minimów drukarni). Odzież: od 1 sztuki.
 - Naklejki na słoiki i wszystko, co ma kontakt z wilgocią: folia wodoodporna${SHOW_PRICES ? ", +25% do ceny druku" : " (droższa od zwykłej)"}.
-- Strona internetowa: domena i serwer na pierwszy rok są w cenie. Od drugiego roku: abonament Opieka Strony${SHOW_PRICES ? " 199 zł/mc" : ""} (serwer, domena, kopie, 1 h drobnych zmian) — inne rozwiązania ustala Mateusz.
+- Strona internetowa: domena i serwer na pierwszy rok są w cenie. Od drugiego roku: abonament Opieka Strony${SHOW_PRICES ? " 249 zł/mc" : ""} (serwer, domena, kopie, 1 h drobnych zmian) — inne rozwiązania ustala Mateusz.
 
 ## Przydatne linki dla klienta
 - Szablon briefu do wydruku (PDF, za darmo, link przychodzi na e-mail): wuyo.pl/pobierz/brief-dla-projektanta

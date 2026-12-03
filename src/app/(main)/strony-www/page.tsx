@@ -12,11 +12,11 @@ import { Suspense } from "react";
 import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
-    title: "Strony internetowe od 1 990 zł — Next.js i WordPress, SEO",
-    description: "Strony na Next.js albo WordPressie — szybkie, z SEO od pierwszego dnia. Sklepy WooCommerce. One-page od 1 990 zł, multi-page 2 990 zł. Wycena w 24h →",
+    title: "Strony internetowe od 2 449 zł: Next.js i WordPress, SEO",
+    description: "Strony na Next.js albo WordPressie — szybkie, z SEO od pierwszego dnia. Sklepy WooCommerce. One-page od 2 449 zł, multi-page 3 679 zł. Wycena w 24h →",
     openGraph: {
-        title: "Strony Internetowe od 1 990 zł | Next.js, WordPress, SEO | WUYO",
-        description: "Strony na Next.js albo WordPressie — szybkie, z SEO od startu. Od 1 990 zł. Rzeszów i cała Polska.",
+        title: "Strony Internetowe od 2 449 zł | Next.js, WordPress, SEO | WUYO",
+        description: "Strony na Next.js albo WordPressie — szybkie, z SEO od startu. Od 2 449 zł. Rzeszów i cała Polska.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/strony-www",
         type: "website",
@@ -24,7 +24,7 @@ const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "Tworzenie Stron Internetowych dla Firm | WUYO",
-        description: "Strony firmowe od 1 990 zł — Next.js albo WordPress, szybkie, SEO, responsywne. Rzeszów i cała Polska.",
+        description: "Strony firmowe od 2 449 zł — Next.js albo WordPress, szybkie, SEO, responsywne. Rzeszów i cała Polska.",
         images: ["/og-image.webp"],
     },
     alternates: alternatesFor("websites", "pl"),
@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztuje strona internetowa?",
-        a: "Strona jednostronicowa (One-Page) kosztuje od 1 990 zł, strona firmowa z podstronami (Multi-Page) 2 990 zł. Kwotę podaję przed startem prac i ona się nie zmienia.",
+        a: "Strona jednostronicowa (One-Page) kosztuje od 2 449 zł, strona firmowa z podstronami (Multi-Page) 3 679 zł. Kwotę podaję przed startem prac i ona się nie zmienia.",
     },
     {
         q: "Ile trwa zbudowanie strony internetowej?",
@@ -56,7 +56,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Robisz sklepy na WooCommerce?",
-        a: "Tak. Sklep na WooCommerce, w którym sam dodajesz produkty i obsługujesz zamówienia. Podpinam płatności (PayU, Przelewy24, Tpay albo Stripe) i wysyłkę InPost. Sklep od 6 900 zł.",
+        a: "Tak. Sklep na WooCommerce, w którym sam dodajesz produkty i obsługujesz zamówienia. Podpinam płatności (PayU, Przelewy24, Tpay albo Stripe) i wysyłkę InPost. Sklep od 8 489 zł.",
     },
 ];
 
@@ -87,12 +87,12 @@ const serviceSchema = {
             {
                 "@type": "Offer",
                 "itemOffered": { "@type": "Service", "name": "Strona One-Page" },
-                "priceSpecification": { "@type": "PriceSpecification", "price": "1990", "priceCurrency": "PLN", "minPrice": "1990" },
+                "priceSpecification": { "@type": "PriceSpecification", "price": "2449", "priceCurrency": "PLN", "minPrice": "2449" },
             },
             {
                 "@type": "Offer",
                 "itemOffered": { "@type": "Service", "name": "Strona Firmowa Multi-Page" },
-                "priceSpecification": { "@type": "PriceSpecification", "price": "2990", "priceCurrency": "PLN", "minPrice": "2990" },
+                "priceSpecification": { "@type": "PriceSpecification", "price": "3679", "priceCurrency": "PLN", "minPrice": "3679" },
             },
         ],
     },
@@ -102,7 +102,7 @@ const serviceSchema = {
 const packages = [
     {
         name: "Strona One-Page",
-        price: "od 1 990 zł",
+        price: "od 2 449 zł",
         desc: "Jedna strona i jeden cel: klient ma napisać albo zadzwonić. Dobra dla freelancerów, coachów i nowych firm.",
         includes: [
             "Projekt graficzny od zera, pod Twoją firmę",
@@ -118,7 +118,7 @@ const packages = [
     },
     {
         name: "Strona Firmowa Multi-Page",
-        price: "2 990 zł",
+        price: "3 679 zł",
         desc: "Strona z podstronami i blogiem, ustawiona pod wiele haseł w Google. Dla firm, które chcą, żeby klienci trafiali do nich z wyszukiwarki.",
         includes: [
             "Wszystko z One-Page, a do tego:",
@@ -134,7 +134,7 @@ const packages = [
     },
     {
         name: "Sam projekt graficzny",
-        price: "od 100 zł / sekcja",
+        price: "od 129 zł / sekcja",
         desc: "Projekt wyglądu strony bez programowania. Gdy masz własnego programistę albo chcesz wycenić tylko grafikę.",
         includes: [
             "Projekt w Figmie",

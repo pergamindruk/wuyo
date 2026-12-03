@@ -55,6 +55,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.9,
         },
         {
+            url: `${baseUrl}/banery-rzeszow`,
+            changeFrequency: "monthly" as const,
+            priority: 0.9,
+        },
+        {
             url: baseUrl,
             changeFrequency: "weekly",
             priority: 1,

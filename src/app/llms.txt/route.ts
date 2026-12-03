@@ -10,15 +10,16 @@ Kontakt: kontakt@wuyo.pl, +48 725 182 053. Adres: ul. Siemieńskiego 17A/38, 35-
 
 ## Usługi
 
-- [Projektowanie logo](https://wuyo.pl/logo): logo od 890 zł, identyfikacja wizualna 1 490 zł, 3 koncepcje, pliki i prawa autorskie w cenie.
-- [Strony internetowe](https://wuyo.pl/strony-www): one-page od 1 990 zł, strona do 5 podstron 2 990 zł, sklep od 6 900 zł.
-- [Druk](https://wuyo.pl/druk): wizytówki 50 szt. z projektem od 299 zł, sam druk od 99 zł, wysyłka w całej Polsce.
+- [Projektowanie logo](https://wuyo.pl/logo): logo od 1 099 zł, identyfikacja wizualna 1 839 zł, 3 koncepcje, pliki i prawa autorskie w cenie.
+- [Strony internetowe](https://wuyo.pl/strony-www): one-page od 2 449 zł, strona do 5 podstron 3 679 zł, sklep od 8 489 zł. Ceny to kwoty do zapłaty.
+- [Druk](https://wuyo.pl/druk): wizytówki 50 szt. z projektem od 369 zł, sam druk od 129 zł, wysyłka w całej Polsce.
 - [Odzież z nadrukiem](https://wuyo.pl/odziez): DTF od 1 sztuki, personalizacja, haft.
 - [Kalkulator cen](https://wuyo.pl/kalkulator)
 
 ## Lokalnie, Rzeszów
 
 - [Grafik Rzeszów](https://wuyo.pl/grafik-rzeszow)
+- [Banery reklamowe Rzeszów](https://wuyo.pl/banery-rzeszow)
 - [Strony internetowe Rzeszów](https://wuyo.pl/strony-internetowe-rzeszow)
 - [Druk Rzeszów](https://wuyo.pl/druk-rzeszow)
 

@@ -13,8 +13,8 @@ import { BUSINESS_REF, BUSINESS_RATING } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
-    title: "Strony internetowe i WordPress Rzeszów: cennik od 1 990 zł",
-    description: "Cennik stron w Rzeszowie: jedna strona od 1 990 zł, do 5 podstron 2 990 zł, sklep od 6 900 zł netto. WordPress albo strona pisana od zera w tej samej cenie. Domena i serwer na rok w cenie.",
+    title: "Strony internetowe i WordPress Rzeszów: cennik od 2 449 zł",
+    description: "Cennik stron w Rzeszowie: jedna strona od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. WordPress albo strona pisana od zera w tej samej cenie. Domena i serwer na rok w cenie.",
     keywords: [
         "strony internetowe Rzeszów",
         "strony internetowe Rzeszów cennik",
@@ -30,8 +30,8 @@ const metadata: Metadata = {
         "web developer Rzeszów",
     ],
     openGraph: {
-        title: "Strony Internetowe Rzeszów | WUYO – Next.js, WordPress, SEO",
-        description: "Strony internetowe dla firm z Rzeszowa. Next.js albo WordPress, szybkie, z SEO. One-page od 1 990 zł. Wycena w 24h.",
+        title: "Strony internetowe Rzeszów | WUYO: Next.js, WordPress, SEO",
+        description: "Strony internetowe dla firm z Rzeszowa. Next.js albo WordPress, szybkie, z SEO. One-page od 2 449 zł. Wycena w 24h.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/strony-internetowe-rzeszow",
         type: "website",
@@ -39,7 +39,7 @@ const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "Strony Internetowe Rzeszów | WUYO",
-        description: "Tworzę strony www dla firm z Rzeszowa. Next.js albo WordPress, SEO, szybkie. Od 1 990 zł.",
+        description: "Tworzę strony www dla firm z Rzeszowa. Next.js albo WordPress, SEO, szybkie. Od 2 449 zł.",
         images: ["/og-image.webp"],
     },
     alternates: alternatesFor("websitesRzeszow", "pl"),
@@ -69,9 +69,9 @@ const localSchema = {
         "@type": "OfferCatalog",
         "name": "Pakiety stron internetowych",
         "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Strona One-Page" }, "priceSpecification": { "@type": "PriceSpecification", "price": "1990", "priceCurrency": "PLN", "minPrice": "1990" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Strona firmowa do 5 podstron" }, "priceSpecification": { "@type": "PriceSpecification", "price": "2990", "priceCurrency": "PLN" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sklep internetowy" }, "priceSpecification": { "@type": "PriceSpecification", "price": "6900", "priceCurrency": "PLN", "minPrice": "6900" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Strona One-Page" }, "priceSpecification": { "@type": "PriceSpecification", "price": "2449", "priceCurrency": "PLN", "minPrice": "2449" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Strona firmowa do 5 podstron" }, "priceSpecification": { "@type": "PriceSpecification", "price": "3679", "priceCurrency": "PLN" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sklep internetowy" }, "priceSpecification": { "@type": "PriceSpecification", "price": "8489", "priceCurrency": "PLN", "minPrice": "8489" } },
         ],
     },
 };
@@ -81,15 +81,15 @@ const localSchema = {
 const faqs: FaqEntry[] = [
     {
         q: "Gdzie zrobić tanią stronę internetową w Rzeszowie?",
-        a: "Najtańsza sensowna opcja to strona jednostronicowa od 1 990 zł netto: jedna strona z ofertą, galerią, opiniami, mapą i formularzem, działająca na telefonie, z podstawowym SEO lokalnym. Domena i hosting na pierwszy rok są w cenie. Taniej da się zrobić stronę z szablonu, ale zwykle bez SEO i z dopłatami za każdą zmianę. Na co uważać przy tanich ofertach, opisałem we wpisie o tanich stronach internetowych.",
+        a: "Najtańsza sensowna opcja to strona jednostronicowa od 2 449 zł: jedna strona z ofertą, galerią, opiniami, mapą i formularzem, działająca na telefonie, z podstawowym SEO lokalnym. Domena i hosting na pierwszy rok są w cenie. Taniej da się zrobić stronę z szablonu, ale zwykle bez SEO i z dopłatami za każdą zmianę. Na co uważać przy tanich ofertach, opisałem we wpisie o tanich stronach internetowych.",
     },
     {
         q: "Ile kosztuje strona internetowa w Rzeszowie?",
-        a: "Strona jednostronicowa (one-page) od 1 990 zł, strona firmowa do 5 podstron 2 990 zł, sklep internetowy od 6 900 zł. Domena i hosting na pierwszy rok są w cenie. Cena jest stała. Znasz kwotę przed startem, bez stawki godzinowej i niespodzianek po fakturze.",
+        a: "Strona jednostronicowa (one-page) od 2 449 zł, strona firmowa do 5 podstron 3 679 zł, sklep internetowy od 8 489 zł. Domena i hosting na pierwszy rok są w cenie. Cena jest stała. Znasz kwotę przed startem, bez stawki godzinowej i niespodzianek po fakturze.",
     },
     {
         q: "Ile kosztuje domena i serwer po pierwszym roku?",
-        a: "Pierwszy rok jest w cenie strony. Od drugiego roku domena i serwer wchodzą w opiekę: 199 zł netto miesięcznie przy stronie na Next.js, 249 zł przy WordPressie, 549 zł przy sklepie. W opiece są też kopie zapasowe, zabezpieczenia i 1 godzina drobnych zmian w miesiącu. Rezygnujesz w każdej chwili z miesięcznym wyprzedzeniem (sklep najwcześniej po 3 miesiącach). Wtedy płatności za domenę i serwer przejmujesz sam.",
+        a: "Pierwszy rok jest w cenie strony. Od drugiego roku domena i serwer wchodzą w opiekę: 249 zł miesięcznie przy stronie na Next.js, 309 zł przy WordPressie, 679 zł przy sklepie. W opiece są też kopie zapasowe, zabezpieczenia i 1 godzina drobnych zmian w miesiącu. Rezygnujesz w każdej chwili z miesięcznym wyprzedzeniem (sklep najwcześniej po 3 miesiącach). Wtedy płatności za domenę i serwer przejmujesz sam.",
     },
     {
         q: "Czy po uruchomieniu strony mogę liczyć na pomoc?",
@@ -101,7 +101,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Czy da się zrobić tanią stronę internetową w Rzeszowie?",
-        a: "Najtańsza opcja u mnie to strona jednostronicowa od 1 990 zł: jedna strona, jeden cel, formularz kontaktowy, ustawienia pod Google oraz domena i serwer na rok. Wystarcza nowej firmie, freelancerowi albo jednej usłudze. Tańsze oferty to zwykle gotowy szablon, który trudno potem wypozycjonować w Google.",
+        a: "Najtańsza opcja u mnie to strona jednostronicowa od 2 449 zł: jedna strona, jeden cel, formularz kontaktowy, ustawienia pod Google oraz domena i serwer na rok. Wystarcza nowej firmie, freelancerowi albo jednej usłudze. Tańsze oferty to zwykle gotowy szablon, który trudno potem wypozycjonować w Google.",
     },
     {
         q: "Ile trwa zbudowanie strony internetowej?",
@@ -124,24 +124,24 @@ const faqs: FaqEntry[] = [
 const faqSchema = faqPageSchema(faqs);
 
 const priceTable = [
-    { name: "Strona jednostronicowa (one-page)", price: "od 1 990 zł" },
-    { name: "Strona firmowa do 5 podstron", price: "2 990 zł" },
-    { name: "Sklep internetowy", price: "od 6 900 zł" },
-    { name: "Dodatkowa sekcja na istniejącej stronie", price: "od 100 zł" },
-    { name: "Pakiet Firma w Internecie: logo, identyfikacja i strona do 5 podstron", price: "3 490 zł" },
-    { name: "Opieka Strony: serwer, domena, kopie, 1 h zmian", price: "199 zł / mc" },
+    { name: "Strona jednostronicowa (one-page)", price: "od 2 449 zł" },
+    { name: "Strona firmowa do 5 podstron", price: "3 679 zł" },
+    { name: "Sklep internetowy", price: "od 8 489 zł" },
+    { name: "Dodatkowa sekcja na istniejącej stronie", price: "od 129 zł" },
+    { name: "Pakiet Firma w Internecie: logo, identyfikacja i strona do 5 podstron", price: "4 299 zł" },
+    { name: "Opieka Strony: serwer, domena, kopie, 1 h zmian", price: "249 zł / mc" },
 ];
 
 // Porównanie wariantów. Ceny jak w CENNIK.md 4.1 i 4.3 (zmiana tam = zmiana tu).
 const compareCols = ["Strona jednostronicowa", "Strona firmowa", "Sklep internetowy"];
 const compareRows: { label: string; values: [string, string, string] }[] = [
-    { label: "Cena netto", values: ["od 1 990 zł", "2 990 zł", "od 6 900 zł"] },
+    { label: "Cena", values: ["od 2 449 zł", "3 679 zł", "od 8 489 zł"] },
     { label: "Wielkość", values: ["jedna strona: oferta, galeria, opinie, mapa, formularz", "do 5 podstron, osobna podstrona dla każdej usługi", "do 30 produktów"] },
     { label: "Na czym", values: ["Next.js", "Next.js albo WordPress", "WordPress + WooCommerce"] },
     { label: "Sam zmieniasz treść", values: ["nie, zmiany robię ja", "tak, jeśli wybierzesz WordPress", "tak, w panelu sklepu"] },
     { label: "Działa na telefonie", values: ["tak", "tak", "tak"] },
     { label: "Domena i serwer na 1. rok", values: ["w cenie", "w cenie", "w cenie"] },
-    { label: "Opieka od 2. roku", values: ["199 zł / mc", "199 zł / mc (Next.js) albo 249 zł / mc (WordPress)", "549 zł / mc, min. 3 miesiące"] },
+    { label: "Opieka od 2. roku", values: ["249 zł / mc", "249 zł / mc (Next.js) albo 309 zł / mc (WordPress)", "679 zł / mc, min. 3 miesiące"] },
     { label: "Czas realizacji", values: ["7–14 dni roboczych", "7–14 dni roboczych", "ustalamy przy wycenie"] },
 ];
 
@@ -155,7 +155,7 @@ const steps = [
 const packages = [
     {
         name: "One-Page",
-        price: "od 1 990 zł",
+        price: "od 2 449 zł",
         time: "7–14 dni roboczych",
         desc: "Jedna strona, jeden cel. Dobra dla freelancerów, coachów i nowych firm, które chcą szybko pojawić się w internecie.",
         items: ["Projekt graficzny UI/UX", "Next.js + React", "Formularz kontaktowy", "SEO on-page", "Domena i hosting na 1. rok w cenie"],
@@ -163,7 +163,7 @@ const packages = [
     },
     {
         name: "Multi-Page",
-        price: "2 990 zł",
+        price: "3 679 zł",
         time: "7–14 dni roboczych",
         desc: "Strona z podstronami i blogiem, ustawiona pod wiele haseł w Google. Dla firm, które chcą, żeby klienci trafiali do nich z wyszukiwarki.",
         items: ["Wszystko z One-Page, a do tego:", "Każda usługa na osobnej podstronie", "Blog gotowy do publikacji", "Dane strukturalne dla Google (schema)", "Podpięcie Google Search Console"],
@@ -209,7 +209,7 @@ export default function StronyInternetowerRzeszowPage() {
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
                             { stat: "< 1s", label: "czas ładowania (LCP)" },
-                            { stat: "od 1 990 zł", label: "strona One-Page" },
+                            { stat: "od 2 449 zł", label: "strona One-Page" },
                             { stat: "24h", label: "czas na wycenę" },
                         ].map((item, i) => (
                             <div key={i}>
@@ -310,7 +310,7 @@ export default function StronyInternetowerRzeszowPage() {
                                     </tbody>
                                 </table>
                             </div>
-                            <p className="text-white/50 text-xs mt-4">Do każdej kwoty dochodzi 23% VAT. Mówię to od razu, żeby faktura Cię nie zaskoczyła.</p>
+                            <p className="text-white/50 text-xs mt-4">To pełne kwoty do zapłaty. Na fakturze nic więcej nie dochodzi.</p>
                             <p className="text-white/60 text-sm leading-relaxed mt-4">
                                 Przykład: elektryk, który zbiera zlecenia z polecenia, zwykle potrzebuje tylko strony jednostronicowej z numerem telefonu i zdjęciami prac. Firma remontowa z pięcioma usługami lepiej wypadnie w Google z osobną podstroną dla każdej z nich. Sklep ma sens dopiero wtedy, gdy klient ma kupić bez dzwonienia do Ciebie.
                             </p>
@@ -329,9 +329,9 @@ export default function StronyInternetowerRzeszowPage() {
 
                     <AnimatedSection className="mt-6">
                         <div className="glass-card p-6 border-l-2 border-gold">
-                            <h3 className="font-bold text-white mb-2">Tanie strony internetowe w Rzeszowie: kiedy wystarczy one-page za 1 990 zł</h3>
+                            <h3 className="font-bold text-white mb-2">Tanie strony internetowe w Rzeszowie: kiedy wystarczy one-page za 2 449 zł</h3>
                             <p className="text-white/60 text-sm leading-relaxed">
-                                Jeśli dopiero startujesz albo sprzedajesz jedną usługę, wystarczy strona jednostronicowa od 1 990 zł. Jedna strona, jeden cel, formularz kontaktowy i SEO od pierwszego dnia. Rozbudujesz ją później, gdy firma urośnie. Nie płacisz za podstrony, których dziś nikt nie czyta. Porównanie znajdziesz we wpisie{" "}
+                                Jeśli dopiero startujesz albo sprzedajesz jedną usługę, wystarczy strona jednostronicowa od 2 449 zł. Jedna strona, jeden cel, formularz kontaktowy i SEO od pierwszego dnia. Rozbudujesz ją później, gdy firma urośnie. Nie płacisz za podstrony, których dziś nikt nie czyta. Porównanie znajdziesz we wpisie{" "}
                                 <Link href="/blog/strona-one-page-czy-multi-page" className="text-gold hover:underline">one page czy multi page</Link>.
                             </p>
                         </div>
@@ -431,7 +431,7 @@ export default function StronyInternetowerRzeszowPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz też logo?</p>
                                 <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors text-sm">Logo dla firmy →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 890 zł · projekt od zera</p>
+                                <p className="text-white/60 text-xs mt-1">od 1 099 zł · projekt od zera</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Grafik z Rzeszowa</p>

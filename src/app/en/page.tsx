@@ -21,7 +21,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 export const metadata: Metadata = {
     title: { absolute: "WUYO: logo design, websites & print | Rzeszów, Poland" },
     description:
-        "Graphic designer in Rzeszów, Poland. Logos from 890 PLN, fast Next.js websites from 1,990 PLN, business cards and apparel printing. Clear prices, no surprises.",
+        "Graphic designer in Rzeszów, Poland. Logos from 1,099 PLN, fast Next.js websites from 2,449 PLN, business cards and apparel printing. Clear prices, no surprises.",
     alternates: alternatesFor("home", "en"),
     openGraph: {
         locale: "en_GB",
