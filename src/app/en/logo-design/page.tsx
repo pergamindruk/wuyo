@@ -14,11 +14,11 @@ import { alternatesFor, route } from "@/lib/i18n";
 // Ceny i zakresy 1:1 z polskiej strony /logo. Zmiana ceny = zmiana w obu plikach.
 
 export const metadata: Metadata = {
-    title: "Logo design in Rzeszów, Poland: from 890 PLN",
-    description: "Logo design from scratch, no templates. 3 concepts, all files and full copyright included. Logo from 890 PLN, brand identity 1,490 PLN. Quote within 24 hours.",
+    title: "Logo design in Rzeszów, Poland: from 1,099 PLN",
+    description: "Logo design from scratch, no templates. 3 concepts, all files and full copyright included. Logo from 1,099 PLN, brand identity 1,839 PLN. Quote within 24 hours.",
     alternates: alternatesFor("logo", "en"),
     openGraph: {
-        title: "Logo design from 890 PLN | WUYO, Rzeszów",
+        title: "Logo design from 1,099 PLN | WUYO, Rzeszów",
         description: "A logo with a real process, vector files and full copyright. Quote within 24 hours.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/en/logo-design",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const faqs: FaqEntry[] = [
     {
         q: "How much does a logo cost?",
-        a: "A logo starts at 890 PLN, a logo with a mini brand book is 1,190 PLN, a logo with 100 business cards (design + print, Marka Mini package) is 1,090 PLN, and a full brand identity (logo + brand book + printed business cards + email signature) is 1,490 PLN. Refreshing an existing logo starts at 1,000 PLN. Every quote is fixed: you know the price before we start, not after. Prices are net, plus 23% VAT.",
+        a: "A logo starts at 1,099 PLN, a logo with a mini brand book is 1,469 PLN, a logo with 100 business cards (design + print, Marka Mini package) is 1,349 PLN, and a full brand identity (logo + brand book + printed business cards + email signature) is 1,839 PLN. Refreshing an existing logo starts at 1,239 PLN. Every quote is fixed: you know the price before we start, not after. Prices are final, what you pay.",
     },
     {
         q: "How long does a logo take?",
@@ -65,28 +65,28 @@ const serviceSchema = {
 const packages = [
     {
         name: "Logo",
-        price: "from 890 PLN",
+        price: "from 1,099 PLN",
         desc: "The starting point: a logo ready to use straight away.",
         includes: ["Logo in colour and black and white", "The symbol on its own (site icon, profile picture)", "Colour palette (HEX + CMYK)", "Brand fonts", "Files: SVG, PNG, PDF", "Full copyright"],
         highlight: false,
     },
     {
         name: "Logo + mini brand book",
-        price: "1,190 PLN",
+        price: "1,469 PLN",
         desc: "A logo with usage rules, so a printer, embroiderer or engraver knows exactly how it should look.",
         includes: ["Everything in Logo +", "Mini brand book (PDF)", "Clear space and minimum size", "HEX, RGB and CMYK colours", "What not to do with the logo"],
         highlight: false,
     },
     {
         name: "Brand identity",
-        price: "1,490 PLN",
+        price: "1,839 PLN",
         desc: "Marka Start package: a logo plus everything a business needs from day one.",
         includes: ["Everything in Logo +", "Mini brand book (colours, fonts, rules)", "150 business cards, double-sided design + print", "Email signature ready to paste", "Source files (Figma / AI)"],
         highlight: true,
     },
     {
         name: "Logo refresh",
-        price: "from 1,000 PLN",
+        price: "from 1,239 PLN",
         desc: "Have a logo but something feels off? I refresh it without losing your brand's identity.",
         includes: ["Review of your current logo", "Modernisation proposal", "New files in every format", "Refreshed colours and fonts", "Full copyright"],
         highlight: false,
@@ -191,7 +191,7 @@ export default function LogoDesignPage() {
                     <AnimatedSection className="text-center mb-14">
                         <p className="eyebrow mb-4">Pricing</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Packages and prices</h2>
-                        <p className="text-white/50 max-w-xl mx-auto">The quote is the final price. No hidden costs, no surprises on the invoice. Prices net, plus 23% VAT.</p>
+                        <p className="text-white/50 max-w-xl mx-auto">The quote is the final price. No hidden costs, no surprises on the invoice. Prices are final, what you pay.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {packages.map((pkg, i) => (

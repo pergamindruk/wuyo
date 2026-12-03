@@ -12,11 +12,11 @@ import { GOOGLE_PROFILE_URL } from "@/data/google-reviews-static";
 import { alternatesFor, route } from "@/lib/i18n";
 
 // Angielska wersja /grafik-rzeszow, dla obcokrajowców mieszkających w Rzeszowie.
-// Ceny jak na stronach usług; wizytówki: sam druk od 99 zł, z projektem od 299 zł.
+// Ceny jak na stronach usług (brutto); wizytówki: sam druk od 129 zł, z projektem od 369 zł.
 
 export const metadata: Metadata = {
     title: "Graphic designer in Rzeszów: logos, websites, print",
-    description: "English-speaking graphic designer in Rzeszów, Poland. Logos from 890 PLN, websites from 1,990 PLN, business cards from 99 PLN. Fixed prices, quote within 24h.",
+    description: "English-speaking graphic designer in Rzeszów, Poland. Logos from 1,099 PLN, websites from 2,449 PLN, business cards from 129 PLN. Fixed prices, quote within 24h.",
     alternates: alternatesFor("designerRzeszow", "en"),
     openGraph: {
         title: "Graphic designer in Rzeszów | WUYO",
@@ -28,16 +28,16 @@ export const metadata: Metadata = {
 };
 
 const faqs: FaqEntry[] = [
-    { q: "How much does a graphic designer in Rzeszów cost?", a: "A logo starts at 890 PLN, a full brand identity (logo + brand book + printed business cards + email signature) is 1,490 PLN, a website starts at 1,990 PLN and business cards cost from 99 PLN for print only or from 299 PLN for 50 with design. All prices are fixed, net, plus 23% VAT. You get the price before we start, not after." },
+    { q: "How much does a graphic designer in Rzeszów cost?", a: "A logo starts at 1,099 PLN, a full brand identity (logo + brand book + printed business cards + email signature) is 1,839 PLN, a website starts at 2,449 PLN and business cards cost from 129 PLN for print only or from 369 PLN for 50 with design. All prices are fixed and final, what you pay. You get the price before we start, not after." },
     { q: "Do you work with businesses outside Rzeszów?", a: "Yes. Design works just as well remotely, and many of my clients are outside Rzeszów. We can talk on WhatsApp, Messenger or email, and I ship print by courier." },
     { q: "How long will I wait for the finished project?", a: "Logo: 7–10 working days from the brief. Website: 7–14 working days. Printed business cards: 1–3 working days. If you have an urgent deadline, write to me and we'll work it out." },
     { q: "Can we work in English?", a: "Yes. You can write to me in English and all files, quotes and the brief can be in English. Your logo, website or print can be in English, Polish or both." },
 ];
 
 const services = [
-    { title: "Logo and brand identity", price: "from 890 PLN", desc: "Not a template, not Canva: a design made from scratch for your business. You get files ready for print, web and social media. Copyright included, no extra fees.", href: route("logo", "en"), items: ["Logo + icon + variants", "SVG, PNG, PDF, ready everywhere", "CMYK and HEX colours", "Full copyright"] },
-    { title: "Websites", price: "from 1,990 PLN", desc: "I build sites from scratch in Next.js, or on WordPress if you want to edit content yourself. The site loads fast, works on phones and Google sees it from day one.", href: route("websites", "en"), items: ["Loads in under 1 second", "Set up for Google from the start", "Works on every phone", "I put it on your server"] },
-    { title: "Print and stationery", price: "from 99 PLN", desc: "I have my own equipment and print in-house, not at an outside print shop. You can have business cards the next day. From 50 pieces, without a week's wait.", href: route("print", "en"), items: ["Business cards, flyers, vouchers, stickers", "Design + print in one place", "Small runs from 50 pieces", "Express turnaround"] },
+    { title: "Logo and brand identity", price: "from 1,099 PLN", desc: "Not a template, not Canva: a design made from scratch for your business. You get files ready for print, web and social media. Copyright included, no extra fees.", href: route("logo", "en"), items: ["Logo + icon + variants", "SVG, PNG, PDF, ready everywhere", "CMYK and HEX colours", "Full copyright"] },
+    { title: "Websites", price: "from 2,449 PLN", desc: "I build sites from scratch in Next.js, or on WordPress if you want to edit content yourself. The site loads fast, works on phones and Google sees it from day one.", href: route("websites", "en"), items: ["Loads in under 1 second", "Set up for Google from the start", "Works on every phone", "I put it on your server"] },
+    { title: "Print and stationery", price: "from 129 PLN", desc: "I have my own equipment and print in-house, not at an outside print shop. You can have business cards the next day. From 50 pieces, without a week's wait.", href: route("print", "en"), items: ["Business cards, flyers, vouchers, stickers", "Design + print in one place", "Small runs from 50 pieces", "Express turnaround"] },
     { title: "Advertising graphics", price: "individual quote", desc: "Social media posts and carousels, banners, roll-ups, packaging, labels. If you need your brand to look consistent on every medium, this is it.", href: null, items: ["Posts, stories, carousels", "Banners and roll-ups", "Packaging and labels", "Presentations and infographics"] },
 ];
 
@@ -96,7 +96,7 @@ export default function GraphicDesignerRzeszowPage() {
                     <AnimatedSection className="text-center mb-14">
                         <p className="eyebrow mb-4">Design services · Rzeszów</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white">What you can hire me for</h2>
-                        <p className="text-white/50 max-w-xl mx-auto mt-4">A logo, a website and business cards are three things every business needs. With me you order them in one place and talk to one person, not three different contractors. Prices net, plus 23% VAT.</p>
+                        <p className="text-white/50 max-w-xl mx-auto mt-4">A logo, a website and business cards are three things every business needs. With me you order them in one place and talk to one person, not three different contractors. Prices are final, what you pay.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-2 gap-6">
                         {services.map((s, i) => (

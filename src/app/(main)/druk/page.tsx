@@ -15,18 +15,18 @@ import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
     title: "Wizytówki i ulotki z projektem, zamów online",
-    description: "Projekt i druk wizytówek, ulotek i voucherów z wysyłką w całej Polsce. Wizytówki 50 szt. z projektem od 299 zł, sam druk od 99 zł.",
+    description: "Projekt i druk wizytówek, ulotek i voucherów z wysyłką w całej Polsce. Wizytówki 50 szt. z projektem od 369 zł, sam druk od 129 zł.",
     openGraph: {
-        title: "Druk Wizytówek i Ulotek – projekt + druk | WUYO",
-        description: "Projekt i druk małej papeterii w jednym miejscu. Wizytówki z projektem od 299 zł, sam druk od 99 zł. Rzeszów i cała Polska.",
+        title: "Druk wizytówek i ulotek: projekt i druk | WUYO",
+        description: "Projekt i druk małej papeterii w jednym miejscu. Wizytówki z projektem od 369 zł, sam druk od 129 zł. Rzeszów i cała Polska.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/druk",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Druk Wizytówek i Ulotek – projekt + druk | WUYO",
-        description: "Wizytówki z projektem od 299 zł, sam druk od 99 zł. Projekt + druk w jednym miejscu.",
+        title: "Druk wizytówek i ulotek: projekt i druk | WUYO",
+        description: "Wizytówki z projektem od 369 zł, sam druk od 129 zł. Projekt + druk w jednym miejscu.",
         images: ["/og-image.webp"],
     },
     alternates: alternatesFor("print", "pl"),
@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztują wizytówki z projektem?",
-        a: "Wizytówki 50 szt. od 99 zł, jeśli masz gotowy projekt. Z projektem graficznym od 299 zł, 100 szt. z projektem od 349 zł. W cenie druk dwustronny na papierze 300 g z błyskiem.",
+        a: "Wizytówki 50 szt. od 129 zł, jeśli masz gotowy projekt. Z projektem graficznym od 369 zł, 100 szt. z projektem od 439 zł. W cenie druk dwustronny na papierze 300 g z błyskiem.",
     },
     {
         q: "Jak szybko dostanę wydruk?",
@@ -75,9 +75,9 @@ const drukSchema = {
         { "@type": "Country", "name": "Polska" },
     ],
     "offers": [
-        { "@type": "Offer", "name": "Wizytówki – projekt + druk", "price": "299", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "Ulotki – projekt + druk", "price": "449", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "Vouchery – projekt + druk", "price": "289", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Wizytówki – projekt + druk", "price": "369", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Ulotki – projekt + druk", "price": "519", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Vouchery – projekt + druk", "price": "359", "priceCurrency": "PLN" },
     ],
 };
 
@@ -85,37 +85,37 @@ const products = [
     {
         name: "Wizytówki",
         desc: "Standard 85×55 mm, papier 300 g z błyskiem. Projekt od zera, bez szablonów z internetu.",
-        price: "od 299 zł",
+        price: "od 369 zł",
         details: ["Projekt graficzny", "Druk dwustronny", "Papier 300 g/m²", "Wykończenie błysk", "Od 50 szt."],
     },
     {
         name: "Ulotki",
         desc: "A5, A6 lub DL. Jednostronne i dwustronne. Projekt, który przyciąga wzrok i zachęca do działania.",
-        price: "od 449 zł",
+        price: "od 519 zł",
         details: ["Projekt graficzny", "Format A5 / A6 / DL", "Druk jednostronny lub dwustronny", "Kreda 130 g", "Od 50 szt."],
     },
     {
         name: "Vouchery",
         desc: "Dobry prezent dla klientów. Voucher, który wygląda elegancko, a nie jak bilet parkingowy.",
-        price: "od 289 zł",
+        price: "od 359 zł",
         details: ["Projekt graficzny", "Format dowolny", "Perforacja lub bez", "Numeracja opcjonalna", "Min. 50 szt."],
     },
     {
         name: "Menu restauracyjne",
         desc: "Karty dań, które sprzedają. Układ, który prowadzi wzrok klienta do dań z największą marżą.",
-        price: "od 400 zł",
+        price: "od 499 zł",
         details: ["Projekt graficzny", "Format A4 / A5 lub niestandardowy", "Druk dwustronny", "Laminowanie opcjonalne", "Od 1 szt."],
     },
     {
         name: "Rollup / Banner",
         desc: "Na wydarzenia i targi. Projekt w stylu Twojej firmy, gotowy do druku w dużym formacie.",
-        price: "od 260 zł",
+        price: "od 329 zł",
         details: ["Projekt graficzny", "Plik gotowy do druku (300 dpi)", "Pomoc w doborze wymiarów", "Druk na życzenie", "Termin do 5 dni"],
     },
     {
         name: "Naklejki i etykiety",
         desc: "Na produkty, opakowania, kopertowanie. Wycinane konturowo lub na arkuszach.",
-        price: "od 219 zł",
+        price: "od 279 zł",
         details: ["Projekt graficzny", "Dowolny kształt i rozmiar", "Folie standardowe i premium", "Wersja do druku lokalnego", "Min. 50 szt."],
     },
 ];
@@ -197,17 +197,17 @@ export default function DrukPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz też logo?</p>
                                 <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors text-sm">Logo dla firmy →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 890 zł · 7–10 dni</p>
+                                <p className="text-white/60 text-xs mt-1">od 1 099 zł · 7–10 dni</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz strony?</p>
                                 <Link href="/strony-www" className="font-bold text-white hover:text-gold transition-colors text-sm">Strony internetowe →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 1 990 zł · Next.js</p>
+                                <p className="text-white/60 text-xs mt-1">od 2 449 zł · Next.js</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Koszulki, bluzy?</p>
                                 <Link href="/odziez" className="font-bold text-white hover:text-gold transition-colors text-sm">Nadruk na odzieży →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 79 zł/szt · bez minimum</p>
+                                <p className="text-white/60 text-xs mt-1">od 99 zł/szt · bez minimum</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Jesteś z Rzeszowa?</p>

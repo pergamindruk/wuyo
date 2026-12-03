@@ -23,7 +23,7 @@ export default function PriceCalculatorEnPage() {
                     <p className="eyebrow mb-4">No surprises</p>
                     <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">Price calculator</h1>
                     <p className="text-white/60 text-lg leading-relaxed max-w-xl mx-auto">
-                        Pick a service and answer a few questions to get a rough price range on the spot. The final quote always comes by email. Prices in PLN, net.
+                        Pick a service and answer a few questions to get a rough price range on the spot. The final quote always comes by email. Prices in PLN, final, what you pay.
                     </p>
                 </div>
                 <PriceCalculator locale="en" />

@@ -176,12 +176,12 @@ export default function AboutPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Logo and branding</p>
                                 <Link href={route("logo", "en")} className="font-bold text-white hover:text-gold transition-colors text-sm">Logo design →</Link>
-                                <p className="text-white/60 text-xs mt-1">from 890 PLN</p>
+                                <p className="text-white/60 text-xs mt-1">from 1,099 PLN</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Websites</p>
                                 <Link href={route("websites", "en")} className="font-bold text-white hover:text-gold transition-colors text-sm">Business websites →</Link>
-                                <p className="text-white/60 text-xs mt-1">from 1,990 PLN</p>
+                                <p className="text-white/60 text-xs mt-1">from 2,449 PLN</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Print and finishing</p>

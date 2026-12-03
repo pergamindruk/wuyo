@@ -25,8 +25,8 @@ import { seoMeta } from "@/lib/seo-overrides";
 import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
-    title: "Cennik grafiki, druku i stron WWW — Rzeszów",
-    description: "Jawne widełki: logo od 890 zł, wizytówki z projektem od 299 zł, baner od 350 zł, strona od 1 990 zł. Projekt i druk w jednym miejscu.",
+    title: "Cennik grafiki, druku i stron WWW w Rzeszowie",
+    description: "Jawne widełki: logo od 1 099 zł, wizytówki z projektem od 369 zł, baner od 439 zł, strona od 2 449 zł. Projekt i druk w jednym miejscu.",
     openGraph: {
         title: "Cennik | WUYO Dobra Grafa",
         description: "Pakiety z konkretnymi cenami i widełki dla pojedynczych usług — grafika, druk, odzież, strony www.",
@@ -36,7 +36,7 @@ const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "Cennik | WUYO Dobra Grafa",
-        description: "Jawne widełki: logo od 890 zł, baner od 350 zł, druk wizytówek od 99 zł, strona od 1 990 zł. Wycena konkretna po jednej wiadomości.",
+        description: "Jawne widełki: logo od 1 099 zł, baner od 439 zł, druk wizytówek od 129 zł, strona od 2 449 zł. Wycena konkretna po jednej wiadomości.",
         images: ["/og-image.webp"],
     },
     alternates: alternatesFor("pricing", "pl"),

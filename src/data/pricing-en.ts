@@ -7,12 +7,12 @@ import type { PriceRangeGroup, PricingCardData, PricingGroupData } from "@/data/
 export const sectionHeaderEn = {
     eyebrow: "Pricing",
     title: "Clear pricing. You know what you'll pay before you call.",
-    subtitle: "Brand, website and ongoing care for businesses in Rzeszów and beyond. Prices are public from the start, with no hidden costs or extras along the way. Prices net, plus 23% VAT.",
+    subtitle: "Brand, website and ongoing care for businesses in Rzeszów and beyond. Prices are public from the start, with no hidden costs or extras along the way. Prices are final, what you pay.",
 };
 
 export const aLaCarteEn = {
-    siteFrom: "1,990 PLN",
-    logoFrom: "890 PLN",
+    siteFrom: "2,449 PLN",
+    logoFrom: "1,099 PLN",
 };
 
 export const perksEn = [
@@ -26,7 +26,7 @@ export const pricingFaqsEn = [
     { q: "How does payment work?", a: "A deposit to start, the rest after you approve the design. Subscriptions are paid upfront for each month." },
     { q: "Who owns the design?", a: "Once paid, I hand over full copyright and the source files. The design is yours." },
     { q: "How many revisions are included?", a: "Revisions to the chosen concept are included: we work until you approve." },
-    { q: "I only want a website or only a logo. Is that possible?", a: "Yes. A custom website from 1,990 PLN, a logo from 890 PLN. Write to me for a quote." },
+    { q: "I only want a website or only a logo. Is that possible?", a: "Yes. A custom website from 2,449 PLN, a logo from 1,099 PLN. Write to me for a quote." },
     { q: "Can I cancel the subscription?", a: "Yes, at any time with one month's notice. No yearly commitment." },
 ];
 
@@ -41,10 +41,10 @@ const once: PricingCardData[] = [
         eyebrow: "Testing an idea, want to start cheap",
         name: "Marka Mini",
         tagline: "The smallest step to stop working without a logo and business cards.",
-        price: "1,090 PLN",
+        price: "1,349 PLN",
         priceSuffix: "one-off",
-        listPrice: "1,239 PLN",
-        saving: "149 PLN",
+        listPrice: "1,538 PLN",
+        saving: "189 PLN",
         features: [
             "A detailed brief at the start, so the first logo concept hits the mark, plus 2 backup directions",
             "Logo in 3 versions: horizontal, vertical, mono",
@@ -59,10 +59,10 @@ const once: PricingCardData[] = [
         eyebrow: "New businesses, trades, local services",
         name: "Marka Start",
         tagline: "Everything a new business needs to look serious from day one.",
-        price: "1,490 PLN",
+        price: "1,839 PLN",
         priceSuffix: "one-off",
-        listPrice: "2,119 PLN",
-        saving: "629 PLN",
+        listPrice: "2,616 PLN",
+        saving: "777 PLN",
         features: [
             "A detailed brief at the start, so the first logo concept hits the mark, plus 2 backup directions",
             "Logo in 3 versions: horizontal, vertical, mono",
@@ -79,10 +79,10 @@ const once: PricingCardData[] = [
         eyebrow: "Construction, services, clinics, workshops",
         name: "Firma w Internecie",
         tagline: "An online presence that brings enquiries, not just looks nice.",
-        price: "3,490 PLN",
+        price: "4,299 PLN",
         priceSuffix: "one-off",
-        listPrice: "5,308 PLN",
-        saving: "1,818 PLN",
+        listPrice: "6,544 PLN",
+        saving: "2,245 PLN",
         features: [
             "Everything in Marka Start",
             "Custom website up to 5 pages, written from scratch, not a template",
@@ -102,10 +102,10 @@ const once: PricingCardData[] = [
         eyebrow: "Businesses that want to be found straight away",
         name: "Pełny Start",
         tagline: "Brand, website and Google visibility: a complete turnkey start.",
-        price: "5,900 PLN",
+        price: "7,259 PLN",
         priceSuffix: "one-off",
-        listPrice: "8,268 PLN",
-        saving: "2,368 PLN",
+        listPrice: "10,200 PLN",
+        saving: "2,941 PLN",
         features: [
             "Everything in Firma w Internecie",
             "300 business cards instead of 150 + an A5 flyer",
@@ -126,7 +126,7 @@ const monthly: PricingCardData[] = [
         eyebrow: "You already have a website and want peace of mind",
         name: "Opieka Strony",
         tagline: "Your website just works, and you don't have to think about it.",
-        price: "199 PLN",
+        price: "249 PLN",
         priceSuffix: "/ month",
         features: [
             "Website online non-stop (server included)",
@@ -143,7 +143,7 @@ const monthly: PricingCardData[] = [
         eyebrow: "You want customers to find you and call",
         name: "Widoczność i Opieka",
         tagline: "Website care + visibility in Google when someone searches for a business like yours.",
-        price: "690 PLN",
+        price: "849 PLN",
         priceSuffix: "/ month",
         features: [
             "Everything in Opieka Strony (site online and protected)",
@@ -161,7 +161,7 @@ const monthly: PricingCardData[] = [
         eyebrow: "You need graphics every week, not every six months",
         name: "Stały Opiekun",
         tagline: "A designer and marketing on tap, without hiring anyone or waiting in a queue.",
-        price: "1,290 PLN",
+        price: "1,589 PLN",
         priceSuffix: "/ month",
         features: [
             "Everything in Widoczność i Opieka",
@@ -186,42 +186,42 @@ export const priceRangesEn: PriceRangeGroup[] = [
         title: "Design",
         note: "Design only, print priced separately. Have a ready logo, photos and text? That's layout, not design, and it's cheaper.",
         items: [
-            { name: "Logo and brand identity", price: "890 – 1,490 PLN" },
-            { name: "Print materials (business card, flyer, poster, menu)", price: "160 – 480 PLN" },
-            { name: "Outdoor advertising (banner, roll-up, sign)", price: "260 – 650 PLN" },
-            { name: "Packaging and labels", price: "from 180 PLN" },
-            { name: "Social media graphics", price: "90 – 1,350 PLN" },
-            { name: "Layout from your ready materials", price: "from 200 PLN" },
+            { name: "Logo and brand identity", price: "1,099 – 1,839 PLN" },
+            { name: "Print materials (business card, flyer, poster, menu)", price: "199 – 599 PLN" },
+            { name: "Outdoor advertising (banner, roll-up, sign)", price: "329 – 809 PLN" },
+            { name: "Packaging and labels", price: "from 229 PLN" },
+            { name: "Social media graphics", price: "119 – 1,669 PLN" },
+            { name: "Layout from your ready materials", price: "from 249 PLN" },
         ],
     },
     {
         title: "Print and stationery",
-        note: "Print only from a ready file. With design: business cards from 299 PLN, flyers from 449 PLN, stickers from 219 PLN. Order 2+ products and each additional one is 15% off.",
+        note: "Print only from a ready file. With design: business cards from 369 PLN, flyers from 519 PLN, stickers from 279 PLN. Order 2+ products and each additional one is 15% off.",
         items: [
-            { name: "Business cards, print only (50 – 300 pcs)", price: "99 – 299 PLN" },
-            { name: "A5 flyers, print only (50 – 300 pcs)", price: "119 – 359 PLN" },
-            { name: "Stickers and labels, print only (50 – 200 pcs)", price: "89 – 229 PLN" },
-            { name: "Vouchers, magnets, envelopes", price: "69 – 379 PLN" },
-            { name: "Posters", price: "from 29 PLN / pc" },
+            { name: "Business cards, print only (50 – 300 pcs)", price: "129 – 369 PLN" },
+            { name: "A5 flyers, print only (50 – 300 pcs)", price: "149 – 449 PLN" },
+            { name: "Stickers and labels, print only (50 – 200 pcs)", price: "119 – 289 PLN" },
+            { name: "Vouchers, magnets, envelopes", price: "89 – 469 PLN" },
+            { name: "Posters", price: "from 39 PLN / pc" },
         ],
     },
     {
         title: "Printed apparel",
         note: "DTF, full colour, no minimum: from a single piece.",
         items: [
-            { name: "T-shirts", price: "49 – 79 PLN / pc" },
-            { name: "Hoodies", price: "139 – 199 PLN / pc" },
-            { name: "Printing on your own clothes", price: "from 45 PLN" },
+            { name: "T-shirts", price: "60 – 99 PLN / pc" },
+            { name: "Hoodies", price: "170 – 249 PLN / pc" },
+            { name: "Printing on your own clothes", price: "from 59 PLN" },
         ],
     },
     {
         title: "Websites",
         note: "Next.js, local SEO, polished mobile version. Domain and hosting for the first year included.",
         items: [
-            { name: "Landing page / one-page", price: "from 1,990 PLN" },
-            { name: "Business website up to 5 pages", price: "2,990 PLN" },
-            { name: "Online shop", price: "from 6,900 PLN" },
-            { name: "Monthly care", price: "199 – 1,290 PLN / month" },
+            { name: "Landing page / one-page", price: "from 2,449 PLN" },
+            { name: "Business website up to 5 pages", price: "3,679 PLN" },
+            { name: "Online shop", price: "from 8,489 PLN" },
+            { name: "Monthly care", price: "249 – 1,589 PLN / month" },
         ],
     },
 ];

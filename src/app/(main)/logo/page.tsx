@@ -13,11 +13,11 @@ import { BUSINESS_RATING } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
-    title: "Projektowanie logo Rzeszów — od 890 zł, 3 koncepcje",
-    description: "Projektuję proste i czytelne logo dla firm z Rzeszowa i okolic. Tworzenie logo od zera, 3 koncepcje, pliki i prawa autorskie w cenie. Od 890 zł netto. Zobacz cennik i napisz do mnie.",
+    title: "Projektowanie logo Rzeszów: od 1 099 zł, 3 koncepcje",
+    description: "Projektuję proste i czytelne logo dla firm z Rzeszowa i okolic. Tworzenie logo od zera, 3 koncepcje, pliki i prawa autorskie w cenie. Od 1 099 zł. Zobacz cennik i napisz do mnie.",
     openGraph: {
-        title: "Logo dla Firmy od 890 zł | WUYO – Rzeszów i Polska",
-        description: "Logo z procesem, plikami wektorowymi i prawami autorskimi. Od 890 zł. Termin 7–10 dni roboczych. Wycena w 24h.",
+        title: "Logo dla firmy od 1 099 zł | WUYO Rzeszów",
+        description: "Logo z procesem, plikami wektorowymi i prawami autorskimi. Od 1 099 zł. Termin 7–10 dni roboczych. Wycena w 24h.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/logo",
         type: "website",
@@ -25,7 +25,7 @@ const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "Projektowanie Logo dla Firm | WUYO",
-        description: "Logo od 890 zł — pełen pakiet plików, CMYK, prawa autorskie. Rzeszów i cała Polska.",
+        description: "Logo od 1 099 zł — pełen pakiet plików, CMYK, prawa autorskie. Rzeszów i cała Polska.",
         images: ["/og-image.webp"],
     },
     alternates: alternatesFor("logo", "pl"),
@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztuje zaprojektowanie logo?",
-        a: "Logotyp od 890 zł, logo z mini księgą znaku 1 190 zł, logo ze 100 wizytówkami (projekt + druk, pakiet Marka Mini) 1 090 zł, pełna identyfikacja wizualna (logo + księga znaku + wizytówki z drukiem + stopka mailowa) 1 490 zł. Lifting istniejącego logo od 1 000 zł. Cena jest stała i znasz ją przed startem, nie po.",
+        a: "Logotyp od 1 099 zł, logo z mini księgą znaku 1 469 zł, logo ze 100 wizytówkami (projekt + druk, pakiet Marka Mini) 1 349 zł, pełna identyfikacja wizualna (logo + księga znaku + wizytówki z drukiem + stopka mailowa) 1 839 zł. Lifting istniejącego logo od 1 239 zł. Cena jest stała i znasz ją przed startem, nie po.",
     },
     {
         q: "Ile trwa projekt logo?",
@@ -122,22 +122,22 @@ const serviceSchema = {
             {
                 "@type": "Offer",
                 "itemOffered": { "@type": "Service", "name": "Logotyp (baza)" },
-                "priceSpecification": { "@type": "PriceSpecification", "price": "890", "priceCurrency": "PLN", "minPrice": "890" },
+                "priceSpecification": { "@type": "PriceSpecification", "price": "1099", "priceCurrency": "PLN", "minPrice": "1099" },
             },
             {
                 "@type": "Offer",
                 "itemOffered": { "@type": "Service", "name": "Logo + mini księga znaku" },
-                "priceSpecification": { "@type": "PriceSpecification", "price": "1190", "priceCurrency": "PLN" },
+                "priceSpecification": { "@type": "PriceSpecification", "price": "1469", "priceCurrency": "PLN" },
             },
             {
                 "@type": "Offer",
                 "itemOffered": { "@type": "Service", "name": "Pełna Identyfikacja Wizualna" },
-                "priceSpecification": { "@type": "PriceSpecification", "price": "1490", "priceCurrency": "PLN" },
+                "priceSpecification": { "@type": "PriceSpecification", "price": "1839", "priceCurrency": "PLN" },
             },
             {
                 "@type": "Offer",
                 "itemOffered": { "@type": "Service", "name": "Lifting istniejącego logo" },
-                "priceSpecification": { "@type": "PriceSpecification", "price": "1000", "priceCurrency": "PLN", "minPrice": "1000" },
+                "priceSpecification": { "@type": "PriceSpecification", "price": "1239", "priceCurrency": "PLN", "minPrice": "1239" },
             },
         ],
     },
@@ -148,7 +148,7 @@ const serviceSchema = {
 const packages = [
     {
         name: "Logotyp",
-        price: "od 890 zł",
+        price: "od 1 099 zł",
         desc: "Podstawa: logo gotowe do użycia od razu.",
         includes: [
             "Logo w kolorze i w wersji czarno-białej",
@@ -162,7 +162,7 @@ const packages = [
     },
     {
         name: "Logo + mini księga znaku",
-        price: "1 190 zł",
+        price: "1 469 zł",
         desc: "Logo z zasadami użycia. Drukarnia, hafciarnia czy grawer wiedzą, jak znak ma wyglądać.",
         includes: [
             "Wszystko z pakietu Logotyp, a do tego:",
@@ -175,7 +175,7 @@ const packages = [
     },
     {
         name: "Identyfikacja Wizualna",
-        price: "1 490 zł",
+        price: "1 839 zł",
         desc: "Pakiet Marka Start: logo i wszystko, czego firma potrzebuje od pierwszego dnia.",
         includes: [
             "Wszystko z pakietu Logotyp, a do tego:",
@@ -188,7 +188,7 @@ const packages = [
     },
     {
         name: "Lifting Logo",
-        price: "od 1 000 zł",
+        price: "od 1 239 zł",
         desc: "Masz logo, ale coś nie gra? Odświeżam je tak, żeby klienci dalej je rozpoznawali.",
         includes: [
             "Analiza obecnego logo",
@@ -465,7 +465,7 @@ export default function LogoPage() {
                             },
                             {
                                 title: "Logo od razu na wizytówkach",
-                                desc: "Wizytówki drukuję u siebie. Pakiet Marka Mini: logo + 100 wizytówek z projektem i drukiem za 1 090 zł.",
+                                desc: "Wizytówki drukuję u siebie. Pakiet Marka Mini: logo + 100 wizytówek z projektem i drukiem za 1 349 zł.",
                             },
                             {
                                 title: "Cena znana przed startem",

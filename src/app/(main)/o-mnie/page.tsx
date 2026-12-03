@@ -8,7 +8,7 @@ import { BUSINESS_REF, BUSINESS_SAME_AS } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
-    title: "Mateusz Machoś — grafik i web developer",
+    title: "Mateusz Machoś: grafik i twórca stron",
     description: "Cześć, jestem Mateusz. Projektant graficzny i web developer z Rzeszowa. Działam sam, co znaczy, że rozmawiasz bezpośrednio ze mną — bez agencyjnego ping-ponga.",
     alternates: alternatesFor("about", "pl"),
     keywords: [
@@ -21,7 +21,7 @@ const metadata: Metadata = {
         "strony internetowe Rzeszów",
     ],
     openGraph: {
-        title: "O mnie – Mateusz Machoś | WUYO Dobra Grafa",
+        title: "O mnie: Mateusz Machoś | WUYO Dobra Grafa",
         description: "Kim jestem i jak pracuję. Mateusz Machoś — projektant graficzny, web developer, właściciel sprzętu poligraficznego.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/o-mnie",
@@ -291,12 +291,12 @@ export default function OmniePage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Logo i branding</p>
                                 <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors text-sm">Projektowanie logo →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 890 zł</p>
+                                <p className="text-white/60 text-xs mt-1">od 1 099 zł</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Strony internetowe</p>
                                 <Link href="/strony-internetowe-rzeszow" className="font-bold text-white hover:text-gold transition-colors text-sm">Strony dla firm →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 1 990 zł</p>
+                                <p className="text-white/60 text-xs mt-1">od 2 449 zł</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Druk i wykończenie</p>

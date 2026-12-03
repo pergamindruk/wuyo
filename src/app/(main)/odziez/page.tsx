@@ -14,9 +14,9 @@ import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
     title: "Koszulki z nadrukiem Rzeszów: nadruk DTF od 1 sztuki",
-    description: "Nadruk DTF na koszulki i bluzy w Rzeszowie. Bez minimum: 1 koszulka 79 zł, przy 20+ szt. 49 zł/szt. Nadruk na Twojej odzieży od 45 zł. 1–4 dni robocze →",
+    description: "Koszulki z własnym nadrukiem w Rzeszowie, druk DTF. Bez minimum: 1 koszulka 99 zł, przy 20+ szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. 1–4 dni robocze →",
     openGraph: {
-        title: "Nadruki na Odzieży – koszulki, bluzy, personalizacja | WUYO",
+        title: "Koszulki z własnym nadrukiem Rzeszów | WUYO",
         description: "Nadruk DTF na koszulkach i bluzach, personalizacja imienna, haft. Bez minimum ilościowego. Rzeszów i cała Polska.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/odziez",
@@ -24,8 +24,8 @@ const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "Nadruki na Odzieży – koszulki, bluzy, personalizacja | WUYO",
-        description: "Nadruk DTF od 79 zł/szt, przy 20+ szt. 49 zł/szt. Bez minimum. Projekt + nadruk w jednym miejscu.",
+        title: "Koszulki z własnym nadrukiem Rzeszów | WUYO",
+        description: "Nadruk DTF od 99 zł/szt, przy 20+ szt. 60 zł/szt. Bez minimum. Projekt + nadruk w jednym miejscu.",
         images: ["/og-image.webp"],
     },
     alternates: alternatesFor("apparel", "pl"),
@@ -42,6 +42,10 @@ const faqs: FaqEntry[] = [
     {
         q: "Jaka jest minimalna ilość zamówienia?",
         a: "Koszulki i bluzy z nadrukiem DTF robię od 1 sztuki, bez minimum. Przy haftowaniu minimum to 5 sztuk, bo to inna technologia.",
+    },
+    {
+        q: "Ile kosztują koszulki z własnym nadrukiem w Rzeszowie?",
+        a: "Jedna koszulka z Twoim wzorem kosztuje 99 zł, od 5 sztuk 80 zł za sztukę, od 20 sztuk 60 zł. Wzór może być Twój: logo, zdjęcie, napis albo grafika z telefonu. Sprawdzam, czy plik nadaje się do druku, i pokazuję podgląd na koszulce, zanim cokolwiek wydrukuję.",
     },
     {
         q: "Czy mogę przynieść własną koszulkę do nadruku?",
@@ -74,11 +78,11 @@ const clothingSchema = {
         { "@type": "Country", "name": "Polska" },
     ],
     "offers": [
-        { "@type": "Offer", "name": "Koszulka z nadrukiem DTF — 20+ szt.", "price": "49", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "Bluza z nadrukiem DTF — 20+ szt.", "price": "139", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "Nadruk na własnej odzieży klienta — mały wzór do A5", "price": "45", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "Koszulka z nadrukiem DTF — 1 szt.", "price": "79", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "Bluza z nadrukiem DTF — 1 szt.", "price": "199", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Koszulka z nadrukiem DTF — 20+ szt.", "price": "60", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Bluza z nadrukiem DTF — 20+ szt.", "price": "170", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Nadruk na własnej odzieży klienta — mały wzór do A5", "price": "59", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Koszulka z nadrukiem DTF — 1 szt.", "price": "99", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Bluza z nadrukiem DTF — 1 szt.", "price": "249", "priceCurrency": "PLN" },
     ],
 };
 
@@ -86,37 +90,37 @@ const products = [
     {
         name: "Koszulki z nadrukiem",
         desc: "Twoje logo, hasło albo grafika na koszulce. Nadruk DTF w pełnym kolorze. Jest trwały, nie pęka i nie blaknie w praniu.",
-        price: "od 79 zł/szt",
-        details: ["Nadruk DTF, pełny kolor", "100% bawełna, 205g, unisex", "Bez minimum: 1 szt. 79 zł, 5+ szt. 65 zł, 20+ szt. 49 zł", "Twój wzór albo projekt od zera", "Termin 2–4 dni"],
+        price: "od 99 zł/szt",
+        details: ["Nadruk DTF, pełny kolor", "100% bawełna, 205g, unisex", "Bez minimum: 1 szt. 99 zł, 5+ szt. 80 zł, 20+ szt. 60 zł", "Twój wzór albo projekt od zera", "Termin 2–4 dni"],
     },
     {
         name: "Bluzy z nadrukiem",
         desc: "Bluza z kapturem albo bez, logo na piersi lub duży wzór na plecach. Dobra na firmowe wydarzenia i na prezent.",
-        price: "od 199 zł/szt",
-        details: ["Nadruk DTF, pełny kolor", "Bluza 280g, kaptur lub bez", "Bez minimum: 1 szt. 199 zł, 5+ szt. 169 zł, 20+ szt. 139 zł", "Twój wzór albo projekt od zera", "Termin 2–4 dni"],
+        price: "od 249 zł/szt",
+        details: ["Nadruk DTF, pełny kolor", "Bluza 280g, kaptur lub bez", "Bez minimum: 1 szt. 249 zł, 5+ szt. 210 zł, 20+ szt. 170 zł", "Twój wzór albo projekt od zera", "Termin 2–4 dni"],
     },
     {
         name: "Nadruk na Twojej odzieży",
         desc: "Masz już koszulki, bluzy albo torby firmowe? Przynosisz swoje, ja wprasowuję nadruk w Twoim wzorze.",
-        price: "od 45 zł/szt",
+        price: "od 59 zł/szt",
         details: ["Wprasowanie DTF na powierzonej odzieży", "Mały wzór (do A5) lub duży (cały przód)", "Bez minimum ilościowego", "Termin 1–2 dni"],
     },
     {
         name: "Personalizacja imienna",
         desc: "Numer, imię albo nazwisko na koszulce. Dobre dla drużyn, na firmowe wydarzenia, wyjazdy integracyjne i na prezent dla jednej osoby.",
-        price: "od 15 zł/szt do wzoru",
+        price: "od 19 zł/szt do wzoru",
         details: ["Dopłata do dowolnego nadruku z oferty", "Imię, numer, inicjały", "Krój czcionki dopasowany do reszty wzoru", "Nawet pojedyncze sztuki"],
     },
     {
         name: "Napisy i numery (flex/flock)",
         desc: "Jednokolorowy napis albo numer wycinany z folii. Dobre do prostych logo i numerów na koszulkach drużyny.",
-        price: "od 35 zł/szt",
+        price: "od 49 zł/szt",
         details: ["Folia flex (gładka) lub flock (aksamitna)", "Jeden kolor, prosty kształt", "Świetne do krótkich napisów i numerów", "Termin 1–2 dni"],
     },
     {
         name: "Haft",
         desc: "Czapki, polówki, odzież robocza. Haft trzyma się latami i wygląda solidniej niż nadruk, ale trzeba na niego dłużej poczekać.",
-        price: "od 45 zł/szt",
+        price: "od 59 zł/szt",
         details: ["Czapki, polo, kurtki, odzież robocza", "Trwałość wyższa niż przy nadruku", "Minimum 5 szt.", "Termin ustalany indywidualnie"],
     },
 ];
@@ -227,12 +231,12 @@ export default function OdziezPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz logo pod nadruk?</p>
                                 <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors text-sm">Logo dla firmy →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 890 zł · 7–10 dni</p>
+                                <p className="text-white/60 text-xs mt-1">od 1 099 zł · 7–10 dni</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz też wizytówek?</p>
                                 <Link href="/druk" className="font-bold text-white hover:text-gold transition-colors text-sm">Druk i papeteria →</Link>
-                                <p className="text-white/60 text-xs mt-1">wizytówki od 99 zł</p>
+                                <p className="text-white/60 text-xs mt-1">wizytówki od 129 zł</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Jesteś z Rzeszowa?</p>

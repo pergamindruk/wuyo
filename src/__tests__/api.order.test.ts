@@ -76,12 +76,12 @@ describe("/api/order", () => {
             visitor: "v1",
             source: "google",
         }));
-        // 159 zł druk + 190 zł projekt (designFee produktu), a nie 1 zł z żądania
-        expect(lead.details).toContain("Wizytówki (100 szt., z projektem): 349 zł");
-        expect(lead.details).toContain("Suma orientacyjna: 349 zł");
+        // 199 zł druk + 240 zł projekt (designFee wariantu), a nie 1 zł z żądania
+        expect(lead.details).toContain("Wizytówki (100 szt., z projektem): 439 zł");
+        expect(lead.details).toContain("Suma orientacyjna: 439 zł");
         expect(lead.details).toContain("Notatka: Na piątek");
         expect(mockSendMail).toHaveBeenCalledTimes(2);
-        expect(mockSendMail.mock.calls[0][0].html).toContain("349 zł");
+        expect(mockSendMail.mock.calls[0][0].html).toContain("439 zł");
         expect(mockSendMail.mock.calls[0][0].html).not.toContain(">1 zł<");
     });
 

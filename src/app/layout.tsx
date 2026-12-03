@@ -86,7 +86,7 @@ export const metadata: Metadata = {
         // a dłuższa końcówka zjadała je podstronom i wpisom blogowym.
         template: "%s | WUYO",
     },
-    description: "Strony WWW, logo i identyfikacja wizualna dla firm z Rzeszowa. Szybkie strony na Next.js z SEO, logo od 890 zł. Cena bez niespodzianek.",
+    description: "Strony WWW, logo i identyfikacja wizualna dla firm z Rzeszowa. Szybkie strony na Next.js z SEO, logo od 1 099 zł. Cena bez niespodzianek.",
     keywords: ["tworzenie stron internetowych", "projektant graficzny", "identyfikacja wizualna", "logo design", "strony www Rzeszów", "web design Polska", "Next.js", "grafika reklamowa", "strony internetowe dla firm"],
     authors: [{ name: "WUYO Dobra Grafa", url: "https://wuyo.pl" }],
     creator: "WUYO Dobra Grafa",
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
         url: "https://wuyo.pl",
         siteName: "WUYO Dobra Grafa",
         title: "WUYO Dobra Grafa | Strony internetowe i grafika",
-        description: "Grafik, który mówi prosto z mostu. Strony www, identyfikacja wizualna i grafiki social media od 890 zł. Termin murowany, cena bez niespodzianek.",
+        description: "Grafik, który mówi prosto z mostu. Strony www, identyfikacja wizualna i grafiki social media. Logo od 1 099 zł. Termin murowany, cena bez niespodzianek.",
         images: [
             {
                 url: "/og-image.webp",
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "WUYO Dobra Grafa | Strony internetowe i grafika",
-        description: "Grafik, który mówi prosto z mostu. Strony www, identyfikacja wizualna i grafiki social media od 890 zł.",
+        description: "Grafik, który mówi prosto z mostu. Strony www, identyfikacja wizualna i grafiki social media. Logo od 1 099 zł.",
         images: ["/og-image.webp"],
     },
     robots: {
@@ -175,7 +175,7 @@ const jsonLd = {
         "Nadruk na odzieży",
         "Grafika do mediów społecznościowych",
     ],
-    "priceRange": "800–5000 PLN",
+    "priceRange": "119–8489 PLN",
     "currenciesAccepted": "PLN",
     "paymentAccepted": "Przelew bankowy",
     "openingHours": "Mo-Fr 08:00-18:00",

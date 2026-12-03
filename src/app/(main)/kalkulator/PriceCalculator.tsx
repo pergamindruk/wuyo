@@ -89,11 +89,16 @@ const T = {
         posts: [["4 posts / month", "1 post a week"], ["8 posts / month", "2 posts a week"], ["12+ posts / month", "3 or more posts a week"]],
         zmien: "Change details", termin: "Turnaround",
         timelines: [["Standard", "logo 7–10, website 7–14 working days", "No extra charge"], ["Express", "faster deadline, agreed with the quote", "+30% to the price"]],
-        orient: "Estimated price (net)", waluta: "PLN", liczby: "en-GB",
+        orient: "Estimated price", waluta: "PLN", liczby: "en-GB",
         finalna: "The final quote follows a short chat about your project. It's always fixed, with no surprises.",
         wyslij: "Send an enquiry", odNowa: "Start again", stopka: "The calculator is a guide. The exact quote always comes by email",
     },
 } as const;
+
+// Bazy niżej są w netto (CENNIK.md, części 1–4). Na stronie pokazujemy brutto,
+// czyli kwotę do zapłaty: netto × 1,23, w górę do końcówki 9 (CENNIK.md, 3C).
+const BRUTTO = 1.23;
+const doKoncowki9 = (kwota: number) => Math.ceil((kwota + 1) / 10 - 1e-9) * 10 - 1;
 
 const TIMELINE_MULT: Record<TimelineKey, number> = {
     standard: 1,
@@ -108,7 +113,7 @@ function calcPrice(s: Selection): [number, number] | null {
     if (s.service === "logo") {
         if (!s.logoType) return null;
         const base: Record<string, [number, number]> = {
-            wordmark: [900, 1400],
+            wordmark: [890, 1400],
             monogram: [1000, 1600],
             combo: [1200, 2200],
         };
@@ -143,7 +148,7 @@ function calcPrice(s: Selection): [number, number] | null {
         return null;
     }
 
-    return [Math.round(low * m / 100) * 100, Math.round(high * m / 100) * 100];
+    return [doKoncowki9(low * BRUTTO * m), doKoncowki9(high * BRUTTO * m)];
 }
 
 function getStep(s: Selection): number {

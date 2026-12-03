@@ -13,7 +13,7 @@ const metadata: Metadata = {
     description: "Portfolio WUYO: strony internetowe, logotypy, identyfikacja wizualna, materiały do druku i nadruki. Dowody zamiast obietnic — zobacz zrealizowane projekty.",
     alternates: alternatesFor("portfolio", "pl"),
     openGraph: {
-        title: "Realizacje WUYO – Portfolio projektów graficznych",
+        title: "Realizacje WUYO: projekty graficzne i strony",
         description: "Sprawdź projekty zrealizowane dla prawdziwych firm. Logotypy, strony WWW, druk i grafiki social media.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/realizacje",

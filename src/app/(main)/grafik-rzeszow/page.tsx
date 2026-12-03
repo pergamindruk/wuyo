@@ -12,7 +12,7 @@ import { alternatesFor } from "@/lib/i18n";
 import { faqPageSchema } from "@/lib/faq-schema";
 
 const metadata: Metadata = {
-    title: "Grafik Rzeszów — projektant graficzny, logo od 890 zł",
+    title: "Grafik Rzeszów: projektant graficzny, logo od 1 099 zł",
     description: "Projektant graficzny z Rzeszowa — logo, strony internetowe i druk dla firm. Stała cena przed startem, bezpośredni kontakt. Wycena w 24h, bezpłatnie →",
     keywords: [
         "grafik Rzeszów",
@@ -27,15 +27,15 @@ const metadata: Metadata = {
         "grafik komputerowy Rzeszów",
     ],
     openGraph: {
-        title: "Grafik Rzeszów – WUYO | Logo, strony www, druk",
-        description: "Projektant graficzny z Rzeszowa. Logo od 890 zł, strony www od 1 990 zł, druk wizytówek. Wycena bezpłatna, odpowiedź w 24h.",
+        title: "Grafik Rzeszów | WUYO: logo, strony www, druk",
+        description: "Projektant graficzny z Rzeszowa. Logo od 1 099 zł, strony www od 2 449 zł, druk wizytówek. Wycena bezpłatna, odpowiedź w 24h.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/grafik-rzeszow",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Grafik Rzeszów – WUYO | Logo, strony www, druk",
+        title: "Grafik Rzeszów | WUYO: logo, strony www, druk",
         description: "Projektant graficzny z Rzeszowa. Logo, strony, druk dla firm. Wycena w 24h.",
         images: ["/og-image.webp"],
     },
@@ -60,7 +60,7 @@ const localSchema = {
 const faqs = [
     {
         q: "Ile kosztuje grafik w Rzeszowie?",
-        a: "Logo: od 890 zł. Pełna identyfikacja wizualna (logo + księga znaku + wizytówki z drukiem + stopka mailowa): 1 490 zł. Strona internetowa: od 1 990 zł. Wizytówki 50 szt. z projektem i drukiem: od 299 zł, sam druk z Twojego pliku: od 99 zł. Ceny netto, dochodzi 23% VAT. Wszystkie ceny są stałe. Podaję je przed startem, nie po.",
+        a: "Logo: od 1 099 zł. Pełna identyfikacja wizualna (logo + księga znaku + wizytówki z drukiem + stopka mailowa): 1 839 zł. Strona internetowa: od 2 449 zł. Wizytówki 50 szt. z projektem i drukiem: od 369 zł, sam druk z Twojego pliku: od 129 zł. To kwoty do zapłaty. Wszystkie ceny są stałe. Podaję je przed startem, nie po.",
     },
     {
         q: "Czy obsługujesz firmy spoza Rzeszowa?",
@@ -117,31 +117,31 @@ const faqSchema = faqPageSchema(faqs);
 const services = [
     {
         title: "Logo i identyfikacja wizualna",
-        price: "od 890 zł",
+        price: "od 1 099 zł",
         desc: "Projekt od zera dla Twojej firmy, bez szablonów i Canvy. Dostajesz gotowe pliki do drukarni, na stronę i do mediów społecznościowych. Prawa autorskie w cenie, bez dodatkowych opłat.",
         href: "/logo",
         items: ["Logo, sam znak i warianty", "Pliki SVG, PNG i PDF do każdego użytku", "Kolory CMYK i HEX", "Prawa autorskie majątkowe"],
     },
     {
         title: "Strony internetowe",
-        price: "od 1 990 zł",
+        price: "od 2 449 zł",
         desc: "Robię strony od zera w Next.js albo na WordPressie, gdy chcesz sam zmieniać treść. Strona ładuje się szybko, działa na telefonie i Google ją widzi od pierwszego dnia.",
         href: "/strony-www",
         items: ["Ładuje się poniżej 1 sekundy", "Ustawiona pod Google od startu", "Wygląda i działa na każdym telefonie", "Stawiam ją na Twoim serwerze"],
     },
     {
         title: "Druk i papeteria",
-        price: "od 99 zł",
+        price: "od 129 zł",
         desc: "Mam własny sprzęt i drukuję u siebie, bez zewnętrznej drukarni. Wizytówki możesz mieć następnego dnia. Już od 50 sztuk, bez tygodnia czekania.",
         href: "/druk",
         items: ["Wizytówki, ulotki, vouchery, naklejki", "Projekt + druk w jednym miejscu", "Małe nakłady, od 50 sztuk", "Nawet na następny dzień"],
     },
     {
         title: "Grafika reklamowa",
-        price: "wycena ind.",
-        desc: "Posty i karuzele, banery, roll-upy, opakowania, etykiety. Wszystko, żeby Twoja firma wyglądała spójnie na każdym materiale.",
-        href: null,
-        items: ["Posty, stories, karuzele", "Bannery i roll-upy", "Opakowania i etykiety", "Prezentacje i infografiki"],
+        price: "od 409 zł",
+        desc: "Banery, roll-upy, szyldy, posty i karuzele, opakowania, etykiety. Wszystko, żeby Twoja firma wyglądała spójnie na każdym materiale.",
+        href: "/banery-rzeszow",
+        items: ["Posty, stories, karuzele", "Banery, roll-upy i szyldy", "Opakowania i etykiety", "Prezentacje i infografiki"],
     },
 ];
 

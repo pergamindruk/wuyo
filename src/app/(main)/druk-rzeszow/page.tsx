@@ -12,8 +12,8 @@ import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
-    title: "Druk wizytówek Rzeszów — odbiór na miejscu, od 299 zł",
-    description: "Druk wizytówek, ulotek i naklejek w Rzeszowie. Drukuję u siebie, odbierasz osobiście w 1–3 dni robocze. 50 szt. z projektem od 299 zł, sam druk od 99 zł →",
+    title: "Druk wizytówek Rzeszów: odbiór na miejscu, od 369 zł",
+    description: "Druk wizytówek, ulotek i naklejek w Rzeszowie. Drukuję u siebie, odbierasz osobiście w 1–3 dni robocze. 50 szt. z projektem od 369 zł, sam druk od 129 zł →",
     keywords: [
         "druk wizytówek Rzeszów",
         "druk ulotek Rzeszów",
@@ -26,7 +26,7 @@ const metadata: Metadata = {
     ],
     openGraph: {
         title: "Druk Wizytówek i Ulotek Rzeszów | WUYO",
-        description: "Projekt i druk wizytówek, ulotek i naklejek w Rzeszowie. Małe nakłady, szybka realizacja. Z projektem od 299 zł, sam druk od 99 zł.",
+        description: "Projekt i druk wizytówek, ulotek i naklejek w Rzeszowie. Małe nakłady, szybka realizacja. Z projektem od 369 zł, sam druk od 129 zł.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/druk-rzeszow",
         type: "website",
@@ -34,7 +34,7 @@ const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "Druk Wizytówek i Ulotek Rzeszów | WUYO",
-        description: "Projekt + druk wizytówek i ulotek w Rzeszowie. Małe nakłady. Z projektem od 299 zł, sam druk od 99 zł.",
+        description: "Projekt + druk wizytówek i ulotek w Rzeszowie. Małe nakłady. Z projektem od 369 zł, sam druk od 129 zł.",
         images: ["/og-image.webp"],
     },
     alternates: alternatesFor("printRzeszow", "pl"),
@@ -56,16 +56,16 @@ const localSchema = {
         { "@type": "AdministrativeArea", "name": "Podkarpacie" },
     ],
     "offers": [
-        { "@type": "Offer", "name": "Wizytówki 50 szt. z projektem", "price": "299", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "Wizytówki 100 szt. z projektem", "price": "349", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "Ulotki A5 100 szt. z projektem", "price": "449", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Wizytówki 50 szt. z projektem", "price": "369", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Wizytówki 100 szt. z projektem", "price": "439", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Ulotki A5 100 szt. z projektem", "price": "559", "priceCurrency": "PLN" },
     ],
 };
 
 const faqs = [
     {
         q: "Ile kosztują wizytówki w Rzeszowie?",
-        a: "50 szt. z projektem od 299 zł, 100 szt. z projektem od 349 zł. Masz gotowy plik? Sam druk to od 99 zł za 50 szt. W cenie projekt od zera (nie szablon), druk dwustronny na papierze 300 g z błyskiem.",
+        a: "50 szt. z projektem od 369 zł, 100 szt. z projektem od 439 zł. Masz gotowy plik? Sam druk to od 129 zł za 50 szt. W cenie projekt od zera (nie szablon), druk dwustronny na papierze 300 g z błyskiem.",
     },
     {
         q: "Ile czekam na wydruk z odbiorem w Rzeszowie?",
@@ -96,10 +96,10 @@ const faqSchema = {
 };
 
 const products = [
-    { name: "Wizytówki", price: "od 299 zł / 50 szt.", desc: "Projekt od zera i druk dwustronny na papierze 300 g z błyskiem. Możesz zamówić już od 50 sztuk.", items: ["Projekt graficzny", "Druk dwustronny 300 g", "Wykończenie błysk", "Od 50 szt."] },
-    { name: "Ulotki", price: "od 449 zł / 100 szt.", desc: "A5, A6 lub DL. Projekt, który zachęca do działania, a nie tylko ładnie wygląda.", items: ["Projekt graficzny", "Format A5 / A6 / DL", "Kreda 130 g", "Od 50 szt."] },
-    { name: "Vouchery", price: "od 289 zł / 50 szt.", desc: "Voucher, który wygląda elegancko. Perforacja i numeracja na życzenie.", items: ["Projekt graficzny", "Format dowolny", "Perforacja opcjonalna", "Od 50 szt."] },
-    { name: "Naklejki i etykiety", price: "od 219 zł", desc: "Na produkty, opakowania, kopertowanie. Wycinane konturowo w dowolnym kształcie.", items: ["Projekt graficzny", "Dowolny kształt", "Folie standardowe i premium", "Od 50 szt."] },
+    { name: "Wizytówki", price: "od 369 zł / 50 szt.", desc: "Projekt od zera i druk dwustronny na papierze 300 g z błyskiem. Możesz zamówić już od 50 sztuk.", items: ["Projekt graficzny", "Druk dwustronny 300 g", "Wykończenie błysk", "Od 50 szt."] },
+    { name: "Ulotki", price: "od 559 zł / 100 szt.", desc: "A5, A6 lub DL. Projekt, który zachęca do działania, a nie tylko ładnie wygląda.", items: ["Projekt graficzny", "Format A5 / A6 / DL", "Kreda 130 g", "Od 50 szt."] },
+    { name: "Vouchery", price: "od 359 zł / 50 szt.", desc: "Voucher, który wygląda elegancko. Perforacja i numeracja na życzenie.", items: ["Projekt graficzny", "Format dowolny", "Perforacja opcjonalna", "Od 50 szt."] },
+    { name: "Naklejki i etykiety", price: "od 279 zł", desc: "Na produkty, opakowania, kopertowanie. Wycinane konturowo w dowolnym kształcie.", items: ["Projekt graficzny", "Dowolny kształt", "Folie standardowe i premium", "Od 50 szt."] },
 ];
 
 export default function DrukRzeszowPage() {
@@ -142,7 +142,7 @@ export default function DrukRzeszowPage() {
                 <div className="py-8 px-6 border-y border-white/5">
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
-                            { stat: "od 299 zł", label: "wizytówki 50 szt. z projektem" },
+                            { stat: "od 369 zł", label: "wizytówki 50 szt. z projektem" },
                             { stat: "1–3 dni", label: "standardowy czas realizacji" },
                             { stat: "bez min.", label: "małe nakłady bez problemu" },
                         ].map((item, i) => (
@@ -217,7 +217,7 @@ export default function DrukRzeszowPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz też logo?</p>
                                 <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors text-sm">Logo dla firmy →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 890 zł · projekt od zera</p>
+                                <p className="text-white/60 text-xs mt-1">od 1 099 zł · projekt od zera</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Grafik w Rzeszowie</p>
