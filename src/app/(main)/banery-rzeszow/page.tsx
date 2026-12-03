@@ -10,12 +10,12 @@ import { Suspense } from "react";
 import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesForPaths } from "@/lib/i18n";
 
-// Ceny brutto z CENNIK.md, część 3C. Druk banerów zlecany na zewnątrz (część 2.11):
-// koszt drukarni 25–35 zł/m² netto + 20% obsługi, × 1,23 = ok. 37–52 zł/m² dla klienta.
+// Ceny brutto z CENNIK.md, część 3C. Tylko projekt i plik do druku:
+// WUYO nie drukuje banerów i nie pośredniczy w druku (decyzja 3.12.2026).
 
 const metadata: Metadata = {
-    title: "Banery reklamowe Rzeszów: projekt od 439 zł, druk z oczkowaniem",
-    description: "Baner, roll-up i szyld dla firmy w Rzeszowie. Projekt od 439 zł, roll-up 409 zł, szyld od 559 zł. Plik gotowy do druku, druk z oczkowaniem załatwiam za Ciebie. Wycena w 24 godziny →",
+    title: "Banery reklamowe Rzeszów: projekt od 439 zł, plik gotowy do druku",
+    description: "Baner, roll-up i szyld dla firmy w Rzeszowie. Projekt od 439 zł, roll-up 409 zł, szyld od 559 zł. Dostajesz plik gotowy do każdej drukarni. Wycena w 24 godziny →",
     keywords: [
         "banery reklamowe Rzeszów",
         "banery Rzeszów",
@@ -28,7 +28,7 @@ const metadata: Metadata = {
     ],
     openGraph: {
         title: "Banery reklamowe Rzeszów | WUYO",
-        description: "Projekt i druk banerów, roll-upów i szyldów w Rzeszowie. Projekt baneru od 439 zł, roll-up 409 zł, szyld od 559 zł.",
+        description: "Projekt banerów, roll-upów i szyldów w Rzeszowie. Projekt baneru od 439 zł, roll-up 409 zł, szyld od 559 zł.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/banery-rzeszow",
         type: "website",
@@ -36,7 +36,7 @@ const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "Banery reklamowe Rzeszów | WUYO",
-        description: "Projekt baneru od 439 zł, roll-up 409 zł, szyld od 559 zł. Druk z oczkowaniem załatwiam za Ciebie.",
+        description: "Projekt baneru od 439 zł, roll-up 409 zł, szyld od 559 zł. Plik gotowy do druku w każdej drukarni.",
         images: ["/og-image.webp"],
     },
     alternates: alternatesForPaths({ pl: "/banery-rzeszow" }, "pl"),
@@ -51,7 +51,7 @@ const localSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "Banery reklamowe, roll-upy i szyldy w Rzeszowie",
-    "description": "Projekt banerów, roll-upów i szyldów dla firm z Rzeszowa i okolic. Plik gotowy do druku, druk z oczkowaniem zlecany i odbierany przez WUYO.",
+    "description": "Projekt banerów, roll-upów i szyldów dla firm z Rzeszowa i okolic. Plik gotowy do druku w dowolnej drukarni wielkoformatowej.",
     "provider": BUSINESS_REF,
     "areaServed": [
         { "@type": "City", "name": "Rzeszów" },
@@ -80,7 +80,7 @@ const priceRows = [
 const faqs = [
     {
         q: "Ile kosztuje baner reklamowy w Rzeszowie?",
-        a: "Projekt baneru do 3 m² kosztuje 439 zł. Druk liczę osobno, bo zależy od wielkości: wychodzi ok. 37–52 zł za m² z oczkowaniem. Baner 3 × 1 m z projektem od zera to więc ok. 550–600 zł. Masz gotowe logo, zdjęcia i teksty? Wtedy to skład, od 329 zł.",
+        a: "Projekt baneru do 3 m² kosztuje 439 zł, większe 489–649 zł, a ponad 15 m² od 809 zł. Masz gotowe logo, zdjęcia i teksty? Wtedy to skład, od 329 zł. Druk zamawiasz sam w drukarni wielkoformatowej i płacisz jej bezpośrednio, bez mojej marży.",
     },
     {
         q: "Czy da się taniej?",
@@ -88,11 +88,11 @@ const faqs = [
     },
     {
         q: "Czy drukujesz banery?",
-        a: "Banery drukuje sprawdzona drukarnia wielkoformatowa. Ja przygotowuję plik, zlecam druk, sprawdzam wydruk i odbieram. Ty masz jedną osobę do kontaktu i jedną fakturę. Cenę druku podaję w wycenie, zanim cokolwiek zamówię.",
+        a: "Nie. Projektuję baner i przygotowuję plik gotowy do druku. Wysyłasz go do dowolnej drukarni wielkoformatowej, w Rzeszowie albo przez internet, i płacisz jej bezpośrednio. Plik jest przygotowany tak, żeby drukarnia nie musiała nic poprawiać. Jeśli jednak zgłosi uwagi, poprawiam bez dopłaty.",
     },
     {
         q: "Ile kosztuje roll-up?",
-        a: "Projekt roll-upu kosztuje 409 zł. Do tego druk i stojak, które dobieram pod Twój budżet i podaję w wycenie. Projekt robię tak, żeby najważniejsze rzeczy były czytelne z kilku metrów, a dół nie chował się za stołem na targach.",
+        a: "Projekt roll-upu kosztuje 409 zł. Druk i stojak zamawiasz w drukarni, a plik dostajesz w dokładnie takim wymiarze, jakiego wymaga Twój stojak. Projekt robię tak, żeby najważniejsze rzeczy były czytelne z kilku metrów, a dół nie chował się za stołem na targach.",
     },
     {
         q: "Skąd mam wiedzieć, jak baner będzie wyglądał na budynku?",
@@ -115,8 +115,8 @@ const faqSchema = {
 };
 
 const products = [
-    { name: "Baner na ogrodzenie lub budynek", price: "od 439 zł", desc: "Najtańsza reklama, która działa całą dobę. Projekt czytelny z ulicy, a nie tylko z ekranu komputera.", items: ["Projekt od zera", "Druk z oczkowaniem", "Czytelny z 15–20 m", "Plik do druku w cenie"] },
-    { name: "Roll-up", price: "409 zł", desc: "Na targi, do gabinetu, na stoisko w galerii. Składa się w minutę i mieści w bagażniku.", items: ["Projekt pod wysokość oczu", "Druk i stojak w wycenie", "Czytelny z kilku metrów", "Gotowy na targi"] },
+    { name: "Baner na ogrodzenie lub budynek", price: "od 439 zł", desc: "Najtańsza reklama, która działa całą dobę. Projekt czytelny z ulicy, a nie tylko z ekranu komputera.", items: ["Projekt od zera", "Zapas na zgrzew i oczka", "Czytelny z 15–20 m", "Plik do druku w cenie"] },
+    { name: "Roll-up", price: "409 zł", desc: "Na targi, do gabinetu, na stoisko w galerii. Składa się w minutę i mieści w bagażniku.", items: ["Projekt pod wysokość oczu", "Plik pod wymiar stojaka", "Czytelny z kilku metrów", "Gotowy na targi"] },
     { name: "Szyld i kaseton", price: "od 559 zł", desc: "Nazwa firmy nad wejściem. Projekt pod konkretne miejsce, żeby był widoczny z drogi.", items: ["Projekt pod wymiar elewacji", "Wizualizacja na zdjęciu", "Plik dla wykonawcy", "Logo w wersji na szyld"] },
     { name: "Oklejenie witryny", price: "od 489 zł", desc: "Witryna, która mówi, co robisz i kiedy jesteś otwarty. Bez zasłaniania całego wnętrza.", items: ["Projekt pod wymiar szyby", "Godziny otwarcia i kontakt", "Wycinane litery albo pełny nadruk", "Wizualizacja przed montażem"] },
 ];
@@ -140,7 +140,7 @@ export default function BaneryRzeszowPage() {
                         <span className="text-gold">w Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Baner, roll-up albo szyld, który widać z ulicy. Projektuję, przygotowuję plik i zlecam druk z oczkowaniem. Ty dostajesz gotowy baner i jedną cenę podaną przed startem.
+                        Baner, roll-up albo szyld, który widać z ulicy. Projektuję go od zera i przygotowuję plik, który przyjmie każda drukarnia. Cenę projektu znasz przed startem.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">
@@ -209,7 +209,7 @@ export default function BaneryRzeszowPage() {
                     <AnimatedSection className="text-center mb-10">
                         <p className="eyebrow mb-4">Cennik</p>
                         <h2 className="text-3xl font-bold text-white">Banery reklamowe: cennik projektu</h2>
-                        <p className="text-white/50 max-w-xl mx-auto mt-4">Kwoty do zapłaty. Druk liczę osobno według wielkości, orientacyjnie ok. 37–52 zł za m² z oczkowaniem. Dokładną cenę druku dostajesz w wycenie.</p>
+                        <p className="text-white/50 max-w-xl mx-auto mt-4">Kwoty do zapłaty za projekt i plik gotowy do druku. Druk zamawiasz w wybranej drukarni.</p>
                     </AnimatedSection>
                     <AnimatedSection>
                         <div className="glass-card divide-y divide-white/5">

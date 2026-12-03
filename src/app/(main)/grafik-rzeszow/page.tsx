@@ -76,7 +76,7 @@ const faqs = [
     },
     {
         q: "Czy zrobisz też druk, czy muszę szukać drukarni?",
-        a: "Zrobię. Wizytówki, ulotki, naklejki i vouchery drukuję u siebie, od 50 sztuk. Koszulki z nadrukiem też robię sam. Większe rzeczy, jak banery czy szyldy, zlecam sprawdzonej firmie i pilnuję, żeby kolory zgadzały się z projektem. Ty dostajesz gotowy towar, nie plik do załatwienia.",
+        a: "Zrobię. Wizytówki, ulotki, naklejki i vouchery drukuję u siebie, od 50 sztuk. Koszulki z nadrukiem też robię sam. Banery i szyldy projektuję i przygotowuję plik gotowy do druku, który przyjmie każda drukarnia wielkoformatowa.",
     },
     {
         q: "Jaka grafika jest potrzebna nowej firmie na start?",
