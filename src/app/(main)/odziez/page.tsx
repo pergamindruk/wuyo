@@ -78,8 +78,8 @@ const faqs: FaqEntry[] = [
         a: "Tak. Wyślij zdjęcie na WhatsApp albo mailem. Sprawdzę, czy jakość wystarczy do nadruku. Jeśli plik jest za słaby, powiem to od razu i zaproponuję, jak go poprawić.",
     },
     {
-        q: "Czy mogę przynieść własną koszulkę do nadruku?",
-        a: "Tak. Przynosisz swoją koszulkę, bluzę albo torbę, a ja wprasowuję nadruk w Twoim wzorze. Cena zależy od wielkości nadruku, nie od ubrania.",
+        q: "Czy mogę dać własną koszulkę do nadruku?",
+        a: "Tak. Przekazujesz mi swoją koszulkę, bluzę albo torbę, osobiście w Rzeszowie po umówieniu albo kurierem, a ja wprasowuję nadruk w Twoim wzorze. Cena zależy od wielkości nadruku, nie od ubrania.",
     },
     {
         q: "Ile czasu zajmuje realizacja?",
@@ -155,7 +155,7 @@ const products = [
     {
         icon: Package,
         name: "Nadruk na Twojej odzieży",
-        desc: "Masz już koszulki, bluzy albo torby? Przynosisz swoje, ja wprasowuję nadruk w Twoim wzorze.",
+        desc: "Masz już koszulki, bluzy albo torby? Przekazujesz mi swoje, ja wprasowuję nadruk w Twoim wzorze.",
         price: `od ${pln(5900)}`,
         details: ["Mały wzór do A5: 59 zł, cały przód: 89 zł", "Bez minimum ilościowego", "Termin 1–2 dni"],
     },
@@ -186,7 +186,7 @@ const promises = [
     { icon: Shirt, title: "Od 1 sztuki", desc: "Bez minimum i bez dopłat za kolory" },
     { icon: Eye, title: "Podgląd przed drukiem", desc: "Widzisz wzór na koszulce, zanim go wgrzeję" },
     { icon: Clock, title: "1–4 dni robocze", desc: "Zwykle szybciej, gdy masz gotowy plik" },
-    { icon: Truck, title: "Odbiór lub kurier", desc: "Rzeszów osobiście albo wysyłka w całej Polsce" },
+    { icon: Truck, title: "Odbiór lub kurier", desc: "W Rzeszowie po umówieniu albo kurierem w całej Polsce" },
 ];
 
 export default function OdziezPage() {
@@ -455,7 +455,7 @@ export default function OdziezPage() {
                         {[
                             { num: "1", title: "Wysyłasz wzór", desc: "Zdjęcie, logo albo sam pomysł. Do tego ilość i rozmiary. Wystarczy wiadomość na WhatsApp." },
                             { num: "2", title: "Akceptujesz podgląd", desc: "Pokazuję wzór na koszulce i cenę. Nic nie drukuję bez Twojego „tak”." },
-                            { num: "3", title: "Odbierasz gotowe", desc: "Drukuję, wgrzewam i pakuję sam. Odbiór w Rzeszowie albo kurier." },
+                            { num: "3", title: "Odbierasz gotowe", desc: "Drukuję, wgrzewam i pakuję sam. Przekazuję osobiście w Rzeszowie po umówieniu albo wysyłam kurierem." },
                         ].map((step, i) => (
                             <AnimatedSection key={step.num} delay={i * 0.15} className="text-center">
                                 <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold text-xl mx-auto mb-4">
@@ -486,8 +486,8 @@ export default function OdziezPage() {
                                 po wzorze, a posłuży długo. Sprawdza się na bawełnie, mieszankach i na ciemnych kolorach.
                             </p>
                             <p>
-                                Gotowe koszulki odbierzesz osobiście w Rzeszowie albo dostaniesz kurierem. Zwykle trwa to 2–4 dni
-                                robocze. Jeśli masz już swoją odzież, przynieś ją, a ja wprasuję nadruk w Twoim wzorze.
+                                Gotowe koszulki przekażę Ci osobiście w Rzeszowie, w umówionym miejscu, albo wyślę kurierem. Zwykle trwa to 2–4 dni
+                                robocze. Jeśli masz już swoją odzież, przekaż mi ją, a ja wprasuję nadruk w Twoim wzorze.
                             </p>
                             <p>
                                 Przy dużych ilościach, powyżej 100 sztuk, czasem taniej wychodzi sitodruk. Kiedy wybrać który,

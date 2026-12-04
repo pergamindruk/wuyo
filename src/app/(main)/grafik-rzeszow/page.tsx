@@ -89,7 +89,7 @@ const faqs = [
     },
     {
         q: "Czy mogę odebrać wydruki osobiście w Rzeszowie?",
-        a: "Tak. Wizytówki, ulotki i naklejki odbierzesz osobiście w Rzeszowie, bez czekania na kuriera. Zwykle są gotowe w 1–3 dni robocze od zatwierdzenia projektu. Jeśli wolisz, wyślę je kurierem.",
+        a: "Tak. Wizytówki, ulotki i naklejki odbierzesz osobiście w Rzeszowie, w umówionym miejscu i czasie, bez czekania na kuriera. Zwykle są gotowe w 1–3 dni robocze od zatwierdzenia projektu. Jeśli wolisz, wyślę je kurierem.",
     },
     {
         q: "Studio graficzne czy agencja reklamowa: co wybrać?",
@@ -133,10 +133,10 @@ const localOffer = [
 
 // Współpraca na miejscu: kroki zgodne z procesem studia (wycena, zaliczka 50%, poprawki, odbiór).
 const localSteps = [
-    { title: "Rozmowa", desc: "Dzwonisz, piszesz na WhatsApp albo mailem. Mówisz, czego potrzebujesz, a ja dopytuję o szczegóły." },
+    { title: "Rozmowa", desc: "Dzwonisz, piszesz na WhatsApp albo mailem. Jesteś z Rzeszowa i wolisz porozmawiać na żywo? Umówimy się na spotkanie." },
     { title: "Stała wycena w 24 godziny", desc: "Dostajesz kwotę, zakres i termin na piśmie. Zaliczka 50% na start, reszta po akceptacji." },
     { title: "Projekt i poprawki", desc: "Pokazuję projekt i poprawiamy go do Twojej akceptacji. Przy druku dostajesz podgląd, zanim cokolwiek wydrukuję." },
-    { title: "Odbiór", desc: "Pliki dostajesz mailem. Wydruki i koszulki odbierasz osobiście w Rzeszowie albo wysyłam je kurierem." },
+    { title: "Odbiór", desc: "Pliki dostajesz mailem. Wydruki i koszulki przekazuję Ci osobiście w Rzeszowie, w umówionym miejscu, albo wysyłam kurierem." },
 ];
 
 // Typowe sytuacje lokalnych firm: co zamawiają i gdzie o tym poczytać.
@@ -349,7 +349,7 @@ export default function GrafikRzeszowPage() {
                     <AnimatedSection className="text-center mb-12">
                         <p className="eyebrow mb-4">Na miejscu w Rzeszowie</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white">Jak wygląda współpraca na miejscu w Rzeszowie</h2>
-                        <p className="text-white/50 max-w-2xl mx-auto mt-4">Większość spraw załatwimy przez telefon i maila. Jeśli jesteś blisko, możesz też odebrać wydruki osobiście, bez czekania na kuriera.</p>
+                        <p className="text-white/50 max-w-2xl mx-auto mt-4">Większość spraw załatwimy przez telefon i maila. Jeśli jesteś blisko, spotkamy się na rozmowę, a gotowe rzeczy przekażę Ci do ręki. Miejsce i godzinę ustalamy telefonicznie.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-4 gap-4">
                         {localSteps.map((step, i) => (
