@@ -34,6 +34,8 @@ const faqs: FaqEntry[] = [
     { q: "Can the website be in English, Polish or both?", a: "Yes. I can build the site in English, Polish or both languages with a language switch, so you can reach both Polish customers and other foreigners in Rzeszów." },
     { q: "Can I edit the content myself?", a: "Yes. If you want to add posts, projects or products yourself, I build the site on WordPress and show you the dashboard. With a Next.js site just message me: Website Care includes 1 hour of small changes a month." },
     { q: "Next.js or WordPress: which should I choose?", a: "Next.js if the site is a fast business card and I make the changes. WordPress if you want to edit content yourself or run a WooCommerce shop. I build both. WordPress needs regular updates, so I hand it over together with a care plan." },
+    { q: "Do you build WordPress websites in Rzeszów?", a: "Yes. A WordPress business website with up to 5 pages is 3,679 PLN, the same as a site written from scratch. A WooCommerce shop with up to 30 products starts at 8,489 PLN. A one-hour dashboard training, recorded for you, is included. Care for a WordPress site is 309 PLN a month, because it needs regular updates." },
+    { q: "A cheap website: what should I check?", a: "Before you pay a deposit, ask four things. Whose name the domain will be registered in. How much you will pay in the second year. Whether the site is yours after payment or just rented in a website builder. And whether it is designed for your business or a ready-made template. A cheap offer is not always bad, but you should know what you are paying for." },
 ];
 
 const serviceSchema = {
@@ -172,7 +174,7 @@ export default function WebDesignRzeszowPage() {
                     <AnimatedSection className="text-center mb-12">
                         <p className="eyebrow mb-4">Technology</p>
                         <h2 className="text-3xl font-bold text-white">Next.js or WordPress?</h2>
-                        <p className="text-white/50 max-w-2xl mx-auto mt-4">I build both. You choose based on whether you want to edit the content yourself.</p>
+                        <p className="text-white/50 max-w-2xl mx-auto mt-4">I build both, at the same price. You choose based on whether you want to edit the content yourself.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-3 gap-4">
                         {benefits.map((item, i) => (
@@ -185,6 +187,20 @@ export default function WebDesignRzeszowPage() {
                             </AnimatedSection>
                         ))}
                     </div>
+                    <AnimatedSection className="mt-8">
+                        <div className="glass-card p-6 md:p-8">
+                            <h3 className="text-xl font-bold text-white mb-3">WordPress websites: what you get and what it costs</h3>
+                            <p className="text-white/60 text-sm leading-relaxed mb-4">
+                                A WordPress business website with up to 5 pages is 3,679 PLN, the same as a site written from scratch: you don&apos;t pay extra for the dashboard. A WooCommerce shop with up to 30 products starts at 8,489 PLN. Every WordPress site comes with a one-hour dashboard training that I record for you.
+                            </p>
+                            <p className="text-white/60 text-sm leading-relaxed">
+                                The difference: WordPress has a dashboard where you edit the content yourself. A site written from scratch has no dashboard, I make the changes when you ask, but it loads faster and needs no weekly updates. That&apos;s why care is 309 PLN a month for WordPress and 249 PLN for a custom site. More in{" "}
+                                <Link href="/en/blog/wordpress-or-custom-website" className="text-gold hover:underline">WordPress or a custom website</Link>
+                                {" "}and, if you are comparing cheap offers,{" "}
+                                <Link href="/en/blog/cheap-website-what-to-watch-out-for" className="text-gold hover:underline">what to check before you pay</Link>.
+                            </p>
+                        </div>
+                    </AnimatedSection>
                 </div>
             </section>
 

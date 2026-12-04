@@ -3,7 +3,25 @@ import { seoMeta } from "@/lib/seo-overrides";
 import { PageFaq, type FaqEntry } from "@/components/PageFaq";
 import { faqPageSchema } from "@/lib/faq-schema";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import Image from "next/image";
+import {
+    ArrowRight,
+    CheckCircle2,
+    Clock,
+    Eye,
+    MessageCircle,
+    Package,
+    Shirt,
+    Sparkles,
+    Truck,
+    Users,
+    Gift,
+    PartyPopper,
+    Trophy,
+    Briefcase,
+    Bus,
+    Heart,
+} from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
@@ -18,7 +36,7 @@ const metadata: Metadata = {
     openGraph: {
         title: "Koszulki z własnym nadrukiem Rzeszów | WUYO",
         description: "Nadruk DTF na koszulkach i bluzach, personalizacja imienna, haft. Bez minimum ilościowego. Rzeszów i cała Polska.",
-        images: ["/og-image.webp"],
+        images: ["/realizacje/blog-nadruk-na-koszulki-dtf-czy-sitodruk.webp"],
         url: "https://wuyo.pl/odziez",
         type: "website",
     },
@@ -26,7 +44,7 @@ const metadata: Metadata = {
         card: "summary_large_image",
         title: "Koszulki z własnym nadrukiem Rzeszów | WUYO",
         description: "Nadruk DTF od 99 zł/szt, przy 20+ szt. 60 zł/szt. Bez minimum. Projekt + nadruk w jednym miejscu.",
-        images: ["/og-image.webp"],
+        images: ["/realizacje/blog-nadruk-na-koszulki-dtf-czy-sitodruk.webp"],
     },
     alternates: alternatesFor("apparel", "pl"),
 };
@@ -35,6 +53,14 @@ const metadata: Metadata = {
 export async function generateMetadata(): Promise<Metadata> {
     return seoMeta("/odziez", metadata);
 }
+
+// Kwoty: CENNIK.md, część 3C (brutto, tyle płaci klient). Ceny w groszach.
+const NBSP = String.fromCharCode(160);
+const pln = (grosze: number) =>
+    `${String(grosze / 100).replace(/\B(?=(\d{3})+$)/g, NBSP)}${NBSP}zł`;
+
+const WHATSAPP = "https://wa.me/48725182053";
+const wa = (text: string) => `${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 // Jedna tablica zasila widoczną sekcję FAQ i schemat FAQPage — Google
 // wymaga, żeby dane strukturalne miały pokrycie w treści strony.
@@ -48,12 +74,20 @@ const faqs: FaqEntry[] = [
         a: "Jedna koszulka z Twoim wzorem kosztuje 99 zł, od 5 sztuk 80 zł za sztukę, od 20 sztuk 60 zł. Wzór może być Twój: logo, zdjęcie, napis albo grafika z telefonu. Sprawdzam, czy plik nadaje się do druku, i pokazuję podgląd na koszulce, zanim cokolwiek wydrukuję.",
     },
     {
+        q: "Czy mogę wysłać zdjęcie albo grafikę z telefonu?",
+        a: "Tak. Wyślij zdjęcie na WhatsApp albo mailem. Sprawdzę, czy jakość wystarczy do nadruku. Jeśli plik jest za słaby, powiem to od razu i zaproponuję, jak go poprawić.",
+    },
+    {
         q: "Czy mogę przynieść własną koszulkę do nadruku?",
         a: "Tak. Przynosisz swoją koszulkę, bluzę albo torbę, a ja wprasowuję nadruk w Twoim wzorze. Cena zależy od wielkości nadruku, nie od ubrania.",
     },
     {
         q: "Ile czasu zajmuje realizacja?",
         a: "Nadruk DTF i flex/flock: 1–4 dni robocze, zależnie od ilości i od tego, czy potrzebujesz projektu od zera. Haft ustalam indywidualnie, bo termin zależy od nakładu.",
+    },
+    {
+        q: "Czy nadruk DTF wytrzyma pranie?",
+        a: "Tak, jeśli dbasz o niego jak o dobrą koszulkę. Pierz na lewej stronie w 30–40°C, bez suszarki bębnowej i nie prasuj po samym nadruku. Wtedy wzór nie pęka i nie blaknie.",
     },
     {
         q: "Czy zajmujesz się też projektem graficznym nadruku?",
@@ -86,43 +120,73 @@ const clothingSchema = {
     ],
 };
 
+// Drabinka ilościowa: najczęstsze pytanie to „ile za X sztuk”.
+const ladders = [
+    {
+        name: "Koszulka z nadrukiem",
+        spec: "100% bawełna, 205 g, unisex, nadruk w pełnym kolorze",
+        tiers: [
+            { qty: "1 szt.", grosze: 9900 },
+            { qty: "od 5 szt.", grosze: 8000 },
+            { qty: "od 20 szt.", grosze: 6000, best: true },
+        ],
+    },
+    {
+        name: "Bluza z nadrukiem",
+        spec: "280 g, z kapturem lub bez, nadruk w pełnym kolorze",
+        tiers: [
+            { qty: "1 szt.", grosze: 24900 },
+            { qty: "od 5 szt.", grosze: 21000 },
+            { qty: "od 20 szt.", grosze: 17000, best: true },
+        ],
+    },
+];
+
+const occasions = [
+    { icon: Briefcase, label: "Koszulki firmowe", hint: "logo na piersi, nazwa na plecach" },
+    { icon: PartyPopper, label: "Wieczór kawalerski i panieński", hint: "imiona, ksywki, data" },
+    { icon: Trophy, label: "Drużyna i klub", hint: "numery, nazwiska, herb" },
+    { icon: Gift, label: "Prezent dla jednej osoby", hint: "zdjęcie, napis, rysunek dziecka" },
+    { icon: Bus, label: "Wyjazd i integracja", hint: "jeden wzór dla całej grupy" },
+    { icon: Heart, label: "Urodziny, osiemnastka, rodzina", hint: "wspólne koszulki na zdjęcie" },
+];
+
 const products = [
     {
-        name: "Koszulki z nadrukiem",
-        desc: "Twoje logo, hasło albo grafika na koszulce. Nadruk DTF w pełnym kolorze. Jest trwały, nie pęka i nie blaknie w praniu.",
-        price: "od 99 zł/szt",
-        details: ["Nadruk DTF, pełny kolor", "100% bawełna, 205g, unisex", "Bez minimum: 1 szt. 99 zł, 5+ szt. 80 zł, 20+ szt. 60 zł", "Twój wzór albo projekt od zera", "Termin 2–4 dni"],
-    },
-    {
-        name: "Bluzy z nadrukiem",
-        desc: "Bluza z kapturem albo bez, logo na piersi lub duży wzór na plecach. Dobra na firmowe wydarzenia i na prezent.",
-        price: "od 249 zł/szt",
-        details: ["Nadruk DTF, pełny kolor", "Bluza 280g, kaptur lub bez", "Bez minimum: 1 szt. 249 zł, 5+ szt. 210 zł, 20+ szt. 170 zł", "Twój wzór albo projekt od zera", "Termin 2–4 dni"],
-    },
-    {
+        icon: Package,
         name: "Nadruk na Twojej odzieży",
-        desc: "Masz już koszulki, bluzy albo torby firmowe? Przynosisz swoje, ja wprasowuję nadruk w Twoim wzorze.",
-        price: "od 59 zł/szt",
-        details: ["Wprasowanie DTF na powierzonej odzieży", "Mały wzór (do A5) lub duży (cały przód)", "Bez minimum ilościowego", "Termin 1–2 dni"],
+        desc: "Masz już koszulki, bluzy albo torby? Przynosisz swoje, ja wprasowuję nadruk w Twoim wzorze.",
+        price: `od ${pln(5900)}`,
+        details: ["Mały wzór do A5: 59 zł, cały przód: 89 zł", "Bez minimum ilościowego", "Termin 1–2 dni"],
     },
     {
-        name: "Personalizacja imienna",
-        desc: "Numer, imię albo nazwisko na koszulce. Dobre dla drużyn, na firmowe wydarzenia, wyjazdy integracyjne i na prezent dla jednej osoby.",
-        price: "od 19 zł/szt do wzoru",
-        details: ["Dopłata do dowolnego nadruku z oferty", "Imię, numer, inicjały", "Krój czcionki dopasowany do reszty wzoru", "Nawet pojedyncze sztuki"],
+        icon: Users,
+        name: "Imię i numer",
+        desc: "Imię, numer albo inicjały na koszulce. Dla drużyn, na wyjazdy i na prezent dla jednej osoby.",
+        price: `+${pln(1900)}/szt`,
+        details: ["Dopłata do dowolnego nadruku", "Krój pisma dopasowany do wzoru", "Nawet pojedyncze sztuki"],
     },
     {
-        name: "Napisy i numery (flex/flock)",
-        desc: "Jednokolorowy napis albo numer wycinany z folii. Dobre do prostych logo i numerów na koszulkach drużyny.",
-        price: "od 49 zł/szt",
-        details: ["Folia flex (gładka) lub flock (aksamitna)", "Jeden kolor, prosty kształt", "Świetne do krótkich napisów i numerów", "Termin 1–2 dni"],
+        icon: Sparkles,
+        name: "Napisy flex i flock",
+        desc: "Jednokolorowy napis albo numer wycinany z folii. Dobre do prostych logo i numerów.",
+        price: `od ${pln(4900)}/szt`,
+        details: ["Flex gładki albo flock aksamitny", "Jeden kolor, prosty kształt", "Termin 1–2 dni"],
     },
     {
+        icon: Shirt,
         name: "Haft",
-        desc: "Czapki, polówki, odzież robocza. Haft trzyma się latami i wygląda solidniej niż nadruk, ale trzeba na niego dłużej poczekać.",
-        price: "od 59 zł/szt",
-        details: ["Czapki, polo, kurtki, odzież robocza", "Trwałość wyższa niż przy nadruku", "Minimum 5 szt.", "Termin ustalany indywidualnie"],
+        desc: "Czapki, polówki, odzież robocza. Haft trzyma się latami, ale trzeba na niego dłużej poczekać.",
+        price: `od ${pln(5900)}/szt`,
+        details: ["Czapki, polo, kurtki robocze", "Minimum 5 szt.", "Termin ustalany indywidualnie"],
     },
+];
+
+const promises = [
+    { icon: Shirt, title: "Od 1 sztuki", desc: "Bez minimum i bez dopłat za kolory" },
+    { icon: Eye, title: "Podgląd przed drukiem", desc: "Widzisz wzór na koszulce, zanim go wgrzeję" },
+    { icon: Clock, title: "1–4 dni robocze", desc: "Zwykle szybciej, gdy masz gotowy plik" },
+    { icon: Truck, title: "Odbiór lub kurier", desc: "Rzeszów osobiście albo wysyłka w całej Polsce" },
 ];
 
 export default function OdziezPage() {
@@ -131,57 +195,242 @@ export default function OdziezPage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clothingSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-            {/* ═══ HERO ═══ */}
-            <section className="relative min-h-[60vh] flex flex-col items-center justify-center text-center px-6 pt-40 pb-20 md:pt-48 overflow-hidden">
+            {/* ═══ HERO: tekst + ceny od razu, zdjęcie z pracowni ═══ */}
+            <section className="relative px-6 md:px-12 pt-40 pb-16 md:pt-52 md:pb-24 overflow-hidden">
                 <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
 
-                <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>
-                    <p className="eyebrow mb-4">Nadruk DTF · Rzeszów · wysyłka w całej Polsce</p>
-                    <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Nadruki na koszulki<br />
-                        <span className="bg-gradient-to-r from-[#FFEB52] to-[#e5d34a] bg-clip-text text-transparent">
-                            i bluzy w Rzeszowie
-                        </span>
-                    </h1>
-                    <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Nadruki, które zostają: DTF, imiona i numery, haft. Jedna koszulka albo cały zespół. Od projektu do gotowej rzeczy rozmawiasz z jedną osobą.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link
-                            href="/#kontakt"
-                            className="btn-gold px-10 py-4 inline-flex items-center justify-center gap-3 group shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)]"
-                        >
-                            <span className="font-bold text-lg text-navy">Zamów wycenę</span>
-                            <ArrowRight size={20} className="text-navy group-hover:translate-x-1 transition-transform" />
-                        </Link>
-                    </div>
-                </AnimatedSection>
-            </section>
+                <div className="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
+                    <AnimatedSection animateOnMount={true} hero>
+                        <p className="eyebrow mb-4">Nadruk DTF · własna prasa w Rzeszowie</p>
+                        <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.05]">
+                            Koszulki z Twoim nadrukiem{" "}
+                            <span className="bg-gradient-to-r from-[#FFEB52] to-[#e5d34a] bg-clip-text text-transparent">
+                                od 1 sztuki
+                            </span>
+                        </h1>
+                        <p className="text-lg text-white/70 max-w-xl mb-8 leading-relaxed">
+                            Logo firmy, zdjęcie, imię albo napis z telefonu. Sam drukuję i wgrzewam każdy wzór, więc
+                            jedna koszulka na prezent kosztuje tyle samo zachodu co dwadzieścia dla ekipy.
+                        </p>
 
-            {/* ═══ PRODUKTY ═══ */}
-            <section className="py-24 px-6 md:px-12 relative">
-                <div className="section-glow" />
-                <div className="max-w-6xl mx-auto relative z-10">
-                    <AnimatedSection className="text-center mb-16">
-                        <p className="eyebrow mb-4">Co robimy</p>
-                        <h2 className="text-3xl md:text-5xl font-bold text-white">
-                            Od jednej koszulki,<br />po cały zespół
-                        </h2>
+                        {/* Ceny na wierzchu: klient pyta najpierw „ile” */}
+                        <div className="flex flex-wrap gap-3 mb-8" aria-label="Ceny koszulek z nadrukiem">
+                            {ladders[0].tiers.map((t) => (
+                                <div
+                                    key={t.qty}
+                                    className={`rounded-2xl px-4 py-3 border ${t.best ? "border-gold/60 bg-gold/10" : "border-white/10 bg-white/[0.03]"}`}
+                                >
+                                    <p className="text-white/50 text-xs">{t.qty}</p>
+                                    <p className={`font-bold text-xl ${t.best ? "text-gold" : "text-white"}`}>{pln(t.grosze)}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row gap-3">
+                            <a
+                                href={wa("Dzień dobry, chcę zamówić koszulki z nadrukiem. Ilość: , wzór: ")}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-gold px-8 py-4 inline-flex items-center justify-center gap-3 group shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)]"
+                            >
+                                <MessageCircle size={20} className="text-navy" />
+                                <span className="font-bold text-navy">Wyślij wzór na WhatsApp</span>
+                            </a>
+                            <Link
+                                href="#cennik"
+                                className="px-8 py-4 inline-flex items-center justify-center gap-2 rounded-full border border-white/15 text-white font-semibold hover:border-gold/50 hover:text-gold transition-colors"
+                            >
+                                Zobacz cennik <ArrowRight size={18} />
+                            </Link>
+                        </div>
                     </AnimatedSection>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <AnimatedSection animateOnMount={true} hero delay={0.1}>
+                        <div className="relative">
+                            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                                <Image
+                                    src="/realizacje/blog-nadruk-na-koszulki-dtf-czy-sitodruk.webp"
+                                    alt="Gotowa koszulka z kolorowym nadrukiem DTF zdjęta z prasy termotransferowej"
+                                    fill
+                                    priority
+                                    sizes="(min-width: 1024px) 560px, 100vw"
+                                    className="object-cover"
+                                />
+                            </div>
+                            <div className="absolute -bottom-8 -left-4 md:-left-10 w-32 md:w-44 aspect-square rounded-2xl overflow-hidden border-4 border-[#1c1b17] shadow-xl rotate-[-4deg]">
+                                <Image
+                                    src="/realizacje/bluza-czystagablota.webp"
+                                    alt="Bluza z kapturem z logo Czysta Gablota"
+                                    fill
+                                    sizes="176px"
+                                    className="object-cover"
+                                />
+                            </div>
+                            <div className="absolute -top-4 -right-2 md:-right-6 rounded-2xl bg-gold text-navy px-4 py-3 shadow-xl rotate-[3deg]">
+                                <p className="text-xs font-semibold leading-none">bez minimum</p>
+                                <p className="text-lg font-bold leading-tight">od 1 szt.</p>
+                            </div>
+                        </div>
+                    </AnimatedSection>
+                </div>
+            </section>
+
+            {/* ═══ OBIETNICE ═══ */}
+            <section className="px-6 md:px-12 pb-16">
+                <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    {promises.map((p, i) => (
+                        <AnimatedSection key={p.title} delay={i * 0.06}>
+                            <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-5 flex gap-4 items-start">
+                                <div className="w-10 h-10 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0">
+                                    <p.icon size={18} className="text-gold" />
+                                </div>
+                                <div>
+                                    <p className="font-bold text-white text-sm">{p.title}</p>
+                                    <p className="text-white/55 text-xs leading-relaxed mt-1">{p.desc}</p>
+                                </div>
+                            </div>
+                        </AnimatedSection>
+                    ))}
+                </div>
+            </section>
+
+            {/* ═══ CENNIK: drabinka ilościowa ═══ */}
+            <section id="cennik" className="scroll-mt-28 py-20 px-6 md:px-12 relative">
+                <div className="section-glow" />
+                <div className="max-w-5xl mx-auto relative z-10">
+                    <AnimatedSection className="text-center mb-12">
+                        <p className="eyebrow mb-4">Cennik</p>
+                        <h2 className="text-3xl md:text-5xl font-bold text-white">Im więcej sztuk, tym taniej</h2>
+                        <p className="text-white/60 mt-4 max-w-xl mx-auto">
+                            Cena za sztukę z nadrukiem w pełnym kolorze. Liczba kolorów we wzorze nie zmienia ceny.
+                            Tyle płacisz, bez dopisków drobnym drukiem.
+                        </p>
+                    </AnimatedSection>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                        {ladders.map((l, i) => (
+                            <AnimatedSection key={l.name} delay={i * 0.1}>
+                                <div className="glass-card p-8 h-full">
+                                    <h3 className="text-2xl font-bold text-white">{l.name}</h3>
+                                    <p className="text-white/50 text-sm mt-1 mb-6">{l.spec}</p>
+                                    <ul className="space-y-3">
+                                        {l.tiers.map((t) => (
+                                            <li
+                                                key={t.qty}
+                                                className={`flex items-center justify-between rounded-xl px-4 py-3 ${t.best ? "bg-gold/10 border border-gold/40" : "bg-white/[0.03] border border-white/5"}`}
+                                            >
+                                                <span className="text-white/80">
+                                                    {t.qty}
+                                                    {t.best && <span className="ml-2 text-[11px] uppercase tracking-wider text-gold font-semibold">najtaniej</span>}
+                                                </span>
+                                                <span className={`font-bold text-lg ${t.best ? "text-gold" : "text-white"}`}>
+                                                    {pln(t.grosze)}
+                                                    <span className="text-white/40 text-xs font-normal">/szt</span>
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </AnimatedSection>
+                        ))}
+                    </div>
+
+                    <AnimatedSection delay={0.2}>
+                        <p className="text-center text-white/50 text-sm mt-8">
+                            Projekt wzoru od zera wyceniam osobno. Gotowy plik albo zdjęcie z telefonu wykorzystam od razu.
+                        </p>
+                    </AnimatedSection>
+                </div>
+            </section>
+
+            {/* ═══ OKAZJE ═══ */}
+            <section className="py-20 px-6 md:px-12">
+                <div className="max-w-6xl mx-auto">
+                    <AnimatedSection className="text-center mb-12">
+                        <p className="eyebrow mb-4">Po co ludzie zamawiają</p>
+                        <h2 className="text-3xl md:text-5xl font-bold text-white">Na jaką okazję?</h2>
+                    </AnimatedSection>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {occasions.map((o, i) => (
+                            <AnimatedSection key={o.label} delay={i * 0.05}>
+                                <a
+                                    href={wa(`Dzień dobry, chcę zamówić koszulki z nadrukiem. Okazja: ${o.label.toLowerCase()}. Ilość: `)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group h-full flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-gold/50 hover:bg-gold/[0.05] transition-colors"
+                                >
+                                    <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center shrink-0">
+                                        <o.icon size={22} className="text-gold" />
+                                    </div>
+                                    <div className="flex-1">
+                                        <p className="font-bold text-white">{o.label}</p>
+                                        <p className="text-white/50 text-sm">{o.hint}</p>
+                                    </div>
+                                    <ArrowRight size={18} className="text-white/30 group-hover:text-gold group-hover:translate-x-1 transition-all" />
+                                </a>
+                            </AnimatedSection>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ═══ REALIZACJA ═══ */}
+            <section className="py-16 px-6 md:px-12">
+                <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.4fr_1fr] gap-8 items-center">
+                    <AnimatedSection>
+                        <div className="relative aspect-[3/2] rounded-3xl overflow-hidden border border-white/10">
+                            <Image
+                                src="/realizacje/cg-tshirt.webp"
+                                alt="Koszulka firmowa Czysta Gablota z logo na piersi i metka z rozmiarami"
+                                fill
+                                sizes="(min-width: 1024px) 640px, 100vw"
+                                className="object-cover"
+                            />
+                        </div>
+                    </AnimatedSection>
+                    <AnimatedSection delay={0.1}>
+                        <p className="eyebrow mb-4">Realizacja</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Czysta Gablota: odzież dla detailingu</h2>
+                        <p className="text-white/70 leading-relaxed mb-6">
+                            Najpierw logo, potem odzież dla ekipy. Małe logo na piersi, żeby wyglądało schludnie przy kliencie,
+                            i metka w tych samych kolorach. Ten sam znak pasuje na koszulkę i na bluzę.
+                        </p>
+                        <ul className="space-y-2 mb-6">
+                            {["Projekt logo i znakowania", "Wzór na koszulkę i bluzę", "Metka w kolorach marki"].map((d) => (
+                                <li key={d} className="flex items-center gap-2 text-white/70 text-sm">
+                                    <CheckCircle2 size={16} className="text-gold shrink-0" />
+                                    {d}
+                                </li>
+                            ))}
+                        </ul>
+                        <Link href="/realizacje" className="text-gold font-semibold inline-flex items-center gap-2 hover:underline">
+                            Więcej realizacji <ArrowRight size={16} />
+                        </Link>
+                    </AnimatedSection>
+                </div>
+            </section>
+
+            {/* ═══ POZOSTAŁE USŁUGI ═══ */}
+            <section className="py-20 px-6 md:px-12">
+                <div className="max-w-6xl mx-auto">
+                    <AnimatedSection className="text-center mb-12">
+                        <p className="eyebrow mb-4">Co jeszcze robię</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white">Nadruk, imiona, napisy, haft</h2>
+                    </AnimatedSection>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                         {products.map((product, i) => (
-                            <AnimatedSection key={i} delay={i * 0.08}>
-                                <div className="glass-card p-8 h-full flex flex-col gap-5">
-                                    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-                                        <h3 className="text-xl font-bold text-white">{product.name}</h3>
-                                        <span className="text-gold font-bold text-sm whitespace-nowrap">{product.price}</span>
+                            <AnimatedSection key={product.name} delay={i * 0.06}>
+                                <div className="glass-card p-6 h-full flex flex-col gap-4">
+                                    <product.icon size={22} className="text-gold" />
+                                    <div>
+                                        <h3 className="text-lg font-bold text-white">{product.name}</h3>
+                                        <p className="text-gold font-bold text-sm mt-1">{product.price}</p>
                                     </div>
                                     <p className="text-white/60 text-sm leading-relaxed flex-1">{product.desc}</p>
-                                    <ul className="space-y-2 mt-auto">
-                                        {product.details.map((detail, j) => (
-                                            <li key={j} className="flex items-center gap-2 text-white/50 text-xs">
-                                                <CheckCircle2 size={14} className="text-gold shrink-0" />
+                                    <ul className="space-y-1.5">
+                                        {product.details.map((detail) => (
+                                            <li key={detail} className="flex items-start gap-2 text-white/50 text-xs">
+                                                <CheckCircle2 size={13} className="text-gold shrink-0 mt-0.5" />
                                                 {detail}
                                             </li>
                                         ))}
@@ -193,9 +442,35 @@ export default function OdziezPage() {
                 </div>
             </section>
 
+            {/* ═══ JAK TO DZIAŁA ═══ */}
+            <section className="py-20 px-6 md:px-12">
+                <div className="max-w-4xl mx-auto">
+                    <AnimatedSection className="text-center mb-14">
+                        <p className="eyebrow mb-4">Prosty proces</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white">Od pomysłu do gotowej koszulki</h2>
+                    </AnimatedSection>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                        <div className="hidden md:block absolute top-7 left-[calc(16.5%+1rem)] right-[calc(16.5%+1rem)] h-px bg-gradient-to-r from-gold/30 via-white/10 to-gold/30" />
+                        {[
+                            { num: "1", title: "Wysyłasz wzór", desc: "Zdjęcie, logo albo sam pomysł. Do tego ilość i rozmiary. Wystarczy wiadomość na WhatsApp." },
+                            { num: "2", title: "Akceptujesz podgląd", desc: "Pokazuję wzór na koszulce i cenę. Nic nie drukuję bez Twojego „tak”." },
+                            { num: "3", title: "Odbierasz gotowe", desc: "Drukuję, wgrzewam i pakuję sam. Odbiór w Rzeszowie albo kurier." },
+                        ].map((step, i) => (
+                            <AnimatedSection key={step.num} delay={i * 0.15} className="text-center">
+                                <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold text-xl mx-auto mb-4">
+                                    {step.num}
+                                </div>
+                                <h3 className="font-bold text-white mb-2">{step.title}</h3>
+                                <p className="text-white/60 text-sm leading-relaxed">{step.desc}</p>
+                            </AnimatedSection>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             {/* ═══ DTF W RZESZOWIE ═══ */}
-            {/* Tekst pod frazy „koszulki z nadrukiem / druk DTF Rzeszów” — strona była
-                prawie samymi kartami produktów, Google nie miał czego czytać. */}
+            {/* Tekst pod frazy „koszulki z nadrukiem / druk DTF Rzeszów” — Google musi mieć co czytać. */}
             <section className="py-16 px-6 md:px-12">
                 <div className="max-w-3xl mx-auto">
                     <AnimatedSection>
@@ -205,6 +480,10 @@ export default function OdziezPage() {
                                 DTF to nadruk z folii. Wzór w pełnym kolorze drukuje się na specjalnej folii, a ja wgrzewam go prasą
                                 w koszulkę, bluzę albo torbę. Nie płacisz za przygotowanie sit jak przy sitodruku, więc nawet jedna
                                 koszulka z nadrukiem ma sens. Liczba kolorów we wzorze nie zmienia ceny.
+                            </p>
+                            <p>
+                                Nadruk jest elastyczny i dobrze znosi pranie. Pierz koszulkę na lewej stronie w 30–40°C i nie prasuj
+                                po wzorze, a posłuży długo. Sprawdza się na bawełnie, mieszankach i na ciemnych kolorach.
                             </p>
                             <p>
                                 Gotowe koszulki odbierzesz osobiście w Rzeszowie albo dostaniesz kurierem. Zwykle trwa to 2–4 dni
@@ -223,72 +502,34 @@ export default function OdziezPage() {
                 </div>
             </section>
 
-            {/* ═══ CROSS-SELL ═══ */}
+            {/* ═══ PAKIET DLA EKIPY + CROSS-SELL ═══ */}
             <section className="py-12 px-6 md:px-12">
-                <div className="max-w-5xl mx-auto">
+                <div className="max-w-5xl mx-auto grid md:grid-cols-[1.3fr_1fr] gap-6">
                     <AnimatedSection>
-                        <div className="glass-card p-6 md:p-8 grid md:grid-cols-3 gap-6 text-center border border-white/5">
-                            <div>
-                                <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz logo pod nadruk?</p>
-                                <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors text-sm">Logo dla firmy →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 1 099 zł · 7–10 dni</p>
-                            </div>
-                            <div>
-                                <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz też wizytówek?</p>
-                                <Link href="/druk" className="font-bold text-white hover:text-gold transition-colors text-sm">Druk i papeteria →</Link>
-                                <p className="text-white/60 text-xs mt-1">wizytówki od 129 zł</p>
-                            </div>
-                            <div>
-                                <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Jesteś z Rzeszowa?</p>
-                                <Link href="/druk-rzeszow" className="font-bold text-white hover:text-gold transition-colors text-sm">Odbiór osobisty →</Link>
-                                <p className="text-white/60 text-xs mt-1">bez kosztów wysyłki</p>
-                            </div>
+                        <div className="glass-card border border-gold/30 p-8 h-full flex flex-col">
+                            <p className="eyebrow mb-3">Dla firm usługowych</p>
+                            <h2 className="text-2xl font-bold text-white mb-2">Pakiet Ekipa: {pln(149000)}</h2>
+                            <p className="text-white/60 text-sm mb-5">
+                                Projekt znakowania, 4 grube koszulki (logo z przodu, duży nadruk na plecach), 2 czapki
+                                i 100 wizytówek albo 50 naklejek na sprzęt.
+                            </p>
+                            <Link href="/druk-rzeszow#pakiety" className="mt-auto text-gold font-semibold inline-flex items-center gap-2 hover:underline">
+                                Zobacz pakiety <ArrowRight size={16} />
+                            </Link>
                         </div>
                     </AnimatedSection>
-                </div>
-            </section>
-
-            {/* ═══ JAK TO DZIAŁA ═══ */}
-            <section className="py-20 px-6 md:px-12">
-                <div className="max-w-4xl mx-auto">
-                    <AnimatedSection className="text-center mb-14">
-                        <p className="eyebrow mb-4">Prosty proces</p>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white">
-                            Od pomysłu do gotowej rzeczy
-                        </h2>
-                    </AnimatedSection>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-                        <div className="hidden md:block absolute top-7 left-[calc(16.5%+1rem)] right-[calc(16.5%+1rem)] h-px bg-gradient-to-r from-gold/30 via-white/10 to-gold/30" />
-                        {[
-                            { num: "1", title: "Mówisz, czego potrzebujesz", desc: "Wzór, ilość, rozmiary. Twój albo mój projekt. Zajmuje to kilka minut." },
-                            { num: "2", title: "Akceptujesz wzór", desc: "Dostajesz podgląd nadruku na ubraniu, zanim cokolwiek wyląduje pod prasą." },
-                            { num: "3", title: "Odbierasz gotowe", desc: "Odbiór w Rzeszowie albo wysyłka kurierem, bez zbędnego czekania." },
-                        ].map((step, i) => (
-                            <AnimatedSection key={i} delay={i * 0.15} className="text-center">
-                                <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold text-xl mx-auto mb-4">
-                                    {step.num}
-                                </div>
-                                <h3 className="font-bold text-white mb-2">{step.title}</h3>
-                                <p className="text-white/60 text-sm leading-relaxed">{step.desc}</p>
-                            </AnimatedSection>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ═══ SOCIAL PROOF LINKS ═══ */}
-            <section className="pb-4 px-6 md:px-12">
-                <div className="max-w-4xl mx-auto">
-                    <AnimatedSection>
-                        <div className="flex flex-col sm:flex-row gap-3 justify-center items-center text-sm text-white/60">
-                            <a href="https://share.google/2xca9wmLz1mI5NvIX" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
-                                Opinie na Google Maps
-                            </a>
-                            <span className="hidden sm:block">·</span>
-                            <a href="https://www.instagram.com/wuyo.pl/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
-                                Portfolio na Instagramie →
-                            </a>
+                    <AnimatedSection delay={0.1}>
+                        <div className="glass-card p-8 h-full flex flex-col gap-5 border border-white/5">
+                            <div>
+                                <p className="text-white/50 text-xs uppercase tracking-widest mb-1">Nie masz logo?</p>
+                                <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors">Logo dla firmy →</Link>
+                                <p className="text-white/60 text-xs mt-1">od {pln(109900)}</p>
+                            </div>
+                            <div>
+                                <p className="text-white/50 text-xs uppercase tracking-widest mb-1">Potrzebujesz wizytówek?</p>
+                                <Link href="/druk" className="font-bold text-white hover:text-gold transition-colors">Druk i papeteria →</Link>
+                                <p className="text-white/60 text-xs mt-1">wizytówki od {pln(12900)}</p>
+                            </div>
                         </div>
                     </AnimatedSection>
                 </div>
@@ -302,25 +543,27 @@ export default function OdziezPage() {
                 <div className="max-w-3xl mx-auto">
                     <AnimatedSection>
                         <div className="glass-card border border-gold/30 p-8 text-center">
-                            <h2 className="text-2xl md:text-3xl font-bold text-white">Chcesz wycenić koszulki dla swojej firmy?</h2>
+                            <h2 className="text-2xl md:text-3xl font-bold text-white">Masz pomysł na koszulkę?</h2>
                             <p className="text-white/60 mt-3 max-w-xl mx-auto">
-                                Napisz na WhatsApp, ile sztuk potrzebujesz i co ma być na nadruku. Dopasuję technikę nadruku i podam cenę.
+                                Wyślij zdjęcie albo opis, ilość i rozmiary. Odpiszę z podglądem i ceną.
                             </p>
                             <a
-                                href={`https://wa.me/48725182053?text=${encodeURIComponent("Dzień dobry, chcę wycenić koszulki z nadrukiem dla firmy. Ilość: ")}`}
+                                href={wa("Dzień dobry, chcę zamówić koszulki z nadrukiem. Ilość: , wzór: ")}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-gold inline-flex items-center gap-2 mt-6 px-7 py-3 rounded-full font-bold"
                             >
                                 Napisz na WhatsApp <ArrowRight size={18} />
                             </a>
-                            <p className="text-white/40 text-xs mt-3">Albo zadzwoń: <a href="tel:+48725182053" className="hover:text-gold">725 182 053</a></p>
+                            <p className="text-white/40 text-xs mt-3">
+                                Albo zadzwoń: <a href="tel:+48725182053" className="hover:text-gold">725 182 053</a> ·{" "}
+                                <a href="https://www.instagram.com/wuyo.pl/" target="_blank" rel="noopener noreferrer" className="hover:text-gold">Instagram</a>
+                            </p>
                         </div>
                     </AnimatedSection>
                 </div>
             </section>
 
-            {/* Kontakt */}
             <PageFaq items={faqs} title="Pytania o nadruki i personalizację" />
 
             <Suspense fallback={null}>

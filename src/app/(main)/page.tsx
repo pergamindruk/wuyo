@@ -234,7 +234,7 @@ export default function Home() {
                         <div className="text-white/60 leading-relaxed mb-10 space-y-4 text-sm md:text-base">
                             <p>Zanim założyłem WUYO, pracowałem m.in. jako metrolog, jeździłem autem dostawczym i pracowałem na lotnisku w Jasionce.</p>
                             <p>Cenię sobie wolność i niezależność, dlatego pracuję sam, na swoim. Nie ma tu działu obsługi ani pośredników. Rozmawiasz z osobą, która robi Twój projekt, a cenę i termin znasz, zanim zaczniemy.</p>
-                            <p>Logo i strony projektuję sam, drukuję u siebie, koszulki wgrzewam na własnej prasie. Więcej o tym, jak pracuję jako <Link href="/grafik-rzeszow" className="text-gold hover:underline">grafik w Rzeszowie</Link>, i <Link href="/o-mnie" className="text-gold hover:underline">trochę więcej o mnie</Link>.</p>
+                            <p>Logo i strony projektuję sam, drukuję u siebie, koszulki wgrzewam na własnej prasie. Więcej o tym, jak działa moje <Link href="/grafik-rzeszow" className="text-gold hover:underline">studio graficzne w Rzeszowie</Link>, i <Link href="/o-mnie" className="text-gold hover:underline">trochę więcej o mnie</Link>.</p>
                         </div>
 
                         <Link href="#kontakt" className="btn-gold inline-flex items-center justify-center gap-3 w-full md:w-auto px-10 py-4 shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)] group">

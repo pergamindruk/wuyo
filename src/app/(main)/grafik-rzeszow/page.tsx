@@ -12,12 +12,13 @@ import { alternatesFor } from "@/lib/i18n";
 import { faqPageSchema } from "@/lib/faq-schema";
 
 const metadata: Metadata = {
-    title: "Grafik Rzeszów: projektant graficzny, logo od 1 099 zł",
-    description: "Projektant graficzny z Rzeszowa — logo, strony internetowe i druk dla firm. Stała cena przed startem, bezpośredni kontakt. Wycena w 24h, bezpłatnie →",
+    title: "Grafika Rzeszów: grafik i studio graficzne, logo od 1 099 zł",
+    description: "Studio graficzne w Rzeszowie: logo od 1 099 zł, strony od 2 449 zł, wizytówki od 129 zł, nadruki na odzieży. Stała cena przed startem. Wycena w 24 h, bez opłat →",
     keywords: [
+        "grafika Rzeszów",
         "grafik Rzeszów",
-        "projektant graficzny Rzeszów",
         "studio graficzne Rzeszów",
+        "projektant graficzny Rzeszów",
         "logo Rzeszów",
         "strony internetowe Rzeszów",
         "identyfikacja wizualna Rzeszów",
@@ -27,16 +28,16 @@ const metadata: Metadata = {
         "grafik komputerowy Rzeszów",
     ],
     openGraph: {
-        title: "Grafik Rzeszów | WUYO: logo, strony www, druk",
-        description: "Projektant graficzny z Rzeszowa. Logo od 1 099 zł, strony www od 2 449 zł, druk wizytówek. Wycena bezpłatna, odpowiedź w 24h.",
+        title: "Grafika Rzeszów: studio graficzne WUYO",
+        description: "Studio graficzne w Rzeszowie. Logo od 1 099 zł, strony od 2 449 zł, druk wizytówek i nadruki na odzieży. Wycena bez opłat w 24 h.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/grafik-rzeszow",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Grafik Rzeszów | WUYO: logo, strony www, druk",
-        description: "Projektant graficzny z Rzeszowa. Logo, strony, druk dla firm. Wycena w 24h.",
+        title: "Grafika Rzeszów: studio graficzne WUYO",
+        description: "Grafik i studio graficzne w Rzeszowie. Logo, strony, druk i odzież dla firm. Wycena w 24 h.",
         images: ["/og-image.webp"],
     },
     alternates: alternatesFor("designerRzeszow", "pl"),
@@ -64,7 +65,7 @@ const faqs = [
     },
     {
         q: "Czy obsługujesz firmy spoza Rzeszowa?",
-        a: "Tak. Projekt da się zrobić zdalnie tak samo dobrze jak na miejscu. Większość moich klientów to firmy spoza Rzeszowa. Kontaktujemy się przez WhatsApp, Messengera albo e-mail (kontakt@wuyo.pl). Druk wysyłam kurierem.",
+        a: "Tak. Siedzibę mam w Rzeszowie, ale pracuję z firmami z całej Polski. Projekt da się zrobić zdalnie tak samo dobrze jak na miejscu. Kontaktujemy się przez WhatsApp, Messengera albo e-mail (kontakt@wuyo.pl). Druk wysyłam kurierem.",
     },
     {
         q: "Ile czekam na gotowy projekt?",
@@ -82,6 +83,60 @@ const faqs = [
         q: "Jaka grafika jest potrzebna nowej firmie na start?",
         a: "Minimum to logo, wizytówki i jedna spójna grafika do profilu w Google i na Facebooku. Strona przyda się, gdy klienci szukają Cię w internecie. Ulotki i banery możesz dorobić później. Nie musisz zamawiać wszystkiego naraz.",
     },
+    {
+        q: "Gdzie w Rzeszowie zrobię logo, stronę i wizytówki w jednym miejscu?",
+        a: "U mnie. Logo i stronę projektuję sam, wizytówki drukuję u siebie, koszulki z logo robię na własnej prasie. Wszystko jest w tych samych kolorach i tym samym stylu, bo robi to jedna osoba. Nie musisz szukać osobno grafika, programisty i drukarni.",
+    },
+    {
+        q: "Czy mogę odebrać wydruki osobiście w Rzeszowie?",
+        a: "Tak. Wizytówki, ulotki i naklejki odbierzesz osobiście w Rzeszowie, bez czekania na kuriera. Zwykle są gotowe w 1–3 dni robocze od zatwierdzenia projektu. Jeśli wolisz, wyślę je kurierem.",
+    },
+    {
+        q: "Studio graficzne czy agencja reklamowa: co wybrać?",
+        a: "W agencji pracuje więcej osób. Zwykle rozmawiasz tam z opiekunem klienta, a projekt robi ktoś inny. W WUYO pracuję sam. Rozmawiasz z osobą, która projektuje, a cenę i termin znasz przed startem. Dla małej firmy, która potrzebuje logo, strony i druku, to zwykle prostsze.",
+    },
+];
+
+// Co robię dla firm z Rzeszowa: treść do czytania, z linkami do podstron usług.
+const localOffer = [
+    {
+        title: "Logo i identyfikacja",
+        text: "Logo od 1 099 zł, zaprojektowane od zera. Dostajesz pliki do drukarni, na stronę i do mediów społecznościowych oraz prawa autorskie. Gotowe w 7–10 dni roboczych od briefu.",
+        href: "/logo",
+        link: "Projektowanie logo",
+    },
+    {
+        title: "Strony internetowe",
+        text: "Strona jednostronicowa od 2 449 zł, strona do 5 podstron 3 679 zł. Piszę ją od zera albo robię na WordPressie, jeśli chcesz sam zmieniać treść. Domena i serwer na pierwszy rok są w cenie.",
+        href: "/strony-www",
+        link: "Strony internetowe",
+    },
+    {
+        title: "Druk w Rzeszowie",
+        text: "Wizytówki, ulotki, naklejki i vouchery drukuję u siebie, od 50 sztuk. Sam druk wizytówek z Twojego pliku kosztuje od 129 zł. Wydruki odbierasz osobiście w Rzeszowie albo dostajesz kurierem.",
+        href: "/druk-rzeszow",
+        link: "Druk w Rzeszowie",
+    },
+    {
+        title: "Odzież z nadrukiem DTF",
+        text: "Koszulki i bluzy z logo dla ekipy, na event albo do sprzedaży. Nadruk wgrzewam sam na własnej prasie, w pełnym kolorze i bez minimum. Jedna koszulka z nadrukiem kosztuje 99 zł, przy 20 sztukach 60 zł za sztukę.",
+        href: "/odziez",
+        link: "Nadruki na odzieży",
+    },
+    {
+        title: "Banery, roll-upy i szyldy",
+        text: "Projektuję baner, roll-up albo szyld i przygotowuję plik, który przyjmie każda drukarnia wielkoformatowa. Projekt baneru od 439 zł, roll-up 409 zł. Drukarnię wybierasz sam i płacisz jej bezpośrednio.",
+        href: "/banery-rzeszow",
+        link: "Banery w Rzeszowie",
+    },
+];
+
+// Współpraca na miejscu: kroki zgodne z procesem studia (wycena, zaliczka 50%, poprawki, odbiór).
+const localSteps = [
+    { title: "Rozmowa", desc: "Dzwonisz, piszesz na WhatsApp albo mailem. Mówisz, czego potrzebujesz, a ja dopytuję o szczegóły." },
+    { title: "Stała wycena w 24 godziny", desc: "Dostajesz kwotę, zakres i termin na piśmie. Zaliczka 50% na start, reszta po akceptacji." },
+    { title: "Projekt i poprawki", desc: "Pokazuję projekt i poprawiamy go do Twojej akceptacji. Przy druku dostajesz podgląd, zanim cokolwiek wydrukuję." },
+    { title: "Odbiór", desc: "Pliki dostajesz mailem. Wydruki i koszulki odbierasz osobiście w Rzeszowie albo wysyłam je kurierem." },
 ];
 
 // Typowe sytuacje lokalnych firm: co zamawiają i gdzie o tym poczytać.
@@ -167,8 +222,8 @@ export default function GrafikRzeszowPage() {
                         Rzeszów · Podkarpacie · cała Polska
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Grafik i projektant graficzny<br className="hidden md:block" />
-                        <span className="text-gold"> z&nbsp;Rzeszowa</span>
+                        Grafik i studio graficzne<br className="hidden md:block" />
+                        <span className="text-gold"> w&nbsp;Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
                         Mówię wprost: podaję cenę, zanim zacznę, i trzymam termin. Nie ma pośrednika. Rozmawiasz ze mną i ja robię projekt.
@@ -208,7 +263,7 @@ export default function GrafikRzeszowPage() {
                 <div className="max-w-5xl mx-auto">
                     <AnimatedSection className="text-center mb-14">
                         <p className="eyebrow mb-4">Usługi graficzne · Rzeszów</p>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white">Co możesz mi zlecić</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white">Studio graficzne w Rzeszowie: co możesz mi zlecić</h2>
                         <p className="text-white/50 max-w-xl mx-auto mt-4">Logo, strona i wizytówki to trzy rzeczy, których potrzebuje każda firma. U mnie zamawiasz wszystko w jednym miejscu i rozmawiasz z jedną osobą, a nie z trzema wykonawcami.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-2 gap-6">
@@ -264,6 +319,52 @@ export default function GrafikRzeszowPage() {
                 </div>
             </section>
 
+            {/* ── CO ROBIĘ DLA FIRM Z RZESZOWA ── */}
+            <section className="py-20 px-6 md:px-12">
+                <div className="max-w-4xl mx-auto">
+                    <AnimatedSection className="text-center mb-12">
+                        <p className="eyebrow mb-4">Grafik w Rzeszowie</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white">Co robię dla firm z Rzeszowa</h2>
+                        <p className="text-white/50 max-w-2xl mx-auto mt-4">Pięć rzeczy, które możesz u mnie zamówić. Ceny to kwoty do zapłaty, takie same dla firm z Rzeszowa i z reszty Polski.</p>
+                    </AnimatedSection>
+                    <div className="space-y-4">
+                        {localOffer.map((item, i) => (
+                            <AnimatedSection key={item.href} delay={i * 0.05}>
+                                <div className="glass-card p-6">
+                                    <h3 className="font-bold text-white mb-2">{item.title}</h3>
+                                    <p className="text-white/60 text-sm leading-relaxed">
+                                        {item.text}{" "}
+                                        <Link href={item.href} className="text-gold hover:underline whitespace-nowrap">{item.link} →</Link>
+                                    </p>
+                                </div>
+                            </AnimatedSection>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── WSPÓŁPRACA NA MIEJSCU ── */}
+            <section className="py-20 px-6 md:px-12 bg-white/[0.02]">
+                <div className="max-w-5xl mx-auto">
+                    <AnimatedSection className="text-center mb-12">
+                        <p className="eyebrow mb-4">Na miejscu w Rzeszowie</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white">Jak wygląda współpraca na miejscu w Rzeszowie</h2>
+                        <p className="text-white/50 max-w-2xl mx-auto mt-4">Większość spraw załatwimy przez telefon i maila. Jeśli jesteś blisko, możesz też odebrać wydruki osobiście, bez czekania na kuriera.</p>
+                    </AnimatedSection>
+                    <div className="grid md:grid-cols-4 gap-4">
+                        {localSteps.map((step, i) => (
+                            <AnimatedSection key={step.title} delay={i * 0.07}>
+                                <div className="glass-card p-6 h-full">
+                                    <p className="text-gold text-2xl font-bold mb-2">{i + 1}</p>
+                                    <h3 className="font-bold text-white mb-2 text-sm">{step.title}</h3>
+                                    <p className="text-white/55 text-xs leading-relaxed">{step.desc}</p>
+                                </div>
+                            </AnimatedSection>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             {/* ── DLACZEGO JA ── */}
             <section className="py-20 px-6 md:px-12 bg-white/[0.02]">
                 <div className="max-w-5xl mx-auto">
@@ -299,7 +400,7 @@ export default function GrafikRzeszowPage() {
                 <div className="max-w-3xl mx-auto">
                     <AnimatedSection className="text-center mb-14">
                         <p className="eyebrow mb-4">FAQ</p>
-                        <h2 className="text-3xl font-bold text-white">Pytania o grafika w Rzeszowie</h2>
+                        <h2 className="text-3xl font-bold text-white">Pytania o grafikę i studio graficzne w Rzeszowie</h2>
                     </AnimatedSection>
                     <div className="space-y-4">
                         {faqs.map((item, i) => (
@@ -358,7 +459,7 @@ export default function GrafikRzeszowPage() {
                                     Opinie na Google
                                 </a>
                                 <a href="https://www.instagram.com/wuyo.pl/" target="_blank" rel="noopener noreferrer" className="px-8 py-3.5 rounded-full font-bold text-center border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-colors text-sm">
-                                    Portfolio – Instagram →
+                                    Portfolio na Instagramie →
                                 </a>
                             </div>
                         </div>

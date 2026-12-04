@@ -13,12 +13,14 @@ import { BUSINESS_REF, BUSINESS_RATING } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
-    title: "Strony internetowe i WordPress Rzeszów: cennik od 2 449 zł",
-    description: "Cennik stron w Rzeszowie: jedna strona od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. WordPress albo strona pisana od zera w tej samej cenie. Domena i serwer na rok w cenie.",
+    title: "Strony internetowe Rzeszów, cennik: od 2 449 zł, też WordPress",
+    description: "Cennik 2026: strona od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. WordPress w tej samej cenie. Domena i serwer na rok w cenie. Stała cena, wycena w 24 h.",
     keywords: [
         "strony internetowe Rzeszów",
         "strony internetowe Rzeszów cennik",
         "tanie strony internetowe Rzeszów",
+        "tanie strony www Rzeszów",
+        "strony na WordPressie Rzeszów",
         "tworzenie stron internetowych Rzeszów",
         "web design Rzeszów",
         "strony www Rzeszów",
@@ -30,16 +32,16 @@ const metadata: Metadata = {
         "web developer Rzeszów",
     ],
     openGraph: {
-        title: "Strony internetowe Rzeszów | WUYO: Next.js, WordPress, SEO",
-        description: "Strony internetowe dla firm z Rzeszowa. Next.js albo WordPress, szybkie, z SEO. One-page od 2 449 zł. Wycena w 24h.",
+        title: "Strony internetowe Rzeszów: cennik od 2 449 zł | WUYO",
+        description: "Cennik stron dla firm: od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. Strona pisana od zera albo WordPress w tej samej cenie. Wycena w 24 h.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/strony-internetowe-rzeszow",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Strony Internetowe Rzeszów | WUYO",
-        description: "Tworzę strony www dla firm z Rzeszowa. Next.js albo WordPress, SEO, szybkie. Od 2 449 zł.",
+        title: "Strony internetowe Rzeszów: cennik od 2 449 zł | WUYO",
+        description: "Strony dla firm: od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. Też WordPress.",
         images: ["/og-image.webp"],
     },
     alternates: alternatesFor("websitesRzeszow", "pl"),
@@ -84,8 +86,16 @@ const faqs: FaqEntry[] = [
         a: "Najtańsza sensowna opcja to strona jednostronicowa od 2 449 zł: jedna strona z ofertą, galerią, opiniami, mapą i formularzem, działająca na telefonie, z podstawowym SEO lokalnym. Domena i hosting na pierwszy rok są w cenie. Taniej da się zrobić stronę z szablonu, ale zwykle bez SEO i z dopłatami za każdą zmianę. Na co uważać przy tanich ofertach, opisałem we wpisie o tanich stronach internetowych.",
     },
     {
-        q: "Ile kosztuje strona internetowa w Rzeszowie?",
-        a: "Strona jednostronicowa (one-page) od 2 449 zł, strona firmowa do 5 podstron 3 679 zł, sklep internetowy od 8 489 zł. Domena i hosting na pierwszy rok są w cenie. Cena jest stała. Znasz kwotę przed startem, bez stawki godzinowej i niespodzianek po fakturze.",
+        q: "Ile kosztuje strona internetowa w Rzeszowie? Jaki masz cennik?",
+        a: "Strona jednostronicowa (one-page) od 2 449 zł, strona firmowa do 5 podstron 3 679 zł, sklep internetowy od 8 489 zł. Dodatkowa sekcja na gotowej stronie od 129 zł. Domena i hosting na pierwszy rok są w cenie. To kwoty do zapłaty, na fakturze nic nie dochodzi. Cena jest stała. Znasz kwotę przed startem, bez stawki godzinowej i niespodzianek po fakturze.",
+    },
+    {
+        q: "Czy robisz strony na WordPressie w Rzeszowie?",
+        a: "Tak. Strona firmowa na WordPressie do 5 podstron kosztuje 3 679 zł, tyle samo co strona pisana od zera. Sklep na WooCommerce do 30 produktów od 8 489 zł. W cenie jest godzina szkolenia z panelu, nagrana dla Ciebie. Opieka nad stroną na WordPressie kosztuje 309 zł miesięcznie, bo taka strona potrzebuje regularnych aktualizacji.",
+    },
+    {
+        q: "WordPress czy strona pisana od zera: czym się różnią?",
+        a: "WordPress ma panel. Logujesz się i sam zmieniasz teksty, zdjęcia albo produkty. Strona pisana od zera nie ma panelu, zmiany robię ja na Twoją prośbę. Za to ładuje się szybciej i nie wymaga cotygodniowych aktualizacji. Klient, który wchodzi na stronę, różnicy nie zobaczy. Wybierasz po jednym pytaniu: chcesz sam zmieniać treść czy wolisz, żebym robił to ja?",
     },
     {
         q: "Ile kosztuje domena i serwer po pierwszym roku?",
@@ -100,8 +110,8 @@ const faqs: FaqEntry[] = [
         a: "Tak. Po opłaceniu całości dostajesz pełne prawa majątkowe do projektu i pliki źródłowe. Dane do domeny, serwera i panelu przekazuję przy odbiorze. Jeśli kiedyś zrezygnujesz z opieki, strona zostaje u Ciebie, tylko opłaty za domenę i serwer płacisz już sam.",
     },
     {
-        q: "Czy da się zrobić tanią stronę internetową w Rzeszowie?",
-        a: "Najtańsza opcja u mnie to strona jednostronicowa od 2 449 zł: jedna strona, jeden cel, formularz kontaktowy, ustawienia pod Google oraz domena i serwer na rok. Wystarcza nowej firmie, freelancerowi albo jednej usłudze. Tańsze oferty to zwykle gotowy szablon, który trudno potem wypozycjonować w Google.",
+        q: "Tania strona www w Rzeszowie: na co uważać?",
+        a: "Zanim dasz zaliczkę, zapytaj o cztery rzeczy. Na kogo będzie zapisana domena (dobra odpowiedź: na Ciebie). Ile zapłacisz za drugi rok. Czy po zapłacie strona jest Twoja, czy tylko ją wynajmujesz w kreatorze. I czy to projekt pod Twoją firmę, czy gotowy szablon. Tania oferta nie musi być zła, ale musisz wiedzieć, za co płacisz.",
     },
     {
         q: "Ile trwa zbudowanie strony internetowej?",
@@ -109,15 +119,11 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Czy tworzysz strony dla firm spoza Rzeszowa?",
-        a: "Tak. Większość projektów robię zdalnie. Pracuję z Rzeszowa, ale robię strony dla firm z całej Polski. Kontaktujemy się przez WhatsApp, Messengera albo e-mail.",
+        a: "Tak. Siedzibę mam w Rzeszowie, ale robię strony dla firm z całej Polski. Stronę da się zrobić w całości zdalnie. Kontaktujemy się przez WhatsApp, Messengera albo e-mail.",
     },
     {
         q: "Czy mogę samodzielnie edytować treści?",
         a: "Tak. Jeśli chcesz sam dodawać wpisy, realizacje albo produkty, zrobię stronę na WordPressie i pokażę Ci panel. Przy stronie na Next.js wystarczy napisać do mnie: w Opiece Strony masz 1 godzinę drobnych zmian w miesiącu.",
-    },
-    {
-        q: "Next.js czy WordPress: co wybrać?",
-        a: "Next.js, jeśli strona ma być szybką wizytówką, a zmiany robię ja. WordPress, jeśli chcesz sam zmieniać treść albo prowadzić sklep na WooCommerce. Robię obie. WordPress potrzebuje regularnych aktualizacji, dlatego taką stronę oddaję razem z opieką.",
     },
 ];
 
@@ -158,7 +164,7 @@ const packages = [
         price: "od 2 449 zł",
         time: "7–14 dni roboczych",
         desc: "Jedna strona, jeden cel. Dobra dla freelancerów, coachów i nowych firm, które chcą szybko pojawić się w internecie.",
-        items: ["Projekt graficzny UI/UX", "Next.js + React", "Formularz kontaktowy", "SEO on-page", "Domena i hosting na 1. rok w cenie"],
+        items: ["Projekt graficzny pod Twoją firmę", "Strona pisana od zera (Next.js)", "Formularz kontaktowy", "Ustawienia pod Google (SEO)", "Domena i hosting na 1. rok w cenie"],
         highlight: false,
     },
     {
@@ -319,9 +325,26 @@ export default function StronyInternetowerRzeszowPage() {
 
                     <AnimatedSection className="mt-6">
                         <div className="glass-card p-6">
-                            <h3 className="font-bold text-white mb-2">Dlaczego tania strona z szablonu wychodzi drożej</h3>
+                            <h3 className="font-bold text-white mb-2">Tania strona www w Rzeszowie: na co uważać</h3>
+                            <p className="text-white/60 text-sm leading-relaxed mb-4">
+                                Strona z kreatora za kilkaset złotych kusi. Koszty wychodzą później. Szablon ma w sobie kod do funkcji, których nie używasz, więc strona ładuje się wolno na telefonie. Klient z wyników Google nie czeka, tylko wraca i klika konkurencję. Do tego każda zmiana poza szablonem to osobne zlecenie albo przenosiny na nową stronę. Za rok płacisz drugi raz.
+                            </p>
+                            <p className="text-white/60 text-sm leading-relaxed mb-2">Zanim dasz zaliczkę, zapytaj wykonawcę:</p>
+                            <ul className="space-y-2 mb-4">
+                                {[
+                                    "Na kogo będzie zapisana domena? Dobra odpowiedź jest jedna: na Ciebie.",
+                                    "Ile zapłacę za drugi rok? Poproś o kwotę na piśmie.",
+                                    "Czy strona będzie moja, czy tylko wynajmuję ją w kreatorze na abonament?",
+                                    "Czy to projekt pod moją firmę, czy gotowy szablon z podmienionym logo?",
+                                ].map((q) => (
+                                    <li key={q} className="flex items-start gap-2 text-white/60 text-sm">
+                                        <CheckCircle2 size={14} className="text-green-400 shrink-0 mt-0.5" />
+                                        {q}
+                                    </li>
+                                ))}
+                            </ul>
                             <p className="text-white/60 text-sm leading-relaxed">
-                                Strona z kreatora za kilkaset złotych kusi. Koszty wychodzą później. Szablon ma w sobie kod do funkcji, których nie używasz, więc strona ładuje się wolno na telefonie. Klient z wyników Google nie czeka, tylko wraca i klika konkurencję. Do tego każda zmiana poza szablonem to osobne zlecenie albo przenosiny na nową stronę. Za rok płacisz drugi raz. Co sprawdzić przed zaliczką, opisałem w tekście{" "}
+                                U mnie strona i domena po zapłacie są Twoje, a koszt drugiego roku masz w cenniku powyżej. Wszystkie 7 pułapek opisałem w tekście{" "}
                                 <Link href="/blog/tania-strona-internetowa-na-co-uwazac" className="text-gold hover:underline">tania strona internetowa: na co uważać</Link>.
                             </p>
                         </div>
@@ -343,9 +366,9 @@ export default function StronyInternetowerRzeszowPage() {
             <section className="py-20 px-6 md:px-12 bg-white/[0.02]">
                 <div className="max-w-4xl mx-auto">
                     <AnimatedSection className="text-center mb-12">
-                        <p className="eyebrow mb-4">Technologia</p>
-                        <h2 className="text-3xl font-bold text-white">Next.js czy WordPress?</h2>
-                        <p className="text-white/50 max-w-2xl mx-auto mt-4">Robię obie. Wybierasz po tym, czy chcesz sam zmieniać treść.</p>
+                        <p className="eyebrow mb-4">WordPress w Rzeszowie</p>
+                        <h2 className="text-3xl font-bold text-white">Strona na WordPressie czy pisana od zera?</h2>
+                        <p className="text-white/50 max-w-2xl mx-auto mt-4">Robię obie, w tej samej cenie. Wybierasz po tym, czy chcesz sam zmieniać treść.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-3 gap-4">
                         {[
@@ -362,6 +385,22 @@ export default function StronyInternetowerRzeszowPage() {
                             </AnimatedSection>
                         ))}
                     </div>
+
+                    <AnimatedSection className="mt-8">
+                        <div className="glass-card p-6 md:p-8">
+                            <h3 className="text-xl font-bold text-white mb-3">Strony na WordPressie: co dostajesz i ile to kosztuje</h3>
+                            <p className="text-white/60 text-sm leading-relaxed mb-4">
+                                Tak, robię strony na WordPressie. Strona firmowa do 5 podstron kosztuje 3 679 zł, tyle samo co strona pisana od zera. Za panel nie dopłacasz. Sklep na WooCommerce do 30 produktów kosztuje od 8 489 zł. Do każdej strony na WordPressie dostajesz godzinę szkolenia z panelu. Nagrywam ją, więc za pół roku odtworzysz, jak dodać zdjęcie albo zmienić cennik.
+                            </p>
+                            <p className="text-white/60 text-sm leading-relaxed mb-4">
+                                Różnica jest jedna. WordPress ma panel, w którym sam zmieniasz treść. Strona pisana od zera panelu nie ma, zmiany robię ja, gdy do mnie napiszesz. Za to ładuje się szybciej i nie trzeba jej co tydzień aktualizować. Dlatego opieka nad WordPressem kosztuje 309 zł miesięcznie, a nad stroną pisaną od zera 249 zł.
+                            </p>
+                            <p className="text-white/60 text-sm leading-relaxed">
+                                Restauracja z menu zmienianym co tydzień? Wybierz WordPress. Hydraulik, który cennik zmienia raz w roku? Strona pisana od zera wystarczy. Porównanie kosztów i przykłady masz we wpisie{" "}
+                                <Link href="/blog/wordpress-czy-strona-pisana-od-zera" className="text-gold hover:underline">WordPress czy strona pisana od zera</Link>.
+                            </p>
+                        </div>
+                    </AnimatedSection>
                 </div>
             </section>
 
@@ -451,7 +490,7 @@ export default function StronyInternetowerRzeszowPage() {
                             <div className="flex-1">
                                 <p className="text-white/60 text-xs mb-1">Z bloga</p>
                                 <p className="font-bold text-white mb-1">Przeczytaj, zanim zdecydujesz</p>
-                                <p className="text-white/50 text-sm">One-page czy multi-page, ile kosztuje strona i jak wybrać wykonawcę.</p>
+                                <p className="text-white/50 text-sm">Jedna strona czy kilka podstron, ile kosztuje strona, WordPress czy strona od zera i jak wybrać wykonawcę.</p>
                             </div>
                             <div className="flex flex-col gap-2 shrink-0">
                                 <Link href="/blog/strona-one-page-czy-multi-page" className="inline-flex items-center gap-2 text-gold text-sm font-bold hover:gap-3 transition-all">
@@ -462,6 +501,9 @@ export default function StronyInternetowerRzeszowPage() {
                                 </Link>
                                 <Link href="/blog/kto-robi-strony-internetowe-w-rzeszowie" className="inline-flex items-center gap-2 text-gold text-sm font-bold hover:gap-3 transition-all">
                                     Kto robi strony w Rzeszowie? <ArrowRight size={14} />
+                                </Link>
+                                <Link href="/blog/wordpress-czy-strona-pisana-od-zera" className="inline-flex items-center gap-2 text-gold text-sm font-bold hover:gap-3 transition-all">
+                                    WordPress czy strona od zera? <ArrowRight size={14} />
                                 </Link>
                             </div>
                         </div>

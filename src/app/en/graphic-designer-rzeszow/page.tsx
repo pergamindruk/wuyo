@@ -29,8 +29,10 @@ export const metadata: Metadata = {
 
 const faqs: FaqEntry[] = [
     { q: "How much does a graphic designer in Rzeszów cost?", a: "A logo starts at 1,099 PLN, a full brand identity (logo + brand book + printed business cards + email signature) is 1,839 PLN, a website starts at 2,449 PLN and business cards cost from 129 PLN for print only or from 369 PLN for 50 with design. All prices are fixed and final, what you pay. You get the price before we start, not after." },
-    { q: "Do you work with businesses outside Rzeszów?", a: "Yes. Design works just as well remotely, and many of my clients are outside Rzeszów. We can talk on WhatsApp, Messenger or email, and I ship print by courier." },
+    { q: "Do you work with businesses outside Rzeszów?", a: "Yes. I'm based in Rzeszów, but I work with businesses from all over Poland. Design works just as well remotely. We can talk on WhatsApp, Messenger or email, and I ship print by courier." },
     { q: "How long will I wait for the finished project?", a: "Logo: 7–10 working days from the brief. Website: 7–14 working days. Printed business cards: 1–3 working days. If you have an urgent deadline, write to me and we'll work it out." },
+    { q: "Can I pick up my prints in person in Rzeszów?", a: "Yes. Business cards, flyers and stickers can be picked up in person in Rzeszów, no waiting for a courier. They are usually ready within 1–3 working days after you approve the design. I can also send them by courier." },
+    { q: "Where in Rzeszów can I get a logo, website and business cards in one place?", a: "With me. I design the logo and website myself, print business cards in-house and press T-shirts with your logo on my own heat press. Everything matches in colour and style because one person does it all." },
     { q: "Can we work in English?", a: "Yes. You can write to me in English and all files, quotes and the brief can be in English. Your logo, website or print can be in English, Polish or both." },
 ];
 
