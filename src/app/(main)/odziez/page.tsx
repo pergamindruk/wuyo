@@ -209,8 +209,8 @@ export default function OdziezPage() {
                             </span>
                         </h1>
                         <p className="text-lg text-white/70 max-w-xl mb-8 leading-relaxed">
-                            Logo firmy, zdjęcie, imię albo napis z telefonu. Sam drukuję i wgrzewam każdy wzór, więc
-                            jedna koszulka na prezent kosztuje tyle samo zachodu co dwadzieścia dla ekipy.
+                            Masz gotowy projekt? Nadrukuję go tak, jak jest. Nie masz? Jestem grafikiem, więc przygotuję
+                            wzór od zera i dopasuję go do nadruku: kolory, wielkość i plik, który dobrze wyjdzie na materiale.
                         </p>
 
                         {/* Ceny na wierzchu: klient pyta najpierw „ile” */}
