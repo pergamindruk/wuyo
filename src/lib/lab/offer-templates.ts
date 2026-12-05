@@ -9,7 +9,7 @@ import type { OfferData } from './offer'
 type Template = Pick<OfferData, 'title' | 'intro' | 'scope' | 'cta'>
 
 const CTA =
-    'Jeśli wszystko pasuje, kliknij „Akceptuję ofertę” pod spodem albo odpisz na maila. Potem wyślę Ci umowę i dane do zaliczki 50%, a zlecenia realizuję od grudnia 2026.'
+    'Jeśli wszystko pasuje, kliknij „Akceptuję ofertę” pod spodem albo odpisz na maila. Potem wyślę Ci umowę i dane do zaliczki 50%. Masz pytania? Napisz albo zadzwoń, wszystko wyjaśnię.'
 
 const SITE_INTRO =
     '[Jedno zdanie o sytuacji klienta, np. „Klienci szukają Cię w Google, a dziś trafiają na konkurencję”.] Zrobię Ci stronę, która mówi jasno, czym się zajmujesz, i prowadzi klienta prosto do telefonu albo formularza. Działa na telefonie, szybko się wczytuje i jest gotowa pod Google.'
