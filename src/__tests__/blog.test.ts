@@ -49,7 +49,7 @@ describe("getImageSize", () => {
         const { getImageSize } = await import("@/lib/blog");
         expect(getImageSize("/realizacje/memorial-wizytowka-mockup.webp")).toEqual({ width: 1600, height: 1138 });
         expect(getImageSize("/realizacje/projekt-etykiet.webp")).toEqual({ width: 864, height: 1184 });
-        expect(getImageSize("/realizacje/cg-tshirt.webp")).toEqual({ width: 1400, height: 933 });
+        expect(getImageSize("/realizacje/cg-tshirt.webp")).toEqual({ width: 2100, height: 1400 });
     });
 
     it("zwraca undefined dla nieistniejącego pliku", async () => {
