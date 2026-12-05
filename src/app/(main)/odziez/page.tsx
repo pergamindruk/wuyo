@@ -32,7 +32,7 @@ import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
     title: "Koszulki z nadrukiem Rzeszów: nadruk DTF od 1 sztuki",
-    description: "Koszulki z własnym nadrukiem w Rzeszowie, druk DTF. Bez minimum: 1 koszulka 99 zł, przy 20+ szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. 1–4 dni robocze →",
+    description: "Koszulki z własnym nadrukiem w Rzeszowie, druk DTF. Bez minimum: 1 koszulka 99 zł, przy 20+ szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. Projekt grafiki pod nadruk →",
     openGraph: {
         title: "Koszulki z własnym nadrukiem Rzeszów | WUYO",
         description: "Nadruk DTF na koszulkach i bluzach, personalizacja imienna, haft. Bez minimum ilościowego. Rzeszów i cała Polska.",
@@ -83,7 +83,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Ile czasu zajmuje realizacja?",
-        a: "Nadruk DTF i flex/flock: 1–4 dni robocze, zależnie od ilości i od tego, czy potrzebujesz projektu od zera. Haft ustalam indywidualnie, bo termin zależy od nakładu.",
+        a: "Termin ustalam indywidualnie przy wycenie. Zależy od ilości, od tego, czy potrzebujesz projektu od zera, i od bieżących zleceń. Podaję konkretną datę, zanim zapłacisz zaliczkę.",
     },
     {
         q: "Czy nadruk DTF wytrzyma pranie?",
@@ -124,7 +124,7 @@ const clothingSchema = {
 const ladders = [
     {
         name: "Koszulka z nadrukiem",
-        spec: "100% bawełna, 205 g, unisex, nadruk w pełnym kolorze",
+        spec: "100% bawełna, 200 g/m², unisex, rozmiary XS–5XL, nadruk w pełnym kolorze",
         tiers: [
             { qty: "1 szt.", grosze: 9900 },
             { qty: "od 5 szt.", grosze: 8000 },
@@ -133,7 +133,7 @@ const ladders = [
     },
     {
         name: "Bluza z nadrukiem",
-        spec: "280 g, z kapturem lub bez, nadruk w pełnym kolorze",
+        spec: "Bluza z kapturem, 320 g/m², 65% bawełna i 35% poliester, miękka w środku, nadruk w pełnym kolorze",
         tiers: [
             { qty: "1 szt.", grosze: 24900 },
             { qty: "od 5 szt.", grosze: 21000 },
@@ -157,7 +157,7 @@ const products = [
         name: "Nadruk na Twojej odzieży",
         desc: "Masz już koszulki, bluzy albo torby? Przekazujesz mi swoje, ja wprasowuję nadruk w Twoim wzorze.",
         price: `od ${pln(5900)}`,
-        details: ["Mały wzór do A5: 59 zł, cały przód: 89 zł", "Bez minimum ilościowego", "Termin 1–2 dni"],
+        details: ["Mały wzór do A5: 59 zł, cały przód: 89 zł", "Bez minimum ilościowego", "Termin ustalany indywidualnie"],
     },
     {
         icon: Users,
@@ -171,7 +171,7 @@ const products = [
         name: "Napisy flex i flock",
         desc: "Jednokolorowy napis albo numer wycinany z folii. Dobre do prostych logo i numerów.",
         price: `od ${pln(4900)}/szt`,
-        details: ["Flex gładki albo flock aksamitny", "Jeden kolor, prosty kształt", "Termin 1–2 dni"],
+        details: ["Flex gładki albo flock aksamitny", "Jeden kolor, prosty kształt", "Termin ustalany indywidualnie"],
     },
     {
         icon: Shirt,
@@ -185,7 +185,7 @@ const products = [
 const promises = [
     { icon: Shirt, title: "Od 1 sztuki", desc: "Bez minimum i bez dopłat za kolory" },
     { icon: Eye, title: "Podgląd przed drukiem", desc: "Widzisz wzór na koszulce, zanim go wgrzeję" },
-    { icon: Clock, title: "1–4 dni robocze", desc: "Zwykle szybciej, gdy masz gotowy plik" },
+    { icon: Clock, title: "Termin ustalany indywidualnie", desc: "Konkretną datę dostajesz przy wycenie" },
     { icon: Truck, title: "Odbiór lub kurier", desc: "W Rzeszowie po umówieniu albo kurierem w całej Polsce" },
 ];
 
@@ -486,8 +486,8 @@ export default function OdziezPage() {
                                 po wzorze, a posłuży długo. Sprawdza się na bawełnie, mieszankach i na ciemnych kolorach.
                             </p>
                             <p>
-                                Gotowe koszulki przekażę Ci osobiście w Rzeszowie, w umówionym miejscu, albo wyślę kurierem. Zwykle trwa to 2–4 dni
-                                robocze. Jeśli masz już swoją odzież, przekaż mi ją, a ja wprasuję nadruk w Twoim wzorze.
+                                Gotowe koszulki przekażę Ci osobiście w Rzeszowie, w umówionym miejscu, albo wyślę kurierem. Termin ustalamy indywidualnie
+                                przy wycenie. Jeśli masz już swoją odzież, przekaż mi ją, a ja wprasuję nadruk w Twoim wzorze.
                             </p>
                             <p>
                                 Przy dużych ilościach, powyżej 100 sztuk, czasem taniej wychodzi sitodruk. Kiedy wybrać który,

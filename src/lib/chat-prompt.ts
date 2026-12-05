@@ -77,7 +77,7 @@ ${rangesText()}
 ${SHOW_PRICES ? "- Pakiety: czas realizacji podany przy każdym pakiecie wyżej.\n" : ""}- Logo: 7–10 dni roboczych od zatwierdzenia briefu.
 - Strona internetowa (jednostronicowa i z podstronami): 7–14 dni roboczych. Czas zależy głównie od tego, jak szybko klient dostarczy teksty i zdjęcia.
 - Wizytówki i naklejki z drukiem: 1–3 dni robocze od zatwierdzenia projektu.
-- Odzież (DTF, flex/flock): 1–4 dni robocze. Haft — termin ustalany indywidualnie.
+- Odzież (DTF, flex/flock, haft): termin ustalany indywidualnie przy wycenie, nie podawaj liczby dni.
 - Sklep internetowy: 30–45 dni roboczych.
 - Pilne zlecenie: ekspres za dopłatą${SHOW_PRICES ? " +30% do całości" : ""} — czy się da i w jakim terminie, potwierdza Mateusz.
 

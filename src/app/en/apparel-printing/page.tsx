@@ -15,7 +15,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "T-shirt printing in Rzeszów: DTF from 1 piece",
-    description: "DTF printing on T-shirts and hoodies in Rzeszów, Poland. No minimum: 1 T-shirt 99 PLN, 20+ pcs 60 PLN each. Printing on your own clothes from 59 PLN. 1–4 working days.",
+    description: "DTF printing on T-shirts and hoodies in Rzeszów, Poland. No minimum: 1 T-shirt 99 PLN, 20+ pcs 60 PLN each. Printing on your own clothes from 59 PLN. I can also design the artwork for print. Turnaround agreed individually.",
     alternates: alternatesFor("apparel", "en"),
     openGraph: {
         title: "Apparel printing: T-shirts, hoodies, personalisation | WUYO",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const faqs: FaqEntry[] = [
     { q: "What is the minimum order?", a: "DTF-printed T-shirts and hoodies start from 1 piece, no minimum. Embroidery has a minimum of 5 pieces, as it's a different technology." },
     { q: "Can I supply my own T-shirt to be printed?", a: "Yes. Hand me your own clothes (T-shirt, hoodie, bag) in person in Rzeszów by appointment, or send them by courier, and I'll heat-press your design onto them. The price depends on the print size, not the garment." },
-    { q: "How long does it take?", a: "DTF and flex/flock printing: 1–4 working days, depending on the quantity and whether you need a design from scratch. Embroidery is agreed individually, as the time depends on the run." },
+    { q: "How long does it take?", a: "I agree the turnaround individually with the quote. It depends on the quantity, whether you need a design from scratch and my current orders. You get a specific date before you pay the deposit." },
     { q: "Do you also design the print?", a: "Yes, design and print in one place. If you have a ready file, I'll use it straight away. If not, I'll design the graphic around your idea." },
     { q: "Print or embroidery for team shirts?", a: "For numbers, names and simple logos on sports shirts, DTF or flex printing is better: cheaper and faster. Embroidery works well on caps, polo shirts and workwear that gets washed more often." },
 ];
@@ -53,11 +53,11 @@ const clothingSchema = {
 };
 
 const products = [
-    { name: "Printed T-shirts", desc: "Your logo, slogan or artwork on a T-shirt. Full-colour DTF print that lasts and doesn't crack or fade in the wash.", price: "from 99 PLN/pc", details: ["Full-colour DTF print", "100% cotton, 205 g, unisex", "No minimum: 1 pc 99 PLN, 5+ pcs 80 PLN, 20+ pcs 60 PLN", "Your design or one made from scratch", "2–4 days"] },
-    { name: "Printed hoodies", desc: "Hooded or not, a logo on the chest or a big design on the back. Great for company events and gifts.", price: "from 249 PLN/pc", details: ["Full-colour DTF print", "280 g hoodie, with or without hood", "No minimum: 1 pc 249 PLN, 5+ pcs 210 PLN, 20+ pcs 170 PLN", "Your design or one made from scratch", "2–4 days"] },
-    { name: "Printing on your clothes", desc: "Already have company T-shirts, hoodies or bags? Hand them over and I'll press your design onto them.", price: "from 59 PLN/pc", details: ["DTF transfer on supplied clothing", "Small (up to A5) or large (full front) design", "No minimum order", "1–2 days"] },
+    { name: "Printed T-shirts", desc: "Your logo, slogan or artwork on a T-shirt. Full-colour DTF print that lasts and doesn't crack or fade in the wash.", price: "from 99 PLN/pc", details: ["Full-colour DTF print", "100% cotton, 200 g/m², unisex, sizes XS–5XL", "No minimum: 1 pc 99 PLN, 5+ pcs 80 PLN, 20+ pcs 60 PLN", "Your design or one made from scratch", "Turnaround agreed individually"] },
+    { name: "Printed hoodies", desc: "A hoodie with a logo on the chest or a big design on the back. Great for company events and gifts.", price: "from 249 PLN/pc", details: ["Full-colour DTF print", "Hoodie, 320 g/m², 65% cotton / 35% polyester, brushed inside", "No minimum: 1 pc 249 PLN, 5+ pcs 210 PLN, 20+ pcs 170 PLN", "Your design or one made from scratch", "Turnaround agreed individually"] },
+    { name: "Printing on your clothes", desc: "Already have company T-shirts, hoodies or bags? Hand them over and I'll press your design onto them.", price: "from 59 PLN/pc", details: ["DTF transfer on supplied clothing", "Small (up to A5) or large (full front) design", "No minimum order", "Turnaround agreed individually"] },
     { name: "Name personalisation", desc: "A number, first name or surname on a shirt. Good for teams, events, company trips and one-off gifts.", price: "from 19 PLN/pc extra", details: ["Add-on to any print from the offer", "Name, number, initials", "Font matched to the rest of the design", "Single pieces possible"] },
-    { name: "Lettering and numbers (flex/flock)", desc: "Single-colour lettering or numbers cut from vinyl. A good choice for simple logos and team numbers.", price: "from 49 PLN/pc", details: ["Flex (smooth) or flock (velvet) vinyl", "One colour, simple shapes", "Great for short text and numbers", "1–2 days"] },
+    { name: "Lettering and numbers (flex/flock)", desc: "Single-colour lettering or numbers cut from vinyl. A good choice for simple logos and team numbers.", price: "from 49 PLN/pc", details: ["Flex (smooth) or flock (velvet) vinyl", "One colour, simple shapes", "Great for short text and numbers", "Turnaround agreed individually"] },
     { name: "Embroidery", desc: "Caps, polo shirts, workwear. Embroidery lasts for years and looks more solid than print, at the cost of a longer turnaround.", price: "from 59 PLN/pc", details: ["Caps, polos, jackets, workwear", "More durable than print", "Minimum 5 pcs", "Turnaround agreed individually"] },
 ];
 
