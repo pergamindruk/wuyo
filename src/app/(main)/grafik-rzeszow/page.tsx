@@ -12,7 +12,7 @@ import { alternatesFor } from "@/lib/i18n";
 import { faqPageSchema } from "@/lib/faq-schema";
 
 const metadata: Metadata = {
-    title: "Grafika Rzeszów: grafik i studio graficzne, logo od 1 099 zł",
+    title: "Grafika Rzeszów: studio graficzne dla małych firm",
     description: "Studio graficzne w Rzeszowie: logo od 1 099 zł, strony od 2 449 zł, wizytówki od 129 zł, nadruki na odzieży. Stała cena przed startem. Wycena w 24 h, bez opłat →",
     keywords: [
         "grafika Rzeszów",

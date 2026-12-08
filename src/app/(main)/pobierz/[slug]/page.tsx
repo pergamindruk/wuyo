@@ -18,6 +18,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         title: `${d.title}: pobierz za darmo`,
         description: d.desc,
         alternates: { canonical: `https://wuyo.pl/pobierz/${d.slug}` },
+        // Formularz pobrania nie może konkurować z artykułem o tym samym temacie:
+        // 11.2026 Google zindeksował tę stronę i wyrzucił wpis o briefie z indeksu.
+        robots: { index: false, follow: true },
     };
 }
 

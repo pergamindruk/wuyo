@@ -186,6 +186,13 @@ export default function DrukRzeszowPage() {
                             </AnimatedSection>
                         ))}
                     </div>
+                    <p className="text-center text-white/55 text-sm mt-10">
+                        Potrzebujesz też koszulek albo bluz z logo? Robię{" "}
+                        <Link href="/odziez" className="text-gold hover:underline">
+                            nadruki na koszulki w Rzeszowie
+                        </Link>{" "}
+                        od 1 sztuki, na własnej prasie.
+                    </p>
                 </div>
             </section>
 

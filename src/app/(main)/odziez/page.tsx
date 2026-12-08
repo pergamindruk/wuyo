@@ -74,6 +74,14 @@ const faqs: FaqEntry[] = [
         a: "Jedna koszulka z Twoim wzorem kosztuje 99 zł, od 5 sztuk 80 zł za sztukę, od 20 sztuk 60 zł. Wzór może być Twój: logo, zdjęcie, napis albo grafika z telefonu. Sprawdzam, czy plik nadaje się do druku, i pokazuję podgląd na koszulce, zanim cokolwiek wydrukuję.",
     },
     {
+        q: "Gdzie zrobić nadruk na koszulce w Rzeszowie?",
+        a: "U mnie: drukuję i wgrzewam nadruki DTF na własnej prasie w Rzeszowie. Spotykamy się po umówieniu, żeby przekazać odzież albo odebrać gotowe koszulki. Do innych miast wysyłam kurierem. Wzór możesz wysłać na WhatsApp, a podgląd na koszulce dostajesz przed drukiem.",
+    },
+    {
+        q: "Czy robisz nadruki na bluzach i torbach?",
+        a: "Tak. Bluza z kapturem z nadrukiem kosztuje 249 zł za sztukę, od 5 sztuk 210 zł, od 20 sztuk 170 zł. Na Twojej bluzie albo bawełnianej torbie wprasuję wzór za 59 zł (do A5) albo 89 zł (cały przód).",
+    },
+    {
         q: "Czy mogę wysłać zdjęcie albo grafikę z telefonu?",
         a: "Tak. Wyślij zdjęcie na WhatsApp albo mailem. Sprawdzę, czy jakość wystarczy do nadruku. Jeśli plik jest za słaby, powiem to od razu i zaproponuję, jak go poprawić.",
     },
@@ -182,6 +190,13 @@ const products = [
     },
 ];
 
+// Nowe wpisy z klastra ODZIEŻ (narzedzia/nocna-zmiana/kolejka-tematow.md) dopisuj tutaj.
+const guides = [
+    { href: "/blog/ile-kosztuje-nadruk-na-koszulce", title: "Ile kosztuje nadruk na koszulce", desc: "Ceny za 1, 5 i 20 sztuk, dopłaty za imię i numer, przykłady wycen." },
+    { href: "/blog/nadruk-na-koszulki-dtf-czy-sitodruk", title: "DTF czy sitodruk", desc: "Która metoda opłaca się przy 10, a która przy 300 koszulkach." },
+    { href: "/blog/koszulka-z-nadrukiem-na-prezent", title: "Koszulka z nadrukiem na prezent", desc: "Rysunek dziecka, zdjęcie psa, rodzinny żart. Jak dobrać rozmiar po cichu." },
+];
+
 const promises = [
     { icon: Shirt, title: "Od 1 sztuki", desc: "Bez minimum i bez dopłat za kolory" },
     { icon: Eye, title: "Podgląd przed drukiem", desc: "Widzisz wzór na koszulce, zanim go wgrzeję" },
@@ -203,7 +218,7 @@ export default function OdziezPage() {
                     <AnimatedSection animateOnMount={true} hero>
                         <p className="eyebrow mb-4">Nadruk DTF · własna prasa w Rzeszowie</p>
                         <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.05]">
-                            Koszulki z Twoim nadrukiem{" "}
+                            Koszulki z nadrukiem w Rzeszowie{" "}
                             <span className="bg-gradient-to-r from-[#FFEB52] to-[#e5d34a] bg-clip-text text-transparent">
                                 od 1 sztuki
                             </span>
@@ -300,7 +315,7 @@ export default function OdziezPage() {
                 <div className="max-w-5xl mx-auto relative z-10">
                     <AnimatedSection className="text-center mb-12">
                         <p className="eyebrow mb-4">Cennik</p>
-                        <h2 className="text-3xl md:text-5xl font-bold text-white">Im więcej sztuk, tym taniej</h2>
+                        <h2 className="text-3xl md:text-5xl font-bold text-white">Cennik koszulek z nadrukiem: im więcej sztuk, tym taniej</h2>
                         <p className="text-white/60 mt-4 max-w-xl mx-auto">
                             Cena za sztukę z nadrukiem w pełnym kolorze. Liczba kolorów we wzorze nie zmienia ceny.
                             Tyle płacisz, bez dopisków drobnym drukiem.
@@ -415,7 +430,7 @@ export default function OdziezPage() {
                 <div className="max-w-6xl mx-auto">
                     <AnimatedSection className="text-center mb-12">
                         <p className="eyebrow mb-4">Co jeszcze robię</p>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white">Nadruk, imiona, napisy, haft</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white">Druk na odzieży: nadruki, imiona, napisy, haft</h2>
                     </AnimatedSection>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                         {products.map((product, i) => (
@@ -499,6 +514,28 @@ export default function OdziezPage() {
                             </p>
                         </div>
                     </AnimatedSection>
+                </div>
+            </section>
+
+            {/* ═══ PORADNIKI: linki do wpisów o odzieży (grupa tematów wokół tej strony) ═══ */}
+            <section className="py-12 px-6 md:px-12">
+                <div className="max-w-5xl mx-auto">
+                    <AnimatedSection className="mb-8">
+                        <h2 className="text-2xl md:text-3xl font-bold text-white">Poradniki o nadrukach na koszulkach</h2>
+                    </AnimatedSection>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        {guides.map((g, i) => (
+                            <AnimatedSection key={g.href} delay={i * 0.06}>
+                                <Link
+                                    href={g.href}
+                                    className="group h-full flex flex-col gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-gold/50 transition-colors"
+                                >
+                                    <p className="font-bold text-white group-hover:text-gold transition-colors">{g.title}</p>
+                                    <p className="text-white/55 text-sm leading-relaxed">{g.desc}</p>
+                                </Link>
+                            </AnimatedSection>
+                        ))}
+                    </div>
                 </div>
             </section>
 
