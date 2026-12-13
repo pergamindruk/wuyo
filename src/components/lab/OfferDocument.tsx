@@ -10,7 +10,7 @@ export function OfferDocument({ data, id }: { data: OfferData; id?: string }) {
     return (
         <div id={id} className="mx-auto w-full max-w-[794px] bg-white px-8 py-10 text-[13.5px] leading-relaxed text-zinc-900 sm:px-12">
             <div className="flex items-start justify-between gap-6">
-                <Image src="/logo_wuya2.webp" alt="WUYO" width={2866} height={1421} className="h-12 w-auto" />
+                <Image src="/logo_wuya2.webp" alt="WUYO" width={2880} height={1418} className="h-12 w-auto" />
                 <div className="text-right text-[12px] text-zinc-500">
                     <p>Oferta nr <span className="font-semibold text-zinc-900">{data.number}</span></p>
                     <p>{formatDatePl(data.date)} · ważna do {formatDatePl(validIso)}</p>

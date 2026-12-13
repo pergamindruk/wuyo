@@ -53,7 +53,7 @@ export default async function ClientPortalPage({ params }: { params: Promise<{ i
         }}>
             <div className="mx-auto flex max-w-3xl flex-col gap-5 px-4 py-8 sm:py-12">
                 <header className="flex items-center justify-between">
-                    <Image src="/logo_wuya2.webp" alt="WUYO" width={2866} height={1421} className="h-10 w-auto" priority />
+                    <Image src="/logo_wuya2.webp" alt="WUYO" width={2880} height={1418} className="h-10 w-auto" priority />
                     <span className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-zinc-400">Prywatna strefa klienta</span>
                 </header>
 

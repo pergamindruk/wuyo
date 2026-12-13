@@ -18,7 +18,7 @@ export default async function BriefPage({ params }: { params: Promise<{ token: s
     return (
         <div className="min-h-screen bg-[#0b0b0d] px-4 py-8 text-zinc-100 sm:py-12" style={{ backgroundImage: 'radial-gradient(900px 500px at 85% -10%, rgba(255,235,82,0.10), transparent 60%)' }}>
             <div className="mx-auto flex max-w-2xl flex-col gap-6">
-                <Image src="/logo_wuya2.webp" alt="WUYO" width={2866} height={1421} className="h-10 w-auto self-start" priority />
+                <Image src="/logo_wuya2.webp" alt="WUYO" width={2880} height={1418} className="h-10 w-auto self-start" priority />
                 <header>
                     <h1 className="text-3xl font-bold leading-tight text-white">{first ? `${first}, ` : ''}kilka pytań przed startem</h1>
                     <p className="mt-2 text-zinc-400">
