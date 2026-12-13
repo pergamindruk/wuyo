@@ -75,7 +75,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Gdzie zrobić nadruk na koszulce w Rzeszowie?",
-        a: "U mnie: drukuję i wgrzewam nadruki DTF na własnej prasie w Rzeszowie. Spotykamy się po umówieniu, żeby przekazać odzież albo odebrać gotowe koszulki. Do innych miast wysyłam kurierem. Wzór możesz wysłać na WhatsApp, a podgląd na koszulce dostajesz przed drukiem.",
+        a: "U mnie, w Rzeszowie. Spotykamy się po umówieniu, żeby przekazać odzież albo odebrać gotowe koszulki. Do innych miast wysyłam kurierem. Wzór możesz wysłać na WhatsApp, a podgląd na koszulce dostajesz przed drukiem.",
     },
     {
         q: "Czy robisz nadruki na bluzach i torbach?",
@@ -218,7 +218,7 @@ export default function OdziezPage() {
 
                 <div className="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
                     <AnimatedSection animateOnMount={true} hero>
-                        <p className="eyebrow mb-4">Nadruk DTF · własna prasa w Rzeszowie</p>
+                        <p className="eyebrow mb-4">Nadruk DTF · Rzeszów</p>
                         <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.05]">
                             Koszulki z nadrukiem w Rzeszowie{" "}
                             <span className="bg-gradient-to-r from-[#FFEB52] to-[#e5d34a] bg-clip-text text-transparent">
@@ -472,7 +472,7 @@ export default function OdziezPage() {
                         {[
                             { num: "1", title: "Wysyłasz wzór", desc: "Zdjęcie, logo albo sam pomysł. Do tego ilość i rozmiary. Wystarczy wiadomość na WhatsApp." },
                             { num: "2", title: "Akceptujesz podgląd", desc: "Pokazuję wzór na koszulce i cenę. Nic nie drukuję bez Twojego „tak”." },
-                            { num: "3", title: "Odbierasz gotowe", desc: "Drukuję, wgrzewam i pakuję sam. Przekazuję osobiście w Rzeszowie po umówieniu albo wysyłam kurierem." },
+                            { num: "3", title: "Odbierasz gotowe", desc: "Przekazuję osobiście w Rzeszowie po umówieniu albo wysyłam kurierem." },
                         ].map((step, i) => (
                             <AnimatedSection key={step.num} delay={i * 0.15} className="text-center">
                                 <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold text-xl mx-auto mb-4">
@@ -494,7 +494,7 @@ export default function OdziezPage() {
                         <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Druk DTF w Rzeszowie: jak to działa</h2>
                         <div className="space-y-4 text-white/70 leading-relaxed">
                             <p>
-                                DTF to nadruk z folii. Wzór w pełnym kolorze drukuje się na specjalnej folii, a ja wgrzewam go prasą
+                                DTF to nadruk z folii. Wzór w pełnym kolorze drukuje się na specjalnej folii, a potem wgrzewa
                                 w koszulkę, bluzę albo torbę. Nie płacisz za przygotowanie sit jak przy sitodruku, więc nawet jedna
                                 koszulka z nadrukiem ma sens. Liczba kolorów we wzorze nie zmienia ceny.
                             </p>

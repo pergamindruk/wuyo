@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 const faqs: FaqEntry[] = [
     { q: "What is the minimum order?", a: "DTF-printed T-shirts and hoodies start from 1 piece, no minimum. Embroidery has a minimum of 5 pieces, as it's a different technology." },
-    { q: "Can I supply my own T-shirt to be printed?", a: "Yes. Hand me your own clothes (T-shirt, hoodie, bag) in person in Rzeszów by appointment, or send them by courier, and I'll heat-press your design onto them. The price depends on the print size, not the garment." },
+    { q: "Can I supply my own T-shirt to be printed?", a: "Yes. Hand me your own clothes (T-shirt, hoodie, bag) in person in Rzeszów by appointment, or send them by courier, and I'll print your design onto them. The price depends on the print size, not the garment." },
     { q: "How long does it take?", a: "I agree the turnaround individually with the quote. It depends on the quantity, whether you need a design from scratch and my current orders. You get a specific date before you pay the deposit." },
     { q: "Do you also design the print?", a: "Yes, design and print in one place. If you have a ready file, I'll use it straight away. If not, I'll design the graphic around your idea." },
     { q: "Print or embroidery for team shirts?", a: "For numbers, names and simple logos on sports shirts, DTF or flex printing is better: cheaper and faster. Embroidery works well on caps, polo shirts and workwear that gets washed more often." },

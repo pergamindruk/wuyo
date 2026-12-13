@@ -32,7 +32,7 @@ const faqs: FaqEntry[] = [
     { q: "Do you work with businesses outside Rzeszów?", a: "Yes. I'm based in Rzeszów, but I work with businesses from all over Poland. Design works just as well remotely. We can talk on WhatsApp, Messenger or email, and I ship print by courier." },
     { q: "How long will I wait for the finished project?", a: "Logo: 7–10 working days from the brief. Website: 7–14 working days. Printed business cards: 1–3 working days. If you have an urgent deadline, write to me and we'll work it out." },
     { q: "Can I pick up my prints in person in Rzeszów?", a: "Yes. Business cards, flyers and stickers can be picked up in person in Rzeszów, no waiting for a courier. They are usually ready within 1–3 working days after you approve the design. I can also send them by courier." },
-    { q: "Where in Rzeszów can I get a logo, website and business cards in one place?", a: "With me. I design the logo and website myself, print business cards in-house and press T-shirts with your logo on my own heat press. Everything matches in colour and style because one person does it all." },
+    { q: "Where in Rzeszów can I get a logo, website and business cards in one place?", a: "With me. I design the logo and website myself, print business cards in-house and also make T-shirts with your logo. Everything matches in colour and style because one person does it all." },
     { q: "Can we work in English?", a: "Yes. You can write to me in English and all files, quotes and the brief can be in English. Your logo, website or print can be in English, Polish or both." },
 ];
 

@@ -191,7 +191,7 @@ export default function DrukRzeszowPage() {
                         <Link href="/odziez" className="text-gold hover:underline">
                             nadruki na koszulki w Rzeszowie
                         </Link>{" "}
-                        od 1 sztuki, na własnej prasie.
+                        od 1 sztuki.
                     </p>
                 </div>
             </section>

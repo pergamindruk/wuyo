@@ -85,7 +85,7 @@ const faqs = [
     },
     {
         q: "Gdzie w Rzeszowie zrobię logo, stronę i wizytówki w jednym miejscu?",
-        a: "U mnie. Logo i stronę projektuję sam, wizytówki drukuję u siebie, koszulki z logo robię na własnej prasie. Wszystko jest w tych samych kolorach i tym samym stylu, bo robi to jedna osoba. Nie musisz szukać osobno grafika, programisty i drukarni.",
+        a: "U mnie. Logo i stronę projektuję sam, wizytówki drukuję u siebie, robię też koszulki z logo. Wszystko jest w tych samych kolorach i tym samym stylu, bo robi to jedna osoba. Nie musisz szukać osobno grafika, programisty i drukarni.",
     },
     {
         q: "Czy mogę odebrać wydruki osobiście w Rzeszowie?",
@@ -119,7 +119,7 @@ const localOffer = [
     },
     {
         title: "Odzież z nadrukiem DTF",
-        text: "Koszulki i bluzy z logo dla ekipy, na event albo do sprzedaży. Nadruk wgrzewam sam na własnej prasie, w pełnym kolorze i bez minimum. Jedna koszulka z nadrukiem kosztuje 99 zł, przy 20 sztukach 60 zł za sztukę.",
+        text: "Koszulki i bluzy z logo dla ekipy, na event albo do sprzedaży. Nadruk w pełnym kolorze, bez minimum. Jedna koszulka z nadrukiem kosztuje 99 zł, przy 20 sztukach 60 zł za sztukę.",
         href: "/odziez",
         link: "Nadruki na odzieży",
     },

@@ -169,10 +169,7 @@ export default function OmniePage() {
                                 </h1>
                                 <div className="space-y-4 text-white/65 leading-relaxed text-base md:text-lg">
                                     <p>
-                                        Grafik i programista w jednym. Robię logo, strony internetowe i materiały drukowane dla firm, które chcą wyglądać poważnie i sprzedawać więcej.
-                                    </p>
-                                    <p>
-                                        Zanim założyłem WUYO, pracowałem m.in. jako metrolog, jeździłem autem dostawczym i pracowałem na lotnisku w Jasionce.
+                                        Grafik i programista w jednym. Robię logo, strony internetowe i materiały drukowane dla firm, które chcą wyglądać poważnie i sprzedawać więcej. Robię też koszulki z nadrukiem dla osób prywatnych, na prezent albo na imprezę.
                                     </p>
                                     <p>
                                         Cenię sobie wolność i niezależność, dlatego działam sam, bez agencji, asystentów i ping-ponga. Rozmawiasz bezpośrednio ze mną i to ja siedzę przy komputerze, kiedy tworzę Twój projekt.
