@@ -197,6 +197,8 @@ const guides = [
     { href: "/blog/koszulka-z-nadrukiem-na-prezent", title: "Koszulka z nadrukiem na prezent", desc: "Rysunek dziecka, zdjęcie psa, rodzinny żart. Jak dobrać rozmiar po cichu." },
     { href: "/blog/koszulki-firmowe-z-logo", title: "Koszulki firmowe z logo", desc: "Gdzie logo, a gdzie telefon, ile sztuk na osobę i jak zebrać rozmiary ekipy." },
     { href: "/blog/koszulki-na-wieczor-kawalerski", title: "Koszulki na wieczór kawalerski", desc: "Napisy bez wstydu na zdjęciach, imiona na plecach, pan młody w innym kolorze." },
+    { href: "/blog/koszulki-z-numerami-i-nazwiskami", title: "Koszulki z numerami i nazwiskami", desc: "Tabelka nazwisk i rozmiarów dla drużyny, flex czy DTF, herb klubu na piersi." },
+    { href: "/blog/bluzy-z-nadrukiem", title: "Bluzy z nadrukiem", desc: "Bluza 320 g/m², gdzie dać wzór przy kieszeni, ceny za 1, 5 i 20 sztuk, pranie." },
 ];
 
 const promises = [
