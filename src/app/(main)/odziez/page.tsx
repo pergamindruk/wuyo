@@ -199,6 +199,8 @@ const guides = [
     { href: "/blog/koszulki-na-wieczor-kawalerski", title: "Koszulki na wieczór kawalerski", desc: "Napisy bez wstydu na zdjęciach, imiona na plecach, pan młody w innym kolorze." },
     { href: "/blog/koszulki-z-numerami-i-nazwiskami", title: "Koszulki z numerami i nazwiskami", desc: "Tabelka nazwisk i rozmiarów dla drużyny, flex czy DTF, herb klubu na piersi." },
     { href: "/blog/bluzy-z-nadrukiem", title: "Bluzy z nadrukiem", desc: "Bluza 320 g/m², gdzie dać wzór przy kieszeni, ceny za 1, 5 i 20 sztuk, pranie." },
+    { href: "/blog/odziez-robocza-z-logo", title: "Odzież robocza z logo", desc: "Haft czy nadruk na polarze, softshellu i kurtce, co znosi częste pranie." },
+    { href: "/blog/jak-prac-koszulki-z-nadrukiem", title: "Jak prać koszulki z nadrukiem", desc: "Lewa strona, 30 stopni, bez suszarki bębnowej. Skąd biorą się pęknięcia." },
 ];
 
 const promises = [
