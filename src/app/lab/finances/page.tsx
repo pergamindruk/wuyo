@@ -114,7 +114,7 @@ export default function FinancesLab() {
     const invoicesGr = Math.round((Number(invoicesZl.replace(/\s/g, '').replace(',', '.')) || 0) * 100)
     const vatGr = runningGr + invoicesGr
     const pct = Math.min(100, (vatGr / vatLimit(year)) * 100)
-    const kasaGr = Math.round(inYear.filter((e: any) => e.payment && e.payment !== 'przelew').reduce((s, e) => s + e.amount, 0) * 100)
+    const kasaGr = Math.round(inYear.filter((e: any) => e.payment && !e.payment.includes('przelew')).reduce((s, e) => s + e.amount, 0) * 100)
     const kasaPct = Math.min(100, (kasaGr / kasaLimit(year)) * 100)
 
     const handleDeleteEwidencja = async (id: string) => {
@@ -187,7 +187,7 @@ export default function FinancesLab() {
 
                     <div className="mt-5 border-t border-white/[0.07] pt-4">
                         <div className="flex items-baseline justify-between text-xs">
-                            <span className="font-semibold text-zinc-300">Kasa fiskalna · gotówka i „zapłacono”</span>
+                            <span className="font-semibold text-zinc-300">Kasa fiskalna · gotówka</span>
                             <span className="tabular-nums text-zinc-400">{zl(kasaGr)} / {zl(kasaLimit(year))}</span>
                         </div>
                         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/[0.06]">
@@ -300,7 +300,7 @@ export default function FinancesLab() {
                             <label className="flex flex-col gap-1.5"><span className={label}>Zaliczka zł</span>
                                 <input inputMode="decimal" value={advance} onChange={(e) => setAdvance(e.target.value)} placeholder="0" className={field} /></label>
                             <label className="flex flex-col gap-1.5"><span className={label}>Zapłata</span>
-                                <select value={payment} onChange={(e) => setPayment(e.target.value)} className={field}><option>przelew</option><option>gotówka</option><option>zapłacono</option></select></label>
+                                <select value={payment} onChange={(e) => setPayment(e.target.value)} className={field}><option>przelew</option><option>zapłacono przelewem</option><option>gotówka</option><option>zapłacono gotówką</option></select></label>
                             <label className="flex flex-col gap-1.5"><span className={label}>Termin dni</span>
                                 <input type="number" min="0" value={dueDays} onChange={(e) => setDueDays(e.target.value)} className={field} disabled={payment !== 'przelew'} /></label>
                         </div>
