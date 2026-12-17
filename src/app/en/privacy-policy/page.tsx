@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { alternatesFor, route } from "@/lib/i18n";
+import { COMPANY } from "@/lib/company";
 
 // Tłumaczenie 1:1 polskiej /polityka-prywatnosci. Wiążąca jest wersja polska.
 // Zmiana w polskiej = zmiana tutaj.
@@ -35,8 +36,8 @@ export default function PrivacyPolicyEnPage() {
                         <h2 className="text-2xl font-bold text-white mb-4 border-b border-white/10 pb-4">§ 1 General information</h2>
                         <ol className="list-decimal pl-5 space-y-2">
                             <li>This policy applies to the website operating at the operator&apos;s web address.</li>
-                            <li>The operator of the website and the controller of personal data is <strong>Wuyo</strong>.</li>
-                            <li>The operator&apos;s contact email: <strong>kontakt@wuyo.pl</strong>.</li>
+                            <li>The operator of the website and the controller of personal data is <strong>{COMPANY.name}</strong>, Polish tax ID (NIP) {COMPANY.nip}, REGON {COMPANY.regon}, registered in the Polish business register (CEIDG).</li>
+                            <li>Contact: email <strong>{COMPANY.email}</strong>, phone <strong>+48 {COMPANY.phone}</strong>.</li>
                             <li>The operator is the controller of your personal data provided voluntarily on the website.</li>
                             <li>The website uses personal data for the following purposes:
                                 <ul className="list-disc pl-5 mt-2 space-y-1">
@@ -78,7 +79,7 @@ export default function PrivacyPolicyEnPage() {
                                 </ul>
                             </li>
                             <li>Some of these companies are based or have servers in the USA. Data is transferred outside the European Economic Area under the European Commission decision on the EU-U.S. Data Privacy Framework (Art. 45 GDPR) or under standard contractual clauses approved by the European Commission (Art. 46 GDPR).</li>
-                            <li>Your data may also be disclosed to public authorities where the law requires it, and invoice data to an accounting office.</li>
+                            <li>Your data may also be disclosed to public authorities where the law requires it, and data from receipts and invoices to my accounting office and bank (invoicing software); invoice data also goes to the Polish National e-Invoicing System (KSeF).</li>
                             <li>I never sell your data.</li>
                         </ol>
                     </AnimatedSection>
@@ -91,7 +92,7 @@ export default function PrivacyPolicyEnPage() {
                                     <li>answering your enquiry and preparing a quote: steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR),</li>
                                     <li>providing the ordered service: performance of a contract (Art. 6(1)(b) GDPR),</li>
                                     <li>emails with tips and offers: your consent ticked when downloading a file or in the contact form (Art. 6(1)(a) GDPR and Art. 398 of the Polish Electronic Communications Law); consent is voluntary, and without it I send you no offers,</li>
-                                    <li>issuing invoices and keeping accounts: legal obligation (Art. 6(1)(c) GDPR),</li>
+                                    <li>issuing receipts and invoices, keeping sales records and accounts: legal obligation (Art. 6(1)(c) GDPR),</li>
                                     <li>establishing or defending legal claims and anonymous website statistics: legitimate interest of the Controller (Art. 6(1)(f) GDPR),</li>
                                     <li>analytics and marketing cookies: your consent (Art. 6(1)(a) GDPR).</li>
                                 </ul>
@@ -100,7 +101,7 @@ export default function PrivacyPolicyEnPage() {
                                 <ul className="list-disc pl-5 mt-2 space-y-1">
                                     <li>enquiries that did not lead to cooperation (including chat conversations): up to 12 months from the last contact,</li>
                                     <li>client data: for the duration of cooperation, then until claims become time-barred,</li>
-                                    <li>invoices and accounting records: 5 years from the end of the year in which the tax payment deadline passed,</li>
+                                    <li>receipts, invoices and accounting records: 5 years from the end of the year in which the tax payment deadline passed,</li>
                                     <li>name and email on the tips and offers list: until you withdraw consent (reply “unsubscribe” or click the unsubscribe link in the email),</li>
                                     <li>cookie data: until you withdraw consent or the cookie expires.</li>
                                 </ul>
@@ -145,7 +146,7 @@ export default function PrivacyPolicyEnPage() {
                     <AnimatedSection delay={0.6}>
                         <h2 className="text-2xl font-bold text-white mb-4 border-b border-white/10 pb-4">§ 6 Final provisions</h2>
                         <p>You always know where to find me. Email <strong>kontakt@wuyo.pl</strong> if you have any doubts or questions about your data.</p>
-                        <p className="mt-4 text-sm text-white/50">Last updated: 27 November 2026.</p>
+                        <p className="mt-4 text-sm text-white/50">Last updated: 17 December 2026.</p>
                     </AnimatedSection>
                 </div>
             </div>

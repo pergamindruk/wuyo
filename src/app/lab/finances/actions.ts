@@ -156,7 +156,8 @@ export async function createDocument(input: DocumentInput): Promise<{ success: t
     const [y, m] = input.issueDate.split('-')
     const { data: existing } = await supabase.from('finances').select('markdown_content')
     const sameMonth = (existing ?? []).map((r) => parseReceipt(r.markdown_content as string | null))
-        .filter((d): d is ReceiptData => !!d && d.kind !== 'protokol' && d.issueDate.startsWith(`${y}-${m}`)).length
+        // Firma ma własną numerację od 01 (rachunki z działalności nierejestrowanej są w archiwum, osobna seria).
+        .filter((d): d is ReceiptData => !!d && d.regime === 'firma' && d.kind !== 'protokol' && d.issueDate.startsWith(`${y}-${m}`)).length
     const number = input.kind === 'protokol'
         ? `P/${input.issueDate.replace(/-/g, '')}`
         : `${String(sameMonth + 1).padStart(2, '0')}/${m}/${y}`

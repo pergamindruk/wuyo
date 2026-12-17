@@ -27,8 +27,10 @@ export type ReceiptData = {
 /** Dzień startu firmy (CEIDG). Dokumenty wystawione wcześniej idą do archiwum działalności nierejestrowanej. */
 export const FIRM_START = '2026-12-15'
 
+import { COMPANY } from '@/lib/company'
+
 /** Dane sprzedawcy z CEIDG (stałe miejsce wykonywania działalności: Nosówka 290, gm. Boguchwała). */
-export const SELLER = ['WUYO Mateusz Machoś', 'Nosówka 290', '36-046 Nosówka', 'NIP 517-047-83-93', 'REGON 546365003']
+export const SELLER = [COMPANY.name, COMPANY.street, COMPANY.postal, `NIP ${COMPANY.nip}`, `REGON ${COMPANY.regon}`]
 
 export const KIND_LABEL: Record<ReceiptKind, string> = {
     dn: 'Rachunek',

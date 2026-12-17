@@ -2,6 +2,7 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { alternatesFor } from "@/lib/i18n";
+import { COMPANY } from "@/lib/company";
 
 export const metadata = {
     title: "Polityka prywatności",
@@ -15,7 +16,7 @@ export default function PrivacyPolicyPage() {
             <div className="max-w-4xl mx-auto relative z-10">
                 <AnimatedSection>
                     <Link href="/" className="inline-flex items-center gap-2 text-white/50 hover:text-gold transition-colors mb-12 font-medium">
-                        <ArrowLeft size={20} /> Wróć na pełną
+                        <ArrowLeft size={20} /> Wróć na główną
                     </Link>
 
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">Polityka prywatności.</h1>
@@ -29,8 +30,8 @@ export default function PrivacyPolicyPage() {
                         <h2 className="text-2xl font-bold text-white mb-4 border-b border-white/10 pb-4">§ 1 Informacje ogólne</h2>
                         <ol className="list-decimal pl-5 space-y-2">
                             <li>Niniejsza polityka dotyczy Serwisu www, funkcjonującego pod adresem strony internetowej operatora.</li>
-                            <li>Operatorem serwisu oraz Administratorem danych osobowych jest <strong>Wuyo</strong>.</li>
-                            <li>Adres kontaktowy poczty elektronicznej operatora: <strong>kontakt@wuyo.pl</strong>.</li>
+                            <li>Operatorem serwisu oraz Administratorem danych osobowych jest <strong>{COMPANY.name}</strong>, NIP {COMPANY.nip}, REGON {COMPANY.regon}, wpisany do Centralnej Ewidencji i Informacji o Działalności Gospodarczej (CEIDG).</li>
+                            <li>Kontakt z Administratorem: e-mail <strong>{COMPANY.email}</strong>, tel. <strong>{COMPANY.phone}</strong>.</li>
                             <li>Operator jest Administratorem Twoich danych osobowych w odniesieniu do danych podanych dobrowolnie w Serwisie.</li>
                             <li>Serwis wykorzystuje dane osobowe w następujących celach:
                                 <ul className="list-disc pl-5 mt-2 space-y-1">
@@ -72,7 +73,7 @@ export default function PrivacyPolicyPage() {
                                 </ul>
                             </li>
                             <li>Część z tych firm ma siedzibę lub serwery w USA. Przekazanie danych poza Europejski Obszar Gospodarczy odbywa się na podstawie decyzji Komisji Europejskiej w sprawie EU-U.S. Data Privacy Framework (art. 45 RODO) albo standardowych klauzul umownych zatwierdzonych przez Komisję Europejską (art. 46 RODO).</li>
-                            <li>Twoje dane mogą też trafić do organów publicznych, gdy wymaga tego prawo, a dane z faktur do biura rachunkowego.</li>
+                            <li>Twoje dane mogą też trafić do organów publicznych, gdy wymaga tego prawo. Dane z rachunków i faktur trafiają do biura rachunkowego i banku (program do faktur), a dane z faktur także do Krajowego Systemu e-Faktur (KSeF).</li>
                             <li>Twoich danych nikomu nie sprzedaję.</li>
                         </ol>
                     </AnimatedSection>
@@ -86,7 +87,7 @@ export default function PrivacyPolicyPage() {
                                     <li>realizacja zamówionej usługi: wykonanie umowy (art. 6 ust. 1 lit. b RODO),</li>
                                     <li>wysłanie pliku do pobrania (np. szablonu briefu) na podany e-mail: wykonanie usługi, o którą prosisz (art. 6 ust. 1 lit. b RODO),</li>
                                     <li>maile z poradami i ofertami: Twoja zgoda zaznaczona przy pobraniu pliku albo w formularzu kontaktowym (art. 6 ust. 1 lit. a RODO oraz art. 398 Prawa komunikacji elektronicznej); zgoda jest dobrowolna, a bez niej nie wysyłam Ci żadnych ofert,</li>
-                                    <li>wystawianie faktur i prowadzenie księgowości: obowiązek prawny (art. 6 ust. 1 lit. c RODO),</li>
+                                    <li>wystawianie rachunków i faktur, prowadzenie ewidencji sprzedaży i księgowości: obowiązek prawny (art. 6 ust. 1 lit. c RODO),</li>
                                     <li>dochodzenie lub obrona przed roszczeniami oraz anonimowe statystyki działania strony: prawnie uzasadniony interes Administratora (art. 6 ust. 1 lit. f RODO),</li>
                                     <li>cookies analityczne i marketingowe: Twoja zgoda (art. 6 ust. 1 lit. a RODO).</li>
                                 </ul>
@@ -95,7 +96,7 @@ export default function PrivacyPolicyPage() {
                                 <ul className="list-disc pl-5 mt-2 space-y-1">
                                     <li>zapytania, po których nie doszło do współpracy (także rozmowy z czatu): do 12 miesięcy od ostatniego kontaktu,</li>
                                     <li>dane klientów: przez czas współpracy, a potem do upływu terminu przedawnienia roszczeń,</li>
-                                    <li>faktury i dokumenty księgowe: 5 lat od końca roku, w którym minął termin zapłaty podatku,</li>
+                                    <li>rachunki, faktury i dokumenty księgowe: 5 lat od końca roku, w którym minął termin zapłaty podatku,</li>
                                     <li>e-mail podany przy pobraniu pliku bez zgody na maile: do 12 miesięcy,</li>
                                     <li>imię i e-mail na liście maili z poradami (zgoda przy pobraniu pliku albo w formularzu kontaktowym): do wycofania zgody (wystarczy odpisać „wypisz” albo kliknąć link wypisu w mailu),</li>
                                     <li>dane z cookies: do wycofania zgody lub wygaśnięcia pliku cookie.</li>
@@ -141,7 +142,7 @@ export default function PrivacyPolicyPage() {
                     <AnimatedSection delay={0.6}>
                         <h2 className="text-2xl font-bold text-white mb-4 border-b border-white/10 pb-4">§ 6 Postanowienia końcowe</h2>
                         <p>Zawsze wiesz gdzie mnie znaleźć. Napisz na maila <strong>kontakt@wuyo.pl</strong> jeśli masz jakiekolwiek wątpliwości lub pytania o swoje dane.</p>
-                        <p className="mt-4 text-sm text-white/50">Ostatnia aktualizacja: 27.11.2026.</p>
+                        <p className="mt-4 text-sm text-white/50">Ostatnia aktualizacja: 17.12.2026.</p>
                     </AnimatedSection>
                 </div>
             </div>

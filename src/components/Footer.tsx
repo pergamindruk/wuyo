@@ -4,6 +4,7 @@ import { Instagram, Facebook, MessageCircle, Mail } from "lucide-react";
 import { TrackedLink } from "@/components/TrackedLink";
 import { ConsentSettingsLink } from "@/components/ConsentSettingsLink";
 import { route, type Locale, type RouteKey } from "@/lib/i18n";
+import { COMPANY } from "@/lib/company";
 
 const T = {
     pl: {
@@ -93,7 +94,10 @@ export function Footer({ locale = "pl" }: { locale?: Locale }) {
                 </div>
 
                 <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/50">
-                    <p>&copy; 2026 WUYO Dobra Grafa.</p>
+                    <div className="text-center md:text-left">
+                        <p>&copy; 2026 WUYO Dobra Grafa.</p>
+                        <p className="mt-1">{COMPANY.name} · NIP {COMPANY.nip} · REGON {COMPANY.regon}</p>
+                    </div>
 
                     <div className="flex items-center gap-4 opacity-40 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-500">
                         <Image src="/ikonki/ikona-adobe-photoshop.webp" alt="Photoshop" width={20} height={20} className="hover:scale-125 transition-transform duration-300" />
