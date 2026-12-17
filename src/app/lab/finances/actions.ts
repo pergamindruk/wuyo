@@ -1,7 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
-import { KIND_LABEL, SELLER, parseReceipt, serializeReceipt, type ReceiptData, type ReceiptKind } from '@/lib/lab/receipt'
+import { FIRM_START, KIND_LABEL, SELLER, parseReceipt, serializeReceipt, type ReceiptData, type ReceiptKind } from '@/lib/lab/receipt'
 import { revalidatePath } from 'next/cache'
 import { logAuditEvent } from '@/lib/audit'
 
@@ -17,7 +17,11 @@ export async function getEwidencja() {
         return []
     }
     
-    return data.map((item: any) => ({
+    return data.map((item: any) => {
+        const receipt = parseReceipt(item.markdown_content)
+        // Data wystawienia z dokumentu; stare wpisy bez dokumentu mają tylko datę wykonania.
+        const issueDate: string = receipt?.issueDate ?? item.date
+        return {
         id: item.id,
         documentType: item.document_type,
         date: item.date,
@@ -27,7 +31,12 @@ export async function getEwidencja() {
         paymentStatus: item.payment_status || 'Wystawiona',
         markdownContent: item.markdown_content || null,
         createdAt: item.created_at,
-    }))
+        issueDate,
+        number: receipt?.number ?? '',
+        payment: receipt?.payment ?? '',
+        archived: issueDate < FIRM_START,
+        }
+    })
 }
 
 export async function addEwidencja(entry: any) {
@@ -167,6 +176,7 @@ export async function createDocument(input: DocumentInput): Promise<{ success: t
         payment: input.payment,
         dueDays: input.dueDays,
         notes: input.notes.trim(),
+        regime: 'firma',
     }
 
     await addEwidencja({

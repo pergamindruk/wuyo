@@ -20,10 +20,15 @@ export type ReceiptData = {
     payment: string
     dueDays: number
     notes: string
+    /** 'firma' = wystawiony przez JDG (od 15.12.2026). Brak pola = stary dokument z działalności nierejestrowanej. */
+    regime?: 'dn' | 'firma'
 }
 
-/** Dane sprzedawcy. Po rejestracji firmy podmienić na nazwę firmy, NIP i adres z CEIDG. */
-export const SELLER = ['Mateusz Machoś', 'ul. Siemieńskiego 17A/38', '35-203 Rzeszów']
+/** Dzień startu firmy (CEIDG). Dokumenty wystawione wcześniej idą do archiwum działalności nierejestrowanej. */
+export const FIRM_START = '2026-12-15'
+
+/** Dane sprzedawcy z CEIDG (stałe miejsce wykonywania działalności: Nosówka 290, gm. Boguchwała). */
+export const SELLER = ['WUYO Mateusz Machoś', 'Nosówka 290', '36-046 Nosówka', 'NIP 517-047-83-93', 'REGON 546365003']
 
 export const KIND_LABEL: Record<ReceiptKind, string> = {
     dn: 'Rachunek',
@@ -31,7 +36,8 @@ export const KIND_LABEL: Record<ReceiptKind, string> = {
     protokol: 'Protokół odbioru',
 }
 
-export const LEGAL: Record<ReceiptKind, string[]> = {
+/** Dopiski na dokumentach z działalności nierejestrowanej (archiwum, do 14.12.2026). */
+const LEGAL_DN: Record<ReceiptKind, string[]> = {
     dn: [
         'Sprzedawca prowadzi działalność nierejestrowaną w rozumieniu art. 5 ust. 1 ustawy z dnia 6 marca 2018 r. Prawo przedsiębiorców.',
         'Sprzedawca korzysta ze zwolnienia z podatku od towarów i usług na podstawie art. 113 ust. 1 ustawy o VAT.',
@@ -42,6 +48,19 @@ export const LEGAL: Record<ReceiptKind, string[]> = {
     protokol: [
         'Zamawiający potwierdza odbiór wykonanej usługi / dzieła bez zastrzeżeń, chyba że wskazano je w uwagach.',
     ],
+}
+
+const VAT_113 = 'Sprzedawca korzysta ze zwolnienia z podatku od towarów i usług na podstawie art. 113 ust. 1 ustawy o VAT.'
+
+/** Dopiski na dokumentach firmy (od 15.12.2026). */
+const LEGAL_FIRMA: Record<ReceiptKind, string[]> = {
+    dn: [VAT_113, 'Rachunek wystawiony na podstawie art. 87 § 1 Ordynacji podatkowej.'],
+    dzielo: [LEGAL_DN.dzielo[0], VAT_113],
+    protokol: LEGAL_DN.protokol,
+}
+
+export function legalLines(d: ReceiptData): string[] {
+    return (d.regime === 'firma' ? LEGAL_FIRMA : LEGAL_DN)[d.kind]
 }
 
 const RECEIPT_TAG = 'rachunek-json'

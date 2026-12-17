@@ -1,4 +1,4 @@
-import { KIND_LABEL, LEGAL, amountInWords, formatDatePl, formatPln, type ReceiptData } from '@/lib/lab/receipt'
+import { KIND_LABEL, legalLines, amountInWords, formatDatePl, formatPln, type ReceiptData } from '@/lib/lab/receipt'
 
 /** Dokument do druku (A4): stały układ, czarno na białym, bez ozdobników. */
 export function ReceiptDocument({ data, id }: { data: ReceiptData; id?: string }) {
@@ -85,7 +85,7 @@ export function ReceiptDocument({ data, id }: { data: ReceiptData; id?: string }
             )}
 
             <div className="mt-6 space-y-1 border-t border-zinc-200 pt-4 text-[11px] italic text-zinc-600">
-                {LEGAL[data.kind].map((l) => <p key={l}>{l}</p>)}
+                {legalLines(data).map((l) => <p key={l}>{l}</p>)}
             </div>
 
             <div className="mt-16 grid grid-cols-2 gap-16 text-center text-[11px] text-zinc-500">

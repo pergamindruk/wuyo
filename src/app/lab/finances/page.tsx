@@ -2,23 +2,40 @@
 
 // "use client": formularz, podgląd dokumentu, PDF i przełączanie statusu płatności działają w przeglądarce.
 import { useEffect, useState } from 'react'
-import { FileText, Save, Printer, Info, Download, Trash2, AlertTriangle, Check, Clock, History, ChevronDown, ChevronUp, Eye, X, Pencil, Receipt, FileSignature, Gauge, ClipboardList, Plus } from 'lucide-react'
+import { FileText, Save, Printer, Info, Download, Trash2, AlertTriangle, Check, Clock, History, ChevronDown, ChevronUp, Eye, X, Pencil, Receipt, FileSignature, Gauge, ClipboardList, Plus, Archive } from 'lucide-react'
 import { PageHeader, SectionTitle } from '@/components/lab/ui/PageHeader'
 import { createDocument, getEwidencja, deleteEwidencja, updatePaymentStatus, updateMarkdownContent } from './actions'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ReceiptDocument } from '@/components/lab/ReceiptDocument'
 import { ClientDocuments } from './ClientDocuments'
-import { KIND_LABEL, SELLER, parseReceipt, type ReceiptData, type ReceiptKind } from '@/lib/lab/receipt'
+import { FIRM_START, KIND_LABEL, SELLER, formatDatePl, parseReceipt, type ReceiptData, type ReceiptKind } from '@/lib/lab/receipt'
 
 /**
- * Limit działalności nierejestrowanej: 225% płacy minimalnej na KWARTAŁ (art. 5 ust. 1 Prawa przedsiębiorców).
- * Płaca minimalna: 2026 = 4806 zł, 2027 = 4950 zł (rozporządzenie RM z 14.09.2026, Dz.U. 2026 poz. 1213).
- * Stan sprawdzony 29.11.2026. Co roku we wrześniu dopisać kolejny rok.
+ * Limity firmy w roku, w groszach. 2026 liczony proporcjonalnie od startu 15.12.2026 (wyliczenie księgowej z 14.12.2026).
+ * VAT: zwolnienie z art. 113 ust. 1 (200 000 zł rocznie). Kasa fiskalna: sprzedaż osobom prywatnym (20 000 zł rocznie),
+ * bez sprzedaży w całości opłaconej przelewem (zwolnienie z rozporządzenia o kasach, poz. 37).
  */
-const MIN_WAGE: Record<number, number> = { 2026: 4806, 2027: 4950 }
-const minWage = (year: number) => MIN_WAGE[year] ?? MIN_WAGE[Math.max(...Object.keys(MIN_WAGE).map(Number))]
-const quarterLimit = (year: number) => Math.round(minWage(year) * 225) / 100
+const VAT_LIMIT: Record<number, number> = { 2026: 1_117_808 }
+const KASA_LIMIT: Record<number, number> = { 2026: 93_151 }
+const vatLimit = (year: number) => VAT_LIMIT[year] ?? 20_000_000
+const kasaLimit = (year: number) => KASA_LIMIT[year] ?? 2_000_000
+const zl = (grosze: number) => (grosze / 100).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł'
+
+/** Ewidencja do pliku dla księgowej (CSV ze średnikami, otwiera się w Excelu). */
+function downloadCsv(rows: { lp: number; date: string; issueDate: string; number: string; clientInfo: string; description: string; amount: number; payment: string; runningTotal: number }[], filename: string) {
+    const esc = (v: string) => `"${v.replace(/"/g, '""').replace(/\s*\n\s*/g, ', ')}"`
+    const lines = [
+        ['Lp.', 'Data wykonania', 'Data wystawienia', 'Numer rachunku', 'Nabywca', 'Usługa', 'Kwota zł', 'Narastająco zł', 'Zapłata'].join(';'),
+        ...rows.map((r) => [r.lp, r.date, r.issueDate, esc(r.number), esc(r.clientInfo ?? ''), esc(r.description ?? ''), r.amount.toFixed(2).replace('.', ','), r.runningTotal.toFixed(2).replace('.', ','), r.payment].join(';')),
+    ]
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = filename
+    a.click()
+    URL.revokeObjectURL(a.href)
+}
 
 async function savePdf(elementId: string, filename: string) {
     const html2pdf = (await import('html2pdf.js')).default
@@ -79,22 +96,26 @@ export default function FinancesLab() {
         setLoading(false)
     }
 
-    // ── Limit kwartalny (liczy się przychód należny wg daty wykonania usługi) ──
-    const ref = new Date(saleDate)
-    const year = ref.getFullYear()
-    const quarter = Math.floor(ref.getMonth() / 3)
-    const inQuarter = ewidencja
-        .filter((e: any) => {
-            if (!e.date) return false
-            const d = new Date(e.date)
-            return d.getFullYear() === year && Math.floor(d.getMonth() / 3) === quarter
-        })
-        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+    // ── Firma (od 15.12.2026) i archiwum działalności nierejestrowanej ──
+    const current = ewidencja.filter((e: any) => !e.archived)
+    const archive = ewidencja.filter((e: any) => e.archived)
+
+    // Ewidencja sprzedaży w roku (wg daty wykonania usługi), narastająco.
+    const year = new Date(saleDate).getFullYear()
+    const inYear = current
+        .filter((e: any) => e.date && new Date(e.date).getFullYear() === year && e.amount > 0)
+        .sort((a, b) => a.date.localeCompare(b.date) || String(a.createdAt).localeCompare(String(b.createdAt)))
     let running = 0
-    const rows = inQuarter.map((e, i) => { running += e.amount; return { ...e, lp: i + 1, runningTotal: running } })
-    const QUARTER_LIMIT = quarterLimit(year)
-    const pct = Math.min(100, (running / QUARTER_LIMIT) * 100)
-    const quarterLabel = `${['I', 'II', 'III', 'IV'][quarter]} kwartał ${year}`
+    const rows = inYear.map((e, i) => { running += e.amount; return { ...e, lp: i + 1, runningTotal: running } })
+    const runningGr = Math.round(running * 100)
+    // Faktury idą przez KSeF z mBanku i nie ma ich w tej bazie. Do limitu VAT wpisujesz ich sumę ręcznie (pamięta przeglądarka).
+    const [invoicesZl, setInvoicesZl] = useState('')
+    useEffect(() => { setInvoicesZl(localStorage.getItem(`wuyo-faktury-${year}`) ?? '') }, [year])
+    const invoicesGr = Math.round((Number(invoicesZl.replace(/\s/g, '').replace(',', '.')) || 0) * 100)
+    const vatGr = runningGr + invoicesGr
+    const pct = Math.min(100, (vatGr / vatLimit(year)) * 100)
+    const kasaGr = Math.round(inYear.filter((e: any) => e.payment && e.payment !== 'przelew').reduce((s, e) => s + e.amount, 0) * 100)
+    const kasaPct = Math.min(100, (kasaGr / kasaLimit(year)) * 100)
 
     const handleDeleteEwidencja = async (id: string) => {
         if (confirm('Na pewno usunąć ten dokument z ewidencji?')) {
@@ -124,7 +145,7 @@ export default function FinancesLab() {
                     icon={FileText}
                     eyebrow="Finanse i dokumenty"
                     title={view === 'rachunki' ? 'Rachunki' : 'Dokumenty dla klienta'}
-                    subtitle={view === 'rachunki' ? `Działalność nierejestrowana · sprzedawca: ${SELLER.join(', ')}` : 'Umowa, protokół odbioru, odstąpienie, RODO, powierzenie, regulamin. Dane klienta wpisują się ze zlecenia.'}
+                    subtitle={view === 'rachunki' ? `Firma od ${formatDatePl(FIRM_START)} · ${SELLER[0]}, ${SELLER[3]} · rachunki dla osób prywatnych` : 'Umowa, protokół odbioru, odstąpienie, RODO, powierzenie, regulamin. Dane klienta wpisują się ze zlecenia.'}
                     actions={
                         <div className="lab-pill flex p-1">
                             {(['rachunki', 'dokumenty'] as const).map((v) => (
@@ -140,41 +161,67 @@ export default function FinancesLab() {
 
             {view === 'dokumenty' ? <ClientDocuments /> : <>
 
-            {/* Limit kwartalny + ewidencja */}
+            {/* Limity roczne + ewidencja sprzedaży */}
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-5 print:hidden">
                 <section className="lab-card p-5 sm:p-6 xl:col-span-2">
                     {pct >= 80 && <span className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-yellow-400/15 blur-2xl" />}
-                    <SectionTitle icon={Gauge} title={`Limit · ${quarterLabel}`} />
-                    <p className="text-xs text-zinc-400">Działalność nierejestrowana</p>
-                    <p className="mt-2 font-heading text-4xl font-bold leading-none text-white">{running.toLocaleString('pl-PL', { minimumFractionDigits: 2 })} zł</p>
-                    <p className="mt-1 text-sm text-zinc-500">z {QUARTER_LIMIT.toLocaleString('pl-PL', { minimumFractionDigits: 2 })} zł na kwartał · {Math.round(pct)}%</p>
+                    <SectionTitle icon={Gauge} title={`Zwolnienie z VAT · ${year}`} />
+                    <p className="mt-2 font-heading text-4xl font-bold leading-none text-white">{zl(vatGr)}</p>
+                    <p className="mt-1 text-sm text-zinc-500">z {zl(vatLimit(year))} w roku · {Math.round(pct)}%</p>
                     <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-white/[0.06]">
                         <div className={`lab-bar h-full rounded-full ${pct >= 100 ? 'bg-red-500' : pct >= 80 ? 'bg-orange-400' : 'bg-yellow-400 shadow-[0_0_16px_-2px_rgba(255,214,10,0.7)]'}`} style={{ width: `${pct}%` }} />
                     </div>
-                    {pct >= 80 && pct < 100 && <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-orange-400"><Info size={16} strokeWidth={1.8} /> Zbliżasz się do limitu w tym kwartale.</p>}
+                    <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
+                        <div className="rounded-2xl bg-white/[0.03] px-3 py-2"><p className="text-zinc-500">Rachunki (stąd)</p><p className="font-semibold tabular-nums text-white">{zl(runningGr)}</p></div>
+                        <label className="rounded-2xl bg-white/[0.03] px-3 py-2"><span className="text-zinc-500">Faktury z mBanku</span>
+                            <input inputMode="decimal" value={invoicesZl} placeholder="0"
+                                onChange={(e) => { setInvoicesZl(e.target.value); localStorage.setItem(`wuyo-faktury-${year}`, e.target.value) }}
+                                className="block w-full bg-transparent font-semibold tabular-nums text-white outline-none placeholder:text-zinc-600" /></label>
+                    </div>
+                    {pct >= 80 && pct < 100 && <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-orange-400"><Info size={16} strokeWidth={1.8} /> Zbliżasz się do limitu. Zadzwoń do księgowej.</p>}
                     {pct >= 100 && (
                         <p className="mt-3 rounded-2xl bg-red-400/10 p-3 text-xs text-red-300">
-                            <AlertTriangle size={14} className="mr-1 inline" /> Limit przekroczony. Masz 7 dni od przekroczenia na rejestrację działalności w CEIDG.
+                            <AlertTriangle size={14} className="mr-1 inline" /> Limit przekroczony. Od sprzedaży, którą go przekroczyłeś, płacisz VAT. Pilnie do księgowej.
                         </p>
                     )}
+
+                    <div className="mt-5 border-t border-white/[0.07] pt-4">
+                        <div className="flex items-baseline justify-between text-xs">
+                            <span className="font-semibold text-zinc-300">Kasa fiskalna · gotówka i „zapłacono”</span>
+                            <span className="tabular-nums text-zinc-400">{zl(kasaGr)} / {zl(kasaLimit(year))}</span>
+                        </div>
+                        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                            <div className={`h-full rounded-full ${kasaPct >= 100 ? 'bg-red-500' : kasaPct >= 80 ? 'bg-orange-400' : 'bg-zinc-400'}`} style={{ width: `${kasaPct}%` }} />
+                        </div>
+                        {kasaPct >= 80 && <p className="mt-2 text-[11px] font-semibold text-orange-400">Bierz od osób prywatnych tylko przelew, inaczej będzie potrzebna kasa fiskalna.</p>}
+                    </div>
+
                     <p className="mt-4 text-[11px] leading-relaxed text-zinc-500">
-                        225% płacy minimalnej ({minWage(year).toLocaleString('pl-PL')} zł w {year} r.) na kwartał. Liczy się kwota należna według daty wykonania usługi, także niezapłacona.
-                        Przychód wykazujesz w PIT-36 jako przychód z innych źródeł.
+                        Do limitu VAT liczy się cała sprzedaż: rachunki stąd i faktury z KSeF. Sumę faktur przepisz z mBanku raz w miesiącu. Liczy się sprzedaż od {formatDatePl(FIRM_START)} według daty wykonania usługi. Limity na {year} r.: {year === 2026 ? 'proporcjonalnie od startu firmy, wyliczenie księgowej' : '200 000 zł VAT, 20 000 zł kasa'}.
+                        Przelew na konto firmy nie wchodzi do limitu kasy. Limity potwierdź z księgową.
                     </p>
                 </section>
 
                 <section className="lab-card overflow-x-auto p-5 sm:p-6 xl:col-span-3">
-                    <SectionTitle icon={ClipboardList} title={`Ewidencja sprzedaży · ${quarterLabel}`} />
+                    <div className="flex items-start justify-between gap-3">
+                        <SectionTitle icon={ClipboardList} title={`Ewidencja sprzedaży bez faktury · ${year}`} />
+                        {rows.length > 0 && (
+                            <button onClick={() => downloadCsv(rows, `ewidencja-sprzedazy-bez-faktury-${year}.csv`)}
+                                className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold text-zinc-300 hover:text-white">
+                                <Download size={12} /> CSV dla księgowej
+                            </button>
+                        )}
+                    </div>
                     {rows.length === 0 ? (
                         <div className="flex flex-col items-center gap-2 py-6 text-center">
                             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/[0.06] text-zinc-500"><ClipboardList size={20} strokeWidth={1.8} /></span>
-                            <p className="text-sm text-zinc-500">Brak dokumentów w tym kwartale. Wystaw pierwszy rachunek niżej.</p>
+                            <p className="text-sm text-zinc-500">Czysta karta. Wystaw pierwszy rachunek niżej.</p>
                         </div>
                     ) : (
                         <table className="w-full text-left text-xs text-zinc-300">
                             <thead className="border-b border-white/[0.07] text-zinc-500">
                                 <tr>
-                                    <th className="py-2 font-normal">Lp.</th><th className="py-2 font-normal">Data</th><th className="py-2 font-normal">Nabywca</th>
+                                    <th className="py-2 font-normal">Lp.</th><th className="py-2 font-normal">Data</th><th className="py-2 font-normal">Nr</th><th className="py-2 font-normal">Nabywca</th>
                                     <th className="py-2 font-normal">Kwota</th><th className="py-2 font-normal">Status</th><th className="py-2 font-normal">Narastająco</th><th />
                                 </tr>
                             </thead>
@@ -186,6 +233,7 @@ export default function FinancesLab() {
                                         <tr key={e.id} className="group">
                                             <td className="py-2.5 text-zinc-500">{e.lp}.</td>
                                             <td className="py-2.5">{e.date}</td>
+                                            <td className="whitespace-nowrap py-2.5 pr-2 text-zinc-400">{e.number}</td>
                                             <td className="max-w-[140px] truncate py-2.5 pr-2" title={e.clientInfo}>{e.clientInfo?.split(',')[0]}</td>
                                             <td className="py-2.5 font-semibold text-white">{e.amount.toFixed(2)} zł</td>
                                             <td className="py-2.5">
@@ -207,14 +255,14 @@ export default function FinancesLab() {
                 </section>
 
                 <section className="lab-card border-yellow-400/25 p-5 sm:p-6 xl:col-span-5">
-                    <SectionTitle icon={AlertTriangle} title="Od 1 stycznia 2027: faktury tylko w KSeF" />
+                    <SectionTitle icon={AlertTriangle} title="Rachunek stąd: tylko dla osób prywatnych" />
                     <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-zinc-300">
-                        <li>Kończy się zwolnienie z KSeF dla sprzedaży do 10 000 zł miesięcznie (art. 145m ustawy o VAT). Od 2027 r. każdą fakturę dla firmy wystawiasz w KSeF, także bez VAT (zwolnienie z art. 113).</li>
-                        <li>Zwolniony z VAT wystawia fakturę na żądanie nabywcy. Ministerstwo Finansów stoi na stanowisku, że rachunek nie zastępuje faktury przy sprzedaży zwolnionej z VAT (pismo do SKwP ze stycznia 2026 r.). Gdy firma prosi o fakturę, nie dawaj rachunku stąd.</li>
-                        <li>Faktury dla osób prywatnych nie muszą iść przez KSeF.</li>
-                        <li>Po rejestracji firmy (grudzień 2026) rachunek stąd przestaje pasować: ma dopisek o działalności nierejestrowanej. Faktury wystawiaj w programie połączonym z KSeF, a dane sprzedawcy podmień w <code>lib/lab/receipt.ts</code>.</li>
+                        <li>Osoba prywatna nie chce faktury: rachunek stąd. Ma Twoje dane z CEIDG, NIP i dopisek o zwolnieniu z VAT (art. 113). Każdy trafia od razu do ewidencji sprzedaży bez faktury, której chce księgowa.</li>
+                        <li>Ktoś chce fakturę (firma albo osoba prywatna): wystaw ją w mBanku (mOrganizer). Idzie do KSeF i do księgowej sama, tu jej nie dopisuj. Rachunek nie zastępuje faktury.</li>
+                        <li>Do paska limitu VAT przepisz raz w miesiącu sumę faktur z mBanku.</li>
+                        <li>Na koniec miesiąca pobierz CSV i wyślij księgowej razem z PDF-ami rachunków.</li>
                     </ul>
-                    <p className="mt-3 text-[11px] text-zinc-500">Stan na 29.11.2026, z artykułów i pisma MF. To nie porada podatkowa. Przed pierwszą fakturą w 2027 r. potwierdź z księgową.</p>
+                    <p className="mt-3 text-[11px] text-zinc-500">Stan na 17.12.2026. To nie porada podatkowa. W razie wątpliwości pytaj księgową.</p>
                 </section>
             </div>
 
@@ -236,7 +284,7 @@ export default function FinancesLab() {
                             <input required type="date" value={issueDate} onChange={(e) => setIssueDate(e.target.value)} className={field} /></label>
                     </div>
                     <label className="flex flex-col gap-1.5"><span className={label}>Nabywca (każda linia osobno)</span>
-                        <textarea required rows={3} value={buyer} onChange={(e) => setBuyer(e.target.value)} placeholder={'Nazwa firmy albo imię i nazwisko\nul. Przykładowa 1, 35-001 Rzeszów\nNIP 000-000-00-00'} className={`${field} resize-none`} /></label>
+                        <textarea required rows={3} value={buyer} onChange={(e) => setBuyer(e.target.value)} placeholder={'Imię i nazwisko\nul. Przykładowa 1\n35-001 Rzeszów'} className={`${field} resize-none`} /></label>
                     <label className="flex flex-col gap-1.5"><span className={label}>Nazwa usługi</span>
                         <input required value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Projekt i druk 500 wizytówek" className={field} /></label>
                     <div className="grid grid-cols-3 gap-3">
@@ -290,12 +338,23 @@ export default function FinancesLab() {
             </div>
 
             <TransactionHistory
-                ewidencja={ewidencja}
+                ewidencja={current}
+                title="Historia transakcji"
                 getDisplayStatus={getDisplayStatus}
                 paymentStatusConfig={paymentStatusConfig}
                 handlePaymentToggle={handlePaymentToggle}
                 handleDeleteEwidencja={handleDeleteEwidencja}
             />
+            {archive.length > 0 && (
+                <TransactionHistory
+                    ewidencja={archive}
+                    title={`Archiwum · działalność nierejestrowana (do ${formatDatePl(FIRM_START)})`}
+                    archived
+                    getDisplayStatus={getDisplayStatus}
+                    paymentStatusConfig={paymentStatusConfig}
+                    handlePaymentToggle={handlePaymentToggle}
+                />
+            )}
             </>}
         </div>
     )
@@ -389,12 +448,15 @@ function DocumentModal({ item, onClose, onSaved }: { item: any; onClose: () => v
     )
 }
 
-function TransactionHistory({ ewidencja, getDisplayStatus, paymentStatusConfig, handlePaymentToggle, handleDeleteEwidencja }: {
+function TransactionHistory({ ewidencja, title, archived = false, getDisplayStatus, paymentStatusConfig, handlePaymentToggle, handleDeleteEwidencja }: {
     ewidencja: any[]
+    title: string
+    /** Archiwum: bez usuwania, inna ikona, nie wlicza się do ewidencji firmy. */
+    archived?: boolean
     getDisplayStatus: (item: any) => string
     paymentStatusConfig: Record<string, { bg: string; text: string; border: string }>
     handlePaymentToggle: (id: string, status: string) => void
-    handleDeleteEwidencja: (id: string) => void
+    handleDeleteEwidencja?: (id: string) => void
 }) {
     const [isOpen, setIsOpen] = useState(false)
     const [filterYear, setFilterYear] = useState<string>('all')
@@ -435,9 +497,9 @@ function TransactionHistory({ ewidencja, getDisplayStatus, paymentStatusConfig, 
                 className="flex w-full items-center justify-between p-5 text-left sm:p-6"
             >
                 <div className="flex items-center gap-4">
-                    <span className="lab-chip h-11 w-11 shrink-0"><History size={20} strokeWidth={1.8} /></span>
+                    <span className="lab-chip h-11 w-11 shrink-0">{archived ? <Archive size={20} strokeWidth={1.8} /> : <History size={20} strokeWidth={1.8} />}</span>
                     <div>
-                        <h2 className="text-base font-bold text-white">Historia wszystkich transakcji</h2>
+                        <h2 className="text-base font-bold text-white">{title}</h2>
                         <p className="text-xs text-zinc-500">{ewidencja.length} wpisów · łącznie: {grandTotal.toFixed(2)} zł</p>
                     </div>
                 </div>
@@ -523,9 +585,9 @@ function TransactionHistory({ ewidencja, getDisplayStatus, paymentStatusConfig, 
                                                                     >
                                                                         {e.markdownContent ? <Eye size={14} /> : <Pencil size={14} />}
                                                                     </button>
-                                                                    <button onClick={() => handleDeleteEwidencja(e.id)} className="text-zinc-700 hover:text-red-500 transition-colors" title="Usuń">
+                                                                    {handleDeleteEwidencja && <button onClick={() => handleDeleteEwidencja(e.id)} className="text-zinc-700 hover:text-red-500 transition-colors" title="Usuń">
                                                                         <Trash2 size={14} />
-                                                                    </button>
+                                                                    </button>}
                                                                 </div>
                                                             </td>
                                                         </tr>

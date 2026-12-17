@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { Copy, Download, ExternalLink, FileSignature, Pencil, Printer } from 'lucide-react'
+import { Copy, Download, ExternalLink, FileSignature, Mail, Map as MapIcon, Pencil, Printer } from 'lucide-react'
 import { SectionTitle } from '@/components/lab/ui/PageHeader'
 import { DOCS_MASTER_URL, LEGAL_TEMPLATES, WYKONAWCA_DANE, fillTemplate, type LegalFields } from '@/lib/lab/legal-templates'
 import { getDocJobs, type DocJob } from './actions'
@@ -16,6 +16,14 @@ const todayPl = () => {
     const d = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' })
     return `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`
 }
+
+/** Ściąga: które dokumenty wysłać w danej sytuacji (numery jak na liście wzorów). */
+const SCENARIOS: { who: string; send: string; then: string }[] = [
+    { who: 'Osoba prywatna: koszulki, wizytówki, mały projekt', send: 'Makieta + Warunki zamówienia (5) + RODO (6)', then: 'Klient odpisuje „akceptuję”, płaci przelewem, Ty robisz i wystawiasz rachunek w zakładce Rachunki.' },
+    { who: 'Osoba prywatna: logo, strona, większy projekt', send: 'Umowa (1) + Załącznik (2) + Odstąpienie (4) + RODO (6)', then: 'Akceptacja mailem, zaliczka 50%. Przy oddaniu protokół (3) podpisany długopisem, reszta kwoty, rachunek.' },
+    { who: 'Firma (do jej pracy)', send: 'Umowa (1) + Załącznik (2) + RODO (6), bez Odstąpienia', then: 'To samo, ale zamiast rachunku faktura w mBanku (od 2027 r. w KSeF).' },
+    { who: 'Opieka nad stroną (abonament)', send: 'Regulamin Opieki (8) + RODO (6), konsumentowi też Odstąpienie (4); formularz na stronie: Powierzenie (7)', then: 'Co miesiąc rachunek albo faktura, płatne do 10.' },
+]
 
 const EMPTY: LegalFields = {
     WYKONAWCA: WYKONAWCA_DANE, ZAMAWIAJACY: '[DANE ZAMAWIAJĄCEGO: imię i nazwisko / firma, adres, NIP]', EMAIL: '[e-mail]',
@@ -49,6 +57,8 @@ export function ClientDocuments() {
 
     const tpl = LEGAL_TEMPLATES.find((t) => t.slug === slug) ?? LEGAL_TEMPLATES[0]
     const text = useMemo(() => fillTemplate(tpl.body, f), [tpl, f])
+    const mail = useMemo(() => fillTemplate(tpl.mail, f), [tpl, f])
+    const [mailCopied, setMailCopied] = useState(false)
 
     const pdf = async () => {
         const html2pdf = (await import('html2pdf.js')).default
@@ -70,7 +80,7 @@ export function ClientDocuments() {
                     ))}
                     <a href={DOCS_MASTER_URL} target="_blank" rel="noopener noreferrer"
                         className="mt-1 flex items-center gap-1.5 rounded-2xl px-3 py-2 text-xs text-zinc-400 hover:text-yellow-400">
-                        <ExternalLink size={14} strokeWidth={1.8} /> Analiza prawna i wzory w Claude Docs
+                        <ExternalLink size={14} strokeWidth={1.8} /> Analiza prawna z 30.10.2026 (wersja sprzed firmy)
                     </a>
                 </div>
 
@@ -95,6 +105,28 @@ export function ClientDocuments() {
             </aside>
 
             <div className="flex flex-col gap-3">
+                <details className="lab-card px-5 py-4 print:hidden">
+                    <summary className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-white"><span className="lab-chip h-8 w-8 shrink-0"><MapIcon size={16} strokeWidth={1.8} /></span> Co wysłać kiedy (ściąga)</summary>
+                    <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+                        {SCENARIOS.map((x) => (
+                            <div key={x.who} className="rounded-2xl bg-white/[0.03] p-4 text-xs leading-relaxed">
+                                <p className="font-semibold text-white">{x.who}</p>
+                                <p className="mt-1.5 text-yellow-300">{x.send}</p>
+                                <p className="mt-1.5 text-zinc-400">{x.then}</p>
+                            </div>
+                        ))}
+                    </div>
+                </details>
+
+                <div className="lab-card flex flex-col gap-2 px-5 py-4 print:hidden">
+                    <div className="flex items-center justify-between gap-3">
+                        <p className="flex items-center gap-2.5 text-xs font-semibold text-zinc-200"><span className="lab-chip h-8 w-8 shrink-0"><Mail size={16} strokeWidth={1.8} /></span> Wiadomość do klienta</p>
+                        <button onClick={() => { navigator.clipboard?.writeText(mail); setMailCopied(true); setTimeout(() => setMailCopied(false), 1500) }}
+                            className="flex items-center gap-1.5 rounded-full bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-zinc-200"><Copy size={14} strokeWidth={1.8} /> {mailCopied ? 'Skopiowane' : 'Kopiuj maila'}</button>
+                    </div>
+                    <p className="whitespace-pre-line text-xs leading-relaxed text-zinc-300">{mail}</p>
+                </div>
+
                 <div className="lab-card flex flex-wrap items-center justify-between gap-3 border-yellow-400/25 px-4 py-3 print:hidden">
                     <p className="flex items-center gap-2.5 text-xs text-zinc-200"><span className="lab-chip h-8 w-8 shrink-0"><FileSignature size={16} strokeWidth={1.8} /></span> <span><b>Podpis:</b> {tpl.sign}</span></p>
                     <div className="flex gap-2">
