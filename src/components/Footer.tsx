@@ -8,16 +8,16 @@ import { COMPANY } from "@/lib/company";
 
 const T = {
     pl: {
-        opis: "Studio graficzne z Rzeszowa. Logo, strony internetowe i druk dla firm z całej Polski. Zamieniam dobre pomysły w marki, które zarabiają.",
+        opis: "Odzież z nadrukiem, druk firmowy i projekty graficzne z Rzeszowa. Odbiór w Rzeszowie po umówieniu albo wysyłka w całej Polsce.",
         szybkie: "Szybkie linki", glowna: "Główna", logo: "Projektowanie logo", www: "Strony internetowe",
-        druk: "Druk & papeteria", odziez: "Odzież & personalizacja", oMnie: "O mnie",
+        druk: "Druk & papeteria", odziez: "Odzież & personalizacja", oMnie: "O mnie", realizacje: "Realizacje", cennik: "Cennik",
         lokalnie: "Rzeszów i okolice", grafikRz: "Grafik Rzeszów", wwwRz: "Strony internetowe Rzeszów", drukRz: "Druk wizytówek Rzeszów",
         znajdziesz: "Znajdziesz mnie", pogadajmy: "Pogadajmy", prywatnosc: "Polityka prywatności",
     },
     en: {
         opis: "Graphic design studio in Rzeszów, Poland. Logos, websites and print for businesses across Poland. I turn good ideas into brands that make money.",
         szybkie: "Quick links", glowna: "Home", logo: "Logo design", www: "Websites",
-        druk: "Print & stationery", odziez: "Apparel printing", oMnie: "About",
+        druk: "Print & stationery", odziez: "Apparel printing", oMnie: "About", realizacje: "Portfolio", cennik: "Pricing",
         lokalnie: "Rzeszów area", grafikRz: "Graphic designer Rzeszów", wwwRz: "Web design Rzeszów", drukRz: "Printing Rzeszów",
         znajdziesz: "Find me", pogadajmy: "Let's talk", prywatnosc: "Privacy policy",
     },
@@ -44,12 +44,14 @@ export function Footer({ locale = "pl" }: { locale?: Locale }) {
                             <h4 className="text-xs font-bold uppercase tracking-widest text-white/50 mb-4">{t.szybkie}</h4>
                             <ul className="space-y-3 text-sm">
                                 <li><Link href={r("home")} className="text-white/60 hover:text-white transition-colors">{t.glowna}</Link></li>
-                                <li><Link href={`${r("home")}#portfolio`} className="text-white/60 hover:text-white transition-colors">Portfolio</Link></li>
+                                <li><Link href={r("portfolio")} className="text-white/60 hover:text-white transition-colors">{t.realizacje}</Link></li>
+                                <li><Link href={r("pricing")} className="text-white/60 hover:text-white transition-colors">{t.cennik}</Link></li>
                                 <li><Link href={r("logo")} className="text-white/60 hover:text-white transition-colors">{t.logo}</Link></li>
                                 <li><Link href={r("websites")} className="text-white/60 hover:text-white transition-colors">{t.www}</Link></li>
                                 <li><Link href={r("print")} className="text-white/60 hover:text-white transition-colors">{t.druk}</Link></li>
                                 <li><Link href={r("apparel")} className="text-white/60 hover:text-white transition-colors">{t.odziez}</Link></li>
                                 <li><Link href={r("about")} className="text-white/60 hover:text-white transition-colors">{t.oMnie}</Link></li>
+                                <li><Link href={r("blog")} className="text-white/60 hover:text-white transition-colors">Blog</Link></li>
                             </ul>
                         </div>
                         {/* Strony lokalne trafiają do stopki, bo walczą o frazy z „rzeszów”,

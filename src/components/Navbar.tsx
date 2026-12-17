@@ -37,6 +37,23 @@ const USLUGI: Record<Locale, Usluga[]> = {
     ],
 };
 
+// Polski pasek: 4 pozycje według priorytetu oferty (odzież i druk na przodzie).
+// Grafika to sekcja na stronie głównej, reszta (cennik, strony WWW, blog) w stopce
+// i w menu na telefonie, żeby górny pasek nie był przeładowany.
+type PozycjaPl = { label: string; href: string; icon?: ServiceIconName; sekcja?: string };
+const MENU_PL: PozycjaPl[] = [
+    { label: "Odzież", href: "/odziez", icon: "apparel" },
+    { label: "Druk", href: "/druk", icon: "print" },
+    { label: "Grafika", href: "/#grafika", icon: "design", sekcja: "grafika" },
+    { label: "Realizacje", href: "/realizacje" },
+];
+const MENU_PL_MOBILE_EXTRA: PozycjaPl[] = [
+    { label: "Cennik", href: "/cennik" },
+    { label: "Strony WWW", href: "/strony-internetowe-rzeszow", icon: "www" },
+    { label: "Blog", href: "/blog" },
+    { label: "O mnie", href: "/o-mnie" },
+];
+
 /** Na stronie głównej przełącza zakładkę w sekcji „Oferta” bez przeładowania. */
 function wybierzWOfercie(e: React.MouseEvent<HTMLAnchorElement>, u: Usluga, pathname: string, locale: Locale) {
     if (!u.sekcja || pathname !== route("home", locale)) return;
@@ -48,7 +65,7 @@ function wybierzWOfercie(e: React.MouseEvent<HTMLAnchorElement>, u: Usluga, path
 const TEKSTY = {
     pl: {
         oferta: "Oferta", realizacje: "Realizacje", blog: "Blog", oMnie: "O mnie", kontakt: "Kontakt",
-        napisz: "Napisz do mnie", glowna: "Strona główna", logoLabel: "WUYO Dobra Grafa, strona główna",
+        napisz: "Kontakt / Wyceń", glowna: "Strona główna", logoLabel: "WUYO Dobra Grafa, strona główna",
         nawigacja: "Nawigacja główna", menuMobilne: "Menu mobilne", otworz: "Otwórz menu", zamknij: "Zamknij menu",
         jezyk: "English version",
     },
@@ -382,15 +399,36 @@ export function Navbar() {
                         >
                             <House size={18} aria-hidden="true" />
                         </a>
-                        <OfertaMenu locale={locale} />
-                        <Link href={route("portfolio", locale)} className="relative group transition-colors hover:text-white whitespace-nowrap">
-                            {t.realizacje}
-                            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full"></span>
-                        </Link>
-                        <Link href={route("blog", locale)} className="relative group transition-colors hover:text-white whitespace-nowrap">
-                            {t.blog}
-                            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full"></span>
-                        </Link>
+                        {locale === "pl" ? (
+                            MENU_PL.map((m) => {
+                                const aktywny = pathname === m.href;
+                                const klasy = `relative group transition-colors hover:text-white whitespace-nowrap ${aktywny ? "text-white" : ""}`;
+                                const kreska = <span className={`absolute -bottom-1 left-0 h-0.5 bg-gold transition-all duration-300 ${aktywny ? "w-full" : "w-0 group-hover:w-full"}`} />;
+                                return m.sekcja ? (
+                                    <a key={m.href} href={m.href} onClick={(e) => handleAnchorClick(e, m.sekcja!)} className={klasy}>
+                                        {m.label}
+                                        {kreska}
+                                    </a>
+                                ) : (
+                                    <Link key={m.href} href={m.href} className={klasy}>
+                                        {m.label}
+                                        {kreska}
+                                    </Link>
+                                );
+                            })
+                        ) : (
+                            <>
+                                <OfertaMenu locale={locale} />
+                                <Link href={route("portfolio", locale)} className="relative group transition-colors hover:text-white whitespace-nowrap">
+                                    {t.realizacje}
+                                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full"></span>
+                                </Link>
+                                <Link href={route("blog", locale)} className="relative group transition-colors hover:text-white whitespace-nowrap">
+                                    {t.blog}
+                                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full"></span>
+                                </Link>
+                            </>
+                        )}
                     </nav>
                 </div>
 
@@ -436,6 +474,21 @@ export function Navbar() {
                             <House size={20} aria-hidden="true" />
                             {t.glowna}
                         </a>
+                        {locale === "pl" ? (
+                            [...MENU_PL, ...MENU_PL_MOBILE_EXTRA].map((m) =>
+                                m.sekcja ? (
+                                    <a key={m.href} href={m.href} onClick={(e) => handleAnchorClick(e, m.sekcja!)} className="menu-usluga hover:text-gold transition-colors border-b border-white/5 pb-4 flex items-center gap-3">
+                                        {m.icon && <span className="menu-usluga-ikona" aria-hidden><ServiceIcon name={m.icon} /></span>}
+                                        {m.label}
+                                    </a>
+                                ) : (
+                                    <Link key={m.href} href={m.href} onClick={closeMenu} className="menu-usluga hover:text-gold transition-colors border-b border-white/5 pb-4 flex items-center gap-3">
+                                        {m.icon && <span className="menu-usluga-ikona" aria-hidden><ServiceIcon name={m.icon} /></span>}
+                                        {m.label}
+                                    </Link>
+                                ),
+                            )
+                        ) : (<>
                         {/* Na telefonie usługi idą płaską listą pod nagłówkiem —
                             rozwijane menu w szufladzie to jedno kliknięcie za dużo. */}
                         <p className="text-xs font-bold uppercase tracking-widest text-white/50 -mb-2">{t.oferta}</p>
@@ -455,6 +508,7 @@ export function Navbar() {
                         <Link href={route("portfolio", locale)} onClick={closeMenu} className="hover:text-gold transition-colors border-b border-white/5 pb-4">{t.realizacje}</Link>
                         <Link href={route("blog", locale)} onClick={closeMenu} className="hover:text-gold transition-colors border-b border-white/5 pb-4">{t.blog}</Link>
                         <Link href={route("about", locale)} onClick={closeMenu} className="hover:text-gold transition-colors border-b border-white/5 pb-4">{t.oMnie}</Link>
+                        </>)}
                         <a href={`${home}#kontakt`} onClick={(e) => handleAnchorClick(e, "kontakt")} className="hover:text-gold transition-colors border-b border-white/5 pb-4">{t.kontakt}</a>
                     </nav>
                     <div className="mt-10 mx-auto flex items-center gap-4">

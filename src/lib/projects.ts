@@ -12,11 +12,11 @@ export type Project = {
 
 export const TABS = [
     { id: "Wszystkie", label: "Wszystkie" },
-    { id: "Logotypy/Branding", label: "Branding" },
+    { id: "Logotypy/Branding", label: "Grafika i logo" },
     { id: "Do druku", label: "Druk" },
     { id: "Strony Internetowe", label: "Strony WWW" },
     { id: "Social media", label: "Social" },
-    { id: "Odzież/Gadżety", label: "Gadżety" },
+    { id: "Odzież/Gadżety", label: "Odzież" },
 ];
 
 export const projects: Project[] = [
