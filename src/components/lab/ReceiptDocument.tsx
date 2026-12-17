@@ -3,6 +3,8 @@ import { KIND_LABEL, legalLines, amountInWords, formatDatePl, formatPln, type Re
 /** Dokument do druku (A4): stały układ, czarno na białym, bez ozdobników. */
 export function ReceiptDocument({ data, id }: { data: ReceiptData; id?: string }) {
     const isProtocol = data.kind === 'protokol'
+    // „zapłacono przelewem” / „zapłacono gotówką” (dawniej „zapłacono”): rachunek opłacony z góry.
+    const isPaid = data.payment.startsWith('zapłacono')
     return (
         <div id={id} className="mx-auto w-full max-w-[794px] bg-white px-8 py-10 font-sans text-[13px] leading-relaxed text-zinc-900 sm:px-12 print:max-w-none print:px-0 print:py-0">
             <div className="flex items-start justify-between gap-6 border-b-2 border-zinc-900 pb-5">
@@ -62,7 +64,7 @@ export function ReceiptDocument({ data, id }: { data: ReceiptData; id?: string }
                 <div className="mt-6 flex justify-end">
                     <div className="w-full max-w-sm rounded-md bg-zinc-100 px-5 py-4 print:bg-zinc-100">
                         <div className="flex items-baseline justify-between">
-                            <span className="text-[12px] font-semibold uppercase tracking-wider">Do zapłaty</span>
+                            <span className="text-[12px] font-semibold uppercase tracking-wider">{isPaid ? 'Zapłacono' : 'Do zapłaty'}</span>
                             <span className="text-xl font-bold tabular-nums">{formatPln(data.totalGrosze)}</span>
                         </div>
                         <p className="mt-1 text-[11px] text-zinc-600">Słownie: {amountInWords(data.totalGrosze)}</p>
@@ -72,7 +74,7 @@ export function ReceiptDocument({ data, id }: { data: ReceiptData; id?: string }
 
             {!isProtocol && (
                 <p className="mt-4 text-[12px]">
-                    <span className="text-zinc-500">Sposób zapłaty:</span> {data.payment}
+                    <span className="text-zinc-500">{isPaid ? 'Płatność:' : 'Sposób zapłaty:'}</span> {data.payment}
                     {data.payment === 'przelew' && data.dueDays > 0 && <> · <span className="text-zinc-500">termin:</span> {data.dueDays} dni od daty wystawienia</>}
                 </p>
             )}
