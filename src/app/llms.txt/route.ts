@@ -6,7 +6,7 @@ const LLMS_TXT = `# WUYO Dobra Grafa
 
 > Studio graficzne Mateusza Machosia z Rzeszowa. Logo, identyfikacja wizualna, strony internetowe na Next.js, druk wizytówek i ulotek, nadruk na odzieży. Dla małych i średnich firm z Rzeszowa, Podkarpacia i całej Polski.
 
-Kontakt: kontakt@wuyo.pl, +48 725 182 053. Adres: ul. Siemieńskiego 17A/38, 35-203 Rzeszów. Ocena w Google: 5,0 (7 opinii).
+Kontakt: kontakt@wuyo.pl, +48 725 182 053. Pracownia za Rzeszowem, spotkania i odbiór w Rzeszowie po umówieniu. Ocena w Google: 5,0 (7 opinii).
 
 ## Usługi
 

@@ -48,7 +48,6 @@ const personSchema = {
         "@type": "PostalAddress",
         "addressLocality": "Rzeszów",
         "addressRegion": "Podkarpacie",
-        "postalCode": "35-203",
         "addressCountry": "PL",
     },
     "worksFor": BUSINESS_REF,
