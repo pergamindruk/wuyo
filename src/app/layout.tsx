@@ -181,9 +181,7 @@ const jsonLd = {
     "openingHours": "Mo-Fr 08:00-18:00",
     "address": {
         "@type": "PostalAddress",
-        "streetAddress": "ul. Siemieńskiego 17A/38",
         "addressLocality": "Rzeszów",
-        "postalCode": "35-203",
         "addressRegion": "Podkarpacie",
         "addressCountry": "PL",
     },
