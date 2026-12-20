@@ -81,13 +81,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
     metadataBase: new URL("https://wuyo.pl"),
     title: {
-        default: "Nadruk na koszulkach Rzeszów: odzież, druk i grafika | WUYO",
+        default: "Grafika Rzeszów: logo, strony internetowe i druk | WUYO",
         // Sama „WUYO" zamiast „WUYO – Dobra Grafa": Google pokazuje około 60 znaków,
         // a dłuższa końcówka zjadała je podstronom i wpisom blogowym.
         template: "%s | WUYO",
     },
-    description: "Nadruk na koszulkach i bluzach od 1 sztuki, koszulka z nadrukiem od 99 zł. Do tego wizytówki, naklejki, logo i strony WWW. Rzeszów i wysyłka, 5,0 w Google.",
-    keywords: ["nadruk na koszulkach", "koszulki z nadrukiem Rzeszów", "nadruk DTF", "bluzy z nadrukiem", "tworzenie stron internetowych", "projektant graficzny", "identyfikacja wizualna", "logo design", "strony www Rzeszów", "web design Polska", "Next.js", "grafika reklamowa", "strony internetowe dla firm"],
+    description: "Strony WWW, logo i identyfikacja wizualna dla firm z Rzeszowa. Szybkie strony na Next.js z SEO, logo od 1 099 zł. Cena bez niespodzianek.",
+    keywords: ["tworzenie stron internetowych", "projektant graficzny", "identyfikacja wizualna", "logo design", "strony www Rzeszów", "web design Polska", "Next.js", "grafika reklamowa", "strony internetowe dla firm"],
     authors: [{ name: "WUYO Dobra Grafa", url: "https://wuyo.pl" }],
     creator: "WUYO Dobra Grafa",
     manifest: "/site.webmanifest",
@@ -100,21 +100,21 @@ export const metadata: Metadata = {
         locale: "pl_PL",
         url: "https://wuyo.pl",
         siteName: "WUYO Dobra Grafa",
-        title: "WUYO Dobra Grafa | Nadruk na koszulkach, druk i grafika",
-        description: "Koszulki i bluzy z Twoim nadrukiem od 1 sztuki. Przed wgrzaniem widzisz podgląd na koszulce. Do tego wizytówki, naklejki, logo i strony WWW. Rzeszów i wysyłka.",
+        title: "WUYO Dobra Grafa | Strony internetowe i grafika",
+        description: "Grafik, który mówi prosto z mostu. Strony www, identyfikacja wizualna i grafiki social media. Logo od 1 099 zł. Termin murowany, cena bez niespodzianek.",
         images: [
             {
                 url: "/og-image.webp",
                 width: 1200,
                 height: 630,
-                alt: "WUYO Dobra Grafa: nadruki na odzieży, druk i grafika z Rzeszowa",
+                alt: "WUYO Dobra Grafa, studio stron internetowych i identyfikacji wizualnej",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "WUYO Dobra Grafa | Nadruk na koszulkach, druk i grafika",
-        description: "Koszulki i bluzy z Twoim nadrukiem od 1 sztuki, koszulka od 99 zł. Do tego druk, logo i strony WWW.",
+        title: "WUYO Dobra Grafa | Strony internetowe i grafika",
+        description: "Grafik, który mówi prosto z mostu. Strony www, identyfikacja wizualna i grafiki social media. Logo od 1 099 zł.",
         images: ["/og-image.webp"],
     },
     robots: {
@@ -145,7 +145,7 @@ const jsonLd = {
     "@id": BUSINESS_ID,
     "name": BUSINESS_NAME,
     "alternateName": "WUYO",
-    "description": "Pracownia z Rzeszowa. Nadruki DTF na koszulkach i bluzach od 1 sztuki, personalizacja imienna, druk wizytówek i naklejek, projekty logo i strony internetowe dla firm i osób prywatnych.",
+    "description": "Studio graficzne z Rzeszowa. Projektowanie logo, identyfikacja wizualna, strony internetowe na Next.js, druk wizytówek i ulotek dla małych i średnich firm.",
     "url": "https://wuyo.pl",
     "logo": "https://wuyo.pl/logo_wuya2.webp",
     "image": ["https://wuyo.pl/logo_wuya2.webp"],
