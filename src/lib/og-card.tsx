@@ -17,7 +17,7 @@ const dir = join(process.cwd(), "src/assets/og");
 export async function ogCard({ eyebrow, title, price, note }: Card) {
     const [font, logo] = await Promise.all([
         readFile(join(dir, "play-bold.ttf")),
-        readFile(join(dir, "logo.png")),
+        readFile(join(dir, "wuyo-znak.png")),
     ]);
     const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
