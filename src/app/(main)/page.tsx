@@ -4,7 +4,9 @@ import { TrustedBySection } from "@/components/TrustedBySection";
 import { ContactBrief } from "@/components/ContactBrief";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check, Mail, MessageCircle, Package, ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Mail, MessageCircle, Package, ShoppingBag, Sparkles, Star } from "lucide-react";
+import { GOOGLE_PROFILE_URL, staticGoogleReviews } from "@/data/google-reviews-static";
+import { odmienOpinie } from "@/lib/polish-format";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { HeroClientEffects, ScrollIndicator, HeroAmbientOrbs } from "@/components/HeroClientEffects";
 import { HeroProjectTilesLoader as HeroProjectTiles } from "@/components/HeroProjectTilesLoader";
@@ -49,6 +51,13 @@ const localBusinessSchema = {
     "name": BUSINESS_NAME,
     "aggregateRating": BUSINESS_RATING,
 };
+
+// Opinie o nadrukach z Google: pokazane przy ofercie odzieży, bo to ona ma teraz popyt.
+const APPAREL_REVIEWS = staticGoogleReviews.reviews
+    .filter((r) => /nadruk/i.test(r.text))
+    .slice(0, 3);
+const RATING_PL = staticGoogleReviews.rating.toFixed(1).replace(".", ",");
+const RATING_LABEL = `${RATING_PL} w Google · ${staticGoogleReviews.total} ${odmienOpinie(staticGoogleReviews.total)}`;
 
 const WA_ORDER = whatsappLink("order");
 const WA_DESIGN = whatsappLink("design");
@@ -135,10 +144,16 @@ export default function Home() {
                                 <span className="font-bold text-lg text-white group-hover:text-gold transition-colors relative z-10">Zobacz strony WWW</span>
                             </Link>
                         </div>
-                        <Link href="/realizacje" className="group inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-gold transition-colors mb-10">
-                            lub przejdź do realizacji
-                            <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden />
-                        </Link>
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-10">
+                            <Link href="/realizacje" className="group inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-gold transition-colors">
+                                lub przejdź do realizacji
+                                <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden />
+                            </Link>
+                            <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-gold transition-colors">
+                                <Star size={14} className="text-gold fill-gold" aria-hidden />
+                                {RATING_LABEL}
+                            </a>
+                        </div>
 
                         {/* 4 konkrety: wjeżdżają po kolei */}
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 max-w-xl">
@@ -205,6 +220,33 @@ export default function Home() {
                             </AnimatedSection>
                         ))}
                     </div>
+
+                    {/* Opinie o nadrukach */}
+                    {APPAREL_REVIEWS.length > 0 && (
+                        <AnimatedSection className="mb-10">
+                            <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+                                <h3 className="text-lg font-bold text-white">Co piszą klienci o nadrukach</h3>
+                                <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-gold font-bold hover:underline">
+                                    {RATING_LABEL} →
+                                </a>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                                {APPAREL_REVIEWS.map((r) => (
+                                    <figure key={r.author} className="glass-card p-5 flex flex-col gap-3">
+                                        <span role="img" aria-label={`Ocena ${r.rating} na 5`} className="inline-flex gap-0.5">
+                                            {[1, 2, 3, 4, 5].map((i) => (
+                                                <Star key={i} size={13} aria-hidden className={i <= r.rating ? "text-gold fill-gold" : "text-white/15"} />
+                                            ))}
+                                        </span>
+                                        <blockquote className="text-white/75 text-sm leading-relaxed flex-1 line-clamp-5">&ldquo;{r.text}&rdquo;</blockquote>
+                                        <figcaption className="text-white text-sm font-bold">
+                                            {r.author} <span className="text-white/50 font-normal">· opinia w Google</span>
+                                        </figcaption>
+                                    </figure>
+                                ))}
+                            </div>
+                        </AnimatedSection>
+                    )}
 
                     {/* Tabela progowa */}
                     <AnimatedSection className="mb-6">
