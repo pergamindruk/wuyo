@@ -10,7 +10,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "Pricing: design, print and websites in Rzeszów",
-    description: "Public price ranges: logo 1,099–1,839 PLN, business cards with design from 369 PLN, print only from 129 PLN, websites from 2,449 PLN. Design and print in one place.",
+    description: "Public price ranges: logo 1,099–1,469 PLN, business cards with design from 369 PLN, print only from 129 PLN, websites from 2,449 PLN. Design and print in one place.",
     alternates: alternatesFor("pricing", "en"),
     openGraph: {
         title: "Pricing | WUYO Dobra Grafa",

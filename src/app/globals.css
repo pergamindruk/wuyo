@@ -118,8 +118,9 @@ body {
   height: 700px;
   top: -10%;
   left: 55%;
-  background: rgba(255, 235, 82, 0.05);
-  filter: blur(80px);
+  /* Miękka plama gradientem zamiast filter: blur(); rozmycie liczone przy każdej
+     klatce ruchu było najdroższym efektem na telefonach bez mocnej karty. */
+  background: radial-gradient(circle, rgba(255, 235, 82, 0.05) 0%, rgba(255, 235, 82, 0.04) 40%, transparent 70%);
   animation: orb-drift-1 20s ease-in-out infinite;
 }
 
@@ -128,8 +129,9 @@ body {
   height: 500px;
   bottom: 0;
   right: 5%;
-  background: rgba(255, 255, 255, 0.03);
-  filter: blur(70px);
+  /* Miękka plama gradientem zamiast filter: blur(); rozmycie liczone przy każdej
+     klatce ruchu było najdroższym efektem na telefonach bez mocnej karty. */
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.024) 40%, transparent 70%);
   animation: orb-drift-2 25s ease-in-out infinite 4s;
 }
 
@@ -138,8 +140,9 @@ body {
   height: 350px;
   top: 40%;
   left: 5%;
-  background: rgba(255, 235, 82, 0.03);
-  filter: blur(60px);
+  /* Miękka plama gradientem zamiast filter: blur(); rozmycie liczone przy każdej
+     klatce ruchu było najdroższym efektem na telefonach bez mocnej karty. */
+  background: radial-gradient(circle, rgba(255, 235, 82, 0.03) 0%, rgba(255, 235, 82, 0.024) 40%, transparent 70%);
   animation: orb-drift-3 18s ease-in-out infinite 8s;
 }
 
@@ -163,7 +166,9 @@ body {
 
 /* Scroll indicator bounce — CSS, bez JS */
 .scroll-indicator-bounce {
-  animation: scroll-bounce 1.5s ease-in-out infinite;
+  /* 6 podskoków i spokój: wskazówka ma zwrócić uwagę na starcie, a pętla bez końca
+     trzymała przeglądarkę w ciągłym przeliczaniu klatek. */
+  animation: scroll-bounce 1.5s ease-in-out 6;
 }
 
 /* Hero heading words — slide-up entrance, CSS zamiast Framer Motion */
@@ -507,7 +512,10 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gold-flow 5s linear infinite;
+  /* Trzy przebiegi i stop. Pętla w nieskończoność przemalowywała tekst w każdej
+     klatce (background-position nie idzie przez kartę graficzną), a PageSpeed
+     liczył to jako ciągłą pracę wątku. Koniec przebiegu = początek, więc bez skoku. */
+  animation: gold-flow 5s linear 3;
 }
 
 @keyframes gold-flow {
@@ -542,7 +550,7 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gold-flow 9s linear infinite;
+  animation: gold-flow 9s linear 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1579,7 +1587,8 @@ body {
   border-radius: 2px; filter: drop-shadow(0 0 6px var(--gold));
 }
 .wsp-drzewo.odslon-gotowe .wsp-sciezka::after { animation: wsp-blysk 3.6s ease-in-out 1.8s infinite; }
-@keyframes wsp-blysk { 0% { top: -60px; } 70%, 100% { top: 100%; } }
+.wsp-sciezka::after { top: 0; height: 100%; background: linear-gradient(to bottom, transparent, var(--gold), transparent) 0 0 / 100% 60px no-repeat; will-change: transform; transform: translateY(-60px); }
+@keyframes wsp-blysk { 0% { transform: translateY(-60px); } 70%, 100% { transform: translateY(100%); } }
 
 /* ══════════ Proces — każda ikona ma swój mały ruch ══════════ */
 .proc-ikona { display: inline-flex; }
@@ -1591,12 +1600,15 @@ body {
 .proc-liczy svg > :nth-child(3n+1) { animation-delay: 0.8s; }
 @keyframes proc-mruga { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 .proc-iskra { animation: proc-iskra 2.8s ease-in-out infinite; }
+/* Iskra: sam transform i krycie (bez animowanego filter: drop-shadow, który
+   przemalowywał ikonę w każdej klatce). Złoty blask jest stały, miga ruch. */
+.proc-iskra { filter: drop-shadow(0 0 4px var(--gold)); will-change: transform; }
 @keyframes proc-iskra {
-  0%, 100% { filter: drop-shadow(0 0 0 transparent); transform: scale(1); }
-  8% { filter: drop-shadow(0 0 8px var(--gold)); transform: scale(1.12); }
-  12% { filter: drop-shadow(0 0 2px var(--gold)); transform: scale(1); }
-  16% { filter: drop-shadow(0 0 10px var(--gold)); transform: scale(1.1); }
-  30% { filter: drop-shadow(0 0 0 transparent); transform: scale(1); }
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  8% { transform: scale(1.14); opacity: 1; }
+  12% { transform: scale(1); opacity: 0.9; }
+  16% { transform: scale(1.1); opacity: 1; }
+  30% { transform: scale(1); opacity: 0.85; }
 }
 .proc-szuka { animation: proc-szuka 4s ease-in-out infinite; }
 @keyframes proc-szuka { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(4px, -2px); } 50% { transform: translate(0, -4px); } 75% { transform: translate(-4px, -1px); } }
@@ -1620,7 +1632,8 @@ body {
 .gw-tarcza svg > path:last-child { stroke-dasharray: 9; animation: gw-tarcza 3.4s ease-in-out infinite; }
 @keyframes gw-tarcza { 0%, 15% { stroke-dashoffset: 9; } 45%, 100% { stroke-dashoffset: 0; } }
 .gw-tarcza svg { animation: gw-blask 3.4s ease-in-out infinite; }
-@keyframes gw-blask { 0%, 40%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 7px var(--gold)); } }
+/* Błysk tarczy: lekki puls skali zamiast animowanego drop-shadow (przemalowanie co klatkę). */
+@keyframes gw-blask { 0%, 40%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 .gw-oko svg { transform-origin: center; animation: gw-mrug 4.5s ease-in-out infinite; }
 .gw-oko svg > circle { animation: gw-zrenica 4.5s ease-in-out infinite; }
 @keyframes gw-mrug { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.1); } }
@@ -1640,19 +1653,63 @@ body {
   content: ""; position: absolute; top: -1px; left: -120px; width: 120px; height: 4px;
   background: linear-gradient(to right, transparent, var(--gold), transparent);
   border-radius: 2px; filter: drop-shadow(0 0 6px var(--gold));
+  will-change: transform;
   animation: przeplyw-poziom 6s linear infinite;
 }
-@keyframes przeplyw-poziom { 0% { left: -120px; opacity: 1; } 70% { left: 100%; opacity: 1; } 71%, 100% { left: 100%; opacity: 0; } }
+/* Ruch przez transform (karta graficzna), nie przez left (układ strony co klatkę).
+   Pseudo-element ma szerokość rodzica, więc translateX(100%) = koniec linii;
+   szerokość błysku 120 px, start o 120 px przed linią. */
+.przeplyw-poziom::after { left: 0; width: 100%; background: linear-gradient(to right, transparent, var(--gold), transparent) 0 0 / 120px 100% no-repeat; }
+@keyframes przeplyw-poziom { 0% { transform: translateX(-120px); opacity: 1; } 70% { transform: translateX(100%); opacity: 1; } 71%, 100% { transform: translateX(100%); opacity: 0; } }
 
 .przeplyw-pion { overflow: hidden; }
 .przeplyw-pion::after {
   content: ""; position: absolute; left: -1px; width: 4px; height: 80px; top: -80px;
   background: linear-gradient(to bottom, transparent, var(--gold), transparent);
   border-radius: 2px; filter: drop-shadow(0 0 6px var(--gold));
+  will-change: transform;
   animation: przeplyw-pion 5s ease-in-out infinite;
 }
-@keyframes przeplyw-pion { 0% { top: -80px; } 75%, 100% { top: 100%; } }
+.przeplyw-pion::after { top: 0; height: 100%; background: linear-gradient(to bottom, transparent, var(--gold), transparent) 0 0 / 100% 80px no-repeat; }
+@keyframes przeplyw-pion { 0% { transform: translateY(-80px); } 75%, 100% { transform: translateY(100%); } }
 
 @media (prefers-reduced-motion: reduce) {
   .przeplyw-poziom::after, .przeplyw-pion::after { animation: none; }
+}
+
+/* ══════════ Pauza animacji poza ekranem (PauseOffscreenAnimations) ══════════
+   Sekcja, której nie widać, nie odgrywa pętli dekoracyjnych. */
+[data-poza-ekranem] *,
+[data-poza-ekranem] *::before,
+[data-poza-ekranem] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Nitki WebGL w hero wchodzą łagodnie, bo startują po pierwszym ruchu myszką. */
+.nitki-wejscie { animation: nitki-wejscie 1.2s ease-out both; }
+@keyframes nitki-wejscie { from { opacity: 0; } to { opacity: 1; } }
+
+/* Ograniczenie ruchu: wszystkie pętle dekoracyjne na stronie stoją. */
+@media (prefers-reduced-motion: reduce) {
+  .gold-flow, .silver-flow, .hero-orb, .proc-iskra, .proc-ikona *, .gw-ikona *,
+  .przeplyw-poziom::after, .przeplyw-pion::after, .wsp-sciezka::after,
+  .wystawa-tasma-tor, .wystawa-miniatura, .kropka-ping, .scroll-indicator-bounce {
+    animation: none !important;
+  }
+}
+
+/* Pulsująca kropka przy „WUYO · Rzeszów” w hero: 6 pulsów, potem stoi (zamiast animate-ping w pętli). */
+.kropka-ping { animation: kropka-ping 1s cubic-bezier(0, 0, 0.2, 1) 6; }
+@keyframes kropka-ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+
+/* Ikony w ofercie (ic-*) i gwarancjach (gw-*) to animowane fragmenty SVG. Przeglądarka
+   przemalowuje je w każdej klatce (nie idą przez kartę graficzną), więc pętla bez końca
+   trzymała procesor przy każdej widocznej sekcji. Kilka powtórzeń i ikona stoi. */
+.is-lit .ic-bob, .is-lit .ic-tap, .is-lit .ic-sheet, .is-lit .ic-pulse, .is-lit .ic-beat,
+.is-lit .ic-float, .is-lit .ic-twinkle, .is-lit .ic-spin,
+.gw-ikona svg, .gw-ikona svg > *,
+.wsp-drzewo.odslon-gotowe .wsp-kropka, .wsp-drzewo.odslon-gotowe .wsp-fala,
+.wsp-drzewo.odslon-gotowe .wsp-olowek, .wsp-drzewo.odslon-gotowe .wsp-fala-kolo,
+.wsp-drzewo.odslon-gotowe .wsp-sciezka::after {
+  animation-iteration-count: 4 !important;
 }

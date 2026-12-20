@@ -8,7 +8,7 @@ import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactBrief } from "@/components/ContactBrief";
 import { PageFaq, type FaqEntry } from "@/components/PageFaq";
 import { faqPageSchema } from "@/lib/faq-schema";
-import { BUSINESS_RATING, BUSINESS_REF } from "@/lib/business-schema";
+import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor, route } from "@/lib/i18n";
 
 // Ceny 1:1 z polskiej /strony-internetowe-rzeszow. Zmiana ceny = zmiana w obu plikach.
@@ -43,7 +43,7 @@ const serviceSchema = {
     "@type": "Service",
     "name": "Web design in Rzeszów",
     "description": "Website design and development for businesses in Rzeszów and Podkarpackie. Next.js and WordPress, WooCommerce shops, fast loading, technical SEO, responsive.",
-    "provider": { ...BUSINESS_REF, "aggregateRating": BUSINESS_RATING },
+    "provider": BUSINESS_REF,
     "areaServed": [{ "@type": "City", "name": "Rzeszów" }, { "@type": "AdministrativeArea", "name": "Podkarpackie" }, { "@type": "Country", "name": "Poland" }],
     "inLanguage": "en",
 };
@@ -53,7 +53,6 @@ const priceTable = [
     { name: "Business website up to 5 pages", price: "3,679 PLN" },
     { name: "Online shop", price: "from 8,489 PLN" },
     { name: "Extra section on an existing site", price: "from 129 PLN" },
-    { name: "Business Online package: logo, identity and website up to 5 pages", price: "4,299 PLN" },
     { name: "Website Care: server, domain, backups, 1h of changes", price: "249 PLN / month" },
 ];
 
@@ -63,7 +62,7 @@ const packages = [
 ];
 
 const benefits = [
-    { icon: <Zap size={20} className="text-gold" />, title: "Next.js: loads in under 1s", desc: "Every extra second of loading loses visitors. Check your current site in PageSpeed Insights: if the score is under 90, it's time for a change." },
+    { icon: <Zap size={20} className="text-gold" />, title: "Next.js: fast loading", desc: "Every extra second of loading loses visitors. Check your current site in PageSpeed Insights: if the score is under 90, it's time for a change." },
     { icon: <Shield size={20} className="text-gold" />, title: "Next.js: nothing to hack", desc: "No database exposed to the internet. Next.js generates static files, so there is very little to hack and nothing to update every week." },
     { icon: <PenLine size={20} className="text-gold" />, title: "WordPress: you edit the content", desc: "Posts, projects, offers or a WooCommerce shop: you edit them in the dashboard. I take care of updates and backups as part of the care plan." },
 ];

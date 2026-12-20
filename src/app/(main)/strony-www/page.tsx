@@ -11,13 +11,15 @@ import { ContactBrief } from "@/components/ContactBrief";
 import { Suspense } from "react";
 import { alternatesFor } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Strony internetowe od 2 449 zł: Next.js i WordPress, SEO",
     description: "Strony na Next.js albo WordPressie — szybkie, z SEO od pierwszego dnia. Sklepy WooCommerce. One-page od 2 449 zł, multi-page 3 679 zł. Wycena w 24h →",
     openGraph: {
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "Strony Internetowe od 2 449 zł | Next.js, WordPress, SEO | WUYO",
         description: "Strony na Next.js albo WordPressie — szybkie, z SEO od startu. Od 2 449 zł. Rzeszów i cała Polska.",
-        images: ["/og-image.webp"],
         url: "https://wuyo.pl/strony-www",
         type: "website",
     },
@@ -25,7 +27,6 @@ const metadata: Metadata = {
         card: "summary_large_image",
         title: "Tworzenie Stron Internetowych dla Firm | WUYO",
         description: "Strony firmowe od 2 449 zł — Next.js albo WordPress, szybkie, SEO, responsywne. Rzeszów i cała Polska.",
-        images: ["/og-image.webp"],
     },
     alternates: alternatesFor("websites", "pl"),
 };
@@ -187,7 +188,8 @@ const process = [
 
 export default function StronyWwwPage() {
     return (
-        <main className="flex-1 w-full">
+        <div className="flex-1 w-full">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Strony WWW", "/strony-www"]])) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -216,8 +218,8 @@ export default function StronyWwwPage() {
                 <div className="py-8 px-6 border-y border-white/5">
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
-                            { stat: "< 1s", label: "czas ładowania (LCP)" },
-                            { stat: "100/100", label: "wynik w PageSpeed" },
+                            { stat: "< 2,5 s", label: "ładowanie treści (próg Google), sprawdzam przed oddaniem" },
+                            { stat: "99–100", label: "PageSpeed podstron wuyo.pl na telefonie (XII 2026)" },
                             { stat: "Next.js / WP", label: "technologia dobrana do Ciebie" },
                         ].map((item, i) => (
                             <div key={i}>
@@ -242,7 +244,7 @@ export default function StronyWwwPage() {
                             {
                                 icon: <Zap size={22} className="text-gold" />,
                                 title: "Next.js: szybkość, która sprzedaje",
-                                desc: "Strona ładuje się poniżej 1 sekundy, a Google widzi całą treść od razu.",
+                                desc: "Strona ładuje się szybko, a Google widzi całą treść od razu. Wynik w PageSpeed sprawdzam przed oddaniem.",
                             },
                             {
                                 icon: <Shield size={22} className="text-gold" />,
@@ -356,6 +358,8 @@ export default function StronyWwwPage() {
                         Szukasz wykonawcy na miejscu?{" "}
                         <Link href="/strony-internetowe-rzeszow" className="text-gold font-bold hover:underline">Strony internetowe Rzeszów: pełny cennik i opieka</Link>
                         {" · "}
+                        <Link href="/cennik#www" className="text-gold font-bold hover:underline">cennik stron WWW</Link>
+                        {" · "}
                         <Link href="/blog/ile-kosztuje-utrzymanie-strony-internetowej" className="text-gold font-bold hover:underline">ile kosztuje utrzymanie strony</Link>
                     </p>
                 </div>
@@ -438,6 +442,6 @@ export default function StronyWwwPage() {
             <Suspense fallback={null}>
                 <ContactBrief />
             </Suspense>
-        </main>
+        </div>
     );
 }

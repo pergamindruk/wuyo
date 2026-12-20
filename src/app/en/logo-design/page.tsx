@@ -8,14 +8,14 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import { Spotlight } from "@/components/ui/spotlight";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactBrief } from "@/components/ContactBrief";
-import { BUSINESS_RATING, BUSINESS_REF } from "@/lib/business-schema";
+import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor, route } from "@/lib/i18n";
 
 // Ceny i zakresy 1:1 z polskiej strony /logo. Zmiana ceny = zmiana w obu plikach.
 
 export const metadata: Metadata = {
     title: "Logo design in Rzeszów, Poland: from 1,099 PLN",
-    description: "Logo design from scratch, no templates. 3 concepts, all files and full copyright included. Logo from 1,099 PLN, brand identity 1,839 PLN. Quote within 24 hours.",
+    description: "Logo design from scratch, no templates. 3 concepts, all files and full copyright included. Logo from 1,099 PLN, with a mini brand book 1,469 PLN. Quote within 24 hours.",
     alternates: alternatesFor("logo", "en"),
     openGraph: {
         title: "Logo design from 1,099 PLN | WUYO, Rzeszów",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const faqs: FaqEntry[] = [
     {
         q: "How much does a logo cost?",
-        a: "A logo starts at 1,099 PLN, a logo with a mini brand book is 1,469 PLN, a logo with 100 business cards (design + print, Marka Mini package) is 1,349 PLN, and a full brand identity (logo + brand book + printed business cards + email signature) is 1,839 PLN. Refreshing an existing logo starts at 1,239 PLN. Every quote is fixed: you know the price before we start, not after. Prices are final, what you pay.",
+        a: "A logo starts at 1,099 PLN, a logo with a mini brand book is 1,469 PLN, and refreshing an existing logo starts at 1,239 PLN. Business cards with your new logo are ordered separately in the print configurator, from 129 PLN for printing only. Every quote is fixed: you know the price before we start, not after. Prices are final, what you pay.",
     },
     {
         q: "How long does a logo take?",
@@ -59,7 +59,6 @@ const serviceSchema = {
     "areaServed": ["Rzeszów", "Poland", "Europe"],
     "url": "https://wuyo.pl/en/logo-design",
     "inLanguage": "en",
-    "aggregateRating": BUSINESS_RATING,
 };
 
 const packages = [
@@ -76,13 +75,6 @@ const packages = [
         desc: "A logo with usage rules, so a printer, embroiderer or engraver knows exactly how it should look.",
         includes: ["Everything in Logo +", "Mini brand book (PDF)", "Clear space and minimum size", "HEX, RGB and CMYK colours", "What not to do with the logo"],
         highlight: false,
-    },
-    {
-        name: "Brand identity",
-        price: "1,839 PLN",
-        desc: "Marka Start package: a logo plus everything a business needs from day one.",
-        includes: ["Everything in Logo +", "Mini brand book (colours, fonts, rules)", "150 business cards, double-sided design + print", "Email signature ready to paste", "Source files (Figma / AI)"],
-        highlight: true,
     },
     {
         name: "Logo refresh",
@@ -193,7 +185,7 @@ export default function LogoDesignPage() {
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Packages and prices</h2>
                         <p className="text-white/50 max-w-xl mx-auto">The quote is the final price. No hidden costs, no surprises on the invoice. Prices are final, what you pay.</p>
                     </AnimatedSection>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {packages.map((pkg, i) => (
                             <AnimatedSection key={pkg.name} delay={i * 0.1}>
                                 <div className={`glass-card p-6 flex flex-col h-full ${pkg.highlight ? "border border-gold/30" : ""}`}>

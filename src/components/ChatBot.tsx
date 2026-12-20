@@ -2,9 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
-import { MessageCircle, X, Send, Bot, User } from "lucide-react";
+import { X, Send, Bot, User } from "lucide-react";
 import { trackChatLead } from "@/lib/tracking";
 
 interface Message {
@@ -15,7 +14,7 @@ interface Message {
 const WELCOME_MESSAGE: Message = {
     role: "assistant",
     content:
-        "Hej! 👋 Zamiast tracić czas na szukanie, napisz wprost czego potrzebujesz. Logo, nowa strona, a może szybka wycena? Jak mogę pomóc Twojej marce zarabiać więcej?",
+        "Cześć! Jestem asystentem AI WUYO, nie człowiekiem. Napisz, czego potrzebujesz: odzież z nadrukiem, druk, logo albo strona. Podam ceny z cennika. Jeśli zostawisz kontakt, Mateusz odpisze osobiście.",
 };
 
 // Losowy identyfikator jednej rozmowy. Serwer po nim dopisuje dalsze wiadomości
@@ -35,6 +34,60 @@ export default function ChatBot() {
     const [lastUserMessage, setLastUserMessage] = useState<Message | null>(null);
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
+    const oknoRef = useRef<HTMLDivElement>(null);
+    const przyciskRef = useRef<HTMLButtonElement>(null);
+    const bylOtwarty = useRef(false);
+    // Otwarta szuflada koszyka (data-overlay-open="koszyk") chowa dymek czatu.
+    const [ukryty, setUkryty] = useState(false);
+
+    useEffect(() => {
+        const root = document.documentElement;
+        const sprawdz = () => setUkryty(root.dataset.overlayOpen === "koszyk");
+        sprawdz();
+        const obserwator = new MutationObserver(sprawdz);
+        obserwator.observe(root, { attributes: true, attributeFilter: ["data-overlay-open"] });
+        return () => obserwator.disconnect();
+    }, []);
+
+    // Otwarty czat chowa pasek kontaktu na telefonie. Zamknięcie oddaje fokus przyciskowi.
+    useEffect(() => {
+        const root = document.documentElement;
+        if (isOpen) {
+            bylOtwarty.current = true;
+            if (!root.dataset.overlayOpen) root.dataset.overlayOpen = "czat";
+        } else {
+            if (root.dataset.overlayOpen === "czat") delete root.dataset.overlayOpen;
+            if (bylOtwarty.current) przyciskRef.current?.focus();
+        }
+        return () => {
+            if (root.dataset.overlayOpen === "czat") delete root.dataset.overlayOpen;
+        };
+    }, [isOpen]);
+
+    // Esc zamyka, Tab krąży w oknie czatu (focus trap).
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                setIsOpen(false);
+                return;
+            }
+            if (e.key !== "Tab" || !oknoRef.current) return;
+            const el = oknoRef.current.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled]), a[href]");
+            if (!el.length) return;
+            const pierwszy = el[0];
+            const ostatni = el[el.length - 1];
+            if (e.shiftKey && document.activeElement === pierwszy) {
+                e.preventDefault();
+                ostatni.focus();
+            } else if (!e.shiftKey && document.activeElement === ostatni) {
+                e.preventDefault();
+                pierwszy.focus();
+            }
+        };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [isOpen]);
 
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -133,6 +186,9 @@ export default function ChatBot() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                        ref={oknoRef}
+                        role="dialog"
+                        aria-label="Asystent AI WUYO"
                         className="okno-czatu fixed right-20 z-50 w-[calc(100vw-6rem)] sm:w-[380px] max-w-[420px]"
                         style={{ top: "clamp(0.5rem, calc(50dvh - 260px), calc(100dvh - 530px))" }}
                     >
@@ -150,29 +206,22 @@ export default function ChatBot() {
                                 style={{ background: "rgba(20,20,20,0.9)" }}
                             >
                                 <div className="flex items-center gap-3">
-                                    <div className="relative">
-                                        <div className="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center bg-gray-800">
-                                            <Image src="/Profilowe_wuyo.webp" alt="Wuyo" width={40} height={40} className="w-full h-full object-cover" />
-                                        </div>
-                                        <span
-                                            className="absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-black"
-                                            style={{ background: "#22c55e" }}
-                                            aria-hidden="true"
-                                        />
+                                    <div className="w-10 h-10 rounded-full flex items-center justify-center bg-[#FFD700] flex-shrink-0" aria-hidden="true">
+                                        <Bot size={20} color="#000" />
                                     </div>
                                     <div>
                                         <p className="text-white font-semibold text-sm leading-tight">
-                                            Wuyo – dobra grafa ⚡
+                                            Asystent AI WUYO
                                         </p>
-                                        <p className="text-xs" style={{ color: "#22c55e" }}>
-                                            <span className="sr-only">Status: </span>Online – odpowie w sekundy
+                                        <p className="text-xs text-gray-300">
+                                            Odpowiada od ręki. Mateusz odpisuje osobiście w godzinach pracy.
                                         </p>
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => setIsOpen(false)}
                                     aria-label="Zamknij okno czatu"
-                                    className="text-gray-400 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/10"
+                                    className="text-gray-300 hover:text-white transition-colors w-11 h-11 flex items-center justify-center rounded-lg hover:bg-white/10"
                                 >
                                     <X size={18} aria-hidden="true" />
                                 </button>
@@ -206,7 +255,7 @@ export default function ChatBot() {
                                             }
                                         >
                                             {msg.role === "assistant" ? (
-                                                <Image src="/Profilowe_wuyo.webp" alt="Wuyo" width={28} height={28} className="w-full h-full object-cover rounded-full" />
+                                                <span className="w-full h-full rounded-full bg-[#FFD700] flex items-center justify-center" aria-hidden="true"><Bot size={14} color="#000" /></span>
                                             ) : (
                                                 <User size={14} color="#fff" />
                                             )}
@@ -236,8 +285,8 @@ export default function ChatBot() {
                                         animate={{ opacity: 1, y: 0 }}
                                         className="flex gap-2 items-center"
                                     >
-                                        <div className="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 bg-gray-800">
-                                            <Image src="/Profilowe_wuyo.webp" alt="Wuyo" width={28} height={28} className="w-full h-full object-cover" />
+                                        <div className="w-7 h-7 rounded-full flex-shrink-0 bg-[#FFD700] flex items-center justify-center" aria-hidden="true">
+                                            <Bot size={14} color="#000" />
                                         </div>
                                         <div
                                             className="px-4 py-3 rounded-2xl rounded-tl-sm"
@@ -289,8 +338,8 @@ export default function ChatBot() {
                                         <Send size={14} color="#000" />
                                     </button>
                                 </div>
-                                <p className="text-center text-gray-500 text-xs mt-2">
-                                    Gdy zostawisz e-mail, zapiszę tę rozmowę, żeby odpisać.{" "}
+                                <p className="text-center text-gray-400 text-xs mt-2">
+                                    Rozmawiasz z AI. Gdy zostawisz e-mail, rozmowa trafi do Mateusza.{" "}
                                     <Link href="/polityka-prywatnosci" className="underline hover:text-gray-300">
                                         Prywatność
                                     </Link>
@@ -303,8 +352,11 @@ export default function ChatBot() {
 
             {/* Floating Trigger Button */}
             <motion.button
+                ref={przyciskRef}
                 onClick={() => setIsOpen((v) => !v)}
-                className="dymek-czatu fixed right-4 sm:right-6 z-50 rounded-full flex items-center shadow-2xl overflow-hidden p-1.5 sm:pr-4 gap-0 sm:gap-3 group"
+                aria-hidden={ukryty || undefined}
+                tabIndex={ukryty ? -1 : undefined}
+                className={`${ukryty ? "!hidden " : ""}dymek-czatu fixed right-4 sm:right-6 z-50 rounded-full flex items-center shadow-2xl overflow-hidden p-1.5 sm:pr-4 gap-0 sm:gap-3 group`}
                 style={{
                     // Podnosi się nad pasek kontaktu, gdy ten jest widoczny na telefonie.
                     bottom: "calc(var(--chat-bottom) + var(--mobile-bar-h, 0px))",
@@ -315,32 +367,18 @@ export default function ChatBot() {
                 }}
                 whileHover={{ scale: 1.05, border: "1px solid rgba(255, 215, 0, 0.8)" }}
                 whileTap={{ scale: 0.95 }}
-                animate={!isOpen ? {
-                    boxShadow: [
-                        "0 0 0 0 rgba(255,215,0,0.4)",
-                        "0 0 0 15px rgba(255,215,0,0)",
-                        "0 0 0 0 rgba(255,215,0,0)"
-                    ]
-                } : {}}
-                transition={!isOpen ? {
-                    duration: 2.5,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                } : {}}
+                // Bez pulsującej poświaty w pętli: animowany box-shadow co klatkę
+                // obciążał wątek główny (TBT w audycie 20.12.2026).
                 // Po zamknięciu nazwą przycisku jest jego widoczny napis
-                // („Porozmawiajmy · Jestem online") — własna etykieta musiałaby go
+                // („Asystent AI · Zapytaj o wycenę") — własna etykieta musiałaby go
                 // zawierać co do słowa, inaczej ktoś sterujący głosem nie ma jak
                 // przycisku wywołać. Po otwarciu widać tylko „Zamknij", więc
                 // dopowiadamy czego dotyczy.
                 aria-label={isOpen ? "Zamknij czat" : undefined}
                 aria-expanded={isOpen}
             >
-                <div className="relative">
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-gray-800">
-                        {/* alt="" — zdjęcie stoi obok napisu, który już nazywa przycisk */}
-                        <Image src="/Profilowe_wuyo.webp" alt="" width={48} height={48} className="w-full h-full object-cover" />
-                    </div>
-                    <span className="absolute bottom-0 right-0 border-2 border-[#1a1a1a] w-3.5 h-3.5 rounded-full bg-green-500"></span>
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FFD700] flex items-center justify-center" aria-hidden="true">
+                    <Bot size={22} color="#000" />
                 </div>
 
                 <AnimatePresence mode="wait">
@@ -365,8 +403,8 @@ export default function ChatBot() {
                             // Na telefonie sam awatar: napis zasłaniał treść. Zostaje dla czytnika ekranu i jako nazwa przycisku.
                             className="sr-only sm:not-sr-only font-semibold text-white tracking-wide sm:flex flex-col items-start leading-tight"
                         >
-                            <span className="text-sm">Porozmawiajmy</span>
-                            <span className="text-xs text-green-400 font-normal">Jestem online</span>
+                            <span className="text-sm">Asystent AI</span>
+                            <span className="text-xs text-gray-300 font-normal">Zapytaj o wycenę</span>
                         </motion.span>
                     )}
                 </AnimatePresence>

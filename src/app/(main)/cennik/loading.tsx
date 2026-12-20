@@ -1,6 +1,6 @@
 export default function CennikLoading() {
     return (
-        <main className="min-h-screen bg-navy pt-32 pb-20 px-6">
+        <div className="min-h-screen bg-navy pt-32 pb-20 px-6">
             <div className="max-w-5xl mx-auto">
                 <div className="h-3 w-20 bg-white/10 rounded animate-pulse mb-4" />
                 <div className="h-12 w-2/5 bg-white/10 rounded animate-pulse mb-16" />
@@ -19,6 +19,6 @@ export default function CennikLoading() {
                     ))}
                 </div>
             </div>
-        </main>
+        </div>
     )
 }

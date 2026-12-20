@@ -114,7 +114,11 @@ export function HeroProjectTiles() {
                                 fill
                                 className="object-cover"
                                 sizes="336px"
-                                loading={i <= 2 ? "eager" : "lazy"}
+                                // Wszystkie 7 kart widać w pierwszym ekranie, a jedna z nich
+                                // (zwykle „Billboard Wege”) jest LCP na desktopie. Leniwe
+                                // ładowanie opóźniało ją o kilkaset ms. Środek pasa dostaje pierwszeństwo.
+                                loading="eager"
+                                fetchPriority={Math.abs(i - CENTER) <= 1 ? "high" : "auto"}
                             />
                         </motion.div>
                     );

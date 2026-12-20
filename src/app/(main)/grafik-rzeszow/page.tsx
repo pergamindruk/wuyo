@@ -7,13 +7,14 @@ import { Spotlight } from "@/components/ui/spotlight";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactBrief } from "@/components/ContactBrief";
 import { Suspense } from "react";
-import { BUSINESS_ID, BUSINESS_NAME, BUSINESS_RATING } from "@/lib/business-schema";
+import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 import { faqPageSchema } from "@/lib/faq-schema";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Grafika Rzeszów: studio graficzne dla małych firm",
-    description: "Studio graficzne w Rzeszowie: logo od 1 099 zł, strony od 2 449 zł, wizytówki od 129 zł, nadruki na odzieży. Stała cena przed startem. Wycena w 24 h, bez opłat →",
+    description: "Grafik w Rzeszowie dla małych firm: logo od 1 099 zł, strony od 2 449 zł, wizytówki od 129 zł, nadruki na odzieży. Stała cena przed startem.",
     keywords: [
         "grafika Rzeszów",
         "grafik Rzeszów",
@@ -28,9 +29,10 @@ const metadata: Metadata = {
         "grafik komputerowy Rzeszów",
     ],
     openGraph: {
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "Grafika Rzeszów: studio graficzne WUYO",
         description: "Studio graficzne w Rzeszowie. Logo od 1 099 zł, strony od 2 449 zł, druk wizytówek i nadruki na odzieży. Wycena bez opłat w 24 h.",
-        images: ["/og-image.webp"],
         url: "https://wuyo.pl/grafik-rzeszow",
         type: "website",
     },
@@ -38,7 +40,6 @@ const metadata: Metadata = {
         card: "summary_large_image",
         title: "Grafika Rzeszów: studio graficzne WUYO",
         description: "Grafik i studio graficzne w Rzeszowie. Logo, strony, druk i odzież dla firm. Wycena w 24 h.",
-        images: ["/og-image.webp"],
     },
     alternates: alternatesFor("designerRzeszow", "pl"),
 };
@@ -54,14 +55,13 @@ const localSchema = {
     "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": BUSINESS_ID,
     "name": BUSINESS_NAME,
-    "aggregateRating": BUSINESS_RATING,
 };
 
 // Jedna lista zasila widoczne FAQ i dane dla Google (muszą mieć tę samą treść).
 const faqs = [
     {
         q: "Ile kosztuje grafik w Rzeszowie?",
-        a: "Logo: od 1 099 zł. Pełna identyfikacja wizualna (logo + księga znaku + wizytówki z drukiem + stopka mailowa): 1 839 zł. Strona internetowa: od 2 449 zł. Wizytówki 50 szt. z projektem i drukiem: od 369 zł, sam druk z Twojego pliku: od 129 zł. To kwoty do zapłaty. Wszystkie ceny są stałe. Podaję je przed startem, nie po.",
+        a: "Logo: od 1 099 zł. Logo z mini księgą znaku: 1 469 zł. Strona internetowa: od 2 449 zł. Wizytówki 50 szt. z projektem i drukiem: od 369 zł, sam druk z Twojego pliku: od 129 zł. To kwoty do zapłaty. Wszystkie ceny są stałe. Podaję je przed startem, nie po.",
     },
     {
         q: "Czy obsługujesz firmy spoza Rzeszowa?",
@@ -182,7 +182,7 @@ const services = [
         price: "od 2 449 zł",
         desc: "Robię strony od zera w Next.js albo na WordPressie, gdy chcesz sam zmieniać treść. Strona ładuje się szybko, działa na telefonie i Google ją widzi od pierwszego dnia.",
         href: "/strony-www",
-        items: ["Ładuje się poniżej 1 sekundy", "Ustawiona pod Google od startu", "Wygląda i działa na każdym telefonie", "Stawiam ją na Twoim serwerze"],
+        items: ["Szybka, wynik w PageSpeed sprawdzam przed oddaniem", "Ustawiona pod Google od startu", "Wygląda i działa na każdym telefonie", "Stawiam ją na Twoim serwerze"],
     },
     {
         title: "Druk i papeteria",
@@ -209,7 +209,8 @@ const reasons = [
 
 export default function GrafikRzeszowPage() {
     return (
-        <main className="flex-1 w-full">
+        <div className="flex-1 w-full">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Grafik Rzeszów", "/grafik-rzeszow"]])) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -471,6 +472,6 @@ export default function GrafikRzeszowPage() {
             <Suspense fallback={null}>
                 <ContactBrief />
             </Suspense>
-        </main>
+        </div>
     );
 }

@@ -62,6 +62,7 @@ const NA_TELEGRAM: Record<string, string> = {
     "zamowienie-powiadomienie": "🛒 Nowe zamówienie druku",
     "strefa-pliki": "📎 Klient wrzucił pliki",
     "pobierz-powiadomienie": "⬇️ Ktoś pobrał plik",
+    "platnosc-paynow": "💸 Opłacone przez Paynow",
 };
 
 /** Treść powiadomienia na Telegram: etykieta + imię (jeśli jest), nic więcej. */

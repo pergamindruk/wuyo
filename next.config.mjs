@@ -26,6 +26,8 @@ const nextConfig = {
         ],
     },
     reactStrictMode: true,
+    // Bez nagłówka X-Powered-By: Next.js (audyt 20.12.2026, nic nie daje, zdradza stack).
+    poweredByHeader: false,
     // Pliki do pobrania leżą poza public; trasa z linku w mailu czyta je z dysku.
     outputFileTracingIncludes: {
         "/api/pobierz/[token]": ["./pliki-do-pobrania/**"],

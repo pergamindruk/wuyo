@@ -29,20 +29,22 @@ import type { Metadata } from "next";
 import { seoMeta } from "@/lib/seo-overrides";
 import { alternatesFor } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Cennik odzieży z nadrukiem, druku i grafiki w Rzeszowie",
-    description: "Koszulka z nadrukiem od 99 zł (60 zł od 20 szt.), wizytówki od 129 zł, z projektem od 369 zł, logo od 1 099 zł, strona od 2 449 zł. Ceny brutto, bez ukrytych dopłat.",
+    description: "Koszulka z nadrukiem od 99 zł (60 zł od 20 szt.), wizytówki od 129 zł, logo od 1 099 zł, strona od 2 449 zł. Ceny brutto, bez ukrytych dopłat.",
     openGraph: {
+        type: "website",
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "Cennik | WUYO Dobra Grafa",
         description: "Odzież z nadrukiem, wizytówki, vouchery, naklejki, projekty graficzne i strony WWW. Konkretne stawki brutto.",
-        images: ["/og-image.webp"],
         url: "https://wuyo.pl/cennik",
     },
     twitter: {
         card: "summary_large_image",
         title: "Cennik | WUYO Dobra Grafa",
         description: "Koszulka z nadrukiem od 99 zł, wizytówki od 129 zł, logo od 1 099 zł, strona od 2 449 zł. Ceny brutto.",
-        images: ["/og-image.webp"],
     },
     alternates: alternatesFor("pricing", "pl"),
 };
@@ -95,7 +97,8 @@ function PriceList({ title, items }: { title: string; items: { name: string; not
 export default function PricingPage() {
     const rows = printRows();
     return (
-        <main className="min-h-screen w-full bg-navy-dark pt-36 md:pt-48 pb-10 px-4 md:px-8 relative overflow-hidden">
+        <div className="min-h-screen w-full bg-navy-dark pt-36 md:pt-48 pb-10 px-4 md:px-8 relative overflow-hidden">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Cennik", "/cennik"]])) }} />
             <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
 
             <div className="max-w-6xl mx-auto relative z-10">
@@ -262,8 +265,8 @@ export default function PricingPage() {
                     </div>
                 </section>
 
-                {/* Pakiety marki (logo + druk + strona): bez zmian, niżej */}
-                <PricingSection className="pt-10 pb-6" id="pakiety-marki" />
+                {/* Abonamenty opieki nad stroną (pakiety jednorazowe wycofane 21.12.2026) */}
+                <PricingSection className="pt-10 pb-6" id="opieka" />
 
                 <AnimatedSection className="mb-16">
                     <div className="bg-[#ffeb52] text-[#1c1b17] rounded-2xl p-5 flex items-start gap-4">
@@ -340,6 +343,6 @@ export default function PricingPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema(PRICING_FAQ)) }}
             />
-        </main>
+        </div>
     );
 }

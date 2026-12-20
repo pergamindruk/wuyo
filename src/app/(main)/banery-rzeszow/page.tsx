@@ -10,12 +10,13 @@ import { Suspense } from "react";
 import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesForPaths } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 // Ceny brutto z CENNIK.md, część 3C. Tylko projekt i plik do druku:
 // WUYO nie drukuje banerów i nie pośredniczy w druku (decyzja 3.12.2026).
 
 const metadata: Metadata = {
     title: "Banery reklamowe Rzeszów: projekt od 439 zł, plik gotowy do druku",
-    description: "Baner, roll-up i szyld dla firmy w Rzeszowie. Projekt od 439 zł, roll-up 409 zł, szyld od 559 zł. Dostajesz plik gotowy do każdej drukarni. Wycena w 24 godziny →",
+    description: "Baner, roll-up i szyld dla firmy z Rzeszowa. Projekt banera od 439 zł, roll-up 409 zł, szyld od 559 zł. Dostajesz plik gotowy do każdej drukarni.",
     keywords: [
         "banery reklamowe Rzeszów",
         "banery Rzeszów",
@@ -27,9 +28,10 @@ const metadata: Metadata = {
         "reklama zewnętrzna Rzeszów",
     ],
     openGraph: {
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "Banery reklamowe Rzeszów | WUYO",
         description: "Projekt banerów, roll-upów i szyldów w Rzeszowie. Projekt baneru od 439 zł, roll-up 409 zł, szyld od 559 zł.",
-        images: ["/og-image.webp"],
         url: "https://wuyo.pl/banery-rzeszow",
         type: "website",
     },
@@ -37,7 +39,6 @@ const metadata: Metadata = {
         card: "summary_large_image",
         title: "Banery reklamowe Rzeszów | WUYO",
         description: "Projekt baneru od 439 zł, roll-up 409 zł, szyld od 559 zł. Plik gotowy do druku w każdej drukarni.",
-        images: ["/og-image.webp"],
     },
     alternates: alternatesForPaths({ pl: "/banery-rzeszow" }, "pl"),
 };
@@ -123,7 +124,8 @@ const products = [
 
 export default function BaneryRzeszowPage() {
     return (
-        <main className="flex-1 w-full">
+        <div className="flex-1 w-full">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Banery Rzeszów", "/banery-rzeszow"]])) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -274,6 +276,6 @@ export default function BaneryRzeszowPage() {
             <Suspense fallback={null}>
                 <ContactBrief />
             </Suspense>
-        </main>
+        </div>
     );
 }

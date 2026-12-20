@@ -59,7 +59,7 @@ export async function recordCallOutcome(
         patch.status = 'oddzwonic'
         patch.next_at = cb.toISOString()
     } else {
-        const service = SERVICES.find((s) => s.key === 'firma_w_internecie')
+        const service = SERVICES.find((s) => s.key === 'strona_5')
         const { data: client, error: clientError } = await supabase
             .from('clients')
             .insert({ name: item.name, company: item.name, phone: item.phone, source: 'kolejka', notes: note || null })

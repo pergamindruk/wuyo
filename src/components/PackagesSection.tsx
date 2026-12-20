@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { Tag, ShoppingCart, X, Loader2, CheckCircle, AlertCircle, CreditCard, BookOpen, Gift, FileText, Frame, Magnet, Mail } from "lucide-react";
+import { Tag, ShoppingCart, CreditCard, BookOpen, Gift, Frame, Magnet, Mail } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { useMountTransition } from "@/lib/useMountTransition";
-import { trackOrderSubmit } from "@/lib/tracking";
+import { addToCart, removeFromCart, useCart, CART_OPEN_EVENT, type CartItem } from "@/lib/cart-store";
+import { CartDrawer, EMPTY_ORDER_FORM, type OrderForm } from "@/components/print/CartDrawer";
 import { PRINT_PRODUCTS, designFeeFor, type PrintProductData, type PrintVariant } from "@/data/print-products";
 
 // Pakiety biznesowe przeniesione do osobnej sekcji cennika (PricingSection / src/data/pricing.ts).
@@ -82,16 +83,6 @@ const productIcons: Record<string, React.ReactNode> = {
 };
 const printProducts: PrintProduct[] = PRINT_PRODUCTS.map((p) => ({ ...p, icon: productIcons[p.id] }));
 
-type CartItem = {
-    productId: string;
-    productName: string;
-    qty: string;
-    price: string;
-    priceNum: number;
-    withDesign: boolean;
-    designFee: number;
-};
-
 type Variant = PrintVariant;
 
 type PrintProduct = PrintProductData & { icon: React.ReactNode };
@@ -99,7 +90,7 @@ type PrintProduct = PrintProductData & { icon: React.ReactNode };
 // --- Product Card ---
 interface ProductCardProps {
     product: PrintProduct;
-    onAddToCart: (item: CartItem) => void;
+    onAddToCart: (item: Omit<CartItem, "id">) => void;
 }
 
 function ProductCard({ product, onAddToCart }: ProductCardProps) {
@@ -160,8 +151,10 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                         return (
                             <button
                                 key={v.qty}
+                                type="button"
+                                aria-pressed={isSelected}
                                 onClick={() => setSelectedVariant(isSelected ? null : v)}
-                                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${
+                                className={`min-h-[44px] min-w-[44px] px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
                                     isSelected
                                         ? "border-[#ffeb52] bg-[#ffeb52]/10 text-[#ffeb52]"
                                         : "border-white/20 text-white/60 hover:border-white/40 hover:text-white/80"
@@ -180,7 +173,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                 <div className="flex gap-2">
                     <button
                         onClick={() => setWithDesign(false)}
-                        className={`flex-1 px-3 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 ${
+                        className={`flex-1 min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 ${
                             withDesign === false
                                 ? "border-white/60 bg-white/10 text-white"
                                 : "border-white/20 text-white/50 hover:border-white/30 hover:text-white/70"
@@ -190,7 +183,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                     </button>
                     <button
                         onClick={() => setWithDesign(true)}
-                        className={`flex-1 px-3 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 ${
+                        className={`flex-1 min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 ${
                             withDesign === true
                                 ? "border-[#ffeb52] bg-[#ffeb52]/10 text-[#ffeb52]"
                                 : "border-white/20 text-white/50 hover:border-white/30 hover:text-white/70"
@@ -236,7 +229,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                         <button
                             onClick={handleAdd}
                             disabled={justAdded}
-                            className={`w-full py-2.5 rounded-full text-xs font-bold transition-all duration-200 ${
+                            className={`w-full min-h-[44px] py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
                                 justAdded
                                     ? "bg-green-500/20 text-green-400 border border-green-500/40"
                                     : "bg-[#ffeb52] text-[#1c1b17] hover:bg-[#ffe000]"
@@ -250,275 +243,34 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
     );
 }
 
-// --- Cart Drawer ---
-interface CartDrawerProps {
-    /** Czy szuflada jest w stanie „otwarta" — steruje animacją CSS. */
-    widoczna: boolean;
-    items: CartItem[];
-    onRemove: (index: number) => void;
-    onClose: () => void;
-}
-
-function CartDrawer({ items, onRemove, onClose, widoczna }: CartDrawerProps) {
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [note, setNote] = useState("");
-    const [honeypot, setHoneypot] = useState(""); // bot trap — niewidoczne dla ludzi
-    const [loading, setLoading] = useState(false);
-    const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
-    // Przy 400 serwer mówi, co poprawić (np. nieaktualna pozycja koszyka).
-    const [errorMsg, setErrorMsg] = useState("");
-    const closeRef = useRef<HTMLButtonElement>(null);
-    const firstInputRef = useRef<HTMLInputElement>(null);
-
-    const hasMultiple = items.length >= 2;
-    const totalNum = items.reduce((sum, item) => sum + item.priceNum, 0);
-    const hasCustom = items.some((item) => item.priceNum === 0);
-
-    // Trap focus + ESC
-    useEffect(() => {
-        firstInputRef.current?.focus();
-        function onKey(e: KeyboardEvent) {
-            if (e.key === "Escape") onClose();
-        }
-        document.addEventListener("keydown", onKey);
-        return () => document.removeEventListener("keydown", onKey);
-    }, [onClose]);
-
-    async function handleSubmit(e: React.FormEvent) {
-        e.preventDefault();
-        if (honeypot) return; // cicho odrzucamy bota
-        if (!name.trim() || !email.trim() || items.length === 0) return;
-        setLoading(true);
-        setStatus("idle");
-        setErrorMsg("");
-        try {
-            const res = await fetch("/api/order", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ items, name: name.trim(), email: email.trim(), note: note.trim(), hp: honeypot }),
-            });
-            if (!res.ok) {
-                if (res.status === 400) {
-                    const info = await res.json().catch(() => null);
-                    if (typeof info?.error === "string") setErrorMsg(info.error);
-                }
-                throw new Error("Błąd serwera");
-            }
-            trackOrderSubmit(items.length);
-            setStatus("success");
-        } catch {
-            setStatus("error");
-        } finally {
-            setLoading(false);
-        }
-    }
-
-    return (
-        <>
-            {/* Backdrop */}
-            <div
-                data-widoczny={widoczna ? "tak" : undefined}
-                className="kurtyna-koszyka fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
-                onClick={onClose}
-                aria-hidden="true"
-            />
-
-            {/* Drawer */}
-            <aside
-                data-widoczny={widoczna ? "tak" : undefined}
-                className="szuflada-koszyka fixed top-0 right-0 h-full w-full sm:w-[420px] bg-[#111109] border-l border-white/10 z-50 flex flex-col overflow-hidden"
-                role="dialog"
-                aria-modal="true"
-                aria-label="Koszyk zamówienia"
-            >
-                {/* Header */}
-                <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 shrink-0">
-                    <h2 className="text-white font-bold text-lg">Twoje zamówienie</h2>
-                    <button
-                        ref={closeRef}
-                        onClick={onClose}
-                        className="text-white/60 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/5"
-                        aria-label="Zamknij koszyk"
-                    >
-                        <X size={20} />
-                    </button>
-                </div>
-
-                {/* Scrollable content */}
-                <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-5">
-                    {/* Items list */}
-                    {items.length === 0 ? (
-                        <p className="text-white/60 text-sm text-center mt-8">Koszyk jest pusty</p>
-                    ) : (
-                        <ul className="space-y-3">
-                            {items.map((item, i) => (
-                                <li key={i} className="flex items-start justify-between gap-3 bg-white/5 rounded-xl px-4 py-3">
-                                    <div className="flex-1 min-w-0">
-                                        <p className="text-white font-semibold text-sm truncate">{item.productName}</p>
-                                        <p className="text-white/50 text-xs mt-0.5">
-                                            {item.qty} · {item.withDesign ? "z projektem" : "własny projekt"}
-                                        </p>
-                                    </div>
-                                    <div className="flex items-center gap-2 shrink-0">
-                                        <span className={`font-bold text-sm whitespace-nowrap ${item.priceNum === 0 ? "text-white/50 text-xs" : "text-[#ffeb52]"}`}>
-                                            {item.priceNum === 0 ? "wycena ind." : item.price}
-                                        </span>
-                                        <button
-                                            onClick={() => onRemove(i)}
-                                            className="text-white/50 hover:text-white/70 transition-colors"
-                                            aria-label={`Usuń ${item.productName}`}
-                                        >
-                                            <X size={14} />
-                                        </button>
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-
-                    {/* Discount banner */}
-                    {hasMultiple && (
-                        <div className="bg-[#ffeb52]/10 border border-[#ffeb52]/30 rounded-xl px-4 py-3 flex items-center gap-3">
-                            <Tag size={16} className="text-[#ffeb52] shrink-0" />
-                            <p className="text-[#ffeb52] text-xs font-semibold">
-                                Rabat -15% na każdy kolejny produkt zostanie uwzględniony w wycenie
-                            </p>
-                        </div>
-                    )}
-
-                    {/* Total */}
-                    {items.length > 0 && (
-                        <div className="bg-white/5 rounded-xl px-4 py-3 flex items-center justify-between">
-                            <span className="text-white/60 text-sm">Suma orientacyjna:</span>
-                            <div className="text-right">
-                                {totalNum > 0 && (
-                                    <span className="text-[#ffeb52] font-bold">{totalNum} zł</span>
-                                )}
-                                {hasCustom && (
-                                    <span className="text-white/60 text-xs block">+ wycena ind. po kontakcie</span>
-                                )}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Brief form */}
-                    {status === "success" ? (
-                        <div className="flex flex-col items-center gap-3 mt-4 text-center">
-                            <CheckCircle size={40} className="text-green-400" />
-                            <p className="text-white font-bold text-base">Zamówienie wysłane!</p>
-                            <p className="text-white/60 text-sm">Odezwę się w ciągu 24h z potwierdzeniem i szczegółami realizacji.</p>
-                        </div>
-                    ) : (
-                        <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-2">
-                            {/* Honeypot — niewidoczne dla ludzi, boty je wypełniają */}
-                            <input
-                                type="text"
-                                name="company"
-                                value={honeypot}
-                                onChange={(e) => setHoneypot(e.target.value)}
-                                tabIndex={-1}
-                                autoComplete="off"
-                                aria-hidden="true"
-                                style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0 }}
-                            />
-                            <p className="text-white/60 text-xs uppercase tracking-widest font-semibold">Dane kontaktowe</p>
-
-                            <div>
-                                <label className="text-white/60 text-xs mb-1.5 block" htmlFor="order-name">
-                                    Imię i nazwisko <span className="text-[#ffeb52]">*</span>
-                                </label>
-                                <input
-                                    ref={firstInputRef}
-                                    id="order-name"
-                                    type="text"
-                                    required
-                                    value={name}
-                                    onChange={(e) => setName(e.target.value)}
-                                    placeholder="Jan Kowalski"
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#ffeb52]/50 transition-colors"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="text-white/60 text-xs mb-1.5 block" htmlFor="order-email">
-                                    Email <span className="text-[#ffeb52]">*</span>
-                                </label>
-                                <input
-                                    id="order-email"
-                                    type="email"
-                                    required
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    placeholder="jan@firma.pl"
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#ffeb52]/50 transition-colors"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="text-white/60 text-xs mb-1.5 block" htmlFor="order-note">
-                                    Dodatkowe informacje <span className="text-white/50">(opcjonalnie)</span>
-                                </label>
-                                <textarea
-                                    id="order-note"
-                                    value={note}
-                                    onChange={(e) => setNote(e.target.value)}
-                                    placeholder="Termin realizacji, specjalne wymagania, logo do przesłania..."
-                                    rows={3}
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#ffeb52]/50 transition-colors resize-none"
-                                />
-                            </div>
-
-                            {status === "error" && (
-                                <div className="flex items-center gap-2 text-red-400 text-sm bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3">
-                                    <AlertCircle size={16} className="shrink-0" />
-                                    <span>{errorMsg || "Coś poszło nie tak. Spróbuj jeszcze raz lub napisz bezpośrednio."}</span>
-                                </div>
-                            )}
-
-                            <button
-                                type="submit"
-                                disabled={loading || items.length === 0}
-                                className="w-full bg-[#ffeb52] text-[#1c1b17] font-bold py-4 rounded-full hover:bg-[#ffe000] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-1"
-                            >
-                                {loading ? (
-                                    <>
-                                        <Loader2 size={18} className="animate-spin" />
-                                        Wysyłam...
-                                    </>
-                                ) : (
-                                    "Wyślij zamówienie"
-                                )}
-                            </button>
-                        </form>
-                    )}
-                </div>
-            </aside>
-        </>
-    );
-}
-
 // --- Main Section ---
 export function PackagesSection({ showButton = true, className = "py-28 px-6 md:px-12" }: { showButton?: boolean; className?: string }) {
-    const [cart, setCart] = useState<CartItem[]>([]);
+    // Koszyk z localStorage: przetrwa odświeżenie i przejście na inne podstrony.
+    const cart = useCart();
     const [drawerOpen, setDrawerOpen] = useState(false);
+    // Dane formularza poza szufladą, żeby zamknięcie jej nie kasowało wpisanych pól i wgranych plików.
+    const [orderForm, setOrderForm] = useState<OrderForm>(EMPTY_ORDER_FORM);
     const { wDrzewie: szufladaWDrzewie, aktywny: szufladaAktywna } = useMountTransition(drawerOpen, 300);
     const { wDrzewie: przyciskWDrzewie, aktywny: przyciskAktywny } = useMountTransition(cart.length > 0, 250);
+    const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
-    function handleAddToCart(item: CartItem) {
-        setCart((prev) => [...prev, item]);
-    }
-
-    function handleRemove(index: number) {
-        setCart((prev) => prev.filter((_, i) => i !== index));
-    }
-
-    // Close drawer when cart empties
+    // Ikona koszyka w menu prowadzi tu z #koszyk (z innej podstrony) albo wysyła zdarzenie (na /druk).
     useEffect(() => {
-        if (cart.length === 0 && drawerOpen) {
-            // keep drawer open so user can still see the form/confirmation
-        }
-    }, [cart.length, drawerOpen]);
+        const open = () => setDrawerOpen(true);
+        const fromHash = () => {
+            if (window.location.hash === "#koszyk") {
+                open();
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+        };
+        fromHash();
+        window.addEventListener("hashchange", fromHash);
+        window.addEventListener(CART_OPEN_EVENT, open);
+        return () => {
+            window.removeEventListener("hashchange", fromHash);
+            window.removeEventListener(CART_OPEN_EVENT, open);
+        };
+    }, []);
 
     return (
         <section id="pakiety" className={`relative ${className}`}>
@@ -541,8 +293,10 @@ export function PackagesSection({ showButton = true, className = "py-28 px-6 md:
             {szufladaWDrzewie && (
                 <CartDrawer
                     items={cart}
-                    onRemove={handleRemove}
-                    onClose={() => setDrawerOpen(false)}
+                    form={orderForm}
+                    onFormChange={setOrderForm}
+                    onRemove={removeFromCart}
+                    onClose={closeDrawer}
                     widoczna={szufladaAktywna}
                 />
             )}
@@ -580,7 +334,7 @@ export function PackagesSection({ showButton = true, className = "py-28 px-6 md:
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 max-w-7xl mx-auto relative z-10">
                 {printProducts.map((product, i) => (
                     <AnimatedSection key={product.id} delay={0.05 * i}>
-                        <ProductCard product={product} onAddToCart={handleAddToCart} />
+                        <ProductCard product={product} onAddToCart={addToCart} />
                     </AnimatedSection>
                 ))}
             </div>

@@ -1,4 +1,5 @@
-// Dane cennika — sekcja pakietów (jednorazowo + abonament).
+// Dane cennika: abonamenty opieki. Pakiety jednorazowe (Marka Mini, Marka Start,
+// Firma w Internecie, Pełny Start) wycofane 21.12.2026, logo i strona wyceniane osobno.
 // Źródło: CENNIK.md w katalogu głównym repo — to jedyny obowiązujący cennik.
 // Kwoty brutto, czyli do zapłaty (CENNIK.md, część 3C).
 // Nie zmieniaj kwot bez równoległej zmiany w CENNIK.md.
@@ -29,10 +30,10 @@ export interface PricingGroupData {
 }
 
 export const sectionHeader = {
-    eyebrow: "Cennik",
-    title: "Przejrzysty cennik. Wiesz, ile zapłacisz, zanim zadzwonisz.",
+    eyebrow: "Opieka po wdrożeniu",
+    title: "Stała opieka nad stroną i widocznością w Google",
     subtitle:
-        "Marka, strona i stała opieka dla firm z Rzeszowa i okolic. Ceny znasz od początku, bez ukrytych kosztów i dopłat po drodze.",
+        "Strona działa, jest bezpieczna i widać ją w Google. Płacisz co miesiąc, bez umowy na rok.",
 };
 
 // Linijka à la carte — kwoty wyróżnione w komponencie.
@@ -62,8 +63,8 @@ export const pricingFaqs = [
         a: "Dopracowujemy wybrany kierunek, aż zaakceptujesz projekt. Zmiana koncepcji po jej akceptacji albo rozszerzenie ustalonego zakresu wymaga osobnej wyceny.",
     },
     {
-        q: "Chcę tylko stronę albo tylko logo. Da się?",
-        a: "Tak. Strona indywidualna od 2 449 zł, logo od 1 099 zł. Napisz po wycenę.",
+        q: "Ile kosztuje sama strona albo samo logo?",
+        a: "Strona indywidualna od 2 449 zł, logo od 1 099 zł. Logo i stronę wyceniam osobno.",
     },
     {
         q: "Czy mogę zrezygnować z abonamentu?",
@@ -72,110 +73,16 @@ export const pricingFaqs = [
 ];
 
 export const finalCta = {
-    title: "Nie wiesz, który pakiet pasuje do Twojej firmy?",
-    text: "Napisz w dwóch zdaniach, czym się zajmujesz. Odpiszę, który pakiet Ci pasuje, i podam wycenę. Bez zobowiązań.",
+    title: "Nie wiesz, który abonament wybrać?",
+    text: "Napisz w dwóch zdaniach, czym się zajmujesz. Odpiszę, który zakres ma sens, i podam cenę. Bez zobowiązań.",
     button: "Napisz po wycenę",
 };
 
 export const pricingGroups: PricingGroupData[] = [
     {
-        id: "jednorazowo",
-        tabLabel: "Jednorazowo",
-        heading: "Wystartuj z marką i stroną",
-        subheading: "Jednorazowy projekt pod klucz. Płacisz raz, zostaje na lata.",
-        cards: [
-            {
-                eyebrow: "Testujesz pomysł, chcesz zacząć tanio",
-                name: "Marka Mini",
-                tagline:
-                    "Najmniejszy krok, żeby przestać działać bez logo i wizytówki w ręce.",
-                price: "1 349 zł",
-                priceSuffix: "jednorazowo",
-                listPrice: "1 538 zł",
-                saving: "189 zł",
-                features: [
-                    "Dokładny brief na starcie, żeby pierwsza koncepcja logo trafiła od razu. Do tego 2 zapasowe kierunki",
-                    "Logo w 3 wersjach: pozioma, pionowa, mono",
-                    "100 wizytówek: projekt dwustronny i druk",
-                    "Pełne prawa do projektu i pliki źródłowe",
-                ],
-                delivery: "Czas realizacji: 5–7 dni roboczych",
-                cta: "Zacznij od mini",
-                highlighted: false,
-            },
-            {
-                eyebrow: "Nowe firmy, rzemiosło, usługi lokalne",
-                name: "Marka Start",
-                tagline:
-                    "Wszystko, czego nowa firma potrzebuje, żeby od pierwszego dnia wyglądać poważnie.",
-                price: "1 839 zł",
-                priceSuffix: "jednorazowo",
-                listPrice: "2 616 zł",
-                saving: "777 zł",
-                features: [
-                    "Dokładny brief na starcie, żeby pierwsza koncepcja logo trafiła od razu. Do tego 2 zapasowe kierunki",
-                    "Logo w 3 wersjach: pozioma, pionowa, mono",
-                    "Mini księga znaku: kolory, fonty, zasady użycia",
-                    "150 wizytówek: projekt dwustronny i druk",
-                    "Stopka mailowa gotowa do wklejenia",
-                    "Pełne prawa do projektu i pliki źródłowe",
-                ],
-                delivery: "Czas realizacji: 7–10 dni roboczych",
-                cta: "Zacznij od marki",
-                highlighted: false,
-            },
-            {
-                eyebrow: "Budowlanka, usługi, gabinety, warsztaty",
-                name: "Firma w Internecie",
-                tagline:
-                    "Strona, która przynosi zapytania, a nie tylko ładnie wygląda.",
-                price: "4 299 zł",
-                priceSuffix: "jednorazowo",
-                listPrice: "6 544 zł",
-                saving: "2 245 zł",
-                features: [
-                    "Wszystko z pakietu Marka Start",
-                    "Strona do 5 podstron, pisana od zera, bez szablonu",
-                    "Domena i hosting na pierwszy rok w cenie",
-                    "Formularz kontaktowy + mapa dojazdu",
-                    "Dopracowana wersja mobilna",
-                    "Podstawowe ustawienia pod Google na Rzeszów i okolice",
-                    "Szkolenie: jak samemu zmienić treść na stronie",
-                    "Pierwszy miesiąc opieki nad stroną w cenie",
-                ],
-                delivery: "Czas realizacji: 7–21 dni",
-                cta: "Chcę taką stronę",
-                highlighted: true,
-                badge: "Najczęściej wybierany",
-            },
-            {
-                eyebrow: "Firmy, które chcą być znalezione od razu",
-                name: "Pełny Start",
-                tagline:
-                    "Marka, strona i widoczność w Google. Cały start pod klucz.",
-                price: "7 259 zł",
-                priceSuffix: "jednorazowo",
-                listPrice: "10 200 zł",
-                saving: "2 941 zł",
-                features: [
-                    "Wszystko z pakietu Firma w Internecie",
-                    "Wizytówki 300 szt. zamiast 150 + ulotka A5",
-                    "Szablony grafik pod social media",
-                    "Wizytówka Google: założenie i pełne ustawienie",
-                    "Plan na opinie: jak je zbierać i jak na nie odpowiadać",
-                    "3 miesiące pełnej widoczności: prowadzenie Google, opinie, 5–6 grafik miesięcznie, raport",
-                    "Priorytetowy czas realizacji",
-                ],
-                delivery: "Czas realizacji: 14–21 dni",
-                cta: "Wystartuj kompleksowo",
-                highlighted: false,
-            },
-        ],
-    },
-    {
         id: "abonament",
         tabLabel: "Abonament miesięczny",
-        heading: "Stała opieka, żebyś nie został sam po wdrożeniu",
+        heading: "Trzy zakresy opieki",
         subheading:
             "Wybierasz raz, działa co miesiąc. Rezygnacja w każdej chwili z miesięcznym wyprzedzeniem.",
         cards: [
@@ -260,7 +167,7 @@ export const priceRanges: PriceRangeGroup[] = [
         title: "Projekt graficzny",
         note: "Sam projekt. Druk liczony osobno. Masz gotowe logo, zdjęcia i teksty? To skład, a nie projekt, więc taniej.",
         items: [
-            { name: "Logo i identyfikacja wizualna", price: "1 099 – 1 839 zł" },
+            { name: "Logo i identyfikacja wizualna", price: "1 099 – 1 469 zł" },
             { name: "Materiały do druku (wizytówka, ulotka, plakat, menu)", price: "199 – 599 zł" },
             { name: "Projekt reklamy zewnętrznej (baner, roll-up, szyld)", price: "409 – 809 zł" },
             { name: "Skład baneru z kompletnych materiałów", price: "od 329 zł" },

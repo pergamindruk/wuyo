@@ -90,6 +90,8 @@ export type PricedLine = {
     qty: string;
     withDesign: boolean;
     priceNum: number;
+    /** Część ceny za projekt (0 bez projektu albo przy wycenie indywidualnej). */
+    designNum: number;
 };
 
 /**
@@ -110,5 +112,6 @@ export function pricedLine(raw: unknown): PricedLine | null {
         qty: variant.qty,
         withDesign,
         priceNum: priceFor(product, variant, withDesign),
+        designNum: withDesign && variant.priceNum > 0 ? designFeeFor(product, variant) : 0,
     };
 }

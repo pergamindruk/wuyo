@@ -1,6 +1,6 @@
 export default function BlogLoading() {
     return (
-        <main className="min-h-screen bg-navy pt-32 pb-20 px-6">
+        <div className="min-h-screen bg-navy pt-32 pb-20 px-6">
             <div className="max-w-4xl mx-auto">
                 <div className="h-4 w-24 bg-white/10 rounded animate-pulse mb-4" />
                 <div className="h-10 w-2/3 bg-white/10 rounded animate-pulse mb-16" />
@@ -18,6 +18,6 @@ export default function BlogLoading() {
                     ))}
                 </div>
             </div>
-        </main>
+        </div>
     )
 }

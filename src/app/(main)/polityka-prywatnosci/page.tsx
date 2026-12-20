@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
     return (
-        <main className="flex-1 w-full bg-navy-dark pt-40 md:pt-48 pb-24 px-6 md:px-12 relative overflow-hidden">
+        <div className="flex-1 w-full bg-navy-dark pt-40 md:pt-48 pb-24 px-6 md:px-12 relative overflow-hidden">
             <div className="max-w-4xl mx-auto relative z-10">
                 <AnimatedSection>
                     <Link href="/" className="inline-flex items-center gap-2 text-white/50 hover:text-gold transition-colors mb-12 font-medium">
@@ -146,6 +146,6 @@ export default function PrivacyPolicyPage() {
                     </AnimatedSection>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

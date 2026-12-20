@@ -9,12 +9,13 @@ import { faqPageSchema } from "@/lib/faq-schema";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactBrief } from "@/components/ContactBrief";
 import { Suspense } from "react";
-import { BUSINESS_REF, BUSINESS_RATING } from "@/lib/business-schema";
+import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
-    title: "Strony internetowe Rzeszów, cennik: od 2 449 zł, też WordPress",
-    description: "Cennik 2026: strona od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. WordPress w tej samej cenie. Domena i serwer na rok w cenie. Stała cena, wycena w 24 h.",
+    title: "Strony internetowe Rzeszów: od 2 449 zł, też WordPress",
+    description: "Strony internetowe w Rzeszowie: strona od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. Domena i serwer na rok w cenie. Wycena w 24 h.",
     keywords: [
         "strony internetowe Rzeszów",
         "strony internetowe Rzeszów cennik",
@@ -32,9 +33,10 @@ const metadata: Metadata = {
         "web developer Rzeszów",
     ],
     openGraph: {
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "Strony internetowe Rzeszów: cennik od 2 449 zł | WUYO",
         description: "Cennik stron dla firm: od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. Strona pisana od zera albo WordPress w tej samej cenie. Wycena w 24 h.",
-        images: ["/og-image.webp"],
         url: "https://wuyo.pl/strony-internetowe-rzeszow",
         type: "website",
     },
@@ -42,7 +44,6 @@ const metadata: Metadata = {
         card: "summary_large_image",
         title: "Strony internetowe Rzeszów: cennik od 2 449 zł | WUYO",
         description: "Strony dla firm: od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. Też WordPress.",
-        images: ["/og-image.webp"],
     },
     alternates: alternatesFor("websitesRzeszow", "pl"),
 };
@@ -60,7 +61,7 @@ const localSchema = {
     "@type": "Service",
     "name": "Tworzenie Stron Internetowych – Rzeszów",
     "description": "Projektowanie i programowanie stron internetowych dla firm z Rzeszowa i Podkarpacia. Next.js i WordPress, sklepy WooCommerce, szybkie ładowanie, SEO techniczne, responsywne.",
-    "provider": { ...BUSINESS_REF, "aggregateRating": BUSINESS_RATING },
+    "provider": BUSINESS_REF,
     "areaServed": [
         { "@type": "City", "name": "Rzeszów" },
         ...NEARBY_TOWNS.map((name) => ({ "@type": "City", name })),
@@ -134,7 +135,6 @@ const priceTable = [
     { name: "Strona firmowa do 5 podstron", price: "3 679 zł" },
     { name: "Sklep internetowy", price: "od 8 489 zł" },
     { name: "Dodatkowa sekcja na istniejącej stronie", price: "od 129 zł" },
-    { name: "Pakiet Firma w Internecie: logo, identyfikacja i strona do 5 podstron", price: "4 299 zł" },
     { name: "Opieka Strony: serwer, domena, kopie, 1 h zmian", price: "249 zł / mc" },
 ];
 
@@ -179,7 +179,8 @@ const packages = [
 
 export default function StronyInternetowerRzeszowPage() {
     return (
-        <main className="flex-1 w-full">
+        <div className="flex-1 w-full">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Strony internetowe Rzeszów", "/strony-internetowe-rzeszow"]])) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -518,6 +519,6 @@ export default function StronyInternetowerRzeszowPage() {
             <Suspense fallback={null}>
                 <ContactBrief />
             </Suspense>
-        </main>
+        </div>
     );
 }

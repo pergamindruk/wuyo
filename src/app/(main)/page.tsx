@@ -4,15 +4,18 @@ import { TrustedBySection } from "@/components/TrustedBySection";
 import { ContactBrief } from "@/components/ContactBrief";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check, Mail, MessageCircle, Package, ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Mail, MessageCircle, Package, Phone, ShoppingBag, Sparkles, Star } from "lucide-react";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { HeroClientEffects, ScrollIndicator, HeroAmbientOrbs } from "@/components/HeroClientEffects";
 import { HeroProjectTilesLoader as HeroProjectTiles } from "@/components/HeroProjectTilesLoader";
 import { HeroWebThreads } from "@/components/HeroWebThreads";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
 import { WorkshopPicks } from "@/components/home/WorkshopPicks";
-import { BUSINESS_ID, BUSINESS_NAME, BUSINESS_RATING } from "@/lib/business-schema";
+import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
+import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { whatsappLink } from "@/lib/whatsapp";
+import { staticGoogleReviews } from "@/data/google-reviews-static";
+import { odmienOpinie } from "@/lib/polish-format";
 import {
     APPAREL_EXTRAS,
     APPAREL_TIER_LABELS,
@@ -47,7 +50,6 @@ const localBusinessSchema = {
     "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": BUSINESS_ID,
     "name": BUSINESS_NAME,
-    "aggregateRating": BUSINESS_RATING,
 };
 
 const WA_ORDER = whatsappLink("order");
@@ -82,6 +84,8 @@ function SectionHead({ eyebrow, title, lead, center = false }: { eyebrow: string
 export default function Home() {
     return (
         <div className="w-full">
+            {/* Pętle dekoracyjne stoją w sekcjach poza ekranem (wydajność, PageSpeed). */}
+            <PauseOffscreenAnimations />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
@@ -110,7 +114,7 @@ export default function Home() {
                     <AnimatedSection className="text-left min-w-0" animateOnMount={true} hero={true}>
                         <p className="hero-word eyebrow mb-5 inline-flex items-center gap-2">
                             <span className="relative flex h-2 w-2" aria-hidden>
-                                <span className="absolute inline-flex h-full w-full rounded-full bg-gold opacity-60 animate-ping motion-reduce:animate-none" />
+                                <span className="absolute inline-flex h-full w-full rounded-full bg-gold opacity-60 kropka-ping" />
                                 <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
                             </span>
                             WUYO · Rzeszów i wysyłka
@@ -135,6 +139,33 @@ export default function Home() {
                                 <span className="font-bold text-lg text-white group-hover:text-gold transition-colors relative z-10">Zobacz strony WWW</span>
                             </Link>
                         </div>
+                        {/* Kontakt w 1 tapnięciu i dowód (audyt 20.12.2026, 2.5). Ceny z @/data/offer, jak w cenniku. */}
+                        <div className="hero-word flex flex-wrap items-center gap-x-5 gap-y-2 mb-5 text-sm" style={{ animationDelay: "0.18s" }}>
+                            <a href="tel:+48725182053" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">
+                                <Phone size={16} className="text-gold" aria-hidden /> 725 182 053
+                            </a>
+                            <a href={whatsappLink("order")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">
+                                <MessageCircle size={16} className="text-gold" aria-hidden /> WhatsApp
+                            </a>
+                            <a href={staticGoogleReviews.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-white/80 underline underline-offset-4 hover:text-gold">
+                                <Star size={15} className="text-gold fill-gold" aria-hidden />
+                                {staticGoogleReviews.rating.toFixed(1).replace(".", ",")} w Google ({staticGoogleReviews.total} {odmienOpinie(staticGoogleReviews.total)})
+                            </a>
+                        </div>
+                        <ul className="hero-word flex flex-wrap gap-2 mb-6" style={{ animationDelay: "0.2s" }} aria-label="Ceny startowe">
+                            {[
+                                { label: `Koszulka z nadrukiem od ${formatPln(APPAREL_TIERS[0].prices[0])}`, href: "/cennik#odziez" },
+                                { label: `Wizytówki od ${formatPln(BUSINESS_CARDS.fileOnly)}`, href: "/cennik#druk" },
+                                { label: "Logo od 1\u00a0099\u00a0zł", href: "/cennik#grafika" },
+                                { label: `Strona WWW ${WEBSITES[0].price}`, href: "/cennik#www" },
+                            ].map((c) => (
+                                <li key={c.href}>
+                                    <Link href={c.href} className="inline-flex min-h-[36px] items-center rounded-full border border-gold/30 bg-gold/10 px-3 text-xs font-semibold text-white/90 hover:border-gold">
+                                        {c.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
                         <Link href="/realizacje" className="group inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-gold transition-colors mb-10">
                             lub przejdź do realizacji
                             <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden />

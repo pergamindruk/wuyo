@@ -18,9 +18,11 @@ const query = {
 };
 const mockInsert = vi.fn().mockResolvedValue({ data: null, error: null });
 const mockFrom = vi.fn(() => ({ ...query, insert: mockInsert }));
+const mockSignedUrl = vi.fn().mockResolvedValue({ data: { signedUrl: "https://sb.test/podpisany" }, error: null });
+const mockStorageFrom = vi.fn(() => ({ createSignedUrl: mockSignedUrl }));
 
 vi.mock("@/lib/supabase/admin", () => ({
-    createAdminClient: vi.fn(() => ({ from: mockFrom })),
+    createAdminClient: vi.fn(() => ({ from: mockFrom, storage: { from: mockStorageFrom } })),
 }));
 vi.mock("@/lib/visitor", () => ({
     visitorId: vi.fn().mockReturnValue("v1"),
@@ -40,9 +42,14 @@ function makeReq(body: unknown): NextRequest {
     });
 }
 
+const FILE_PATH = "zamowienia-druk/2026-12/0b5f8a2e-1c3d-4e5f-8a9b-0c1d2e3f4a5b.pdf";
+
 const ok = {
     name: "Jan Kowalski",
     email: " Jan@Test.PL ",
+    phone: "600 100 200",
+    fulfillment: "odbior",
+    invoice: { kind: "osoba" },
     note: "Na piątek",
     items: [
         { productId: "wizytowki", productName: "Wizytówki", qty: "100 szt.", price: "1 zł", priceNum: 1, withDesign: true },
@@ -56,6 +63,7 @@ describe("/api/order", () => {
         vi.clearAllMocks();
         mockLimit.mockResolvedValue({ data: [], error: null });
         mockInsert.mockResolvedValue({ data: null, error: null });
+        mockSignedUrl.mockResolvedValue({ data: { signedUrl: "https://sb.test/podpisany" }, error: null });
         POST = (await import("@/app/api/order/route")).POST;
     });
 
@@ -66,6 +74,7 @@ describe("/api/order", () => {
     it("TC-1 zapisuje zamówienie w leads z ceną z serwera, nie z przeglądarki", async () => {
         const res = await POST(makeReq(ok));
         expect(res.status).toBe(200);
+        expect((await res.json()).orderNo).toMatch(/^WD-\d{4}-[A-Z2-9]{4}$/);
         expect(mockFrom).toHaveBeenCalledWith("leads");
         expect(mockInsert).toHaveBeenCalledTimes(1);
         const lead = mockInsert.mock.calls[0][0][0];
@@ -80,6 +89,9 @@ describe("/api/order", () => {
         expect(lead.details).toContain("Wizytówki (100 szt., z projektem): 439 zł");
         expect(lead.details).toContain("Suma orientacyjna: 439 zł");
         expect(lead.details).toContain("Notatka: Na piątek");
+        expect(lead.details).toMatch(/^Nr zamówienia: WD-/);
+        expect(lead.details).toContain("Telefon: +48600100200");
+        expect(lead.details).toContain("Realizacja: Odbiór w Rzeszowie po umówieniu (0 zł)");
         expect(mockSendMail).toHaveBeenCalledTimes(2);
         expect(mockSendMail.mock.calls[0][0].html).toContain("439 zł");
         expect(mockSendMail.mock.calls[0][0].html).not.toContain(">1 zł<");
@@ -94,9 +106,14 @@ describe("/api/order", () => {
     });
 
     it("TC-3 ten sam koszyk w krótkim czasie nie dubluje wpisu ani maili", async () => {
-        mockLimit.mockResolvedValueOnce({ data: [{ id: "l1" }], error: null });
+        // Pierwsze zamówienie: zapamiętujemy treść, potem ten sam koszyk drugi raz.
+        await POST(makeReq(ok));
+        const firstDetails = mockInsert.mock.calls[0][0][0].details as string;
+        vi.clearAllMocks();
+        mockLimit.mockResolvedValueOnce({ data: [{ id: "l1", details: firstDetails }], error: null });
         const res = await POST(makeReq(ok));
         expect(res.status).toBe(200);
+        expect((await res.json()).orderNo).toBe(firstDetails.slice("Nr zamówienia: ".length).split(" ")[0]);
         expect(mockInsert).not.toHaveBeenCalled();
         expect(mockSendMail).not.toHaveBeenCalled();
     });
@@ -134,5 +151,74 @@ describe("/api/order", () => {
         const html = mockSendMail.mock.calls[0][0].html as string;
         expect(html).not.toContain("<script>");
         expect(html).toContain("&lt;b&gt;pilne&lt;/b&gt;");
+    });
+
+    it("TC-9 brak lub zły telefon, brak sposobu odbioru: 400", async () => {
+        expect((await POST(makeReq({ ...ok, phone: "" }))).status).toBe(400);
+        expect((await POST(makeReq({ ...ok, phone: "12345" }))).status).toBe(400);
+        expect((await POST(makeReq({ ...ok, fulfillment: "dron" }))).status).toBe(400);
+        expect(mockInsert).not.toHaveBeenCalled();
+    });
+
+    it("TC-10 faktura na firmę: NIP z sumą kontrolną", async () => {
+        const bad = await POST(makeReq({ ...ok, invoice: { kind: "firma", company: "ABC", nip: "1234567890" } }));
+        expect(bad.status).toBe(400);
+        expect((await bad.json()).error).toMatch(/NIP/);
+        const good = await POST(makeReq({ ...ok, invoice: { kind: "firma", company: "ABC", nip: "526-000-12-46" } }));
+        expect(good.status).toBe(200);
+        expect(mockInsert.mock.calls[0][0][0].details).toContain("Faktura: firma: ABC, NIP 5260001246");
+    });
+
+    it("TC-11 własny projekt bez pliku blokuje wysyłkę", async () => {
+        const items = [{ productId: "wizytowki", qty: "100 szt.", withDesign: false }];
+        const res = await POST(makeReq({ ...ok, items }));
+        expect(res.status).toBe(400);
+        expect((await res.json()).error).toMatch(/plik/i);
+        expect(mockInsert).not.toHaveBeenCalled();
+        expect(mockSendMail).not.toHaveBeenCalled();
+    });
+
+    it("TC-12 plik z naszego katalogu: link 7 dni w mailu do właściciela", async () => {
+        const items = [{ productId: "wizytowki", qty: "100 szt.", withDesign: false }];
+        const res = await POST(makeReq({ ...ok, items, files: [{ path: FILE_PATH, name: "wizytowka.pdf", size: 2048 }] }));
+        expect(res.status).toBe(200);
+        expect(mockStorageFrom).toHaveBeenCalledWith("pliki-klientow");
+        expect(mockSignedUrl).toHaveBeenCalledWith(FILE_PATH, 7 * 24 * 60 * 60);
+        expect(mockSendMail.mock.calls[0][0].html).toContain("https://sb.test/podpisany");
+        expect(mockSendMail.mock.calls[1][0].html).not.toContain("https://sb.test/podpisany");
+    });
+
+    it("TC-13 obca ścieżka albo plik, który nie dotarł: 400", async () => {
+        const items = [{ productId: "wizytowki", qty: "100 szt.", withDesign: false }];
+        const obca = await POST(makeReq({ ...ok, items, files: [{ path: "../sekrety.pdf", name: "x.pdf" }] }));
+        expect(obca.status).toBe(400);
+        mockSignedUrl.mockResolvedValueOnce({ data: null, error: { message: "Object not found" } });
+        const brak = await POST(makeReq({ ...ok, items, files: [{ path: FILE_PATH, name: "x.pdf" }] }));
+        expect(brak.status).toBe(400);
+        expect((await brak.json()).error).toMatch(/nie dotarł/);
+        expect(mockInsert).not.toHaveBeenCalled();
+    });
+
+    it("TC-14 paczkomat: wymagany kod, 13,99 zł liczone na serwerze", async () => {
+        expect((await POST(makeReq({ ...ok, fulfillment: "paczkomat" }))).status).toBe(400);
+        expect((await POST(makeReq({ ...ok, fulfillment: "paczkomat", delivery: { paczkomat: "12" } }))).status).toBe(400);
+        const res = await POST(makeReq({ ...ok, fulfillment: "paczkomat", delivery: { paczkomat: " rze01m " }, deliveryPrice: 0 }));
+        expect(res.status).toBe(200);
+        const details = mockInsert.mock.calls[0][0][0].details as string;
+        expect(details).toContain("Paczkomat InPost (13,99 zł), paczkomat RZE01M");
+        // 199 + 240 + 13,99
+        expect(details).toContain("Suma orientacyjna: 452,99 zł");
+        expect(mockSendMail.mock.calls[1][0].html).toContain("14,99 zł");
+    });
+
+    it("TC-15 kurier: wymagany adres z kodem NN-NNN, 17,99 zł", async () => {
+        const bad = await POST(makeReq({ ...ok, fulfillment: "kurier", delivery: { street: "Długa 1", postCode: "35001", city: "Rzeszów" } }));
+        expect(bad.status).toBe(400);
+        expect((await bad.json()).error).toMatch(/Kod pocztowy/);
+        const good = await POST(makeReq({ ...ok, fulfillment: "kurier", delivery: { street: "Długa 1", postCode: "35-001", city: "Rzeszów" } }));
+        expect(good.status).toBe(200);
+        const details = mockInsert.mock.calls[0][0][0].details as string;
+        expect(details).toContain("Kurier (17,99 zł), Długa 1, 35-001 Rzeszów");
+        expect(details).toContain("Suma orientacyjna: 456,99 zł");
     });
 });

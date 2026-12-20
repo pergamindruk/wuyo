@@ -30,10 +30,13 @@ import { Suspense } from "react";
 import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Koszulki z nadrukiem Rzeszów: nadruk DTF od 1 sztuki",
-    description: "Koszulki z własnym nadrukiem w Rzeszowie, druk DTF. Bez minimum: 1 koszulka 99 zł, przy 20+ szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. Projekt grafiki pod nadruk →",
+    description: "Koszulki z nadrukiem DTF w Rzeszowie, bez minimum: 1 koszulka 99 zł, od 20 szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. Wycena w 24 h.",
     openGraph: {
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "Koszulki z własnym nadrukiem Rzeszów | WUYO",
         description: "Nadruk DTF na koszulkach i bluzach, personalizacja imienna, haft. Bez minimum ilościowego. Rzeszów i cała Polska.",
         images: ["/realizacje/blog-nadruk-na-koszulki-dtf-czy-sitodruk.webp"],
@@ -212,7 +215,8 @@ const promises = [
 
 export default function OdziezPage() {
     return (
-        <main className="flex-1 w-full">
+        <div className="flex-1 w-full">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Odzież z nadrukiem", "/odziez"]])) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clothingSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -261,7 +265,7 @@ export default function OdziezPage() {
                                 href="#cennik"
                                 className="px-8 py-4 inline-flex items-center justify-center gap-2 rounded-full border border-white/15 text-white font-semibold hover:border-gold/50 hover:text-gold transition-colors"
                             >
-                                Zobacz cennik <ArrowRight size={18} />
+                                Zobacz cennik odzieży <ArrowRight size={18} />
                             </Link>
                         </div>
                     </AnimatedSection>
@@ -556,8 +560,8 @@ export default function OdziezPage() {
                                 Projekt znakowania, 4 grube koszulki (logo z przodu, duży nadruk na plecach), 2 czapki
                                 i 100 wizytówek albo 50 naklejek na sprzęt.
                             </p>
-                            <Link href="/druk-rzeszow#pakiety" className="mt-auto text-gold font-semibold inline-flex items-center gap-2 hover:underline">
-                                Zobacz pakiety <ArrowRight size={16} />
+                            <Link href="/cennik#pakiety" className="mt-auto text-gold font-semibold inline-flex items-center gap-2 hover:underline">
+                                Pakiety dla firm w cenniku <ArrowRight size={16} />
                             </Link>
                         </div>
                     </AnimatedSection>
@@ -612,6 +616,6 @@ export default function OdziezPage() {
             <Suspense fallback={null}>
                 <ContactBrief />
             </Suspense>
-        </main>
+        </div>
     );
 }

@@ -11,6 +11,7 @@ import { Suspense } from "react";
 import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Druk wizytówek Rzeszów: odbiór osobisty, od 369 zł",
     description: "Druk wizytówek, ulotek i naklejek w Rzeszowie. Drukuję u siebie, odbierasz osobiście w 1–3 dni robocze. 50 szt. z projektem od 369 zł, sam druk od 129 zł →",
@@ -25,9 +26,10 @@ const metadata: Metadata = {
         "projekt i druk Rzeszów",
     ],
     openGraph: {
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "Druk Wizytówek i Ulotek Rzeszów | WUYO",
         description: "Projekt i druk wizytówek, ulotek i naklejek w Rzeszowie. Małe nakłady, szybka realizacja. Z projektem od 369 zł, sam druk od 129 zł.",
-        images: ["/og-image.webp"],
         url: "https://wuyo.pl/druk-rzeszow",
         type: "website",
     },
@@ -35,7 +37,6 @@ const metadata: Metadata = {
         card: "summary_large_image",
         title: "Druk Wizytówek i Ulotek Rzeszów | WUYO",
         description: "Projekt + druk wizytówek i ulotek w Rzeszowie. Małe nakłady. Z projektem od 369 zł, sam druk od 129 zł.",
-        images: ["/og-image.webp"],
     },
     alternates: alternatesFor("printRzeszow", "pl"),
 };
@@ -104,7 +105,8 @@ const products = [
 
 export default function DrukRzeszowPage() {
     return (
-        <main className="flex-1 w-full">
+        <div className="flex-1 w-full">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Druk Rzeszów", "/druk-rzeszow"]])) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -248,6 +250,6 @@ export default function DrukRzeszowPage() {
             <Suspense fallback={null}>
                 <ContactBrief />
             </Suspense>
-        </main>
+        </div>
     );
 }

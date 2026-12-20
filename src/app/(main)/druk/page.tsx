@@ -13,13 +13,15 @@ import { Suspense } from "react";
 import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Wizytówki i ulotki z projektem, zamów online",
     description: "Projekt i druk wizytówek, ulotek i voucherów z wysyłką w całej Polsce. Wizytówki 50 szt. z projektem od 369 zł, sam druk od 129 zł.",
     openGraph: {
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "Druk wizytówek i ulotek: projekt i druk | WUYO",
         description: "Projekt i druk małej papeterii w jednym miejscu. Wizytówki z projektem od 369 zł, sam druk od 129 zł. Rzeszów i cała Polska.",
-        images: ["/og-image.webp"],
         url: "https://wuyo.pl/druk",
         type: "website",
     },
@@ -27,7 +29,6 @@ const metadata: Metadata = {
         card: "summary_large_image",
         title: "Druk wizytówek i ulotek: projekt i druk | WUYO",
         description: "Wizytówki z projektem od 369 zł, sam druk od 129 zł. Projekt + druk w jednym miejscu.",
-        images: ["/og-image.webp"],
     },
     alternates: alternatesFor("print", "pl"),
 };
@@ -57,8 +58,8 @@ const faqs: FaqEntry[] = [
         a: "Jedno i drugie. Nie musisz szukać osobno grafika i drukarni, tłumaczyć, co i jak wydrukować, ani wysyłać plików w odpowiednich formatach. Dostajesz gotową rzecz.",
     },
     {
-        q: "Co jeśli drukarnia zwróci plik z uwagami?",
-        a: "Poprawiam na swój koszt. Odpowiadam za to, żeby plik był przygotowany poprawnie: skala, spady, kolory, rozdzielczość. Nie dotyczy to zmian w treści, które zgłosisz po zaakceptowaniu projektu, bo to już nowa robota.",
+        q: "Kto drukuje i co, jeśli plik nie nadaje się do druku?",
+        a: "Drukuję sam, bez podwykonawców. Każdy plik sprawdzam przed drukiem: skalę, spady, kolory i rozdzielczość. Jeśli coś jest nie tak, mówię, co poprawić, albo poprawiam sam. Błąd w pliku, który przygotowałem ja, poprawiam na swój koszt. Zmiany w treści po akceptacji projektu to już nowa robota.",
     },
 ];
 
@@ -122,7 +123,8 @@ const products = [
 
 export default function DrukPage() {
     return (
-        <main className="flex-1 w-full">
+        <div className="flex-1 w-full">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Druk", "/druk"]])) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(drukSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -275,9 +277,13 @@ export default function DrukPage() {
             {/* Kontakt */}
             <PageFaq items={faqs} title="Pytania o projekt i druk" />
 
+            <p className="px-6 pt-4 pb-2 text-center text-sm text-white/70">
+                Ceny wszystkich nakładów i papierów:{" "}
+                <Link href="/cennik#druk" className="text-gold font-bold underline underline-offset-4">cennik druku</Link>
+            </p>
             <Suspense fallback={null}>
                 <ContactBrief />
             </Suspense>
-        </main>
+        </div>
     );
 }

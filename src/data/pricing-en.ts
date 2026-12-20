@@ -5,9 +5,9 @@
 import type { PriceRangeGroup, PricingCardData, PricingGroupData } from "@/data/pricing";
 
 export const sectionHeaderEn = {
-    eyebrow: "Pricing",
-    title: "Clear pricing. You know what you'll pay before you call.",
-    subtitle: "Brand, website and ongoing care for businesses in Rzeszów and beyond. Prices are public from the start, with no hidden costs or extras along the way. Prices are final, what you pay.",
+    eyebrow: "Care after launch",
+    title: "Ongoing website care and Google visibility",
+    subtitle: "Your site stays online, secure and visible in Google. You pay monthly, no yearly contract. Prices are final, what you pay.",
 };
 
 export const aLaCarteEn = {
@@ -26,100 +26,15 @@ export const pricingFaqsEn = [
     { q: "How does payment work?", a: "A deposit to start, the rest after you approve the design. Subscriptions are paid upfront for each month." },
     { q: "Who owns the design?", a: "Once paid, I hand over full copyright and the source files. The design is yours." },
     { q: "How many revisions are included?", a: "Revisions to the chosen concept are included: we work until you approve." },
-    { q: "I only want a website or only a logo. Is that possible?", a: "Yes. A custom website from 2,449 PLN, a logo from 1,099 PLN. Write to me for a quote." },
+    { q: "How much is just a website or just a logo?", a: "A custom website from 2,449 PLN, a logo from 1,099 PLN. The logo and the website are quoted separately." },
     { q: "Can I cancel the subscription?", a: "Yes, at any time with one month's notice. No yearly commitment." },
 ];
 
 export const finalCtaEn = {
-    title: "Not sure which package fits your business?",
-    text: "Tell me in two sentences what you do and I'll reply with the package that fits and a quote. No obligation.",
+    title: "Not sure which plan to pick?",
+    text: "Tell me in two sentences what you do and I'll reply with the scope that makes sense and a price. No obligation.",
     button: "Ask for a quote",
 };
-
-const once: PricingCardData[] = [
-    {
-        eyebrow: "Testing an idea, want to start cheap",
-        name: "Marka Mini",
-        tagline: "The smallest step to stop working without a logo and business cards.",
-        price: "1,349 PLN",
-        priceSuffix: "one-off",
-        listPrice: "1,538 PLN",
-        saving: "189 PLN",
-        features: [
-            "A detailed brief at the start, so the first logo concept hits the mark, plus 2 backup directions",
-            "Logo in 3 versions: horizontal, vertical, mono",
-            "100 business cards: double-sided design + print",
-            "Full design rights and source files",
-        ],
-        delivery: "Turnaround: 5–7 working days",
-        cta: "Start with Mini",
-        highlighted: false,
-    },
-    {
-        eyebrow: "New businesses, trades, local services",
-        name: "Marka Start",
-        tagline: "Everything a new business needs to look serious from day one.",
-        price: "1,839 PLN",
-        priceSuffix: "one-off",
-        listPrice: "2,616 PLN",
-        saving: "777 PLN",
-        features: [
-            "A detailed brief at the start, so the first logo concept hits the mark, plus 2 backup directions",
-            "Logo in 3 versions: horizontal, vertical, mono",
-            "Mini brand book: colours, fonts, usage rules",
-            "150 business cards: double-sided design + print",
-            "Email signature ready to paste",
-            "Full design rights and source files",
-        ],
-        delivery: "Turnaround: 7–10 working days",
-        cta: "Start with a brand",
-        highlighted: false,
-    },
-    {
-        eyebrow: "Construction, services, clinics, workshops",
-        name: "Firma w Internecie",
-        tagline: "An online presence that brings enquiries, not just looks nice.",
-        price: "4,299 PLN",
-        priceSuffix: "one-off",
-        listPrice: "6,544 PLN",
-        saving: "2,245 PLN",
-        features: [
-            "Everything in Marka Start",
-            "Custom website up to 5 pages, written from scratch, not a template",
-            "Domain and hosting for the first year included",
-            "Contact form and directions map",
-            "Polished mobile version",
-            "Basic local SEO: Rzeszów and the area",
-            "Training: how to change the website content yourself",
-            "First month of website care included",
-        ],
-        delivery: "Turnaround: 7–21 days",
-        cta: "I want this website",
-        highlighted: true,
-        badge: "Most popular",
-    },
-    {
-        eyebrow: "Businesses that want to be found straight away",
-        name: "Pełny Start",
-        tagline: "Brand, website and Google visibility: a complete turnkey start.",
-        price: "7,259 PLN",
-        priceSuffix: "one-off",
-        listPrice: "10,200 PLN",
-        saving: "2,941 PLN",
-        features: [
-            "Everything in Firma w Internecie",
-            "300 business cards instead of 150 + an A5 flyer",
-            "Social media graphic templates",
-            "Google Business Profile: setup and full configuration",
-            "A plan for reviews: how to collect them and how to reply",
-            "3 months of full visibility: Google profile, reviews, 5–6 graphics a month, report",
-            "Priority turnaround",
-        ],
-        delivery: "Turnaround: 14–21 days",
-        cta: "Start the full package",
-        highlighted: false,
-    },
-];
 
 const monthly: PricingCardData[] = [
     {
@@ -177,8 +92,7 @@ const monthly: PricingCardData[] = [
 ];
 
 export const pricingGroupsEn: PricingGroupData[] = [
-    { id: "jednorazowo", tabLabel: "One-off", heading: "Launch your brand and website", subheading: "A one-off turnkey project. You pay once, it lasts for years.", cards: once },
-    { id: "abonament", tabLabel: "Monthly subscription", heading: "Ongoing care, so you're not alone after launch", subheading: "Choose once, it works every month. Cancel any time with one month's notice.", cards: monthly },
+    { id: "abonament", tabLabel: "Monthly subscription", heading: "Three levels of care", subheading: "Choose once, it works every month. Cancel any time with one month's notice.", cards: monthly },
 ];
 
 export const priceRangesEn: PriceRangeGroup[] = [
@@ -186,7 +100,7 @@ export const priceRangesEn: PriceRangeGroup[] = [
         title: "Design",
         note: "Design only, print priced separately. Have a ready logo, photos and text? That's layout, not design, and it's cheaper.",
         items: [
-            { name: "Logo and brand identity", price: "1,099 – 1,839 PLN" },
+            { name: "Logo and brand identity", price: "1,099 – 1,469 PLN" },
             { name: "Print materials (business card, flyer, poster, menu)", price: "199 – 599 PLN" },
             { name: "Outdoor advertising (banner, roll-up, sign)", price: "329 – 809 PLN" },
             { name: "Packaging and labels", price: "from 229 PLN" },

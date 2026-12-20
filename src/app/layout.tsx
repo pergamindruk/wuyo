@@ -81,7 +81,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
     metadataBase: new URL("https://wuyo.pl"),
     title: {
-        default: "Grafika Rzeszów: logo, strony internetowe i druk | WUYO",
+        default: "WUYO: odzież z nadrukiem, druk, logo i strony w Rzeszowie",
         // Sama „WUYO" zamiast „WUYO – Dobra Grafa": Google pokazuje około 60 znaków,
         // a dłuższa końcówka zjadała je podstronom i wpisom blogowym.
         template: "%s | WUYO",
@@ -91,10 +91,6 @@ export const metadata: Metadata = {
     authors: [{ name: "WUYO Dobra Grafa", url: "https://wuyo.pl" }],
     creator: "WUYO Dobra Grafa",
     manifest: "/site.webmanifest",
-    icons: {
-        icon: "/favicon-wuyo.png",
-        apple: "/favicon-wuyo.png",
-    },
     openGraph: {
         type: "website",
         locale: "pl_PL",
@@ -157,28 +153,22 @@ const jsonLd = {
         "jobTitle": "Projektant graficzny i twórca stron internetowych",
         "url": "https://wuyo.pl/o-mnie",
     },
-    "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 50.0412,
-        "longitude": 21.9991,
-    },
     "areaServed": [
+        // Firma bez lokalu dla klientów (spotkania i odbiór w Rzeszowie po umówieniu),
+        // więc obszar działania zamiast pinezki w centrum miasta.
         { "@type": "City", "name": "Rzeszów" },
         { "@type": "AdministrativeArea", "name": "Podkarpacie" },
         { "@type": "Country", "name": "Polska" },
     ],
-    "serviceType": [
-        "Projektowanie logo",
-        "Identyfikacja wizualna",
-        "Tworzenie stron internetowych",
-        "Druk wizytówek i ulotek",
-        "Nadruk na odzieży",
-        "Grafika do mediów społecznościowych",
-    ],
     "priceRange": "119–8489 PLN",
     "currenciesAccepted": "PLN",
     "paymentAccepted": "Przelew bankowy",
-    "openingHours": "Mo-Fr 08:00-18:00",
+    "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "18:00",
+    }],
     "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rzeszów",

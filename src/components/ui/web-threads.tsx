@@ -509,6 +509,16 @@ export default function WebThreads({
             canvas.remove();
             return undefined;
         }
+        // Bez prawdziwej karty graficznej (SwiftShader, llvmpipe: słabe laptopy, maszyny
+        // wirtualne, testy PageSpeed) shader liczy procesor i zjada główny wątek.
+        // Nitki to dekoracja, więc wtedy ich po prostu nie ma.
+        const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+        const renderer = debugInfo ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)) : "";
+        if (/swiftshader|llvmpipe|software|basic render/i.test(renderer)) {
+            gl.getExtension("WEBGL_lose_context")?.loseContext();
+            canvas.remove();
+            return undefined;
+        }
 
         const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
         const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
@@ -669,6 +679,9 @@ export default function WebThreads({
                 state.last = now;
                 return;
             }
+            // Nitki płyną wolno: 30 klatek na sekundę wygląda tak samo,
+            // a o połowę mniej obciąża procesor i kartę.
+            if (state.last && now - state.last < 1000 / 31) return;
             const s = settingsRef.current;
             const dt = state.last ? Math.min((now - state.last) / 1000, 0.1) : 1 / 60;
             state.last = now;

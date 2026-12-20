@@ -8,6 +8,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { useMountTransition } from "@/lib/useMountTransition";
 import { counterpartPath, localeFromPath, route, type Locale } from "@/lib/i18n";
 import { ServiceIcon, type ServiceIconName } from "@/components/offer/ServiceIcon";
+import { CartNavButton } from "@/components/print/CartNavButton";
 
 const SCROLL_DELAY_SAME_PAGE = 300; // czas na aktualizację DOM przed scrollem
 const SCROLL_DELAY_CROSS_PAGE = 600; // czas na załadowanie nowej strony przed scrollem
@@ -37,7 +38,7 @@ const USLUGI: Record<Locale, Usluga[]> = {
     ],
 };
 
-// Polski pasek: 4 pozycje według priorytetu oferty (odzież i druk na przodzie).
+// Polski pasek: 5 pozycji według priorytetu oferty (odzież i druk na przodzie).
 // Grafika to sekcja na stronie głównej, reszta (cennik, strony WWW, blog) w stopce
 // i w menu na telefonie, żeby górny pasek nie był przeładowany.
 type PozycjaPl = { label: string; href: string; icon?: ServiceIconName; sekcja?: string };
@@ -46,9 +47,10 @@ const MENU_PL: PozycjaPl[] = [
     { label: "Druk", href: "/druk", icon: "print" },
     { label: "Grafika", href: "/#grafika", icon: "design", sekcja: "grafika" },
     { label: "Realizacje", href: "/realizacje" },
+    // Cennik na górze od 20.12.2026: audyt pokazał, że /cennik był nie do znalezienia.
+    { label: "Cennik", href: "/cennik" },
 ];
 const MENU_PL_MOBILE_EXTRA: PozycjaPl[] = [
-    { label: "Cennik", href: "/cennik" },
     { label: "Strony WWW", href: "/strony-internetowe-rzeszow", icon: "www" },
     { label: "Blog", href: "/blog" },
     { label: "O mnie", href: "/o-mnie" },
@@ -434,6 +436,8 @@ export function Navbar() {
 
                 {/* Prawa strona - Przycisk / Mobile Menu */}
                 <div className="flex-1 md:flex-none lg:flex-1 flex justify-end items-center gap-3 md:gap-4">
+                    {/* Koszyk druku działa tylko po polsku (/druk). */}
+                    {locale === "pl" && <CartNavButton />}
                     <LanguageSwitch locale={locale} />
                     <a
                         href={`${home}#kontakt`}
@@ -527,6 +531,7 @@ export function Navbar() {
                     <div className="mt-6 flex flex-col items-center text-sm">
                         <a href="mailto:kontakt@wuyo.pl" className="py-2.5 text-gold font-bold text-base hover:text-white transition-colors">kontakt@wuyo.pl</a>
                         <a href="tel:+48725182053" className="py-3 text-white/70 hover:text-white transition-colors">+48 725 182 053</a>
+                        <a href="https://wa.me/48725182053" target="_blank" rel="noopener noreferrer" className="py-3 text-white/70 hover:text-white transition-colors">WhatsApp</a>
                     </div>
                 </div>
             )}

@@ -34,7 +34,7 @@ const PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO.
 2. Podajesz ceny WYŁĄCZNIE z cennika poniżej.
 3. Zbierasz imię i e-mail osób zainteresowanych, żeby Mateusz odezwał się z konkretną wyceną.`;
 
-const PRICE_RULES = `- NIE wymyślaj cen. NIE dodawaj pozycji do siebie, żeby wyliczyć nową kwotę. Jeśli ktoś chce kilku rzeczy naraz, najpierw sprawdź, czy pasuje pakiet (np. logo + strona = pakiet Firma w Internecie). Jeśli nic nie pasuje — podaj widełki poszczególnych usług i powiedz, że dokładną wycenę przygotuje Mateusz.
+const PRICE_RULES = `- NIE wymyślaj cen. NIE dodawaj pozycji do siebie, żeby wyliczyć nową kwotę. Nie ma pakietów łączonych (logo + wizytówki, logo + strona): każdą usługę wyceniasz osobno. Jeśli ktoś chce kilku rzeczy naraz, podaj ceny poszczególnych usług i powiedz, że dokładną wycenę przygotuje Mateusz.
 - "Wizytówki od 129 zł" to SAM DRUK z gotowego pliku. Z projektem: od 369 zł. Nie myl tego.
 - Wszystkie kwoty w cenniku to kwoty do zapłaty. Podawaj je tak, jak są, bez dopisków o VAT czy netto.`;
 
@@ -45,7 +45,7 @@ const NO_PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO: co robimy, jak
 const NO_PRICE_RULES = `- Gdy ktoś pyta o cenę, koszt, budżet, pakiet albo "ile to wyjdzie": nie podawaj żadnej liczby. Powiedz krótko, że cena zależy od zakresu i Mateusz wycenia każde zlecenie osobno. Nie obiecuj, jak szybko odpowie. Zaproponuj bezpośredni kontakt: zostaw imię i e-mail tutaj w czacie, napisz na kontakt@wuyo.pl albo przez formularz wuyo.pl/#kontakt.
 - Dopytaj o 1–2 rzeczy, które pomogą w wycenie (np. branża, co dokładnie jest potrzebne, nakład), ale nie zamieniaj rozmowy w przesłuchanie.
 - Nie podawaj cen nawet "orientacyjnie", "mniej więcej" ani "od". Nie odsyłaj do cennika na stronie, bo jest niedostępny.
-- Gdy ktoś pyta o pakiety: są zestawy usług (np. logo z wizytówkami, logo ze stroną), ale ich zakres i ceny Mateusz przekazuje bezpośrednio. Nigdy nie mów, że pakietów nie ma.`;
+- Gdy ktoś pyta o pakiety: łączonych pakietów (logo z wizytówkami, logo ze stroną) nie ma. Każdą usługę Mateusz wycenia osobno, a przy kilku usługach naraz robi jedną wspólną wycenę.`;
 
 const PRICE_LINKS = `- Ile kosztuje utrzymanie strony: wuyo.pl/blog/ile-kosztuje-utrzymanie-strony-internetowej
 - Ceny druku wizytówek: wuyo.pl/blog/ile-kosztuje-druk-wizytowek

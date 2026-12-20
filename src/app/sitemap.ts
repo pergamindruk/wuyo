@@ -1,118 +1,101 @@
 import { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/blog";
-import { ROUTES } from "@/lib/i18n";
+import { getAllPosts, getBlogPairs } from "@/lib/blog";
+import { ROUTES, type RouteKey } from "@/lib/i18n";
+
+const BASE = "https://wuyo.pl";
+const abs = (p: string) => `${BASE}${p === "/" ? "" : p}`;
+
+/**
+ * Priorytety wg mapy intencji (wuyo-poprawki.md, 4.5): usługi 1.0/0.9, cennik 0.9,
+ * strony lokalne 0.8, blog 0.7. Angielska wersja niżej, bo główny rynek to Polska.
+ */
+const PL_PRIORITY: Record<RouteKey, number> = {
+    home: 1,
+    logo: 0.9,
+    websites: 0.9,
+    print: 0.9,
+    apparel: 1,
+    pricing: 0.9,
+    portfolio: 0.8,
+    designerRzeszow: 0.8,
+    websitesRzeszow: 0.8,
+    printRzeszow: 0.8,
+    blog: 0.7,
+    about: 0.6,
+    calculator: 0.6,
+    privacy: 0.2,
+};
+
+/** Strony bez angielskiego odpowiednika. */
+const PL_ONLY: { path: string; priority: number }[] = [
+    { path: "/kontakt", priority: 0.7 },
+    { path: "/banery-rzeszow", priority: 0.8 },
+];
+
+// hreflang w mapie strony, a nie tylko w <head>: Google dostaje pary PL/EN
+// także dla adresów, których jeszcze nie odwiedził.
+function languages(pl: string, en: string) {
+    return { languages: { "pl-PL": abs(pl), en: abs(en), "x-default": abs(pl) } };
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = "https://wuyo.pl";
+    // Wszystkie artykuły pochodzą z plików MDX. Nie dopisuj wpisów ręcznie.
+    // Strony stałe bez lastModified: nie znamy prawdziwej daty zmiany treści,
+    // a data wdrożenia przy każdym buildzie to fałszywy sygnał świeżości.
+    const plPosts = getAllPosts();
+    const enPosts = getAllPosts("en");
+    const pairs = getBlogPairs(); // slug PL -> slug EN
 
-    // Wszystkie artykuły pochodzą z plików MDX. Nie dopisuj wpisów bloga ręcznie —
-    // lista i tak by się rozjechała, a ręczne wpisy podawały datę dzisiejszą,
-    // czyli fałszywy sygnał świeżości przy każdym wdrożeniu.
-    const blogEntries: MetadataRoute.Sitemap = getAllPosts().map((p) => ({
-        url: `${baseUrl}/blog/${p.slug}`,
-        lastModified: new Date(p.dateModified ?? p.date),
+    const newestPl = plPosts[0] ? new Date(plPosts[0].dateModified ?? plPosts[0].date) : undefined;
+    const newestEn = enPosts[0] ? new Date(enPosts[0].dateModified ?? enPosts[0].date) : undefined;
+
+    const staticEntries: MetadataRoute.Sitemap = (Object.keys(ROUTES) as RouteKey[]).flatMap((key) => {
+        const r = ROUTES[key];
+        const alt = languages(r.pl, r.en);
+        const isBlog = key === "blog";
+        return [
+            {
+                url: abs(r.pl),
+                ...(isBlog && newestPl ? { lastModified: newestPl } : {}),
+                changeFrequency: (key === "home" || isBlog ? "weekly" : "monthly") as "weekly" | "monthly",
+                priority: PL_PRIORITY[key],
+                alternates: alt,
+            },
+            {
+                url: abs(r.en),
+                ...(isBlog && newestEn ? { lastModified: newestEn } : {}),
+                changeFrequency: "monthly" as const,
+                priority: key === "home" ? 0.5 : 0.4,
+                alternates: alt,
+            },
+        ];
+    });
+
+    const plOnly: MetadataRoute.Sitemap = PL_ONLY.map((p) => ({
+        url: abs(p.path),
         changeFrequency: "monthly" as const,
-        priority: p.slug.includes("rzeszow") ? 0.95 : 0.9,
+        priority: p.priority,
     }));
 
-    // Strony stałe bez lastModified: nie znamy prawdziwej daty zmiany, a data wdrożenia
-    // przy każdym buildzie uczy Google, że tej wartości nie warto ufać (także przy blogu).
-    // Lista bloga zmienia się razem z najnowszym wpisem, więc dostaje jego datę.
-    const newestPost = blogEntries[0]?.lastModified;
-
-    // Wersja angielska: niższy priorytet, bo główny rynek i x-default to polska strona.
-    const enPosts = getAllPosts("en");
-    const englishEntries: MetadataRoute.Sitemap = [
-        ...Object.values(ROUTES).map((r) => ({
-            url: `${baseUrl}${r.en}`,
-            ...(r.en === "/en/blog" && enPosts[0] ? { lastModified: new Date(enPosts[0].dateModified ?? enPosts[0].date) } : {}),
-            changeFrequency: "monthly" as const,
-            priority: r.en === "/en" ? 0.6 : 0.5,
-        })),
-        ...enPosts.map((p) => ({
-            url: `${baseUrl}/en/blog/${p.slug}`,
+    const enBySlug = new Map(enPosts.map((p) => [p.slug, p]));
+    const blogPl: MetadataRoute.Sitemap = plPosts.map((p) => {
+        const enSlug = pairs[p.slug];
+        return {
+            url: abs(`/blog/${p.slug}`),
             lastModified: new Date(p.dateModified ?? p.date),
             changeFrequency: "monthly" as const,
-            priority: 0.4,
-        })),
-    ];
+            priority: 0.7,
+            ...(enSlug && enBySlug.has(enSlug) ? { alternates: languages(`/blog/${p.slug}`, `/en/blog/${enSlug}`) } : {}),
+        };
+    });
+    const blogEn: MetadataRoute.Sitemap = enPosts.map((p) => ({
+        url: abs(`/en/blog/${p.slug}`),
+        lastModified: new Date(p.dateModified ?? p.date),
+        changeFrequency: "monthly" as const,
+        priority: 0.3,
+        ...(p.translationOf ? { alternates: languages(`/blog/${p.translationOf}`, `/en/blog/${p.slug}`) } : {}),
+    }));
 
-    return [
-        ...blogEntries,
-        {
-            url: `${baseUrl}/grafik-rzeszow`,
-            changeFrequency: "monthly" as const,
-            priority: 0.95,
-        },
-        {
-            url: `${baseUrl}/strony-internetowe-rzeszow`,
-            changeFrequency: "monthly" as const,
-            priority: 0.95,
-        },
-        {
-            url: `${baseUrl}/druk-rzeszow`,
-            changeFrequency: "monthly" as const,
-            priority: 0.9,
-        },
-        {
-            url: `${baseUrl}/banery-rzeszow`,
-            changeFrequency: "monthly" as const,
-            priority: 0.9,
-        },
-        {
-            url: baseUrl,
-            changeFrequency: "weekly",
-            priority: 1,
-        },
-        {
-            url: `${baseUrl}/realizacje`,
-            changeFrequency: "monthly",
-            priority: 0.95,
-        },
-        {
-            url: `${baseUrl}/kalkulator`,
-            changeFrequency: "monthly",
-            priority: 0.85,
-        },
-        {
-            url: `${baseUrl}/o-mnie`,
-            changeFrequency: "monthly",
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/logo`,
-            changeFrequency: "monthly",
-            priority: 0.9,
-        },
-        {
-            url: `${baseUrl}/strony-www`,
-            changeFrequency: "monthly",
-            priority: 0.9,
-        },
-        {
-            url: `${baseUrl}/druk`,
-            changeFrequency: "monthly",
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/odziez`,
-            changeFrequency: "monthly",
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/blog`,
-            lastModified: newestPost,
-            changeFrequency: "weekly",
-            priority: 0.8,
-        },
-        // /audyt świadomie poza mapą strony: link w stopce na każdej podstronie
-        // dał 2 odsłony i jedno zgłoszenie przez pół roku. Strona nadal działa
-        // pod swoim adresem, ale nie zgłaszamy jej już Google jako wartej uwagi.
-        {
-            url: `${baseUrl}/polityka-prywatnosci`,
-            changeFrequency: "yearly",
-            priority: 0.3,
-        },
-        ...englishEntries,
-    ];
+    // /audyt świadomie poza mapą (2 odsłony przez pół roku); strona działa pod swoim adresem.
+    return [...staticEntries, ...plOnly, ...blogPl, ...blogEn];
 }

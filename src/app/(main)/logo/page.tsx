@@ -9,16 +9,17 @@ import { Spotlight } from "@/components/ui/spotlight";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactBrief } from "@/components/ContactBrief";
 import { Suspense } from "react";
-import { BUSINESS_RATING } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Projektowanie logo Rzeszów: od 1 099 zł, 3 koncepcje",
-    description: "Projektuję proste i czytelne logo dla firm z Rzeszowa i okolic. Tworzenie logo od zera, 3 koncepcje, pliki i prawa autorskie w cenie. Od 1 099 zł. Zobacz cennik i napisz do mnie.",
+    description: "Projekt logo dla firmy z Rzeszowa i okolic: 3 koncepcje, pliki do druku i internetu, prawa autorskie w cenie. Od 1 099 zł. Zobacz zakres i cennik.",
     openGraph: {
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "Logo dla firmy od 1 099 zł | WUYO Rzeszów",
         description: "Logo z procesem, plikami wektorowymi i prawami autorskimi. Od 1 099 zł. Termin 7–10 dni roboczych. Wycena w 24h.",
-        images: ["/og-image.webp"],
         url: "https://wuyo.pl/logo",
         type: "website",
     },
@@ -26,7 +27,6 @@ const metadata: Metadata = {
         card: "summary_large_image",
         title: "Projektowanie Logo dla Firm | WUYO",
         description: "Logo od 1 099 zł — pełen pakiet plików, CMYK, prawa autorskie. Rzeszów i cała Polska.",
-        images: ["/og-image.webp"],
     },
     alternates: alternatesFor("logo", "pl"),
     keywords: [
@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztuje zaprojektowanie logo?",
-        a: "Logotyp od 1 099 zł, logo z mini księgą znaku 1 469 zł, logo ze 100 wizytówkami (projekt + druk, pakiet Marka Mini) 1 349 zł, pełna identyfikacja wizualna (logo + księga znaku + wizytówki z drukiem + stopka mailowa) 1 839 zł. Lifting istniejącego logo od 1 239 zł. Cena jest stała i znasz ją przed startem, nie po.",
+        a: "Logotyp od 1 099 zł, logo z mini księgą znaku 1 469 zł, lifting istniejącego logo od 1 239 zł. Wizytówki z nowym logo zamówisz osobno w konfiguratorze druku, od 129 zł za sam druk. Cena jest stała i znasz ją przed startem, nie po.",
     },
     {
         q: "Ile trwa projekt logo?",
@@ -131,18 +131,12 @@ const serviceSchema = {
             },
             {
                 "@type": "Offer",
-                "itemOffered": { "@type": "Service", "name": "Pełna Identyfikacja Wizualna" },
-                "priceSpecification": { "@type": "PriceSpecification", "price": "1839", "priceCurrency": "PLN" },
-            },
-            {
-                "@type": "Offer",
                 "itemOffered": { "@type": "Service", "name": "Lifting istniejącego logo" },
                 "priceSpecification": { "@type": "PriceSpecification", "price": "1239", "priceCurrency": "PLN", "minPrice": "1239" },
             },
         ],
     },
     "url": "https://wuyo.pl/logo",
-    "aggregateRating": BUSINESS_RATING,
 };
 
 const packages = [
@@ -172,19 +166,6 @@ const packages = [
             "Czego z logo nie robić",
         ],
         highlight: false,
-    },
-    {
-        name: "Identyfikacja Wizualna",
-        price: "1 839 zł",
-        desc: "Pakiet Marka Start: logo i wszystko, czego firma potrzebuje od pierwszego dnia.",
-        includes: [
-            "Wszystko z pakietu Logotyp, a do tego:",
-            "Mini księga znaku (kolory, fonty, zasady)",
-            "150 wizytówek: projekt dwustronny i druk",
-            "Stopka mailowa gotowa do wklejenia",
-            "Pliki źródłowe (Figma / AI)",
-        ],
-        highlight: true,
     },
     {
         name: "Lifting Logo",
@@ -231,7 +212,8 @@ const process = [
 
 export default function LogoPage() {
     return (
-        <main className="flex-1 w-full">
+        <div className="flex-1 w-full">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Projektowanie logo", "/logo"]])) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -334,7 +316,7 @@ export default function LogoPage() {
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Pakiety i ceny</h2>
                         <p className="text-white/50 max-w-xl mx-auto">Wycena = cena końcowa. Bez ukrytych kosztów, bez niespodzianek po fakturze.</p>
                     </AnimatedSection>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {packages.map((pkg, i) => (
                             <AnimatedSection key={i} delay={i * 0.1}>
                                 <div className={`glass-card p-6 flex flex-col h-full ${pkg.highlight ? "border border-gold/30" : ""}`}>
@@ -367,6 +349,10 @@ export default function LogoPage() {
                             </AnimatedSection>
                         ))}
                     </div>
+                    <p className="mt-8 text-center text-sm text-white/70">
+                        Wizytówki z nowym logo drukuję sam. Dobierzesz je w{" "}
+                        <Link href="/druk" className="text-gold font-bold underline underline-offset-4">konfiguratorze druku wizytówek</Link>, od 129 zł za 50 sztuk.
+                    </p>
                 </div>
             </section>
 
@@ -465,7 +451,7 @@ export default function LogoPage() {
                             },
                             {
                                 title: "Logo od razu na wizytówkach",
-                                desc: "Wizytówki drukuję u siebie. Pakiet Marka Mini: logo + 100 wizytówek z projektem i drukiem za 1 349 zł.",
+                                desc: "Wizytówki drukuję sam. Po akceptacji logo dobierzesz je w konfiguratorze druku, od 129 zł za 50 sztuk.",
                             },
                             {
                                 title: "Cena znana przed startem",
@@ -547,9 +533,13 @@ export default function LogoPage() {
             {/* Kontakt */}
             <PageFaq items={faqs} title="Pytania o projekt logo" />
 
+            <p className="px-6 pt-4 pb-2 text-center text-sm text-white/70">
+                Wszystkie warianty i dopłaty w jednym miejscu:{" "}
+                <Link href="/cennik#grafika" className="text-gold font-bold underline underline-offset-4">cennik logo i projektów graficznych</Link>
+            </p>
             <Suspense fallback={null}>
                 <ContactBrief />
             </Suspense>
-        </main>
+        </div>
     );
 }

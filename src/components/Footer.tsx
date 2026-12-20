@@ -27,7 +27,7 @@ export function Footer({ locale = "pl" }: { locale?: Locale }) {
     const t = T[locale];
     const r = (key: RouteKey) => route(key, locale);
     return (
-        <footer className="bg-navy-dark border-t border-white/5 px-6 py-16 md:px-12">
+        <footer className="bg-navy-dark border-t border-white/5 px-6 pt-16 pb-28 md:pb-16 md:px-12">
             <div className="max-w-5xl mx-auto">
                 <div className="flex flex-col lg:flex-row justify-between items-start gap-12 mb-12">
                     <div className="space-y-6">
@@ -52,6 +52,13 @@ export function Footer({ locale = "pl" }: { locale?: Locale }) {
                                 <li><Link href={r("apparel")} className="text-white/60 hover:text-white transition-colors">{t.odziez}</Link></li>
                                 <li><Link href={r("about")} className="text-white/60 hover:text-white transition-colors">{t.oMnie}</Link></li>
                                 <li><Link href={r("blog")} className="text-white/60 hover:text-white transition-colors">Blog</Link></li>
+                                {locale === "pl" && (
+                                    <>
+                                        <li><Link href="/kontakt" className="text-white/60 hover:text-white transition-colors">Kontakt</Link></li>
+                                        <li><Link href="/banery-rzeszow" className="text-white/60 hover:text-white transition-colors">Projekt banerów</Link></li>
+                                        <li><Link href={r("calculator")} className="text-white/60 hover:text-white transition-colors">Kalkulator wyceny</Link></li>
+                                    </>
+                                )}
                             </ul>
                         </div>
                         {/* Strony lokalne trafiają do stopki, bo walczą o frazy z „rzeszów”,

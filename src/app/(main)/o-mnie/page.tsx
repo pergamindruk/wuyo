@@ -7,6 +7,7 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import { BUSINESS_REF, BUSINESS_SAME_AS } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Mateusz Machoś: grafik i twórca stron",
     description: "Cześć, jestem Mateusz. Projektant graficzny i web developer z Rzeszowa. Działam sam, co znaczy, że rozmawiasz bezpośrednio ze mną — bez agencyjnego ping-ponga.",
@@ -21,9 +22,11 @@ const metadata: Metadata = {
         "strony internetowe Rzeszów",
     ],
     openGraph: {
+        type: "website",
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "O mnie: Mateusz Machoś | WUYO Dobra Grafa",
         description: "Kim jestem i jak pracuję. Mateusz Machoś — projektant graficzny, web developer, właściciel sprzętu poligraficznego.",
-        images: ["/og-image.webp"],
         url: "https://wuyo.pl/o-mnie",
     },
 };
@@ -115,6 +118,7 @@ const values = [
 export default function OmniePage() {
     return (
         <div className="w-full">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["O mnie", "/o-mnie"]])) }} />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

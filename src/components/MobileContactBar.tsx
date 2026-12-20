@@ -1,12 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Calculator, Mail, MessageCircle, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { localeFromPath } from "@/lib/i18n";
+import { whatsappLink } from "@/lib/whatsapp";
 
 const TELEFON = "+48725182053";
-const WHATSAPP = "https://wa.me/48725182053";
+
+/** WhatsApp z gotowym szablonem zależnym od podstrony: odzież i druk = zamówienie, reszta = projekt. */
+function whatsappFor(pathname: string): string {
+    if (/^\/(en\/)?(odziez|druk|apparel-printing|printing)/.test(pathname)) return whatsappLink("order");
+    if (/^\/(logo|strony|grafik|banery)/.test(pathname)) return whatsappLink("design");
+    return whatsappLink();
+}
 
 /**
  * Stały pasek kontaktu na telefonie.
@@ -23,8 +30,20 @@ const WHATSAPP = "https://wa.me/48725182053";
  * pod paskiem.
  */
 export function MobileContactBar() {
-    const locale = localeFromPath(usePathname());
+    const pathname = usePathname();
+    const locale = localeFromPath(pathname);
     const [widoczny, setWidoczny] = useState(false);
+    // Otwarta szuflada koszyka albo okno czatu ustawia data-overlay-open na <html>.
+    const [nakladka, setNakladka] = useState(false);
+
+    useEffect(() => {
+        const root = document.documentElement;
+        const sprawdz = () => setNakladka(Boolean(root.dataset.overlayOpen));
+        sprawdz();
+        const obserwator = new MutationObserver(sprawdz);
+        obserwator.observe(root, { attributes: true, attributeFilter: ["data-overlay-open"] });
+        return () => obserwator.disconnect();
+    }, []);
     const pasekRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -60,10 +79,12 @@ export function MobileContactBar() {
 
     // Wysokość mierzona z DOM, a nie wpisana na sztywno — zmiana paddingu czy
     // rozmiaru czcionki nie rozjedzie odstępu pod chatbotem.
+    const pokaz = widoczny && !nakladka;
+
     useEffect(() => {
         const root = document.documentElement;
 
-        if (!widoczny) {
+        if (!pokaz) {
             root.style.setProperty("--mobile-bar-h", "0px");
             return;
         }
@@ -79,24 +100,24 @@ export function MobileContactBar() {
             window.removeEventListener("resize", ustaw);
             root.style.setProperty("--mobile-bar-h", "0px");
         };
-    }, [widoczny]);
+    }, [pokaz]);
 
     return (
         <div
             ref={pasekRef}
             className={`md:hidden fixed inset-x-0 bottom-0 z-40 px-3 pb-3 pt-2 transition-all duration-300 ${
-                widoczny ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none"
+                pokaz ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none"
             }`}
             style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
-            aria-hidden={!widoczny}
+            aria-hidden={!pokaz}
         >
             <div className="flex gap-2 rounded-2xl bg-navy-light/95 backdrop-blur-md border border-white/10 p-2 shadow-[0_-4px_24px_rgba(0,0,0,0.45)]">
                 <a
-                    href={WHATSAPP}
+                    href={whatsappFor(pathname)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    tabIndex={widoczny ? 0 : -1}
-                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 text-white font-bold text-sm active:bg-white/10 transition-colors"
+                    tabIndex={pokaz ? 0 : -1}
+                    className="flex-1 flex flex-col items-center justify-center gap-0.5 min-h-[48px] py-2 rounded-xl bg-white/5 text-white font-bold text-xs active:bg-white/10 transition-colors"
                 >
                     <MessageCircle size={17} aria-hidden="true" />
                     WhatsApp
@@ -104,16 +125,32 @@ export function MobileContactBar() {
                 {/* Mail na pasku, bo klienci pytali, gdzie jest adres — był tylko w stopce. */}
                 <a
                     href="mailto:kontakt@wuyo.pl"
-                    tabIndex={widoczny ? 0 : -1}
-                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 text-white font-bold text-sm active:bg-white/10 transition-colors"
+                    tabIndex={pokaz ? 0 : -1}
+                    className="flex-1 flex flex-col items-center justify-center gap-0.5 min-h-[48px] py-2 rounded-xl bg-white/5 text-white font-bold text-xs active:bg-white/10 transition-colors"
                 >
                     <Mail size={17} aria-hidden="true" />
                     Mail
                 </a>
+                {/* Wycena: formularz na tej samej stronie (#kontakt) albo strona /kontakt. */}
+                <a
+                    href={locale === "en" ? "#kontakt" : "/kontakt#kontakt"}
+                    onClick={(e) => {
+                        const brief = document.getElementById("kontakt");
+                        if (brief) {
+                            e.preventDefault();
+                            brief.scrollIntoView({ behavior: "smooth" });
+                        }
+                    }}
+                    tabIndex={pokaz ? 0 : -1}
+                    className="flex-1 flex flex-col items-center justify-center gap-0.5 min-h-[48px] py-2 rounded-xl bg-white/5 text-white font-bold text-xs active:bg-white/10 transition-colors"
+                >
+                    <Calculator size={17} aria-hidden="true" />
+                    {locale === "en" ? "Quote" : "Wycena"}
+                </a>
                 <a
                     href={`tel:${TELEFON}`}
-                    tabIndex={widoczny ? 0 : -1}
-                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#ffeb52] text-[#1c1b17] font-bold text-sm active:bg-[#ffe000] transition-colors"
+                    tabIndex={pokaz ? 0 : -1}
+                    className="flex-1 flex flex-col items-center justify-center gap-0.5 min-h-[48px] py-2 rounded-xl bg-[#ffeb52] text-[#1c1b17] font-bold text-xs active:bg-[#ffe000] transition-colors"
                 >
                     <Phone size={17} aria-hidden="true" />
                     {locale === "en" ? "Call" : "Zadzwoń"}

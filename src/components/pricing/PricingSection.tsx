@@ -37,7 +37,8 @@ export function PricingSection({
 }: PricingSectionProps) {
     const [openFaq, setOpenFaq] = useState<number | null>(null);
     const en = locale === "en";
-    const [jednorazowo, abonament] = en ? pricingGroupsEn : pricingGroups;
+    // Pakiety jednorazowe wycofane 21.12.2026: zostaje jedna grupa (abonamenty opieki).
+    const [abonament] = en ? pricingGroupsEn : pricingGroups;
     const header = en ? sectionHeaderEn : sectionHeader;
     const carte = en ? aLaCarteEn : aLaCarte;
     const perkList = en ? perksEn : perks;
@@ -55,32 +56,27 @@ export function PricingSection({
                 <p className="text-white/60">{header.subtitle}</p>
             </AnimatedSection>
 
-            {/* Grupa A — jednorazowo */}
+            {/* Abonamenty opieki */}
             <div className="relative z-10">
-                <PricingGroup group={jednorazowo} locale={locale} />
+                <PricingGroup group={abonament} locale={locale} />
             </div>
 
             {/* Linijka à la carte */}
-            <div className="max-w-3xl mx-auto mt-12 text-center space-y-4 relative z-10">
+            <div className="max-w-3xl mx-auto mt-16 text-center space-y-4 relative z-10">
                 {en ? (
                     <p className="text-white/60 text-sm md:text-base">
-                        Only need part of it? A custom website from{" "}
+                        Need a website or a logo? A custom website from{" "}
                         <strong className="text-gold font-semibold">{carte.siteFrom}</strong>, a logo on its own from{" "}
                         <strong className="text-gold font-semibold">{carte.logoFrom}</strong>. Write to me and I&apos;ll quote exactly for you.
                     </p>
                 ) : (
                     <p className="text-white/60 text-sm md:text-base">
-                        Potrzebujesz tylko części? Indywidualna strona od{" "}
+                        Potrzebujesz strony albo logo? Indywidualna strona od{" "}
                         <strong className="text-gold font-semibold">{carte.siteFrom}</strong>, samo logo od{" "}
                         <strong className="text-gold font-semibold">{carte.logoFrom}</strong>. Napisz, a wycenię
                         konkretnie pod Ciebie.
                     </p>
                 )}
-            </div>
-
-            {/* Grupa B — abonament */}
-            <div className="mt-24 relative z-10">
-                <PricingGroup group={abonament} locale={locale} />
             </div>
 
             {/* Pasek wyróżników */}

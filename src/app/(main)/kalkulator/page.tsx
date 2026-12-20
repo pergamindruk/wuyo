@@ -3,6 +3,7 @@ import { seoMeta } from "@/lib/seo-overrides";
 import { PriceCalculator } from "./PriceCalculator";
 import { alternatesFor } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Kalkulator: ile kosztuje projekt graficzny",
     description: "Sprawdź orientacyjną wycenę projektu w 60 sekund. Logo, strona WWW, druk, social media — wybierz usługę i zobacz, czego się spodziewać.",
@@ -23,6 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function KalkulatorPage() {
     return (
         <div className="w-full min-h-screen pt-32 pb-24 px-6 md:px-12">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Kalkulator", "/kalkulator"]])) }} />
             <div className="max-w-3xl mx-auto">
                 <div className="text-center mb-12">
                     <p className="eyebrow mb-4">Bez niespodzianek</p>

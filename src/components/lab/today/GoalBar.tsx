@@ -14,7 +14,7 @@ export function GoalBar({ goal }: { goal: MonthGoal }) {
     const expectedPct = Math.min(Math.round((day / daysInMonth) * 100), 100)
     const behind = pct < expectedPct
 
-    const pack = SERVICES.find((s) => s.key === 'firma_w_internecie')
+    const pack = SERVICES.find((s) => s.key === 'strona_5')
     const packs = pack && pack.priceGrosze > 0 && missing > 0 ? Math.ceil(missing / pack.priceGrosze) : 0
     const tip = `${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')} · ${formatPLN(earnedGrosze)}`
 

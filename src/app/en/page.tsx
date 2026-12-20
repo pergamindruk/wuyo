@@ -15,7 +15,7 @@ import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { HeroClientEffects, ScrollIndicator, HeroAmbientOrbs } from "@/components/HeroClientEffects";
 import { HeroProjectTilesLoader as HeroProjectTiles } from "@/components/HeroProjectTilesLoader";
 import { HeroWebThreads } from "@/components/HeroWebThreads";
-import { BUSINESS_ID, BUSINESS_NAME, BUSINESS_RATING } from "@/lib/business-schema";
+import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -37,7 +37,6 @@ const localBusinessSchema = {
     "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": BUSINESS_ID,
     "name": BUSINESS_NAME,
-    "aggregateRating": BUSINESS_RATING,
 };
 
 const services: OfferService[] = [

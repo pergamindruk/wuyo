@@ -13,13 +13,9 @@ export const JOB_STAGES: { stage: JobStage; label: string; short: string }[] = [
 
 /** Usługi z CENNIK.md (netto, grosze) — domyślna cena nowego zlecenia. */
 export const SERVICES: { key: string; label: string; priceGrosze: number }[] = [
-    { key: 'firma_w_internecie', label: 'Pakiet Firma w Internecie', priceGrosze: 349_000 },
     { key: 'strona_5', label: 'Strona firmowa do 5 podstron', priceGrosze: 299_000 },
     { key: 'one_page', label: 'Strona jednostronicowa', priceGrosze: 199_000 },
-    { key: 'marka_start', label: 'Pakiet Marka Start', priceGrosze: 149_000 },
-    { key: 'marka_mini', label: 'Pakiet Marka Mini', priceGrosze: 109_000 },
     { key: 'logo', label: 'Logo', priceGrosze: 89_000 },
-    { key: 'pelny_start', label: 'Pakiet Pełny Start', priceGrosze: 590_000 },
     { key: 'inne', label: 'Inne', priceGrosze: 0 },
 ]
 

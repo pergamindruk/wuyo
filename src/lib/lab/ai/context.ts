@@ -27,7 +27,7 @@ export const RULES = `ZASADY STUDIA:
 - Etapy prowadzenia klienta: 1 brief i wycena, 2 oferta PDF, 3 umowa, 4 zaliczka 50%, 5 realizacja, 6 odbiór, 7 rachunek końcowy.
 - Klient pisze po angielsku (albo ma dopisek [EN] z formularza na wuyo.pl/en): odpowiedź do klienta po angielsku,
   prosto, bez korporacyjnych zwrotów. Kwoty jako "1,490 PLN net, plus 23% VAT". Nazw pakietów NIE tłumaczysz
-  (Marka Mini, Marka Start, Firma w Internecie, Pełny Start, Opieka Strony) — tak samo są na angielskiej stronie.
+  (Opieka Strony, Widoczność i Opieka, Stały Opiekun) — tak samo są na angielskiej stronie.
   Notatki dla Mateusza (wycena, pytania) zawsze po polsku.`
 
 export const PRICING = `CENNIK WUYO (netto, + 23% VAT):
@@ -35,10 +35,8 @@ STRONY (domena i serwer na 1. rok w cenie): strona jednostronicowa od 1 990 zł;
   dodatkowa sekcja od 100 zł; sklep internetowy od 6 900 zł; większe strony: wycena indywidualna.
 ABONAMENTY / mc: Opieka Strony 199 zł (serwer, domena, kopie, zabezpieczenia, 1 h zmian); Widoczność i Opieka 690 zł
   (+ wizytówka Google, opinie, 5-6 grafik, raport); Stały Opiekun 1 290 zł (+ pełna grafika, social media, priorytet). Rezygnacja z miesięcznym wyprzedzeniem.
-PAKIETY: Marka Mini 1 090 zł (logo w 3 wersjach + 100 wizytówek projekt i druk); Marka Start 1 490 zł (logo, mini księga,
-  150 wizytówek projekt i druk, stopka mailowa); Firma w Internecie 3 490 zł (Marka Start + strona do 5 podstron, formularz, mapa,
-  SEO lokalne, szkolenie, 1 mc opieki); Pełny Start 5 900 zł (Firma w Internecie + 300 wizytówek, ulotka A5, szablony social,
-  wizytówka Google, strategia opinii, 3 mc Widoczności i Opieki).
+PAKIETY: wszystkie pakiety łączone (Marka Mini, Marka Start, Firma w Internecie, Pełny Start) wycofane 21.12.2026.
+  Logo, strona i wizytówki wyceniasz osobno (wizytówki z konfiguratora /druk); przy kilku usługach jedna wspólna wycena.
 LOGO: od 890 zł (pierwsza koncepcja + 2 alternatywne kierunki, dopracowanie do akceptacji, wersja pozioma, pionowa, mono);
   logo + mini księga 1 190 zł; lifting logo od 1 000 zł; mini księga osobno 590 zł; stopka mailowa 250 zł; papier firmowy 140 zł; teczka A4 220 zł.
 PROJEKT DRUKU: wizytówka 160 zł (1-str.) / 240 zł (2-str.); ulotka A6/DL 190/240 zł; A5 260/300 zł; A4 lub składana DL 330 zł;

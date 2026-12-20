@@ -23,8 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function BlogPage() {
     return (
-        <main className="flex-1 w-full">
+        <div className="flex-1 w-full">
             <BlogIndex posts={getAllPosts()} locale="pl" />
-        </main>
+        </div>
     );
 }

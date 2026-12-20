@@ -8,14 +8,17 @@ import { projects } from "@/lib/projects";
 import { portfolioCollectionSchema } from "@/lib/portfolio-schema";
 import { alternatesFor } from "@/lib/i18n";
 
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Realizacje: logo, strony WWW i druk",
     description: "Portfolio WUYO: strony internetowe, logotypy, identyfikacja wizualna, materiały do druku i nadruki. Dowody zamiast obietnic — zobacz zrealizowane projekty.",
     alternates: alternatesFor("portfolio", "pl"),
     openGraph: {
+        type: "website",
+        locale: "pl_PL",
+        siteName: "WUYO",
         title: "Realizacje WUYO: projekty graficzne i strony",
         description: "Sprawdź projekty zrealizowane dla prawdziwych firm. Logotypy, strony WWW, druk i grafiki social media.",
-        images: ["/og-image.webp"],
         url: "https://wuyo.pl/realizacje",
     },
 };
@@ -36,6 +39,7 @@ const stats = [
 export default function RealizacjePage() {
     return (
         <div className="w-full">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Realizacje", "/realizacje"]])) }} />
             {/* ── Hero ── */}
             <section className="relative pt-40 pb-16 px-6 md:px-12 overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden" aria-hidden>

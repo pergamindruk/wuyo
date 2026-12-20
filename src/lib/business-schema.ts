@@ -1,4 +1,4 @@
-import { GOOGLE_PROFILE_URL, staticGoogleReviews } from "@/data/google-reviews-static";
+import { GOOGLE_PROFILE_URL } from "@/data/google-reviews-static";
 
 /**
  * Jedna firma w danych strukturalnych. Wszystkie strony odwołują się do tego samego
@@ -22,16 +22,5 @@ export const BUSINESS_REF = {
     url: "https://wuyo.pl",
 } as const;
 
-/**
- * Ocena z Google. Dawać TYLKO na stronach, które pokazują opinie
- * (strona główna i strony usług z sekcją opinii). Na blogu nie,
- * bo tam opinii nie widać, a Google traktuje to jako mylące dane.
- */
-export const BUSINESS_RATING = {
-    "@type": "AggregateRating",
-    ratingValue: staticGoogleReviews.rating.toFixed(1),
-    bestRating: "5",
-    worstRating: "1",
-    ratingCount: String(staticGoogleReviews.total),
-    reviewCount: String(staticGoogleReviews.total),
-} as const;
+// Bez AggregateRating dla własnej firmy (self-serving review, Google go nie pokazuje
+// i walidator ostrzega). Opinie są w treści strony z linkiem do profilu Google.

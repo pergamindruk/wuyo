@@ -7,7 +7,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import {
-    BarChart3, Bot, Calculator, Calendar, FileSignature, FileText, FolderOpen, Hourglass, Inbox, Kanban, LogOut, Mail, MapPinned,
+    BarChart3, Bot, Calculator, Calendar, CreditCard, FileSignature, FileText, FolderOpen, Hourglass, Inbox, Kanban, LogOut, Mail, MapPinned,
     Menu, PanelLeftClose, PanelLeftOpen, Radar, SearchCheck, Send, Shield, Sparkles, Sticker, Sun, TrendingUp, Users, Volume2,
     VolumeX, Wallet, Wand2, X, type LucideIcon,
 } from 'lucide-react'
@@ -28,6 +28,7 @@ export const navGroups: { label: string; items: NavItem[] }[] = [
             { href: '/lab/lejek', label: 'Lejek', icon: Kanban },
             { href: '/lab/oferty', label: 'Brief i oferta', icon: FileSignature },
             { href: '/lab/wyceny', label: 'Wyceny', icon: Calculator },
+            { href: '/lab/platnosci', label: 'Płatności', icon: CreditCard },
             { href: '/lab/maile', label: 'Maile Harveya', icon: Mail },
             { href: '/lab/ai-studio', label: 'AI Studio', icon: Bot },
             { href: '/lab/sprzedaz', label: 'Sprzedaż (liczby)', icon: TrendingUp },

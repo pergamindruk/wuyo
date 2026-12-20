@@ -33,7 +33,7 @@ export default async function DownloadPage({ params, searchParams }: {
     const wygasl = (await searchParams).wygasl === "1";
 
     return (
-        <main className="flex-1 w-full px-6 pt-36 pb-24 md:pt-44">
+        <div className="flex-1 w-full px-6 pt-36 pb-24 md:pt-44">
             <div className="max-w-xl mx-auto">
                 {d.article && (
                     <Link href={d.article} className="inline-flex items-center gap-1.5 text-white/50 hover:text-white text-sm mb-8">
@@ -53,6 +53,6 @@ export default async function DownloadPage({ params, searchParams }: {
                 )}
                 <DownloadForm slug={d.slug} consentText={MARKETING_CONSENT_TEXT} />
             </div>
-        </main>
+        </div>
     );
 }
