@@ -11,11 +11,11 @@ export const JOB_STAGES: { stage: JobStage; label: string; short: string }[] = [
     { stage: 7, label: 'Rachunek końcowy', short: 'Rozliczone' },
 ]
 
-/** Usługi z CENNIK.md (netto, grosze) — domyślna cena nowego zlecenia. */
+/** Usługi z CENNIK.md 3C (brutto = kwota do zapłaty, grosze; stan 21.12.2026) — domyślna cena nowego zlecenia. */
 export const SERVICES: { key: string; label: string; priceGrosze: number }[] = [
-    { key: 'strona_5', label: 'Strona firmowa do 5 podstron', priceGrosze: 299_000 },
-    { key: 'one_page', label: 'Strona jednostronicowa', priceGrosze: 199_000 },
-    { key: 'logo', label: 'Logo', priceGrosze: 89_000 },
+    { key: 'strona_5', label: 'Strona firmowa do 5 podstron', priceGrosze: 399_900 },
+    { key: 'one_page', label: 'Strona jednostronicowa', priceGrosze: 269_900 },
+    { key: 'logo', label: 'Logo', priceGrosze: 129_900 },
     { key: 'inne', label: 'Inne', priceGrosze: 0 },
 ]
 

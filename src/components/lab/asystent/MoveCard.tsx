@@ -154,7 +154,7 @@ export function MoveCard({ move, initial, index }: { move: Move; initial: Draft 
                 <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-yellow-400/90">
                         {KIND_LABEL[move.kind]}
-                        {move.valueGrosze > 0 && <span className="lab-pill px-2 py-0.5 text-[11px] normal-case tracking-normal text-zinc-200">{formatPLN(move.valueGrosze)} netto</span>}
+                        {move.valueGrosze > 0 && <span className="lab-pill px-2 py-0.5 text-[11px] normal-case tracking-normal text-zinc-200">{formatPLN(move.valueGrosze)}</span>}
                         {move.service && <span className="text-zinc-500 normal-case tracking-normal">{serviceLabel(move.service)}</span>}
                     </p>
                     <h3 className="mt-1 truncate text-lg font-bold text-white">{move.name}</h3>
@@ -205,7 +205,7 @@ export function MoveCard({ move, initial, index }: { move: Move; initial: Draft 
                             <label className="grid gap-1 text-xs text-zinc-500">Wstęp<textarea value={intro} onChange={(e) => setIntro(e.target.value)} rows={3} className={field} /></label>
                             <label className="grid gap-1 text-xs text-zinc-500">Zakres (jeden punkt w linii)<textarea value={scope} onChange={(e) => setScope(e.target.value)} rows={5} className={field} /></label>
                             <label className="grid gap-1 text-xs text-zinc-500">Zachęta na końcu<textarea value={cta} onChange={(e) => setCta(e.target.value)} rows={2} className={field} /></label>
-                            <p className="text-xs text-zinc-500">Cena w ofercie: <b className="text-zinc-200">{formatPLN(move.valueGrosze)} netto</b> (z lejka). Zmienisz ją w Lejku albo w Ofertach.</p>
+                            <p className="text-xs text-zinc-500">Cena w ofercie: <b className="text-zinc-200">{formatPLN(move.valueGrosze)}</b> (z lejka). Zmienisz ją w Lejku albo w Ofertach.</p>
                         </div>
                     )}
 

@@ -94,7 +94,7 @@ export function JobDrawer({ job, onClose, onMove }: {
 
                 <div className="grid grid-cols-2 gap-2">
                     <div className="rounded-2xl bg-white/[0.04] px-4 py-3">
-                        <p className="text-xs text-zinc-500">Cena netto</p>
+                        <p className="text-xs text-zinc-500">Cena do zapłaty</p>
                         <p className="font-heading text-2xl font-bold text-yellow-400">{formatPLN(job.price_grosze)}</p>
                     </div>
                     <div className="rounded-2xl bg-white/[0.04] px-4 py-3">
@@ -136,7 +136,7 @@ export function JobDrawer({ job, onClose, onMove }: {
                             <input id="jd-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className={input} />
                         </div>
                         <div>
-                            <label className={label} htmlFor="jd-price">Cena netto (zł)</label>
+                            <label className={label} htmlFor="jd-price">Cena do zapłaty (zł)</label>
                             <input id="jd-price" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} className={input} />
                         </div>
                     </div>

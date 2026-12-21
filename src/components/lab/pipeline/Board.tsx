@@ -101,7 +101,7 @@ export function Board({ jobs, today, nowIso }: { jobs: PipelineJob[]; today: str
                                 </div>
                                 <p className="mt-2 flex items-baseline gap-1.5">
                                     <span className="font-heading text-xl font-bold text-white">{formatPLN(sum)}</span>
-                                    <span className="text-[10px] text-zinc-500">netto</span>
+                                    <span className="text-[10px] text-zinc-500">do zapłaty</span>
                                 </p>
                             </header>
                             <div className="flex min-h-12 flex-col gap-2">

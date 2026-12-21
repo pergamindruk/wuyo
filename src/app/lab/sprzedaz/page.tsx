@@ -135,7 +135,7 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
                             />
                             <p className="mt-3 text-xs text-zinc-400">
                                 Skuteczność {decided ? <b className="text-white">{pct(s.outcome.wygrane, decided)}</b> : '–'} ({s.outcome.wygrane} wygranych z {decided} rozstrzygniętych)
-                                {s.wonValueGrosze > 0 && <> · wartość wygranych <b className="text-white">{formatPLN(s.wonValueGrosze)}</b> netto</>}
+                                {s.wonValueGrosze > 0 && <> · wartość wygranych <b className="text-white">{formatPLN(s.wonValueGrosze)}</b></>}
                             </p>
                             {s.lostReasons.length > 0 && (
                                 <>

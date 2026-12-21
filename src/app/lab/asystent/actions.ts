@@ -80,7 +80,7 @@ export async function acceptOffer(key: string, offer: DraftOffer): Promise<R<{ l
         intro: offer.intro.trim(),
         scope: offer.scope.map((s) => s.trim()).filter(Boolean),
         priceGrosze: move.valueGrosze,
-        priceNote: 'Cena netto, do ceny doliczam 23% VAT. Płatność: 50% zaliczki na start, reszta po odbiorze.',
+        priceNote: 'Kwota do zapłaty, bez VAT na górze (sprzedawca zwolniony z VAT). Płatność: 50% zaliczki na start, reszta po odbiorze.',
         timeline: '',
         cta: offer.cta.trim(),
     }

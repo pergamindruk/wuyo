@@ -42,7 +42,7 @@ function emptyOffer(j: StudioJob): OfferData {
         clientCompany: j.clientCompany,
         ...offerTemplate(j.serviceKey, j.clientCompany || j.clientName),
         priceGrosze: j.priceGrosze,
-        priceNote: 'Cena netto, do ceny doliczam 23% VAT. Płatność: 50% zaliczki na start, reszta po odbiorze.',
+        priceNote: 'Kwota do zapłaty, bez VAT na górze (sprzedawca zwolniony z VAT). Płatność: 50% zaliczki na start, reszta po odbiorze.',
         timeline: '',
     }
 }
@@ -167,7 +167,7 @@ function JobPanel({ job }: { job: StudioJob }) {
                     <label className="flex flex-col gap-1.5"><span className={label}>Zakres (każdy punkt w nowej linii)</span>
                         <textarea rows={5} value={offer.scope.join('\n')} onChange={(e) => set('scope', e.target.value.split('\n'))} className={`${field} resize-y`} /></label>
                     <div className="grid grid-cols-2 gap-3">
-                        <label className="flex flex-col gap-1.5"><span className={label}>Cena netto zł (cennik)</span>
+                        <label className="flex flex-col gap-1.5"><span className={label}>Cena zł do zapłaty (cennik)</span>
                             <input inputMode="decimal" value={offer.priceGrosze / 100} onChange={(e) => set('priceGrosze', Math.round((Number(e.target.value.replace(',', '.')) || 0) * 100))} className={field} /></label>
                         <label className="flex flex-col gap-1.5"><span className={label}>Ważna dni</span>
                             <input type="number" min={1} value={offer.validDays} onChange={(e) => set('validDays', Number(e.target.value) || 14)} className={field} /></label>

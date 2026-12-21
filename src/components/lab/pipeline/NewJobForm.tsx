@@ -116,7 +116,7 @@ export function NewJobForm({ clients, initialOpen = false }: { clients: ClientOp
                                 </select>
                             </div>
                             <div>
-                                <label className={label} htmlFor="nj-price">Cena netto (zł)</label>
+                                <label className={label} htmlFor="nj-price">Cena do zapłaty (zł)</label>
                                 <input
                                     id="nj-price"
                                     name="price_zl"

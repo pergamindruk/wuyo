@@ -1,6 +1,7 @@
 /**
  * Katalog pozycji do wycen indywidualnych. Źródło: CENNIK.md (części 1–4, 3B).
  * Zmieniasz cenę w CENNIK.md → zmień tutaj netto. Cena dla klienta liczy się sama: koncowa().
+ * Logo, logo z księgą i strony (21.12.2026): netto = brutto / 1,23 z CENNIK.md 3C, koncowa() daje 1 299 / 1 699 / 2 699 / 3 999.
  * Odzież ma ceny wprost z części 3B (tam zaokrąglenie do pełnych kwot, nie do 9).
  *
  * `godziny` to szacunek Twojej pracy na 1 sztukę pozycji. Z tego liczy się „na rękę za godzinę”.
@@ -41,9 +42,9 @@ type Row = [id: string, kat: Kat, nazwa: string, jednostka: string, netto: numbe
 
 const ROWS: Row[] = [
     // 1.1 Marka i logo
-    ['logo', 'projekt', 'Logo: 3 wersje (pozioma, pionowa, mono)', 'szt.', 890, 10, { od: true }],
+    ['logo', 'projekt', 'Logo: 3 wersje (pozioma, pionowa, mono)', 'szt.', 1056, 10, { od: true }],
     ['logo-lifting', 'projekt', 'Lifting istniejącego logo', 'szt.', 1000, 10, { od: true }],
-    ['logo-ksiega', 'projekt', 'Logo + mini księga znaku', 'szt.', 1190, 13],
+    ['logo-ksiega', 'projekt', 'Logo + mini księga znaku', 'szt.', 1381, 13],
     ['ksiega', 'projekt', 'Mini księga znaku (do istniejącego logo)', 'szt.', 590, 5],
     ['stopka', 'projekt', 'Stopka mailowa', 'szt.', 250, 1.5],
     ['papier-firmowy', 'projekt', 'Papier firmowy', 'szt.', 140, 1],
@@ -124,16 +125,13 @@ const ROWS: Row[] = [
     ['dtf-imie', 'dtf', 'Imię / numer na odzieży (dopłata)', 'szt.', 15, 0.1, { od: true }],
 
     // 4.1 Strony
-    ['www-landing', 'www', 'Landing page / one-page (Next.js, SEO, responsywna)', 'szt.', 1990, 18, { od: true, koszt: [{ key: 'domena_hosting', ile: 1 }] }],
-    ['www-firmowa', 'www', 'Strona firmowa do 5 podstron', 'szt.', 2990, 28, { koszt: [{ key: 'domena_hosting', ile: 1 }] }],
-    ['www-wp', 'www', 'Strona firmowa WordPress do 5 podstron', 'szt.', 2990, 28, { koszt: [{ key: 'domena_hosting', ile: 1 }] }],
+    ['www-landing', 'www', 'Landing page / one-page (Next.js, SEO, responsywna)', 'szt.', 2194, 18, { od: true, koszt: [{ key: 'domena_hosting', ile: 1 }] }],
+    ['www-firmowa', 'www', 'Strona firmowa do 5 podstron', 'szt.', 3251, 28, { koszt: [{ key: 'domena_hosting', ile: 1 }] }],
+    ['www-wp', 'www', 'Strona firmowa WordPress do 5 podstron', 'szt.', 3251, 28, { koszt: [{ key: 'domena_hosting', ile: 1 }] }],
     ['www-sklep', 'www', 'Sklep internetowy / WooCommerce do 30 produktów', 'szt.', 6900, 60, { od: true, koszt: [{ key: 'domena_hosting', ile: 1 }] }],
     ['www-sekcja', 'www', 'Dodatkowa sekcja na istniejącej stronie', 'szt.', 100, 1, { od: true }],
     ['www-podstrona', 'www', 'Dodatkowa podstrona', 'szt.', 390, 3.5, { od: true }],
-    // 4.3 Abonamenty (pierwszy miesiąc w wycenie)
-    ['ab-opieka', 'www', 'Opieka Strony (miesiąc)', 'mc', 199, 1],
-    ['ab-opieka-wp', 'www', 'Opieka WordPress (miesiąc)', 'mc', 249, 1.5],
-    ['ab-widocznosc', 'www', 'Widoczność i Opieka (miesiąc)', 'mc', 690, 5],
+    // 4.3 Abonamenty opieki: wycofane 21.12.2026, poza wyceną.
 
     // 1.8 Praca godzinowa
     ['godzina', 'godziny', 'Praca projektowa / DTP / poprawki', 'h', STAWKA_H_NETTO, 1],

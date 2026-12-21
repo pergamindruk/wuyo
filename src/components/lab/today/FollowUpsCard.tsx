@@ -157,7 +157,7 @@ export function FollowUpsCard({ jobs, renewals, subscriptions }: {
             <div className="mt-auto pt-4">
                 <p className="flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3 text-[11px] text-zinc-500">
                     <span>Abonamenty: <strong className="text-zinc-300">{subscriptions.length}</strong></span>
-                    <span><strong className="text-zinc-300">{formatPLN(subsSum)}</strong>/mc <span className="text-zinc-600">netto</span></span>
+                    <span><strong className="text-zinc-300">{formatPLN(subsSum)}</strong>/mc</span>
                 </p>
             </div>
         </section>

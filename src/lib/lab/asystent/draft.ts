@@ -51,7 +51,7 @@ function facts(m: Move): string {
         m.problems.length > 0 && `Co zauważyła nocna zmiana: ${m.problems.join(', ')}`,
         m.title && `Zlecenie w lejku: ${m.title}`,
         m.service && `Usługa: ${serviceLabel(m.service)}`,
-        m.valueGrosze > 0 && `Kwota w lejku: ${formatPLN(m.valueGrosze)} netto`,
+        m.valueGrosze > 0 && `Kwota w lejku: ${formatPLN(m.valueGrosze)}`,
         `Powód: ${m.why}`,
         m.notes && `Notatki z rozmów (najważniejsze źródło faktów):\n${m.notes.slice(-1500)}`,
         `Kontakt: ${m.email ? `mail ${m.email}` : 'brak maila'}${m.phone ? `, telefon ${m.phone}` : ''}`,

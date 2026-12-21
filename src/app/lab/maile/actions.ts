@@ -68,7 +68,7 @@ Nie obiecuj terminów, nielimitowanych poprawek ani umowy w pierwszej odpowiedzi
 ## Telefon
 - Otwarcie (20 s): kim jesteś, jedno zdanie o tym, co zauważyłeś u nich, pytanie o minutę rozmowy.
 - 2 pytania o ich klientów.
-- Jeśli powie: "mam już kogoś", "nie mam czasu", "ile to kosztuje" (najtańsza pasująca opcja z cennika, netto + VAT), "proszę wysłać maila".
+- Jeśli powie: "mam już kogoś", "nie mam czasu", "ile to kosztuje" (najtańsza pasująca opcja z cennika, kwota do zapłaty), "proszę wysłać maila".
 - Cel: jeden następny krok, bez naciskania.
 ## Gdy odpisze na maila
 - "Tak, proszę wysłać": gotowa odpowiedź, max 5 zdań, 2-3 konkretne uwagi i propozycja krótkiej rozmowy.

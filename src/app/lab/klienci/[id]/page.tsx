@@ -131,7 +131,6 @@ export default async function ClientCardPage({ params }: { params: Promise<{ id:
                                             ) : (
                                                 <span className="rounded-full bg-yellow-400/15 px-2.5 py-1 text-[11px] font-semibold text-yellow-300">{j.stage}. {stageLabel(j.stage)}</span>
                                             )}
-                                            <span>netto</span>
                                             {j.public_token && <Link href={`/oferta/${j.public_token}`} target="_blank" className="text-yellow-400 hover:text-yellow-300">oferta</Link>}
                                         </div>
                                     </li>

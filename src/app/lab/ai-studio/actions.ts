@@ -37,7 +37,7 @@ CZĘŚĆ 1 (dla Mateusza, markdown, krótko):
 ## Branża i etap
 Branża (albo "nie wiem, dopytaj") i etap prowadzenia klienta 1-7.
 ## Wycena
-Dwa warianty w tabeli (pozycja z cennika | cena netto), każdy z sumą netto i brutto (x1,23):
+Dwa warianty w tabeli (pozycja z cennika | cena), każdy z sumą do zapłaty (ceny z cennika to kwoty brutto, nic nie doliczasz):
 - Wariant A: minimum, które spełnia DOKŁADNIE to, o co prosi klient (pozycje osobno, najtańsze pasujące).
 - Wariant B: pakiet z cennika, jeśli któryś pasuje, z jednym zdaniem, co klient dostaje ekstra.
 Policz sumy naprawdę. Nie pisz, że pakiet jest tańszy, jeśli suma wariantu A jest niższa.
@@ -51,7 +51,7 @@ CZĘŚĆ 2: gotowa odpowiedź do klienta ${channel === 'whatsapp'
         ? 'na WhatsApp: 2-5 krótkich zdań, bez powitania typu "Szanowny", bez podpisu'
         : 'mailem: max 3 akapity (wstęp / zakres i cena / zachęta do odpowiedzi), na końcu podpis "Mateusz Machos\\nWUYO, Rzeszów"'}.
 Czysty tekst, bez markdownu. Głosem Mateusza, ale własnymi słowami (nie kopiuj zdań z sekcji GŁOS).
-- Odpowiedz na KAŻDE pytanie klienta. Pyta o cenę: podaj wariant A (netto + dopisek o VAT), pakiet B wspomnij jednym zdaniem.
+- Odpowiedz na KAŻDE pytanie klienta. Pyta o cenę: podaj wariant A (kwota do zapłaty, bez dopisków o VAT), pakiet B wspomnij jednym zdaniem.
   Pyta o termin: "termin potwierdzę po sprawdzeniu kolejki, zwykle to kwestia dni, nie miesięcy" (bez konkretnej liczby dni).
 - Zakres: maksymalnie 3-4 krótkie zdania, bez wyliczania wszystkiego z pakietu. Każdy akapit max 4 zdania.
 - Na końcu jedno pytanie z części "Zapytaj klienta" albo propozycja krótkiego telefonu.`
@@ -142,7 +142,7 @@ Pytania, które otwierają rozmowę o ich klientach (np. skąd dziś przychodzą
 ## Jeśli powie...
 - "mam już stronę / mam kogoś"
 - "nie mam czasu"
-- "ile to kosztuje" (podaj widełki z cennika, netto + VAT)
+- "ile to kosztuje" (podaj widełki z cennika, kwoty do zapłaty)
 - "proszę wysłać maila"
 ## Cel rozmowy
 Jeden następny krok (np. zgoda na wysłanie 2-3 uwag mailem albo spotkanie 15 min). Bez naciskania.
@@ -170,7 +170,7 @@ const TONE_GUIDE: Record<string, string> = {
     poradnik: 'daj jedną konkretną rzecz, którą właściciel firmy może sprawdzić albo zrobić sam dziś',
     realizacja: 'pokaż realizację: dla kogo, jaki był problem, co zrobiłeś, co się zmieniło. Tylko fakty z kontekstu, nic nie dopisuj',
     pytanie: 'zacznij od pytania, które zadaje właściciel małej firmy (np. "ile to kosztuje"), odpowiedz konkretnie',
-    oferta: 'pokaż jedną usługę z ceną z cennika (netto + VAT), co klient dostaje, i zaproś do kontaktu',
+    oferta: 'pokaż jedną usługę z ceną z cennika (kwota do zapłaty), co klient dostaje, i zaproś do kontaktu',
     za_kulisami: 'z życia studia: jak pracujesz, sprzęt, proces, coś szczerego. Pierwsza osoba',
 }
 

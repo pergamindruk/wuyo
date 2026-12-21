@@ -28,9 +28,24 @@ describe('catalog', () => {
     })
 })
 
+// Arytmetyka sprawdzana na stałej cenie 1 099 zł (logo sprzed 21.12.2026), niezależnie od cennika.
+const LOGO_1099 = { cenaGrosze: 109_900 }
+
+describe('catalog: ceny z CENNIK.md 3C (21.12.2026)', () => {
+    it('logo 1 299, logo z księgą 1 699, strony 2 699 i 3 999, sklep 8 489', () => {
+        expect(CATALOG_BY_ID.get('logo')!.cenaGrosze).toBe(129_900)
+        expect(CATALOG_BY_ID.get('logo-ksiega')!.cenaGrosze).toBe(169_900)
+        expect(CATALOG_BY_ID.get('www-landing')!.cenaGrosze).toBe(269_900)
+        expect(CATALOG_BY_ID.get('www-firmowa')!.cenaGrosze).toBe(399_900)
+        expect(CATALOG_BY_ID.get('www-wp')!.cenaGrosze).toBe(399_900)
+        expect(CATALOG_BY_ID.get('www-sklep')!.cenaGrosze).toBe(848_900)
+        expect(CATALOG.some((c) => c.id.startsWith('ab-'))).toBe(false)
+    })
+})
+
 describe('calcQuote', () => {
     it('logo z 10 h: ostrzeżenie poniżej 100 zł/h', () => {
-        const lines = [line('logo')]
+        const lines = [line('logo', 1, LOGO_1099)]
         const r = calcQuote(lines, {}, DEFAULT_OPTIONS)
         expect(r.klientGrosze).toBe(109_900)
         // 1099 − 12% − 9% = 868,21 zł, / 10 h
@@ -47,20 +62,20 @@ describe('calcQuote', () => {
     })
 
     it('ekspres +30% w górę do złotówki', () => {
-        const r = calcQuote([line('logo')], {}, { ...DEFAULT_OPTIONS, ekspres: true })
+        const r = calcQuote([line('logo', 1, LOGO_1099)], {}, { ...DEFAULT_OPTIONS, ekspres: true })
         expect(r.ekspresGrosze).toBe(33_000) // 329,70 → 330
         expect(r.klientGrosze).toBe(142_900)
     })
 
     it('rabat tylko na druk i odzież, maks. 20%', () => {
-        const r = calcQuote([line('logo'), line('d-wiz-100')], {}, { ...DEFAULT_OPTIONS, rabatDruk: 0.5 })
+        const r = calcQuote([line('logo', 1, LOGO_1099), line('d-wiz-100')], {}, { ...DEFAULT_OPTIONS, rabatDruk: 0.5 })
         expect(r.sumaDrukGrosze).toBe(19_900)
         expect(r.rabatGrosze).toBe(3_900) // 20% z 199 = 39,80 → 39
         expect(r.klientGrosze).toBe(109_900 + 19_900 - 3_900)
     })
 
     it('bez zdrowotnej, gdy wyłączona', () => {
-        const r = calcQuote([line('logo')], {}, { ...DEFAULT_OPTIONS, zdrowotna: false })
+        const r = calcQuote([line('logo', 1, LOGO_1099)], {}, { ...DEFAULT_OPTIONS, zdrowotna: false })
         expect(r.zdrowotnaGrosze).toBe(0)
         expect(r.naRekeGrosze).toBe(109_900 - 13_188)
     })

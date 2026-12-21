@@ -62,8 +62,8 @@ export default async function LejekPage({ searchParams }: { searchParams: Promis
 
             <div className="lab-stagger grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <StatCard icon={Kanban} label="Zlecenia w toku" value={<CountUp value={open.length} />} hot={open.length > 0} />
-                <StatCard icon={Coins} label="W grze (netto)" value={<CountUp value={inPlay} format="pln" />} hint="suma otwartych zleceń" />
-                <StatCard icon={Trophy} label="Wygrane w tym miesiącu" value={<CountUp value={wonSum} format="pln" />} hint={`${wonThisMonth.length} zamkniętych na plus, netto`} />
+                <StatCard icon={Coins} label="W grze" value={<CountUp value={inPlay} format="pln" />} hint="suma otwartych zleceń" />
+                <StatCard icon={Trophy} label="Wygrane w tym miesiącu" value={<CountUp value={wonSum} format="pln" />} hint={`${wonThisMonth.length} zamkniętych na plus`} />
             </div>
 
             <Board jobs={[...open, ...wonThisMonth]} today={today} nowIso={nowIso} />
