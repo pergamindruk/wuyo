@@ -524,6 +524,9 @@ export default function LogoPage() {
                                 <Link href="/blog/jak-wybrac-projektanta-logo" className="inline-flex items-center gap-2 text-gold text-sm font-bold hover:gap-3 transition-all">
                                     Jak wybrać projektanta? <ArrowRight size={14} />
                                 </Link>
+                                <Link href="/blog/logo-canva-freelancer-studio-czy-agencja" className="inline-flex items-center gap-2 text-gold text-sm font-bold hover:gap-3 transition-all">
+                                    Canva, freelancer czy studio? <ArrowRight size={14} />
+                                </Link>
                             </div>
                         </div>
                     </AnimatedSection>
