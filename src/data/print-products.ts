@@ -18,7 +18,7 @@ export type PrintProductData = {
 
 export const PRINT_PRODUCTS: PrintProductData[] = [
     {
-        id: "wizytowki", name: "Wizytówki", note: "dwustronne, 300g błysk", designFee: 239,
+        id: "wizytowki", name: "Wizytówki", note: "dwustronne, 300g, laminat błysk", designFee: 239,
         variants: [
             { qty: "50 szt.", price: "129 zł", priceNum: 129, designFee: 240 },
             { qty: "100 szt.", price: "199 zł", priceNum: 199, designFee: 240 },

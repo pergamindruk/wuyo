@@ -29,7 +29,8 @@ export const metadata: Metadata = {
 };
 
 const faqs: FaqEntry[] = [
-    { q: "How much do business cards with design cost?", a: "50 business cards from 129 PLN if you already have a design. With design from 369 PLN, 100 cards with design from 439 PLN. Includes double-sided print on 300 g gloss paper. Prices are final, what you pay." },
+    { q: "How much do business cards with design cost?", a: "50 business cards from 129 PLN if you already have a design. With design from 369 PLN, 100 cards with design from 439 PLN. Includes double-sided print on 300 g paper with gloss lamination. Prices are final, what you pay." },
+    { q: "Are the business cards laminated?", a: "Yes. I laminate business cards and stationery, so they don't wear out in a wallet, don't soak up moisture from hands and the corners don't fray. They last for years. Many print shops sell cheaper cards without lamination, and after a few weeks of carrying them you can tell." },
     { q: "How quickly will I get my prints?", a: "I print business cards and stickers in-house, usually 1–3 working days after you approve the design. Courier delivery or pick-up in Rzeszów." },
     { q: "Can I order a small run, e.g. 50 business cards?", a: "Yes. I print business cards, flyers and stickers in-house from 50 pieces. No minimum runs like at industrial print shops, which usually start at 250." },
     { q: "Do you only design, or print as well?", a: "Both, in one place. You don't need to find a designer and a print shop separately, explain what and how to print, or send files in the right formats. You get the finished product." },
@@ -52,7 +53,7 @@ const printSchema = {
 };
 
 const products = [
-    { name: "Business cards", desc: "Standard 85×55 mm, 300 g gloss paper. Designed from scratch, no templates from the internet.", price: "from 369 PLN", details: ["Design", "Double-sided print", "300 g/m² paper", "Gloss finish", "From 50 pcs"] },
+    { name: "Business cards", desc: "Standard 85×55 mm, 300 g paper with gloss lamination that lasts for years. Designed from scratch, no templates from the internet.", price: "from 369 PLN", details: ["Design", "Double-sided print", "300 g/m² paper", "Gloss finish", "From 50 pcs"] },
     { name: "Flyers", desc: "A5, A6 or DL. Single or double-sided. A design that catches the eye and actually gets people to act.", price: "from 519 PLN", details: ["Design", "A5 / A6 / DL format", "Single or double-sided", "130 g coated paper", "From 50 pcs"] },
     { name: "Vouchers", desc: "A great gift for your customers: a voucher that looks elegant, not like a parking ticket.", price: "from 359 PLN", details: ["Design", "Any format", "With or without perforation", "Optional numbering", "Min. 50 pcs"] },
     { name: "Restaurant menus", desc: "Menus that sell. A layout that guides the eye to the dishes with the best margin.", price: "from 499 PLN", details: ["Design", "A4 / A5 or custom format", "Double-sided print", "Optional lamination", "From 1 pc"] },

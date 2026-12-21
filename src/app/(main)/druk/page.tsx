@@ -43,7 +43,11 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztują wizytówki z projektem?",
-        a: "Wizytówki 50 szt. od 129 zł, jeśli masz gotowy projekt. Z projektem graficznym od 369 zł, 100 szt. z projektem od 439 zł. W cenie druk dwustronny na papierze 300 g z błyskiem.",
+        a: "Wizytówki 50 szt. od 129 zł, jeśli masz gotowy projekt. Z projektem graficznym od 369 zł, 100 szt. z projektem od 439 zł. W cenie druk dwustronny na papierze 300 g z laminatem na błysk.",
+    },
+    {
+        q: "Czy wizytówki są laminowane?",
+        a: "Tak. Wizytówki i papeterię laminuję, więc nie wycierają się w portfelu, nie łapią wilgoci od rąk i nie strzępią się na rogach. Wytrzymają lata. W wielu drukarniach dostaniesz wizytówki taniej, ale bez laminatu, i po kilku tygodniach noszenia to widać.",
     },
     {
         q: "Jak szybko dostanę wydruk?",
@@ -85,7 +89,7 @@ const drukSchema = {
 const products = [
     {
         name: "Wizytówki",
-        desc: "Standard 85×55 mm, papier 300 g z błyskiem. Projekt od zera, bez szablonów z internetu.",
+        desc: "Standard 85×55 mm, papier 300 g z laminatem na błysk, wytrzyma lata. Projekt od zera, bez szablonów z internetu.",
         price: "od 369 zł",
         details: ["Projekt graficzny", "Druk dwustronny", "Papier 300 g/m²", "Wykończenie błysk", "Od 50 szt."],
     },
@@ -141,7 +145,7 @@ export default function DrukPage() {
                         </span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projekt i druk w jednym miejscu. Nie musisz szukać drukarni, tłumaczyć, co i jak wydrukować, ani przesyłać plików w 5 formatach. Gotową rzecz dostajesz pod drzwi. Jesteś z Rzeszowa?{" "}
+                        Projekt i druk w jednym miejscu. Nie musisz szukać drukarni, tłumaczyć, co i jak wydrukować, ani przesyłać plików w 5 formatach. Wizytówki i papeterię laminuję, więc wytrzymają lata. Gotową rzecz dostajesz pod drzwi. Jesteś z Rzeszowa?{" "}
                         <Link href="/druk-rzeszow" className="text-gold hover:underline">Odbierz wizytówki osobiście</Link>.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">

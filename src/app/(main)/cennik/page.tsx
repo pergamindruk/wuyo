@@ -130,7 +130,7 @@ export default function PricingPage() {
                     <SectionTitle
                         eyebrow="Odzież z nadrukiem"
                         title="Koszulki, bluzy i nadruk na Twojej odzieży"
-                        lead="Cena za sztukę z nadrukiem w pełnym kolorze. Drugi nadruk, np. logo na piersi i duży wzór na plecach, wyceniam przy zamówieniu. Podgląd na koszulce dostajesz przed wydrukiem, za darmo."
+                        lead="Cena za sztukę z nadrukiem w pełnym kolorze. Drugi nadruk, np. logo na piersi i duży wzór na plecach, wyceniam przy zamówieniu. Podgląd na koszulce dostajesz przed wydrukiem, za darmo. Drukuję na markowych koszulkach 200 g/m², nie na najtańszych, więc nie tracą kształtu po kilku praniach."
                     />
                     <AnimatedSection className="mb-5">
                         <div className="rounded-2xl border border-white/10 bg-navy-dark/80 overflow-x-auto">
@@ -202,7 +202,7 @@ export default function PricingPage() {
                     <SectionTitle
                         eyebrow="Druk firmowy"
                         title="Mam gotowy plik czy potrzebuję projektu?"
-                        lead="Wybierz, co masz. Projekt zostaje u Ciebie, więc kolejny dodruk płacisz już jak za sam druk."
+                        lead="Wybierz, co masz. Projekt zostaje u Ciebie, więc kolejny dodruk płacisz już jak za sam druk. Wizytówki i papeterię laminuję, więc wytrzymają lata."
                     />
                     <AnimatedSection className="mb-6">
                         <PrintModeSwitch rows={rows} />

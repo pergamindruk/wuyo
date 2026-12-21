@@ -66,7 +66,11 @@ const localSchema = {
 const faqs = [
     {
         q: "Ile kosztują wizytówki w Rzeszowie?",
-        a: "50 szt. z projektem od 369 zł, 100 szt. z projektem od 439 zł. Masz gotowy plik? Sam druk to od 129 zł za 50 szt. W cenie projekt od zera (nie szablon), druk dwustronny na papierze 300 g z błyskiem.",
+        a: "50 szt. z projektem od 369 zł, 100 szt. z projektem od 439 zł. Masz gotowy plik? Sam druk to od 129 zł za 50 szt. W cenie projekt od zera (nie szablon), druk dwustronny na papierze 300 g z laminatem na błysk.",
+    },
+    {
+        q: "Czy wizytówki są laminowane?",
+        a: "Tak. Wizytówki i papeterię laminuję, więc nie wycierają się w portfelu, nie łapią wilgoci od rąk i nie strzępią się na rogach. Wytrzymają lata. W wielu drukarniach dostaniesz wizytówki taniej, ale bez laminatu, i po kilku tygodniach noszenia to widać.",
     },
     {
         q: "Ile czekam na wydruk z odbiorem w Rzeszowie?",
@@ -97,7 +101,7 @@ const faqSchema = {
 };
 
 const products = [
-    { name: "Wizytówki", price: "od 369 zł / 50 szt.", desc: "Projekt od zera i druk dwustronny na papierze 300 g z błyskiem. Możesz zamówić już od 50 sztuk.", items: ["Projekt graficzny", "Druk dwustronny 300 g", "Wykończenie błysk", "Od 50 szt."] },
+    { name: "Wizytówki", price: "od 369 zł / 50 szt.", desc: "Projekt od zera i druk dwustronny na papierze 300 g z laminatem na błysk. Możesz zamówić już od 50 sztuk.", items: ["Projekt graficzny", "Druk dwustronny 300 g", "Wykończenie błysk", "Od 50 szt."] },
     { name: "Ulotki", price: "od 559 zł / 100 szt.", desc: "A5, A6 lub DL. Projekt, który zachęca do działania, a nie tylko ładnie wygląda.", items: ["Projekt graficzny", "Format A5 / A6 / DL", "Kreda 130 g", "Od 50 szt."] },
     { name: "Vouchery", price: "od 359 zł / 50 szt.", desc: "Voucher, który wygląda elegancko. Perforacja i numeracja na życzenie.", items: ["Projekt graficzny", "Format dowolny", "Perforacja opcjonalna", "Od 50 szt."] },
     { name: "Naklejki i etykiety", price: "od 279 zł", desc: "Na produkty, opakowania, kopertowanie. Wycinane konturowo w dowolnym kształcie.", items: ["Projekt graficzny", "Dowolny kształt", "Folie standardowe i premium", "Od 50 szt."] },
@@ -123,7 +127,7 @@ export default function DrukRzeszowPage() {
                         <span className="text-gold">i ulotek w Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projekt i druk w jednym miejscu. Nie musisz szukać grafika, potem drukarni, a potem tłumaczyć im, co i jak. Zamawiasz, ja projektuję i drukuję. Odbierasz osobiście albo wysyłam kurierem.
+                        Projekt i druk w jednym miejscu. Nie musisz szukać grafika, potem drukarni, a potem tłumaczyć im, co i jak. Zamawiasz, ja projektuję i drukuję. Wizytówki i papeterię laminuję, więc wytrzymają lata. Odbierasz osobiście albo wysyłam kurierem.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">

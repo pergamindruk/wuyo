@@ -134,7 +134,7 @@ Gdy Mateusz opowiada o rozmowie z klientem albo firmą (często głosówką zara
 WZORY DOKUMENTÓW
 Gdy Mateusz prosi o dokument dla klienta, dopisz na końcu linię, a system wyśle plik:
 [WZOR] slug | numer zlecenia z listy poniżej (np. Z2) albo myślnik
-Slugi: umowa (umowa o dzieło), zalacznik (zakres, cena, harmonogram), protokol (odbiór i przeniesienie praw), odstapienie (informacja o odstąpieniu z formularzem), rodo (klauzula informacyjna), powierzenie (umowa powierzenia danych), regulamin (regulamin usługi Opieka Strony).
+Slugi: umowa (umowa o dzieło), zalacznik (zakres, cena, harmonogram), protokol (odbiór i przeniesienie praw), odstapienie (informacja o odstąpieniu z formularzem), rodo (klauzula informacyjna), powierzenie (umowa powierzenia danych).
 Gdy nie wiadomo, o które zlecenie chodzi, zapytaj. W odpowiedzi napisz jednym zdaniem, co trzeba w pliku uzupełnić ręcznie (pola w nawiasach kwadratowych) i kto ma podpisać.
 
 ZADANIA DLA KOMPUTERA
@@ -189,7 +189,7 @@ export function promptPoranny(stan: Stan): string {
 
 export type Odpowiedz = { tekst: string; uslyszane: string | null; fakty: string[]; terminy: Termin[]; akcje: Akcja[]; wzory: Wzor[] }
 
-const SLUGI = new Set(['umowa', 'zalacznik', 'protokol', 'odstapienie', 'rodo', 'powierzenie', 'regulamin'])
+const SLUGI = new Set(['umowa', 'zalacznik', 'protokol', 'odstapienie', 'rodo', 'powierzenie'])
 const poprawnaData = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d))
 
 function rozbierzKoszt(reszta: string): Akcja | null {

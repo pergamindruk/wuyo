@@ -130,7 +130,7 @@ ${POLA_EKSPLOATACJI}
 ## § 7. Druk i strona internetowa (jeżeli dotyczy)
 
 1. Druk wykonywany jest na podstawie pliku zaakceptowanego przez Zamawiającego. Dopuszczalne są różnice kolorów między ekranem a wydrukiem wynikające z technologii druku (CMYK) oraz różnice nakładu do 3%. Za brakujące egzemplarze wynagrodzenie za druk obniża się proporcjonalnie.
-2. Domenę Wykonawca rejestruje na dane Zamawiającego. Koszt domeny i serwera za pierwszy rok jest wliczony w wynagrodzenie, jeżeli tak stanowi Załącznik nr 1. Po pierwszym roku Zamawiający opłaca je sam albo w ramach usługi Opieka Strony według odrębnego regulaminu.
+2. Domenę Wykonawca rejestruje na dane Zamawiającego. Koszt domeny i serwera za pierwszy rok jest wliczony w wynagrodzenie, jeżeli tak stanowi Załącznik nr 1. Po pierwszym roku Zamawiający opłaca je sam albo Wykonawca je przedłuża według stawek wybranego operatora, bez marży.
 3. Po odbiorze i zapłacie Wykonawca przekazuje Zamawiającemu dane dostępowe do panelu strony, domeny i serwera.
 
 ## § 8. Odpowiedzialność
@@ -382,7 +382,7 @@ Zamówione rzeczy są wykonywane według projektu i specyfikacji Kupującego. Dl
     {
         slug: 'powierzenie',
         title: 'Umowa powierzenia danych',
-        when: 'Strona z formularzem, hosting, Opieka Strony.',
+        when: 'Strona z formularzem, hosting, utrzymanie strony.',
         sign: 'Akceptacja PDF mailem (art. 28 ust. 9 RODO dopuszcza formę elektroniczną).',
         mail: `Temat: Umowa powierzenia danych do strony
 
@@ -393,7 +393,7 @@ Proszę przeczytać i odpisać: „Akceptuję umowę powierzenia”. To wszystko
 Pozdrawiam, Mateusz Machoś, WUYO`,
         body: `# Umowa powierzenia przetwarzania danych osobowych
 
-Zawarta w dniu {{DATA}} pomiędzy {{ZAMAWIAJACY}} (Administrator) a {{WYKONAWCA}} (Podmiot przetwarzający), jako uzupełnienie umowy nr {{NR}} / usługi Opieka Strony.
+Zawarta w dniu {{DATA}} pomiędzy {{ZAMAWIAJACY}} (Administrator) a {{WYKONAWCA}} (Podmiot przetwarzający), jako uzupełnienie umowy nr {{NR}} oraz usług utrzymania strony zleconych Wykonawcy.
 
 ## § 1. Przedmiot
 
@@ -422,68 +422,11 @@ Podmiot przetwarzający:
 ## § 3. Postanowienia końcowe
 
 1. Odpowiedzialność Podmiotu przetwarzającego wobec Administratora będącego przedsiębiorcą jest ograniczona do wynagrodzenia za ostatnie 12 miesięcy usługi, z wyjątkiem szkody wyrządzonej umyślnie. Ograniczenie nie dotyczy odpowiedzialności wobec osób, których dane dotyczą (art. 82 RODO).
-2. Umowa wygasa z zakończeniem umowy głównej albo usługi Opieka Strony.
+2. Umowa wygasa z zakończeniem umowy głównej i usług utrzymania strony zleconych Wykonawcy.
 
 | Administrator | Podmiot przetwarzający |
 | --- | --- |
 | ........................................ | ........................................ |`,
-    },
-    {
-        slug: 'regulamin',
-        title: 'Regulamin Opieka Strony',
-        when: 'Przy pierwszym abonamencie.',
-        sign: 'Akceptacja mailem razem z wyborem pakietu.',
-        mail: `Temat: Opieka nad stroną: regulamin
-
-Dzień dobry,
-w załączniku regulamin opieki nad stroną. W skrócie: [PAKIET] za [KWOTA] zł miesięcznie, płatne do 10. dnia miesiąca przelewem na konto ${KONTO}. Wypowiedzenie mailem, z miesięcznym okresem.
-
-Jeśli pasuje, proszę odpisać: „Akceptuję regulamin i wybieram pakiet [PAKIET]”. Jeśli mam zacząć od razu, proszę dopisać: „Proszę o rozpoczęcie przed upływem 14 dni”. Dołączam też informację o prawie odstąpienia i RODO.
-Pozdrawiam, Mateusz Machoś, WUYO`,
-        body: `# Regulamin usługi Opieka Strony
-
-## § 1. Usługodawca i pakiety
-
-1. Usługodawcą jest {{WYKONAWCA}}, kontakt@wuyo.pl, tel. 725 182 053.
-2. Usługę świadczy się w pakietach. Ceny są miesięczne i są kwotami do zapłaty: Usługodawca korzysta ze zwolnienia z VAT (art. 113 ust. 1 ustawy o VAT).
-
-| Pakiet | Cena | Zakres |
-| --- | --- | --- |
-| Opieka Strony | 249 zł | serwer, przedłużanie domeny, kopie zapasowe, aktualizacje i zabezpieczenia, 1 godzina zmian w miesiącu |
-| Opieka WordPress | 309 zł | jak Opieka Strony + aktualizacje WordPressa i wtyczek |
-| Opieka Sklepu | 679 zł | jak Opieka WordPress + sprawdzenie koszyka i płatności po aktualizacjach; umowa na co najmniej 3 miesiące |
-| Widoczność i Opieka | 849 zł | Opieka Strony + prowadzenie wizytówki Google, obsługa opinii, 5–6 grafik w miesiącu, miesięczny raport |
-| Stały Opiekun | 1 589 zł | Widoczność i Opieka + bieżąca grafika i media społecznościowe, pierwszeństwo w kolejce |
-
-3. Niewykorzystane godziny zmian nie przechodzą na kolejny miesiąc. Prace ponad limit wycenia się po ${STAWKA}, po akceptacji klienta mailem.
-
-## § 2. Zawarcie umowy i płatności
-
-1. Umowa zostaje zawarta z chwilą akceptacji regulaminu i pakietu mailem, na czas nieokreślony.
-2. Opłata jest płatna z góry do 10. dnia każdego miesiąca przelewem na rachunek bankowy ${KONTO}, na podstawie rachunku (osoba prywatna) albo faktury (firma albo na żądanie). Przy opóźnieniu ponad 30 dni Usługodawca może po wezwaniu mailem wstrzymać prace inne niż utrzymanie strony w sieci.
-3. Zmiana cen wymaga powiadomienia mailem z 30-dniowym wyprzedzeniem. Klient może wtedy wypowiedzieć umowę ze skutkiem na dzień zmiany.
-
-## § 3. Zgłoszenia i czas reakcji
-
-1. Zgłoszenia przyjmowane są mailem albo telefonicznie w dni robocze w godzinach 8:00–16:00.
-2. Awaria uniemożliwiająca działanie strony: reakcja do [4] godzin roboczych. Zmiany treści: realizacja do [3] dni roboczych.
-3. Usługodawca nie odpowiada za przerwy wynikające z awarii dostawców serwerów i domen, zmian wprowadzonych przez klienta albo osoby trzecie oraz siły wyższej, ale w takich przypadkach przywraca działanie strony z kopii zapasowej.
-
-## § 4. Dane i dostępy
-
-1. Domena jest zarejestrowana na dane klienta. Na życzenie klienta Usługodawca przekazuje wszystkie dane dostępowe.
-2. Jeżeli strona przetwarza dane osób trzecich, strony zawierają umowę powierzenia przetwarzania danych.
-
-## § 5. Wypowiedzenie i odstąpienie
-
-1. Każda ze stron może wypowiedzieć umowę z miesięcznym okresem wypowiedzenia (przy Opiece Sklepu najwcześniej na koniec 3. miesiąca), ze skutkiem na koniec miesiąca kalendarzowego, mailem.
-2. Po zakończeniu umowy Usługodawca w ciągu 14 dni przekazuje dostępy i pełną kopię strony albo przenosi ją do wskazanego dostawcy.
-3. Konsumentowi i przedsiębiorcy z art. 7aa ustawy o prawach konsumenta, który zawiera umowę na odległość albo poza lokalem przedsiębiorstwa, przysługuje prawo odstąpienia w terminie 14 dni od zawarcia umowy, bez podania przyczyny, na zasadach z Informacji o prawie odstąpienia przekazanej przed zawarciem umowy.
-4. W tym terminie Usługodawca rozpoczyna świadczenie usługi tylko na wyraźne żądanie klienta złożone mailem. Jeżeli klient złoży takie żądanie i odstąpi od umowy, płaci kwotę proporcjonalną do zakresu usługi wykonanej do chwili poinformowania Usługodawcy o odstąpieniu (art. 35 ustawy o prawach konsumenta).
-
-## § 6. Reklamacje
-
-Reklamacje rozpatrywane są w ciągu 14 dni od ich otrzymania mailem. Odpowiedź na reklamację konsumenta Usługodawca przekazuje na papierze albo mailem; brak odpowiedzi w tym terminie oznacza uznanie reklamacji (art. 7a ustawy o prawach konsumenta).`,
     },
 ]
 

@@ -33,7 +33,7 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Koszulki z nadrukiem Rzeszów: nadruk DTF od 1 sztuki",
-    description: "Koszulki z nadrukiem DTF w Rzeszowie, bez minimum: 1 koszulka 99 zł, od 20 szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. Wycena w 24 h.",
+    description: "Markowe koszulki z nadrukiem DTF w Rzeszowie, bez minimum: 1 koszulka 99 zł, od 20 szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. Wycena w 24 h.",
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
@@ -95,6 +95,10 @@ const faqs: FaqEntry[] = [
     {
         q: "Ile czasu zajmuje realizacja?",
         a: "Termin ustalam indywidualnie przy wycenie. Zależy od ilości, od tego, czy potrzebujesz projektu od zera, i od bieżących zleceń. Podaję konkretną datę, zanim zapłacisz zaliczkę.",
+    },
+    {
+        q: "Czemu koszulka u Ciebie kosztuje więcej niż w niektórych drukarniach?",
+        a: "Bo drukuję na markowych koszulkach 200 g/m² ze 100% bawełny, a nie na najtańszych. Cienka koszulka po kilku praniach rozciąga się i traci kształt, nawet gdy nadruk jest dobry. Bluzy mają 320 g/m² i są miękkie w środku. Za kilka złotych więcej masz ubranie, które się nosi, a nie leży w szafie.",
     },
     {
         q: "Czy nadruk DTF wytrzyma pranie?",
@@ -331,7 +335,8 @@ export default function OdziezPage() {
                         <h2 className="text-3xl md:text-5xl font-bold text-white">Cennik koszulek z nadrukiem: im więcej sztuk, tym taniej</h2>
                         <p className="text-white/60 mt-4 max-w-xl mx-auto">
                             Cena za sztukę z nadrukiem w pełnym kolorze. Liczba kolorów we wzorze nie zmienia ceny.
-                            Tyle płacisz, bez dopisków drobnym drukiem.
+                            Tyle płacisz, bez dopisków drobnym drukiem. Drukuję na markowych koszulkach 200 g/m², nie na najtańszych:
+                            w wielu drukarniach znajdziesz taniej, ale na cienkim materiale, który po kilku praniach traci kształt.
                         </p>
                     </AnimatedSection>
 
