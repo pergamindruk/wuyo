@@ -200,7 +200,7 @@ const products = [
 // Nowe wpisy z klastra ODZIEŻ (narzedzia/nocna-zmiana/kolejka-tematow.md) dopisuj tutaj.
 const guides = [
     { href: "/blog/ile-kosztuje-nadruk-na-koszulce", title: "Ile kosztuje nadruk na koszulce", desc: "Ceny za 1, 5 i 20 sztuk, dopłaty za imię i numer, przykłady wycen." },
-    { href: "/blog/nadruk-na-koszulki-dtf-czy-sitodruk", title: "DTF czy sitodruk", desc: "Która metoda opłaca się przy 10, a która przy 300 koszulkach." },
+    { href: "/blog/nadruk-na-koszulki-dtf-czy-sitodruk", title: "DTF, sitodruk czy haft", desc: "Co wybrać przy 10–50 sztukach: koszt przygotowania, cena za sztukę i trwałość." },
     { href: "/blog/koszulka-z-nadrukiem-na-prezent", title: "Koszulka z nadrukiem na prezent", desc: "Rysunek dziecka, zdjęcie psa, rodzinny żart. Jak dobrać rozmiar po cichu." },
     { href: "/blog/koszulki-firmowe-z-logo", title: "Koszulki firmowe z logo", desc: "Gdzie logo, a gdzie telefon, ile sztuk na osobę i jak zebrać rozmiary ekipy." },
     { href: "/blog/koszulki-na-wieczor-kawalerski", title: "Koszulki na wieczór kawalerski", desc: "Napisy bez wstydu na zdjęciach, imiona na plecach, pan młody w innym kolorze." },
