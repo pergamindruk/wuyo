@@ -203,7 +203,7 @@ export default function StronyWwwPage() {
                         <span className="text-gold">pracują na Ciebie</span> 24/7
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projektuję i programuję strony na Next.js albo WordPressie. Są szybkie, wygodne na telefonie i od pierwszego dnia przygotowane pod Google. Technologię dobieram do tego, jak chcesz pracować ze stroną.
+                        Strona jednostronicowa kosztuje od 2 699 zł, a strona firmowa do 5 podstron 3 999 zł. Domena i serwer na pierwszy rok są w cenie. Piszę je na Next.js albo WordPressie: szybkie, wygodne na telefonie i od pierwszego dnia przygotowane pod Google.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block">

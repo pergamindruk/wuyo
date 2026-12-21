@@ -226,7 +226,7 @@ export default function LogoPage() {
                         Projektowanie logo<br className="hidden md:block" /> <span className="text-gold">w Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Logo ma działać, a nie tylko ładnie wyglądać. Każde projektuję od zera dla konkretnej firmy, bez szablonów, i oddaję z kompletem plików.
+                        Projekt logo kosztuje u mnie od 1 299 zł, a logo z mini księgą znaku 1 699 zł. Dostajesz 3 kierunki do wyboru, poprawki do akceptacji i komplet plików: wektor do druku i szyldu, wersje do internetu. Każde logo projektuję od zera, bez szablonów.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block">

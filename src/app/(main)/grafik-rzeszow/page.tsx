@@ -227,7 +227,7 @@ export default function GrafikRzeszowPage() {
                         <span className="text-gold"> w&nbsp;Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Mówię wprost: podaję cenę, zanim zacznę, i trzymam termin. Nie ma pośrednika. Rozmawiasz ze mną i ja robię projekt.
+                        Projektuję logo (od 1 299 zł), ulotki i menu (od 239 zł), wizytówki i grafiki do internetu dla firm z Rzeszowa i okolic. Wizytówki, vouchery i odzież z nadrukiem sam też drukuję. Cenę podaję przed startem, bez pośrednika: rozmawiasz ze mną i ja robię projekt.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">
