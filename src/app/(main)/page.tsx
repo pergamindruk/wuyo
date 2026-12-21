@@ -8,7 +8,7 @@ import { ArrowRight, Check, Mail, MessageCircle, Package, Phone, ShoppingBag, Sp
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { HeroClientEffects, ScrollIndicator, HeroAmbientOrbs } from "@/components/HeroClientEffects";
 import { HeroProjectTilesLoader as HeroProjectTiles } from "@/components/HeroProjectTilesLoader";
-import { HeroWebThreads } from "@/components/HeroWebThreads";
+import { HeroOrbits } from "@/components/HeroOrbits";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
 import { WorkshopPicks } from "@/components/home/WorkshopPicks";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
@@ -109,7 +109,7 @@ export default function Home() {
                 />
                 <HeroClientEffects />
                 <HeroAmbientOrbs />
-                <HeroWebThreads />
+                <HeroOrbits />
                 {/* Przyciemnienie pod tekstem: na telefonie nitki i poświata wchodzą pod nagłówek */}
                 <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-navy/80 via-navy/40 to-transparent lg:from-navy/60 lg:via-navy/10" aria-hidden />
 
@@ -162,7 +162,7 @@ export default function Home() {
                     </AnimatedSection>
 
                     {/* PRAWA: ruchome kafelki z realizacjami (tylko desktop) */}
-                    <div className="hidden xl:block relative h-[82vh] max-h-[960px] min-w-0">
+                    <div className="hidden xl:block relative h-[82vh] max-h-[960px] min-w-0" data-orbit="galeria">
                         <HeroProjectTiles />
                     </div>
                 </div>
