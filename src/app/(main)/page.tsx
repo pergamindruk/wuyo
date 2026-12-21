@@ -15,7 +15,6 @@ import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimat
 import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { whatsappLink } from "@/lib/whatsapp";
 import { staticGoogleReviews } from "@/data/google-reviews-static";
-import { odmienOpinie } from "@/lib/polish-format";
 import {
     APPAREL_EXTRAS,
     APPAREL_TIER_LABELS,
@@ -23,7 +22,6 @@ import {
     AFTER_FIRST_YEAR,
     BUSINESS_CARDS,
     COMBO_PACKAGES,
-    DELIVERY_FACTS,
     OWN_GARMENT,
     STICKERS,
     VAT_NOTE,
@@ -127,61 +125,42 @@ export default function Home() {
                                 Z jednego warsztatu, bez pośredników.
                             </span>
                         </h1>
-                        <p className="hero-word text-white/70 text-base md:text-lg leading-relaxed max-w-xl mb-8" style={{ animationDelay: "0.14s" }}>
-                            Projektuję grafiki od zera, wrzucam Twoje logo na odzież od 1 sztuki i drukuję wizytówki, vouchery oraz naklejki. A gdy potrzebujesz strony WWW, dokładam ją w tym samym stylu.
+                        <p className="hero-word text-white/70 text-base md:text-lg leading-relaxed max-w-xl mb-6" style={{ animationDelay: "0.14s" }}>
+                            Od 1 sztuki, z darmowym podglądem przed drukiem. Zwykle ~3 dni robocze.
                         </p>
-                        <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 mb-4">
-                            <Link href="#odziez" className="btn-gold px-9 py-4 inline-flex items-center justify-center gap-2 relative overflow-hidden group shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)]">
-                                <span className="font-bold text-lg text-navy">Zamów odzież lub druk</span>
-                                <ArrowRight size={20} className="text-navy transition-transform group-hover:translate-x-1" aria-hidden />
-                            </Link>
-                            <Link href="#www" className="relative px-9 py-4 rounded-full inline-flex items-center justify-center overflow-hidden transition-all group backdrop-blur-sm border border-gold/40 shadow-[0_0_15px_rgba(255,215,0,0.15)] hover:shadow-[0_0_25px_rgba(255,215,0,0.4)] hover:border-gold hover:bg-gold/10">
-                                <span className="font-bold text-lg text-white group-hover:text-gold transition-colors relative z-10">Zobacz strony WWW</span>
-                            </Link>
-                        </div>
-                        {/* Kontakt w 1 tapnięciu i dowód (audyt 20.12.2026, 2.5). Ceny z @/data/offer, jak w cenniku. */}
-                        <div className="hero-word flex flex-wrap items-center gap-x-5 gap-y-2 mb-5 text-sm" style={{ animationDelay: "0.18s" }}>
-                            <a href="tel:+48725182053" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">
-                                <Phone size={16} className="text-gold" aria-hidden /> 725 182 053
-                            </a>
-                            <a href={whatsappLink("order")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">
-                                <MessageCircle size={16} className="text-gold" aria-hidden /> WhatsApp
-                            </a>
-                            <a href={staticGoogleReviews.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-white/80 underline underline-offset-4 hover:text-gold">
-                                <Star size={15} className="text-gold fill-gold" aria-hidden />
-                                {staticGoogleReviews.rating.toFixed(1).replace(".", ",")} w Google ({staticGoogleReviews.total} {odmienOpinie(staticGoogleReviews.total)})
-                            </a>
-                        </div>
-                        <ul className="hero-word flex flex-wrap gap-2 mb-6" style={{ animationDelay: "0.2s" }} aria-label="Ceny startowe">
+                        {/* Ceny startowe z @/data/offer, jak w cenniku (wersja B hero, 21.12.2026). */}
+                        <ul className="hero-word flex flex-wrap gap-2 mb-7" style={{ animationDelay: "0.18s" }} aria-label="Ceny startowe">
                             {[
                                 { label: `Koszulka z nadrukiem od ${formatPln(APPAREL_TIERS[0].prices[0])}`, href: "/cennik#odziez" },
                                 { label: `Wizytówki od ${formatPln(BUSINESS_CARDS.fileOnly)}`, href: "/cennik#druk" },
-                                { label: "Logo od 1\u00a0099\u00a0zł", href: "/cennik#grafika" },
+                                { label: "Logo od 1\u00a0299\u00a0zł", href: "/cennik#grafika" },
                                 { label: `Strona WWW ${WEBSITES[0].price}`, href: "/cennik#www" },
                             ].map((c) => (
                                 <li key={c.href}>
-                                    <Link href={c.href} className="inline-flex min-h-[36px] items-center rounded-full border border-gold/30 bg-gold/10 px-3 text-xs font-semibold text-white/90 hover:border-gold">
+                                    <Link href={c.href} className="inline-flex min-h-[40px] items-center rounded-full border border-gold/30 bg-gold/10 px-3.5 text-sm font-semibold text-white/90 hover:border-gold">
                                         {c.label}
                                     </Link>
                                 </li>
                             ))}
                         </ul>
-                        <Link href="/realizacje" className="group inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-gold transition-colors mb-10">
-                            lub przejdź do realizacji
-                            <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden />
-                        </Link>
-
-                        {/* 4 konkrety: wjeżdżają po kolei */}
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 max-w-xl">
-                            {DELIVERY_FACTS.map((f, i) => (
-                                <li key={f} className="hero-word flex items-start gap-2.5 text-sm text-white/80" style={{ animationDelay: `${0.2 + i * 0.07}s` }}>
-                                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold/15 border border-gold/40">
-                                        <Check size={12} className="text-gold" aria-hidden />
-                                    </span>
-                                    {f}
-                                </li>
-                            ))}
-                        </ul>
+                        <div className="hero-word flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6" style={{ animationDelay: "0.22s" }}>
+                            <Link href="#odziez" className="btn-gold shrink-0 whitespace-nowrap px-9 py-4 inline-flex items-center justify-center gap-2 relative overflow-hidden group shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)]">
+                                <span className="font-bold text-lg text-navy">Zamów odzież lub druk</span>
+                                <ArrowRight size={20} className="text-navy transition-transform group-hover:translate-x-1" aria-hidden />
+                            </Link>
+                            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+                                <a href="tel:+48725182053" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">
+                                    <Phone size={16} className="text-gold" aria-hidden /> 725 182 053
+                                </a>
+                                <a href={whatsappLink("order")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">
+                                    <MessageCircle size={16} className="text-gold" aria-hidden /> WhatsApp
+                                </a>
+                                <a href={staticGoogleReviews.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-white/80 underline underline-offset-4 hover:text-gold">
+                                    <Star size={15} className="text-gold fill-gold" aria-hidden />
+                                    {staticGoogleReviews.rating.toFixed(1).replace(".", ",")} w Google
+                                </a>
+                            </div>
+                        </div>
                     </AnimatedSection>
 
                     {/* PRAWA: ruchome kafelki z realizacjami (tylko desktop) */}
