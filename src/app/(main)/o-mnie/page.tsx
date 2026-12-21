@@ -111,7 +111,7 @@ const equipment = [
 
 const values = [
     { title: "Prosto z mostu", desc: "Nie owijam w bawełnę. Mówię, co jest możliwe, ile kosztuje i kiedy będzie gotowe. Przed startem, nie po." },
-    { title: "Jeden człowiek", desc: "Nie ma asystentów, nie ma podwykonawców-niespodzianek. Wszystko robię osobiście, od briefu po pliki końcowe." },
+    { title: "Jeden człowiek", desc: "Bez asystentów i pośredników. Projektuję i drukuję sam, na własnym sprzęcie, a z klientem rozmawiam osobiście od briefu po odbiór." },
     { title: "Druk na miejscu", desc: "Własny sprzęt poligraficzny skraca czas i eliminuje pośredników. Wizytówki i naklejki możesz mieć nawet jutro." },
     { title: "Konkretna cena", desc: "Zawsze stała wycena przed startem. Zero godzinowego billowania i niespodzianek na fakturze." },
 ];

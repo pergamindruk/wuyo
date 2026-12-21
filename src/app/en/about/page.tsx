@@ -29,7 +29,7 @@ const equipment = [
 
 const values = [
     { title: "Straight talk", desc: "I don't beat around the bush. I tell you what's possible, what it costs and when it will be ready, before we start, not after." },
-    { title: "One person", desc: "No assistants, no surprise subcontractors. I do everything myself, from the brief to the final files." },
+    { title: "One person", desc: "No assistants, no middlemen. I design and print myself, on my own equipment, and I talk to you directly from the brief to the handover." },
     { title: "Print on site", desc: "My own print equipment saves time and cuts out middlemen. You can have business cards and stickers as soon as tomorrow." },
     { title: "A fixed price", desc: "Always a fixed quote before we start. No hourly billing and no surprises on the invoice." },
 ];
