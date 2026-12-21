@@ -33,7 +33,7 @@ export const PRICING = `CENNIK WUYO (netto, + 23% VAT):
 STRONY (domena i serwer na 1. rok w cenie): strona jednostronicowa od 1 990 zł; strona firmowa do 5 podstron 2 990 zł;
   dodatkowa sekcja od 100 zł; sklep internetowy od 6 900 zł; większe strony: wycena indywidualna.
 ABONAMENTY: wycofane 21.12.2026 (Opieka Strony, Widoczność i Opieka, Stały Opiekun). Nie proponujesz ich.
-  Od 2. roku: przedłużenie domeny i serwera po kosztach operatora (ok. 150–300 zł rocznie), drobne zmiany wycena osobno.
+  Od 2. roku: przedłużenie domeny i serwera według stawek wybranego operatora, bez marży, drobne zmiany wycena osobno.
 PAKIETY: wszystkie pakiety łączone (Marka Mini, Marka Start, Firma w Internecie, Pełny Start) wycofane 21.12.2026.
   Logo, strona i wizytówki wyceniasz osobno (wizytówki z konfiguratora /druk); przy kilku usługach jedna wspólna wycena.
 LOGO: od 890 zł (pierwsza koncepcja + 2 alternatywne kierunki, dopracowanie do akceptacji, wersja pozioma, pionowa, mono);

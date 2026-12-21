@@ -100,7 +100,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Ile kosztuje domena i serwer po pierwszym roku?",
-        a: "Pierwszy rok jest w cenie strony. Po roku przedłużam domenę i serwer po kosztach operatora, zwykle ok. 150–300 zł rocznie, bez marży i bez abonamentu. Możesz też przejąć te płatności sam, przepiszę je na Ciebie. Drobne zmiany wyceniam osobno, kwotę znasz przed pracą.",
+        a: "Pierwszy rok jest w cenie strony. Po roku przedłużam domenę i serwer według stawek wybranego operatora, bez marży i bez abonamentu. Możesz też przejąć te płatności sam, przepiszę je na Ciebie. Drobne zmiany wyceniam osobno, kwotę znasz przed pracą.",
     },
     {
         q: "Czy po uruchomieniu strony mogę liczyć na pomoc?",

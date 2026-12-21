@@ -159,7 +159,7 @@ export const AFTER_FIRST_YEAR = [
     {
         name: "Domena i serwer",
         price: "po kosztach operatora",
-        note: "Przedłużam je za Ciebie albo przepisuję na Ciebie. Zwykle ok. 150–300 zł rocznie, płacisz tylko operatorowi.",
+        note: "Przedłużam je za Ciebie albo przepisuję na Ciebie. Płacisz według stawek wybranego operatora, bez mojej marży.",
     },
     {
         name: "Drobne zmiany",
