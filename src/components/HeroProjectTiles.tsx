@@ -71,8 +71,13 @@ export function HeroProjectTiles() {
     return (
         <div
             ref={containerRef}
-            className="relative w-full h-full flex items-center justify-center overflow-hidden"
-            style={{ perspective: "1100px" }}
+            className="relative -ml-16 w-[calc(100%+4rem)] h-full flex items-center justify-center overflow-hidden"
+            style={{
+                perspective: "1100px",
+                // Miękkie wygaszenie u góry i u dołu zamiast prostego cięcia kafelków.
+                maskImage: "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)",
+            }}
         >
             <div
                 className="relative shrink-0"

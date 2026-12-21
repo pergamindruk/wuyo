@@ -106,65 +106,56 @@ export default function Home() {
                 {/* Przyciemnienie pod tekstem: na telefonie nitki i poświata wchodzą pod nagłówek */}
                 <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-navy/80 via-navy/40 to-transparent lg:from-navy/60 lg:via-navy/10" aria-hidden />
 
-                <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 md:min-h-[90vh] lg:min-h-screen grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-12 items-center pt-32 md:pt-44 lg:pt-48 pb-24 md:pb-20">
+                <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 md:min-h-[90vh] lg:min-h-screen grid grid-cols-1 xl:grid-cols-[1.1fr_1fr] gap-8 xl:gap-12 items-center pt-32 md:pt-44 lg:pt-48 pb-24 md:pb-20">
 
                     {/* LEWA: tekst + CTA */}
                     <AnimatedSection className="text-left min-w-0" animateOnMount={true} hero={true}>
-                        <p className="hero-word eyebrow mb-5 inline-flex items-center gap-2">
-                            <span className="relative flex h-2 w-2" aria-hidden>
-                                <span className="absolute inline-flex h-full w-full rounded-full bg-gold opacity-60 kropka-ping" />
-                                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
-                            </span>
-                            WUYO · Rzeszów i wysyłka
-                        </p>
-                        <h1 className="mb-6 text-[2.15rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] font-bold text-white tracking-tight">
-                            <span className="hero-word block">
-                                <span className="gold-flow">Odzież z nadrukiem</span> i druk firmowy.
-                            </span>
-                            <span className="hero-word block text-white/85" style={{ animationDelay: "0.08s" }}>
-                                Z jednego warsztatu, bez pośredników.
-                            </span>
+                        <h1 className="mb-6 text-[2.15rem] leading-[1.1] sm:text-5xl lg:text-[3.2rem] xl:text-[2.55rem] min-[1440px]:text-[2.8rem] 2xl:text-[3rem] xl:whitespace-nowrap font-bold text-white tracking-tight">
+                            <span className="hero-word block gold-flow">Odzież z nadrukiem</span>
+                            <span className="hero-word block" style={{ animationDelay: "0.06s" }}>Wizytówki, ulotki, vouchery</span>
+                            <span className="hero-word block text-white/85" style={{ animationDelay: "0.12s" }}>Projekty graficzne</span>
                         </h1>
-                        <p className="hero-word text-white/70 text-base md:text-lg leading-relaxed max-w-xl mb-6" style={{ animationDelay: "0.14s" }}>
-                            Od 1 sztuki, z darmowym podglądem przed drukiem. Zwykle ~3 dni robocze.
+                        <p className="hero-word text-white/75 text-base md:text-lg leading-relaxed max-w-xl mb-7" style={{ animationDelay: "0.16s" }}>
+                            Markowe koszulki i bluzy z grubego materiału. Wizytówki laminowane, na lata. Od 1 sztuki, zwykle ~3 dni robocze.
                         </p>
-                        {/* Ceny startowe z @/data/offer, jak w cenniku (wersja B hero, 21.12.2026). */}
-                        <ul className="hero-word flex flex-wrap gap-2 mb-7" style={{ animationDelay: "0.18s" }} aria-label="Ceny startowe">
+                        {/* Ceny startowe z @/data/offer, jak w cenniku. Kafelki 2×2 na telefonie, 4 w rzędzie na komputerze. */}
+                        <ul className="hero-word grid grid-cols-2 xl:grid-cols-4 gap-2.5 max-w-2xl mb-7" style={{ animationDelay: "0.2s" }} aria-label="Ceny startowe">
                             {[
-                                { label: `Koszulka z nadrukiem od ${formatPln(APPAREL_TIERS[0].prices[0])}`, href: "/cennik#odziez" },
-                                { label: `Wizytówki od ${formatPln(BUSINESS_CARDS.fileOnly)}`, href: "/cennik#druk" },
-                                { label: "Logo od 1\u00a0299\u00a0zł", href: "/cennik#grafika" },
-                                { label: `Strona WWW ${WEBSITES[0].price}`, href: "/cennik#www" },
+                                { name: "Koszulka z nadrukiem", price: `od ${formatPln(APPAREL_TIERS[0].prices[0])}`, href: "/cennik#odziez" },
+                                { name: "Wizytówki", price: `od ${formatPln(BUSINESS_CARDS.fileOnly)}`, href: "/cennik#druk" },
+                                { name: "Logo", price: "od 1\u00a0299\u00a0zł", href: "/cennik#grafika" },
+                                { name: "Strona WWW", price: WEBSITES[0].price, href: "/cennik#www" },
                             ].map((c) => (
                                 <li key={c.href}>
-                                    <Link href={c.href} className="inline-flex min-h-[40px] items-center rounded-full border border-gold/30 bg-gold/10 px-3.5 text-sm font-semibold text-white/90 hover:border-gold">
-                                        {c.label}
+                                    <Link href={c.href} className="flex h-full min-h-[64px] flex-col justify-center rounded-2xl border border-gold/25 bg-gold/[0.07] px-4 py-2.5 transition-colors hover:border-gold hover:bg-gold/10">
+                                        <span className="text-xs text-white/65">{c.name}</span>
+                                        <span className="text-base font-bold text-gold whitespace-nowrap">{c.price}</span>
                                     </Link>
                                 </li>
                             ))}
                         </ul>
-                        <div className="hero-word flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6" style={{ animationDelay: "0.22s" }}>
-                            <Link href="#odziez" className="btn-gold shrink-0 whitespace-nowrap px-9 py-4 inline-flex items-center justify-center gap-2 relative overflow-hidden group shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)]">
+                        <div className="hero-word grid grid-cols-1 sm:grid-cols-[auto_auto] sm:justify-start gap-3 mb-5" style={{ animationDelay: "0.24s" }}>
+                            <Link href="#odziez" className="btn-gold whitespace-nowrap px-8 py-4 inline-flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)]">
                                 <span className="font-bold text-lg text-navy">Zamów odzież lub druk</span>
                                 <ArrowRight size={20} className="text-navy transition-transform group-hover:translate-x-1" aria-hidden />
                             </Link>
-                            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
-                                <a href="tel:+48725182053" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">
-                                    <Phone size={16} className="text-gold" aria-hidden /> 725 182 053
-                                </a>
-                                <a href={whatsappLink("order")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">
-                                    <MessageCircle size={16} className="text-gold" aria-hidden /> WhatsApp
-                                </a>
-                                <a href={staticGoogleReviews.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-white/80 underline underline-offset-4 hover:text-gold">
-                                    <Star size={15} className="text-gold fill-gold" aria-hidden />
-                                    {staticGoogleReviews.rating.toFixed(1).replace(".", ",")} w Google
-                                </a>
-                            </div>
+                            <a href={whatsappLink("order")} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap px-8 py-4 rounded-full inline-flex items-center justify-center gap-2 border border-gold/40 font-bold text-lg text-white hover:border-gold hover:text-gold transition-colors">
+                                <MessageCircle size={20} className="text-gold" aria-hidden /> Napisz na WhatsApp
+                            </a>
+                        </div>
+                        <div className="hero-word flex flex-wrap items-center gap-x-6 gap-y-1 text-sm" style={{ animationDelay: "0.28s" }}>
+                            <a href="tel:+48725182053" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">
+                                <Phone size={16} className="text-gold" aria-hidden /> 725 182 053
+                            </a>
+                            <a href={staticGoogleReviews.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-white/80 underline underline-offset-4 hover:text-gold">
+                                <Star size={15} className="text-gold fill-gold" aria-hidden />
+                                {staticGoogleReviews.rating.toFixed(1).replace(".", ",")} w Google
+                            </a>
                         </div>
                     </AnimatedSection>
 
                     {/* PRAWA: ruchome kafelki z realizacjami (tylko desktop) */}
-                    <div className="hidden lg:block relative h-[82vh] max-h-[960px] min-w-0">
+                    <div className="hidden xl:block relative h-[82vh] max-h-[960px] min-w-0">
                         <HeroProjectTiles />
                     </div>
                 </div>
@@ -250,6 +241,17 @@ export default function Home() {
                         <p className="text-white/45 text-xs mt-3">{VAT_NOTE}</p>
                     </AnimatedSection>
 
+                    {/* Jakość odzieży (decyzja 21.12.2026): markowe koszulki zamiast najtańszych. */}
+                    <AnimatedSection className="mb-5">
+                        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:p-6">
+                            <p className="text-white font-bold mb-1.5">Markowe koszulki, nie najtańsze</p>
+                            <p className="text-white/70 text-sm leading-relaxed">
+                                W wielu drukarniach koszulkę z nadrukiem kupisz taniej, ale na cienkim materiale, który po kilku praniach traci kształt.
+                                Ja drukuję na markowych koszulkach 200 g/m² ze 100% bawełny i bluzach 320 g/m². Płacisz trochę więcej, a ubranie nosi się długo.
+                            </p>
+                        </div>
+                    </AnimatedSection>
+
                     {/* Ramka: odzież klienta */}
                     <AnimatedSection className="mb-8">
                         <div className="rounded-2xl border border-gold/25 bg-gold/[0.04] p-5 md:p-6 flex flex-col md:flex-row gap-4 md:items-center">
@@ -278,7 +280,7 @@ export default function Home() {
                     <SectionHead
                         eyebrow="02 · Wizytówki, vouchery i naklejki"
                         title="Wizytówki, vouchery i naklejki bez czekania na wielką drukarnię"
-                        lead="Projektuję i drukuję u siebie, od małych nakładów na start. Płacisz za sam druk z gotowego pliku albo robimy projekt od zera, który zostaje u Ciebie pod tańsze dodruki."
+                        lead="Projektuję i drukuję u siebie, od małych nakładów na start. Wizytówki i papeterię laminuję, więc wytrzymają lata w portfelu i na ladzie. Płacisz za sam druk z gotowego pliku albo robimy projekt od zera, który zostaje u Ciebie pod tańsze dodruki."
                     />
 
                     {/* Gotowy plik vs projekt */}
