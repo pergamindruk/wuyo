@@ -1,8 +1,9 @@
+import { BackHomeButton } from "@/components/BackHomeButton";
 import type { Metadata } from "next";
 import { seoMeta } from "@/lib/seo-overrides";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Printer, Scissors, Thermometer, Zap } from "lucide-react";
+import { ArrowRight, Printer, Scissors, Thermometer, Zap } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { BUSINESS_REF, BUSINESS_SAME_AS } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
@@ -124,7 +125,7 @@ export default function OmniePage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
             />
             {/* ── Hero ── */}
-            <section className="relative pt-40 pb-20 px-6 md:px-12 overflow-hidden">
+            <section className="relative pt-40 md:pt-56 pb-20 px-6 md:px-12 overflow-hidden">
                 <div className="absolute inset-0 flex items-end justify-end pointer-events-none select-none overflow-hidden pr-8 pb-8" aria-hidden>
                     <span
                         className="font-black text-white/[0.025] tracking-tighter leading-none"
@@ -136,10 +137,7 @@ export default function OmniePage() {
 
                 <div className="max-w-6xl mx-auto relative z-10">
                     <AnimatedSection animateOnMount hero>
-                        <Link href="/" className="inline-flex items-center gap-2 text-white/60 hover:text-white/70 text-sm font-medium transition-colors mb-8 group">
-                            <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
-                            Strona główna
-                        </Link>
+                        <BackHomeButton className="mb-8" />
 
                         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-14 lg:gap-20 items-center">
                             {/* Zdjęcie */}

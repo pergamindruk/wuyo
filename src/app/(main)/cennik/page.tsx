@@ -1,8 +1,8 @@
+import { BackHomeButton } from "@/components/BackHomeButton";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, FileCheck2, QrCode, ShieldCheck, Tag } from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { PricingSection } from "@/components/pricing/PricingSection";
 import { PageFaq } from "@/components/PageFaq";
 import { PrintModeSwitch } from "@/components/home/PrintModeSwitch";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
@@ -97,7 +97,7 @@ function PriceList({ title, items }: { title: string; items: { name: string; not
 export default function PricingPage() {
     const rows = printRows();
     return (
-        <div className="min-h-screen w-full bg-navy-dark pt-36 md:pt-48 pb-10 px-4 md:px-8 relative overflow-hidden">
+        <div className="min-h-screen w-full bg-navy-dark pt-36 md:pt-56 pb-10 px-4 md:px-8 relative overflow-hidden">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Cennik", "/cennik"]])) }} />
             <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
 
@@ -106,9 +106,7 @@ export default function PricingPage() {
                 {/* NAGŁÓWEK */}
                 <AnimatedSection animateOnMount>
                     <div className="mb-16">
-                        <Link href="/" className="inline-flex items-center gap-2 text-white/60 hover:text-gold transition-colors mb-6 font-medium text-sm">
-                            <ArrowLeft size={16} /> Wróć na stronę główną
-                        </Link>
+                        <BackHomeButton className="mb-6" />
                         <p className="eyebrow mb-2">cennik</p>
                         <h1 className="text-3xl md:text-5xl font-bold text-white max-w-3xl leading-tight">
                             Konkretne stawki <span className="text-gold">bez zgadywania</span> i ukrytych dopłat
@@ -265,9 +263,6 @@ export default function PricingPage() {
                     </div>
                 </section>
 
-                {/* Abonamenty opieki nad stroną (pakiety jednorazowe wycofane 21.12.2026) */}
-                <PricingSection className="pt-10 pb-6" id="opieka" />
-
                 <AnimatedSection className="mb-16">
                     <div className="bg-[#ffeb52] text-[#1c1b17] rounded-2xl p-5 flex items-start gap-4">
                         <Tag size={22} className="shrink-0 mt-0.5" aria-hidden />
@@ -307,7 +302,7 @@ export default function PricingPage() {
                     </div>
                     <AnimatedSection className="mb-6">
                         <PriceList
-                            title="Po 12 miesiącach wybierasz sam"
+                            title="Po pierwszym roku, bez abonamentu"
                             items={AFTER_FIRST_YEAR.map((v) => ({ name: v.name, note: v.note, price: v.price }))}
                         />
                     </AnimatedSection>

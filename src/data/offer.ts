@@ -154,16 +154,17 @@ export const WEBSITES = [
     { name: "Strona firmowa (do 5 podstron)", price: "3 679 zł", note: "Osobne podstrony usług, pod Google i telefon. Next.js albo WordPress." },
 ];
 
+/** Po pierwszym roku: bez abonamentu (abonamenty opieki wycofane 21.12.2026). */
 export const AFTER_FIRST_YEAR = [
     {
-        name: "Wariant Bezobsługowy",
-        price: "249 zł/mc (Next.js) · 309 zł/mc (WordPress)",
-        note: "Serwer, domena, kopie zapasowe, bezpieczeństwo i 1 godzina zmian w miesiącu.",
+        name: "Domena i serwer",
+        price: "po kosztach operatora",
+        note: "Przedłużam je za Ciebie albo przepisuję na Ciebie. Zwykle ok. 150–300 zł rocznie, płacisz tylko operatorowi.",
     },
     {
-        name: "Wariant Własny",
-        price: "0 zł dla WUYO",
-        note: "Przepisuję domenę i serwer na Ciebie. Płacisz tylko operatorowi, zwykle ok. 150–300 zł rocznie.",
+        name: "Drobne zmiany",
+        price: "wycena przed pracą",
+        note: "Nowe godziny, numer, zdjęcie albo cennik. Kwotę podaję przed startem, bez stałej opłaty co miesiąc.",
     },
 ];
 

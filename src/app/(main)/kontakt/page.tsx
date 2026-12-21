@@ -66,7 +66,7 @@ export default function KontaktPage() {
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-            <section className="px-6 md:px-12 pt-32 md:pt-40 pb-12">
+            <section className="px-6 md:px-12 pt-32 md:pt-56 pb-12">
                 <div className="max-w-5xl mx-auto">
                     <nav aria-label="Okruszki" className="text-sm text-white/60 mb-6">
                         <Link href="/" className="underline underline-offset-4 hover:text-white">Strona główna</Link>

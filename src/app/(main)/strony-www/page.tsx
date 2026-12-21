@@ -49,7 +49,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Czy będę mógł samodzielnie edytować treści na stronie?",
-        a: "Tak. Jeśli chcesz sam dodawać wpisy, realizacje albo ofertę, zrobię stronę na WordPressie i pokażę Ci, jak korzystać z panelu. Przy stronie na Next.js po prostu piszesz do mnie. Drobne zmiany robię w ramach opieki.",
+        a: "Tak. Jeśli chcesz sam dodawać wpisy, realizacje albo ofertę, zrobię stronę na WordPressie i pokażę Ci, jak korzystać z panelu. Przy stronie na Next.js po prostu piszesz do mnie. Drobne zmiany wyceniam osobno, bez abonamentu.",
     },
     {
         q: "Next.js czy WordPress: co wybrać?",
@@ -249,7 +249,7 @@ export default function StronyWwwPage() {
                             {
                                 icon: <Shield size={22} className="text-gold" />,
                                 title: "Next.js: nic do zhakowania",
-                                desc: "Strona bez bazy danych i bez wtyczek. Nie ma czego aktualizować co tydzień. Zmiany w treści robię ja w ramach opieki.",
+                                desc: "Strona bez bazy danych i bez wtyczek. Nie ma czego aktualizować co tydzień. Zmiany w treści robię ja, gdy napiszesz.",
                             },
                             {
                                 icon: <PenLine size={22} className="text-gold" />,
@@ -291,12 +291,12 @@ export default function StronyWwwPage() {
                                     <tbody className="divide-y divide-white/5">
                                         {[
                                             { c: "Dla kogo", a: "Wizytówka, rzadkie zmiany, liczy się szybkość", b: "Blog, realizacje, oferta zmieniana często, sklep" },
-                                            { c: "Kto zmienia treść", a: "Ja, w ramach opieki", b: "Ty, sam w panelu" },
+                                            { c: "Kto zmienia treść", a: "Ja, gdy napiszesz", b: "Ty, sam w panelu" },
                                             { c: "Czas ładowania", a: "< 1s", b: "Szybki przy lekkim motywie, który stosuję" },
                                             { c: "SEO", a: "Wbudowane w kod", b: "Wtyczka Rank Math, ustawiona przeze mnie" },
                                             { c: "Bezpieczeństwo", a: "Brak bazy danych do ataku", b: "Regularne aktualizacje, robię je ja" },
                                             { c: "Sklep", a: "Na zamówienie, pod wycenę", b: "WooCommerce: produkty i zamówienia w panelu" },
-                                            { c: "Opieka", a: "Opcjonalna", b: "Konieczna, bo aktualizacje to stała praca" },
+                                            { c: "Aktualizacje", a: "Prawie żadnych", b: "Regularne, sam albo zlecasz mi" },
                                         ].map((row, i) => (
                                             <tr key={i}>
                                                 <td className="p-4 text-white/60">{row.c}</td>
@@ -356,7 +356,7 @@ export default function StronyWwwPage() {
                     </div>
                     <p className="mt-8 text-center text-sm text-white/50">
                         Szukasz wykonawcy na miejscu?{" "}
-                        <Link href="/strony-internetowe-rzeszow" className="text-gold font-bold hover:underline">Strony internetowe Rzeszów: pełny cennik i opieka</Link>
+                        <Link href="/strony-internetowe-rzeszow" className="text-gold font-bold hover:underline">Strony internetowe Rzeszów: pełny cennik</Link>
                         {" · "}
                         <Link href="/cennik#www" className="text-gold font-bold hover:underline">cennik stron WWW</Link>
                         {" · "}

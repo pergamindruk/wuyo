@@ -28,13 +28,13 @@ export const metadata: Metadata = {
 
 const faqs: FaqEntry[] = [
     { q: "How much does a website cost in Rzeszów?", a: "A one-page site starts at 2,449 PLN, a business website with up to 5 pages is 3,679 PLN and an online shop starts at 8,489 PLN. Domain and hosting for the first year are included. The price is fixed: you know the amount before we start, with no hourly rate and no surprises. Prices are final, what you pay." },
-    { q: "How much is it to keep the site running after the first year?", a: "Website Care is 249 PLN a month: server, domain, backups, security and 1 hour of small changes a month. Cancel any time with one month's notice." },
+    { q: "How much is it to keep the site running after the first year?", a: "The first year is included. After that I renew the domain and hosting at the provider's cost, usually around 150–300 PLN a year, with no markup and no subscription. You can also take them over yourself. Small changes are quoted separately." },
     { q: "Can I get a cheap website in Rzeszów?", a: "My cheapest option is a one-page site from 2,449 PLN: one page, one goal, a contact form, a basic Google setup, and a domain and server for a year. Enough for a new business, a freelancer or a single service. Cheaper offers are usually a ready-made template that is hard to get high in Google." },
     { q: "How long does it take to build a website?", a: "7–14 working days, for both one-page and multi-page sites. It mostly depends on how quickly you send me your texts." },
     { q: "Can the website be in English, Polish or both?", a: "Yes. I can build the site in English, Polish or both languages with a language switch, so you can reach both Polish customers and other foreigners in Rzeszów." },
-    { q: "Can I edit the content myself?", a: "Yes. If you want to add posts, projects or products yourself, I build the site on WordPress and show you the dashboard. With a Next.js site just message me: Website Care includes 1 hour of small changes a month." },
-    { q: "Next.js or WordPress: which should I choose?", a: "Next.js if the site is a fast business card and I make the changes. WordPress if you want to edit content yourself or run a WooCommerce shop. I build both. WordPress needs regular updates, so I hand it over together with a care plan." },
-    { q: "Do you build WordPress websites in Rzeszów?", a: "Yes. A WordPress business website with up to 5 pages is 3,679 PLN, the same as a site written from scratch. A WooCommerce shop with up to 30 products starts at 8,489 PLN. A one-hour dashboard training, recorded for you, is included. Care for a WordPress site is 309 PLN a month, because it needs regular updates." },
+    { q: "Can I edit the content myself?", a: "Yes. If you want to add posts, projects or products yourself, I build the site on WordPress and show you the dashboard. With a Next.js site just message me: small changes are quoted separately, no subscription." },
+    { q: "Next.js or WordPress: which should I choose?", a: "Next.js if the site is a fast business card and I make the changes. WordPress if you want to edit content yourself or run a WooCommerce shop. I build both. WordPress needs regular updates: you can run them yourself or have me do them, quoted separately." },
+    { q: "Do you build WordPress websites in Rzeszów?", a: "Yes. A WordPress business website with up to 5 pages is 3,679 PLN, the same as a site written from scratch. A WooCommerce shop with up to 30 products starts at 8,489 PLN. A one-hour dashboard training, recorded for you, is included. It needs regular updates, which you can run yourself or have me do." },
     { q: "A cheap website: what should I check?", a: "Before you pay a deposit, ask four things. Whose name the domain will be registered in. How much you will pay in the second year. Whether the site is yours after payment or just rented in a website builder. And whether it is designed for your business or a ready-made template. A cheap offer is not always bad, but you should know what you are paying for." },
 ];
 
@@ -53,7 +53,7 @@ const priceTable = [
     { name: "Business website up to 5 pages", price: "3,679 PLN" },
     { name: "Online shop", price: "from 8,489 PLN" },
     { name: "Extra section on an existing site", price: "from 129 PLN" },
-    { name: "Website Care: server, domain, backups, 1h of changes", price: "249 PLN / month" },
+    { name: "Domain and hosting after the first year", price: "at cost" },
 ];
 
 const packages = [
@@ -64,7 +64,7 @@ const packages = [
 const benefits = [
     { icon: <Zap size={20} className="text-gold" />, title: "Next.js: fast loading", desc: "Every extra second of loading loses visitors. Check your current site in PageSpeed Insights: if the score is under 90, it's time for a change." },
     { icon: <Shield size={20} className="text-gold" />, title: "Next.js: nothing to hack", desc: "No database exposed to the internet. Next.js generates static files, so there is very little to hack and nothing to update every week." },
-    { icon: <PenLine size={20} className="text-gold" />, title: "WordPress: you edit the content", desc: "Posts, projects, offers or a WooCommerce shop: you edit them in the dashboard. I take care of updates and backups as part of the care plan." },
+    { icon: <PenLine size={20} className="text-gold" />, title: "WordPress: you edit the content", desc: "Posts, projects, offers or a WooCommerce shop: you edit them in the dashboard. You can run updates yourself or have me do them." },
 ];
 
 export default function WebDesignRzeszowPage() {
@@ -193,7 +193,7 @@ export default function WebDesignRzeszowPage() {
                                 A WordPress business website with up to 5 pages is 3,679 PLN, the same as a site written from scratch: you don&apos;t pay extra for the dashboard. A WooCommerce shop with up to 30 products starts at 8,489 PLN. Every WordPress site comes with a one-hour dashboard training that I record for you.
                             </p>
                             <p className="text-white/60 text-sm leading-relaxed">
-                                The difference: WordPress has a dashboard where you edit the content yourself. A site written from scratch has no dashboard, I make the changes when you ask, but it loads faster and needs no weekly updates. That&apos;s why care is 309 PLN a month for WordPress and 249 PLN for a custom site. More in{" "}
+                                The difference: WordPress has a dashboard where you edit the content yourself. A site written from scratch has no dashboard, I make the changes when you ask, but it loads faster and needs no weekly updates. So WordPress needs regular updates, a custom site hardly any. More in{" "}
                                 <Link href="/en/blog/wordpress-or-custom-website" className="text-gold hover:underline">WordPress or a custom website</Link>
                                 {" "}and, if you are comparing cheap offers,{" "}
                                 <Link href="/en/blog/cheap-website-what-to-watch-out-for" className="text-gold hover:underline">what to check before you pay</Link>.

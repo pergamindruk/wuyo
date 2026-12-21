@@ -92,7 +92,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Czy robisz strony na WordPressie w Rzeszowie?",
-        a: "Tak. Strona firmowa na WordPressie do 5 podstron kosztuje 3 679 zł, tyle samo co strona pisana od zera. Sklep na WooCommerce do 30 produktów od 8 489 zł. W cenie jest godzina szkolenia z panelu, nagrana dla Ciebie. Opieka nad stroną na WordPressie kosztuje 309 zł miesięcznie, bo taka strona potrzebuje regularnych aktualizacji.",
+        a: "Tak. Strona firmowa na WordPressie do 5 podstron kosztuje 3 679 zł, tyle samo co strona pisana od zera. Sklep na WooCommerce do 30 produktów od 8 489 zł. W cenie jest godzina szkolenia z panelu, nagrana dla Ciebie. Taka strona potrzebuje regularnych aktualizacji. Możesz robić je sam w panelu albo zlecić mi, wtedy wyceniam je osobno.",
     },
     {
         q: "WordPress czy strona pisana od zera: czym się różnią?",
@@ -100,15 +100,15 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Ile kosztuje domena i serwer po pierwszym roku?",
-        a: "Pierwszy rok jest w cenie strony. Od drugiego roku domena i serwer wchodzą w opiekę: 249 zł miesięcznie przy stronie na Next.js, 309 zł przy WordPressie, 679 zł przy sklepie. W opiece są też kopie zapasowe, zabezpieczenia i 1 godzina drobnych zmian w miesiącu. Rezygnujesz w każdej chwili z miesięcznym wyprzedzeniem (sklep najwcześniej po 3 miesiącach). Wtedy płatności za domenę i serwer przejmujesz sam.",
+        a: "Pierwszy rok jest w cenie strony. Po roku przedłużam domenę i serwer po kosztach operatora, zwykle ok. 150–300 zł rocznie, bez marży i bez abonamentu. Możesz też przejąć te płatności sam, przepiszę je na Ciebie. Drobne zmiany wyceniam osobno, kwotę znasz przed pracą.",
     },
     {
         q: "Czy po uruchomieniu strony mogę liczyć na pomoc?",
-        a: "Tak. Zanim oddam stronę, poprawiamy ją do Twojej akceptacji, bez dopłat. Po odbiorze dostajesz dane do domeny, serwera i panelu. Jeśli chcesz, żebym dalej się nią zajmował, bierzesz Opiekę Strony: pilnuję serwera, domeny, kopii zapasowych i zabezpieczeń, a w ramach godziny w miesiącu wprowadzam drobne zmiany, np. nowy cennik albo godziny otwarcia.",
+        a: "Tak. Zanim oddam stronę, poprawiamy ją do Twojej akceptacji, bez dopłat. Po odbiorze dostajesz dane do domeny, serwera i panelu. Gdy później potrzebujesz zmiany, np. nowego cennika albo godzin otwarcia, piszesz do mnie. Wyceniam ją przed pracą, bez stałej opłaty co miesiąc.",
     },
     {
         q: "Czy strona i domena będą moje?",
-        a: "Tak. Po opłaceniu całości dostajesz pełne prawa majątkowe do projektu i pliki źródłowe. Dane do domeny, serwera i panelu przekazuję przy odbiorze. Jeśli kiedyś zrezygnujesz z opieki, strona zostaje u Ciebie, tylko opłaty za domenę i serwer płacisz już sam.",
+        a: "Tak. Po opłaceniu całości dostajesz pełne prawa majątkowe do projektu i pliki źródłowe. Dane do domeny, serwera i panelu przekazuję przy odbiorze. Strona zostaje Twoja niezależnie od tego, kto później przedłuża domenę i serwer.",
     },
     {
         q: "Tania strona www w Rzeszowie: na co uważać?",
@@ -124,7 +124,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Czy mogę samodzielnie edytować treści?",
-        a: "Tak. Jeśli chcesz sam dodawać wpisy, realizacje albo produkty, zrobię stronę na WordPressie i pokażę Ci panel. Przy stronie na Next.js wystarczy napisać do mnie: w Opiece Strony masz 1 godzinę drobnych zmian w miesiącu.",
+        a: "Tak. Jeśli chcesz sam dodawać wpisy, realizacje albo produkty, zrobię stronę na WordPressie i pokażę Ci panel. Przy stronie na Next.js wystarczy napisać do mnie. Drobne zmiany wyceniam osobno, bez abonamentu.",
     },
 ];
 
@@ -135,7 +135,7 @@ const priceTable = [
     { name: "Strona firmowa do 5 podstron", price: "3 679 zł" },
     { name: "Sklep internetowy", price: "od 8 489 zł" },
     { name: "Dodatkowa sekcja na istniejącej stronie", price: "od 129 zł" },
-    { name: "Opieka Strony: serwer, domena, kopie, 1 h zmian", price: "249 zł / mc" },
+    { name: "Domena i serwer po pierwszym roku", price: "po kosztach" },
 ];
 
 // Porównanie wariantów. Ceny jak w CENNIK.md 4.1 i 4.3 (zmiana tam = zmiana tu).
@@ -147,7 +147,7 @@ const compareRows: { label: string; values: [string, string, string] }[] = [
     { label: "Sam zmieniasz treść", values: ["nie, zmiany robię ja", "tak, jeśli wybierzesz WordPress", "tak, w panelu sklepu"] },
     { label: "Działa na telefonie", values: ["tak", "tak", "tak"] },
     { label: "Domena i serwer na 1. rok", values: ["w cenie", "w cenie", "w cenie"] },
-    { label: "Opieka od 2. roku", values: ["249 zł / mc", "249 zł / mc (Next.js) albo 309 zł / mc (WordPress)", "679 zł / mc, min. 3 miesiące"] },
+    { label: "Od 2. roku", values: ["domena i serwer po kosztach", "domena i serwer po kosztach", "domena i serwer po kosztach"] },
     { label: "Czas realizacji", values: ["7–14 dni roboczych", "7–14 dni roboczych", "ustalamy przy wycenie"] },
 ];
 
@@ -375,7 +375,7 @@ export default function StronyInternetowerRzeszowPage() {
                         {[
                             { icon: <Zap size={20} className="text-gold" />, title: "Next.js: ładuje się w < 1s", desc: <span>Każda dodatkowa sekunda ładowania to -7% konwersji. Sprawdź swoją aktualną stronę w <a href="https://pagespeed.web.dev" target="_blank" rel="noopener noreferrer" className="text-gold/70 hover:text-gold underline decoration-dotted">PageSpeed Insights</a>. Jeśli wynik jest niższy niż 90, czas coś zmienić.</span> },
                             { icon: <Shield size={20} className="text-gold" />, title: "Next.js: nic do zhakowania", desc: <span>Nie ma bazy danych wystawionej na świat. <a href="https://nextjs.org" target="_blank" rel="noopener noreferrer" className="text-gold/70 hover:text-gold underline decoration-dotted">Next.js</a> generuje statyczne pliki, więc nie ma czego hakować ani aktualizować co tydzień.</span> },
-                            { icon: <PenLine size={20} className="text-gold" />, title: "WordPress: sam zmieniasz treść", desc: "Wpisy, realizacje, oferta albo sklep WooCommerce edytujesz w panelu. Aktualizacje i kopie zapasowe robię ja w ramach opieki." },
+                            { icon: <PenLine size={20} className="text-gold" />, title: "WordPress: sam zmieniasz treść", desc: "Wpisy, realizacje, oferta albo sklep WooCommerce edytujesz w panelu. Aktualizacje możesz robić sam albo zlecić mi." },
                         ].map((item, i) => (
                             <AnimatedSection key={i} delay={i * 0.08}>
                                 <div className="glass-card p-6">
@@ -394,7 +394,7 @@ export default function StronyInternetowerRzeszowPage() {
                                 Tak, robię strony na WordPressie. Strona firmowa do 5 podstron kosztuje 3 679 zł, tyle samo co strona pisana od zera. Za panel nie dopłacasz. Sklep na WooCommerce do 30 produktów kosztuje od 8 489 zł. Do każdej strony na WordPressie dostajesz godzinę szkolenia z panelu. Nagrywam ją, więc za pół roku odtworzysz, jak dodać zdjęcie albo zmienić cennik.
                             </p>
                             <p className="text-white/60 text-sm leading-relaxed mb-4">
-                                Różnica jest jedna. WordPress ma panel, w którym sam zmieniasz treść. Strona pisana od zera panelu nie ma, zmiany robię ja, gdy do mnie napiszesz. Za to ładuje się szybciej i nie trzeba jej co tydzień aktualizować. Dlatego opieka nad WordPressem kosztuje 309 zł miesięcznie, a nad stroną pisaną od zera 249 zł.
+                                Różnica jest jedna. WordPress ma panel, w którym sam zmieniasz treść. Strona pisana od zera panelu nie ma, zmiany robię ja, gdy do mnie napiszesz. Za to ładuje się szybciej i nie trzeba jej co tydzień aktualizować. WordPress wymaga więc regularnych aktualizacji, strona pisana od zera prawie wcale.
                             </p>
                             <p className="text-white/60 text-sm leading-relaxed">
                                 Restauracja z menu zmienianym co tydzień? Wybierz WordPress. Hydraulik, który cennik zmienia raz w roku? Strona pisana od zera wystarczy. Porównanie kosztów i przykłady masz we wpisie{" "}

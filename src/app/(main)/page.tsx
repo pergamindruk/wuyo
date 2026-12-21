@@ -470,7 +470,7 @@ export default function Home() {
                     </div>
                     <AnimatedSection className="mb-8">
                         <div className="rounded-2xl border border-white/10 p-5 md:p-6">
-                            <p className="text-white font-bold mb-4">Co po pierwszym roku? Wybierasz sam</p>
+                            <p className="text-white font-bold mb-4">Co po pierwszym roku? Bez abonamentu</p>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {AFTER_FIRST_YEAR.map((v) => (
                                     <div key={v.name}>

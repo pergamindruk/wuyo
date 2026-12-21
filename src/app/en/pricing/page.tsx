@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowLeft, Tag } from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { PricingSection } from "@/components/pricing/PricingSection";
 import { FAQSection } from "@/components/FAQSection";
 import { faqsEn, priceRangesEn } from "@/data/pricing-en";
 import { alternatesFor, route } from "@/lib/i18n";
@@ -14,7 +13,7 @@ export const metadata: Metadata = {
     alternates: alternatesFor("pricing", "en"),
     openGraph: {
         title: "Pricing | WUYO Dobra Grafa",
-        description: "Packages with specific prices and ranges for individual services: design, print, apparel, websites.",
+        description: "Price ranges for individual services: design, print, apparel, websites.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/en/pricing",
         locale: "en_GB",
@@ -71,11 +70,8 @@ export default function PricingEnPage() {
                     </div>
                 </AnimatedSection>
 
-                <PricingSection className="pb-12" id="pakiety" locale="en" />
-
                 <AnimatedSection delay={0.05}>
-                    <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-12" />
-                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">What individual services cost</h2>
+                                        <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">What individual services cost</h2>
                     <p className="text-white/50 text-sm mb-8 max-w-2xl">
                         Ranges, so you know the ballpark. The exact amount depends on the scope: tell me what you need and I&apos;ll give you a specific price.
                     </p>

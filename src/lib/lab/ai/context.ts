@@ -19,22 +19,21 @@ export const RULES = `ZASADY STUDIA:
 - Jeśli nie wiesz, z jakiej branży jest klient, wypisz to jako pytanie do Mateusza.
 - Płatność: zaliczka 50% na start, reszta po akceptacji. Po opłaceniu całości pełne prawa i pliki źródłowe.
 - Poprawki do wybranej koncepcji w cenie, do akceptacji.
-- Każdą realizację warto zakończyć propozycją abonamentu (Opieka Strony / Widoczność i Opieka).
+- Abonamentów opieki NIE MA (wycofane 21.12.2026). Po stronie: domena i serwer od 2. roku po kosztach operatora, drobne zmiany wyceniane osobno.
 - Sam druk z cennika podajesz tylko klientowi, który ma gotowy plik. Bez projektu: ceny zestawów projekt + druk.
 - Słowa klienta → pozycja z cennika: "prosta strona", "mała strona", "wizytówka w internecie", "jedna strona", "strona z cennikiem i mapą"
   = strona jednostronicowa (od 1 990 zł). "Kilka zakładek/podstron", "osobne strony usług", "galeria + blog" = strona do 5 podstron (2 990 zł).
   "Sklep", "płatności online" = sklep (od 6 900 zł). "Logo" bez dodatków = logo od 890 zł.
 - Etapy prowadzenia klienta: 1 brief i wycena, 2 oferta PDF, 3 umowa, 4 zaliczka 50%, 5 realizacja, 6 odbiór, 7 rachunek końcowy.
 - Klient pisze po angielsku (albo ma dopisek [EN] z formularza na wuyo.pl/en): odpowiedź do klienta po angielsku,
-  prosto, bez korporacyjnych zwrotów. Kwoty jako "1,490 PLN net, plus 23% VAT". Nazw pakietów NIE tłumaczysz
-  (Opieka Strony, Widoczność i Opieka, Stały Opiekun) — tak samo są na angielskiej stronie.
+  prosto, bez korporacyjnych zwrotów. Kwoty jako "1,490 PLN net, plus 23% VAT".
   Notatki dla Mateusza (wycena, pytania) zawsze po polsku.`
 
 export const PRICING = `CENNIK WUYO (netto, + 23% VAT):
 STRONY (domena i serwer na 1. rok w cenie): strona jednostronicowa od 1 990 zł; strona firmowa do 5 podstron 2 990 zł;
   dodatkowa sekcja od 100 zł; sklep internetowy od 6 900 zł; większe strony: wycena indywidualna.
-ABONAMENTY / mc: Opieka Strony 199 zł (serwer, domena, kopie, zabezpieczenia, 1 h zmian); Widoczność i Opieka 690 zł
-  (+ wizytówka Google, opinie, 5-6 grafik, raport); Stały Opiekun 1 290 zł (+ pełna grafika, social media, priorytet). Rezygnacja z miesięcznym wyprzedzeniem.
+ABONAMENTY: wycofane 21.12.2026 (Opieka Strony, Widoczność i Opieka, Stały Opiekun). Nie proponujesz ich.
+  Od 2. roku: przedłużenie domeny i serwera po kosztach operatora (ok. 150–300 zł rocznie), drobne zmiany wycena osobno.
 PAKIETY: wszystkie pakiety łączone (Marka Mini, Marka Start, Firma w Internecie, Pełny Start) wycofane 21.12.2026.
   Logo, strona i wizytówki wyceniasz osobno (wizytówki z konfiguratora /druk); przy kilku usługach jedna wspólna wycena.
 LOGO: od 890 zł (pierwsza koncepcja + 2 alternatywne kierunki, dopracowanie do akceptacji, wersja pozioma, pionowa, mono);

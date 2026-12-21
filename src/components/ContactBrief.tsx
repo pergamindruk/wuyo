@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Check, Send, Star, Monitor, MessageSquare, Briefcase, Mail, Phone, Copy } from "lucide-react";
 import { packages } from "@/components/PackagesSection";
-import { findPricingCard } from "@/data/pricing";
-import { pricingGroupsEn } from "@/data/pricing-en";
 import { trackFormSubmit } from "@/lib/tracking";
 import { usePathname } from "next/navigation";
 import { localeFromPath, route } from "@/lib/i18n";
@@ -133,20 +131,10 @@ export function ContactBrief() {
     useEffect(() => {
         const pakiet = searchParams.get("pakiet");
         if (pakiet) {
+            // Pakiety jednorazowe i abonamenty wycofane 21.12.2026: prefill tylko dla produktów druku.
             const webPkg = packages.find((p) => p.name === pakiet);
-            const bizPkg = locale === "en"
-                ? pricingGroupsEn.flatMap((g) => g.cards).find((c) => c.name === pakiet)
-                : findPricingCard(pakiet);
-
-            let priceStr = "";
-            let featuresList = "";
-
-            if (bizPkg) {
-                priceStr = ` (${bizPkg.price} ${bizPkg.priceSuffix})`;
-                featuresList = (locale === "en" ? "\n\nWhat the package includes:\n" : "\n\nCo zawiera ten pakiet:\n") + bizPkg.features.map((f) => `• ${f}`).join("\n");
-            } else if (webPkg) {
-                priceStr = ` (${webPkg.price})`;
-            }
+            const priceStr = webPkg ? ` (${webPkg.price})` : "";
+            const featuresList = "";
 
             switchPath("quick");
             setData((prev) => ({

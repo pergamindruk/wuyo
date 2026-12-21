@@ -1,6 +1,6 @@
+import { BackHomeButton } from "@/components/BackHomeButton";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { alternatesFor } from "@/lib/i18n";
 import { COMPANY } from "@/lib/company";
 
@@ -12,12 +12,10 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
     return (
-        <div className="flex-1 w-full bg-navy-dark pt-40 md:pt-48 pb-24 px-6 md:px-12 relative overflow-hidden">
+        <div className="flex-1 w-full bg-navy-dark pt-40 md:pt-56 pb-24 px-6 md:px-12 relative overflow-hidden">
             <div className="max-w-4xl mx-auto relative z-10">
                 <AnimatedSection>
-                    <Link href="/" className="inline-flex items-center gap-2 text-white/50 hover:text-gold transition-colors mb-12 font-medium">
-                        <ArrowLeft size={20} /> Wróć na główną
-                    </Link>
+                    <BackHomeButton className="mb-8" />
 
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">Polityka prywatności.</h1>
                     <p className="text-white/60 text-lg max-w-2xl mb-16">

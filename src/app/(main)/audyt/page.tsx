@@ -1,6 +1,7 @@
+import { BackHomeButton } from "@/components/BackHomeButton";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Search, Clock, MessageSquare } from "lucide-react";
+import { Search, Clock, MessageSquare } from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { AuditSection } from "@/components/AuditSection";
@@ -71,15 +72,10 @@ export default function AudytPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
             />
 
-            <section className="relative min-h-[40vh] flex flex-col items-center justify-center text-center px-6 pt-40 pb-12 md:pt-48 overflow-hidden">
+            <section className="relative min-h-[40vh] flex flex-col items-center justify-center text-center px-6 pt-40 pb-12 md:pt-56 overflow-hidden">
                 <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
                 <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>
-                    <Link
-                        href="/"
-                        className="inline-flex items-center gap-2 text-white/60 hover:text-gold transition-colors text-sm mb-8"
-                    >
-                        <ArrowLeft size={14} aria-hidden="true" /> Strona główna
-                    </Link>
+                    <BackHomeButton className="mb-8" />
                     <p className="eyebrow mb-4">Bezpłatnie, bez zobowiązań</p>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
                         Powiem Ci wprost,<br />co odstrasza Twoich klientów
