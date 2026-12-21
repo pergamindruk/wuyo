@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { MobileContactBar } from "@/components/MobileContactBar";
 import { SkipLink } from "@/components/SkipLink";
+import { CardSpotlight } from "@/components/motion/CardSpotlight";
 
 // Angielska wersja strony. Polska zostaje główna (x-default w hreflang), ta jest
 // dla obcokrajowców z Rzeszowa i firm spoza Polski. Bez czatu: bot zna tylko polski cennik
@@ -36,6 +37,7 @@ export default function EnglishLayout({ children }: Readonly<{ children: React.R
             <Footer locale="en" />
             <MobileContactBar />
             <ScrollToTop />
+            <CardSpotlight />
         </div>
     );
 }

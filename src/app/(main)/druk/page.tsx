@@ -14,6 +14,9 @@ import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
+import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
+import { PrintDecor } from "@/components/motion/PrintDecor";
+import { Marquee } from "@/components/motion/Marquee";
 const metadata: Metadata = {
     title: "Wizytówki i ulotki z projektem, zamów online",
     description: "Projekt i druk wizytówek, ulotek i voucherów z wysyłką w całej Polsce. Wizytówki 50 szt. z projektem od 369 zł, sam druk od 129 zł.",
@@ -128,12 +131,14 @@ const products = [
 export default function DrukPage() {
     return (
         <div className="flex-1 w-full">
+            <PauseOffscreenAnimations />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Druk", "/druk"]])) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(drukSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
             {/* ═══ HERO ═══ */}
             <section className="relative min-h-[60vh] flex flex-col items-center justify-center text-center px-6 pt-40 pb-20 md:pt-48 overflow-hidden">
+                <PrintDecor top="top-36 md:top-56" />
                 <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
 
                 <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>
@@ -161,6 +166,8 @@ export default function DrukPage() {
             </section>
 
             {/* ═══ PRODUKTY ═══ */}
+            <Marquee label="Druk firmowy" rows={[["Wizytówki zawsze z laminatem", "Vouchery z laminatem", "Naklejki cięte po obrysie", "Plik sprawdzam za darmo"], ["Projekt i druk w jednym miejscu", "Małe nakłady", "Paczkomat albo kurier", "Zwykle ~3 dni robocze"]]} />
+
             <section className="py-24 px-6 md:px-12 relative">
                 <div className="section-glow" />
                 <div className="max-w-6xl mx-auto relative z-10">

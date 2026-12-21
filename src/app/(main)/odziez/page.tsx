@@ -31,6 +31,9 @@ import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
+import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
+import { PrintDecor } from "@/components/motion/PrintDecor";
+import { Marquee } from "@/components/motion/Marquee";
 const metadata: Metadata = {
     title: "Koszulki z nadrukiem Rzeszów: nadruk DTF od 1 sztuki",
     description: "Markowe koszulki z nadrukiem DTF w Rzeszowie, bez minimum: 1 koszulka 99 zł, od 20 szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. Wycena w 24 h.",
@@ -223,12 +226,14 @@ const promises = [
 export default function OdziezPage() {
     return (
         <div className="flex-1 w-full">
+            <PauseOffscreenAnimations />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Odzież z nadrukiem", "/odziez"]])) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clothingSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
             {/* ═══ HERO: tekst + ceny od razu, zdjęcie z pracowni ═══ */}
             <section className="relative px-6 md:px-12 pt-40 pb-16 md:pt-52 md:pb-24 overflow-hidden">
+                <PrintDecor top="top-36 md:top-56" />
                 <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
 
                 <div className="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
@@ -308,6 +313,8 @@ export default function OdziezPage() {
             </section>
 
             {/* ═══ OBIETNICE ═══ */}
+            <Marquee label="Odzież z nadrukiem" rows={[["Koszulki od 1 sztuki", "Nadruk DTF na własnej prasie", "Darmowy podgląd przed wgrzaniem", "Imiona i numery z listy"], ["Koszulki 200 g/m² ze 100% bawełny", "Bluzy 320 g/m²", "Haft od 5 sztuk", "Zwykle ~3 dni robocze"]]} />
+
             <section className="px-6 md:px-12 pb-16">
                 <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">
                     {promises.map((p, i) => (

@@ -30,6 +30,8 @@ import { seoMeta } from "@/lib/seo-overrides";
 import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
+import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
+import { PrintDecor } from "@/components/motion/PrintDecor";
 const metadata: Metadata = {
     title: "Cennik odzieży z nadrukiem, druku i grafiki w Rzeszowie",
     description: "Koszulka z nadrukiem od 99 zł (60 zł od 20 szt.), wizytówki od 129 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny brutto, bez ukrytych dopłat.",
@@ -98,8 +100,10 @@ export default function PricingPage() {
     const rows = printRows();
     return (
         <div className="min-h-screen w-full bg-navy-dark pt-36 md:pt-56 pb-10 px-4 md:px-8 relative overflow-hidden">
+            <PauseOffscreenAnimations />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([["Cennik", "/cennik"]])) }} />
             <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
+            <PrintDecor top="top-36 md:top-56" />
 
             <div className="max-w-6xl mx-auto relative z-10">
 

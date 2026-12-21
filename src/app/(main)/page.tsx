@@ -12,6 +12,9 @@ import { HeroWebThreads } from "@/components/HeroWebThreads";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
 import { WorkshopPicks } from "@/components/home/WorkshopPicks";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
+import { Marquee } from "@/components/motion/Marquee";
+import { PrintDecor } from "@/components/motion/PrintDecor";
+import { CountUp } from "@/components/motion/CountUp";
 import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { whatsappLink } from "@/lib/whatsapp";
 import { staticGoogleReviews } from "@/data/google-reviews-static";
@@ -69,11 +72,15 @@ function WhatsappButton({ href, children, outline = false }: { href: string; chi
 }
 
 /** Nagłówek sekcji z numerem: „01 · Odzież z nadrukiem”. */
-function SectionHead({ eyebrow, title, lead, center = false }: { eyebrow: string; title: string; lead?: string; center?: boolean }) {
+function SectionHead({ eyebrow, title, lead, center = false, gold }: { eyebrow: string; title: string; lead?: string; center?: boolean; gold?: string }) {
+    // gold: fragment tytułu ze złotym połyskiem (klasa gold-flow, 3 przebiegi i stop).
+    const at = gold ? title.indexOf(gold) : -1;
     return (
         <AnimatedSection className={`mb-12 relative z-10 ${center ? "text-center" : ""}`}>
             <p className="eyebrow mb-4">{eyebrow}</p>
-            <h2 className={`text-3xl md:text-5xl font-bold text-white leading-tight ${center ? "max-w-4xl mx-auto" : "max-w-4xl"}`}>{title}</h2>
+            <h2 className={`text-3xl md:text-5xl font-bold text-white leading-tight ${center ? "max-w-4xl mx-auto" : "max-w-4xl"}`}>
+                {at < 0 || !gold ? title : (<>{title.slice(0, at)}<span className="gold-flow">{gold}</span>{title.slice(at + gold.length)}</>)}
+            </h2>
             {lead && <p className={`text-white/60 mt-5 text-base md:text-lg leading-relaxed ${center ? "max-w-2xl mx-auto" : "max-w-2xl"}`}>{lead}</p>}
         </AnimatedSection>
     );
@@ -163,13 +170,24 @@ export default function Home() {
                 <ScrollIndicator />
             </section>
 
+            {/* Pasek haseł: ruch między hero a ofertą. Ceny z @/data/offer. */}
+            <Marquee
+                label="Co robię"
+                rows={[
+                    [`Koszulki z nadrukiem od ${formatPln(APPAREL_TIERS[0].prices[0])}`, "Wizytówki zawsze z laminatem", "Vouchery z laminatem", "Logo od zera", "Strony WWW", "Odbiór w Rzeszowie albo wysyłka"],
+                    ["Nadruk DTF na własnej prasie", "Od 1 sztuki, bez minimum", "Darmowy podgląd przed drukiem", "Koszulki 200 g/m² ze 100% bawełny", "Bluzy 320 g/m²", "Zwykle ~3 dni robocze"],
+                ]}
+            />
+
             {/* ═══════════════════════ 01 · ODZIEŻ ═══════════════════════ */}
             <section id="odziez" className="relative py-24 md:py-28 px-6 md:px-12 scroll-mt-24">
+                <PrintDecor side="right" />
                 <div className="section-glow" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
                         eyebrow="01 · Odzież z nadrukiem"
                         title="Koszulki i bluzy na prezent, imprezę albo dla całej ekipy"
+                        gold="dla całej ekipy"
                         lead="Robię nadruki DTF, folią flex/flock, a przy małych seriach firmowych także haft. Przed wgrzaniem dostajesz podgląd: najpierw widzisz, jak wzór siądzie na materiale, dopiero potem odpalam prasę."
                     />
 
@@ -276,10 +294,12 @@ export default function Home() {
 
             {/* ═══════════════════════ 02 · DRUK ═══════════════════════ */}
             <section id="druk" className="relative py-24 md:py-28 px-6 md:px-12 scroll-mt-24 bg-white/[0.015] border-y border-white/5">
+                <PrintDecor side="left" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
                         eyebrow="02 · Wizytówki, vouchery i naklejki"
                         title="Wizytówki, vouchery i naklejki bez czekania na wielką drukarnię"
+                        gold="bez czekania"
                         lead="Projektuję i drukuję u siebie, od małych nakładów na start. Wizytówki i papeterię laminuję, więc wytrzymają lata w portfelu i na ladzie. Płacisz za sam druk z gotowego pliku albo robimy projekt od zera, który zostaje u Ciebie pod tańsze dodruki."
                     />
 
@@ -288,14 +308,14 @@ export default function Home() {
                         <AnimatedSection className="h-full">
                             <div className="glass-card h-full p-6 md:p-8">
                                 <p className="text-xs font-bold uppercase tracking-widest text-white/50 mb-3">Masz gotowy plik?</p>
-                                <p className="text-3xl md:text-4xl font-bold text-white mb-2">od {formatPln(BUSINESS_CARDS.fileOnly)}</p>
+                                <p className="text-3xl md:text-4xl font-bold text-white mb-2">od <CountUp grosze={BUSINESS_CARDS.fileOnly} /></p>
                                 <p className="text-white/60 text-sm">Sam druk wizytówek, {BUSINESS_CARDS.qty} Sprawdzam plik przed drukiem, za darmo.</p>
                             </div>
                         </AnimatedSection>
                         <AnimatedSection delay={0.08} className="h-full">
                             <div className="pricing-card pricing-card-featured h-full p-6 md:p-8">
                                 <p className="text-xs font-bold uppercase tracking-widest text-gold mb-3">Potrzebujesz projektu?</p>
-                                <p className="text-3xl md:text-4xl font-bold text-white mb-2">od {formatPln(BUSINESS_CARDS.withDesign)}</p>
+                                <p className="text-3xl md:text-4xl font-bold text-white mb-2">od <CountUp grosze={BUSINESS_CARDS.withDesign} /></p>
                                 <p className="text-white/60 text-sm">Wizytówki z projektem, {BUSINESS_CARDS.qty} <strong className="text-white">Plik produkcyjny zostaje u Ciebie.</strong></p>
                             </div>
                         </AnimatedSection>
@@ -339,6 +359,7 @@ export default function Home() {
                     <SectionHead
                         eyebrow="03 · Pakiety łączone"
                         title="Zamiast klikać po kolei, wybierz zestaw pod konkretną sytuację"
+                        gold="wybierz zestaw"
                         center
                     />
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
@@ -362,7 +383,7 @@ export default function Home() {
                                         ))}
                                     </ul>
                                     <div className="mt-auto pt-4 border-t border-white/10">
-                                        <p className="text-3xl font-bold text-white">{formatPln(p.price)}</p>
+                                        <p className="text-3xl font-bold text-white"><CountUp grosze={p.price} /></p>
                                         <p className="text-white/45 text-xs mt-1">osobno {formatPln(p.separately)} · cena brutto</p>
                                     </div>
                                 </div>
@@ -390,6 +411,14 @@ export default function Home() {
                 </div>
             </section>
 
+            <Marquee
+                label="Dlaczego WUYO"
+                rows={[
+                    ["Projekt i druk w jednym miejscu", "Bez pośredników", "Cena przed startem", "Plik sprawdzam za darmo", "Markowe koszulki, nie najtańsze"],
+                    ["Wizytówki", "Vouchery", "Naklejki", "Koszulki", "Bluzy", "Logo", "Ulotki", "Strony WWW"],
+                ]}
+            />
+
             {/* ═══════════════════════ 04 · REALIZACJE ═══════════════════════ */}
             <WorkshopPicks />
 
@@ -399,10 +428,12 @@ export default function Home() {
 
             {/* ═══════════════════════ 05 · GRAFIKA ═══════════════════════ */}
             <section id="grafika" className="relative py-24 md:py-28 px-6 md:px-12 scroll-mt-24">
+                <PrintDecor side="right" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
                         eyebrow="05 · Projekty graficzne i logo"
                         title="Potrzebujesz samego projektu? Logo, materiały do druku i grafiki do sieci"
+                        gold="Logo, materiały do druku"
                         lead="Nie musisz zamawiać u mnie druku, żeby zlecić grafikę. Projektuję znaki i materiały, które od razu nadają się do produkcji: u mnie albo w dowolnej innej drukarni."
                     />
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
@@ -434,6 +465,7 @@ export default function Home() {
                     <SectionHead
                         eyebrow="06 · Strony internetowe"
                         title="Kiedy wydruk już nie wystarcza, robię też stronę WWW"
+                        gold="stronę WWW"
                     />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
                         {WEBSITES.map((w, i) => (
