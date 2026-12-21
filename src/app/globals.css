@@ -1713,3 +1713,182 @@ body {
 .wsp-drzewo.odslon-gotowe .wsp-sciezka::after {
   animation-iteration-count: 4 !important;
 }
+
+/* ── Orbity hero (HeroOrbits): biegnące odcinki po torach wokół logo, tekstu i galerii ── */
+.orbity-hero { animation: nitki-wejscie 1.6s ease-out both; }
+.orbita-bieg { animation-name: orbita-bieg; animation-timing-function: linear; animation-iteration-count: infinite; }
+.orbita-wstecz { animation-direction: reverse; }
+@keyframes orbita-bieg { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1000; } }
+.orbity-oddech { transform-box: fill-box; transform-origin: center; animation: orbity-oddech 18s ease-in-out infinite alternate; }
+@keyframes orbity-oddech { from { transform: rotate(-0.6deg) scale(1); } to { transform: rotate(0.6deg) scale(1.012); } }
+@media (prefers-reduced-motion: reduce) {
+  .orbity-hero, .orbita-bieg, .orbity-oddech { animation: none !important; }
+}
+
+/* ── Realizacje: „arkusze z drukarni” (PortfolioGallery, 22.12.2026) ─────────
+   Karta jak wydruk próbny: znaczniki cięcia w 4 rogach, znacznik pasowania,
+   konturowy numer w tle. Wjazd i odsunięcie znaczników tylko transform/opacity. */
+.arkusz {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--opoznienie, 0s);
+}
+.arkusz.odslon-gotowe { opacity: 1; transform: none; }
+
+.arkusz-ramka { --pad: 18px; --L: 14px; --g: 5px; padding: var(--pad); }
+@media (min-width: 768px) { .arkusz-ramka { --pad: 26px; --L: 20px; --g: 6px; } }
+
+.arkusz-znacznik {
+  --odsun: 18px;
+  position: absolute;
+  width: calc(var(--L) + var(--g));
+  height: calc(var(--L) + var(--g));
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(calc(var(--dx) * var(--odsun)), calc(var(--dy) * var(--odsun))) scale(var(--sx), var(--sy));
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+  transition-delay: calc(var(--opoznienie, 0s) + 0.3s);
+}
+.arkusz-znacznik::before,
+.arkusz-znacznik::after { content: ""; position: absolute; background: rgba(255, 235, 82, 0.75); }
+.arkusz-znacznik::before { left: 0; bottom: 0; width: var(--L); height: 1px; }
+.arkusz-znacznik::after { right: 0; top: 0; width: 1px; height: var(--L); }
+.arkusz-znacznik[data-rog="lg"] { --dx: -1; --dy: -1; --sx: 1; --sy: 1; left: calc(var(--pad) - var(--L) - var(--g)); top: calc(var(--pad) - var(--L) - var(--g)); transform-origin: 100% 100%; }
+.arkusz-znacznik[data-rog="pg"] { --dx: 1; --dy: -1; --sx: -1; --sy: 1; right: calc(var(--pad) - var(--L) - var(--g)); top: calc(var(--pad) - var(--L) - var(--g)); }
+.arkusz-znacznik[data-rog="ld"] { --dx: -1; --dy: 1; --sx: 1; --sy: -1; left: calc(var(--pad) - var(--L) - var(--g)); bottom: calc(var(--pad) - var(--L) - var(--g)); }
+.arkusz-znacznik[data-rog="pd"] { --dx: 1; --dy: 1; --sx: -1; --sy: -1; right: calc(var(--pad) - var(--L) - var(--g)); bottom: calc(var(--pad) - var(--L) - var(--g)); }
+.arkusz.odslon-gotowe .arkusz-znacznik { --odsun: 0px; opacity: 1; }
+.arkusz.odslon-gotowe .arkusz-przycisk:hover .arkusz-znacznik,
+.arkusz.odslon-gotowe .arkusz-przycisk:focus-visible .arkusz-znacznik { --odsun: 7px; transition-delay: 0s; transition-duration: 0.4s; }
+
+.arkusz-pasowanie {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pad) / 2 - 8px);
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  color: rgba(255, 235, 82, 0.6);
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+  transition-delay: calc(var(--opoznienie, 0s) + 0.45s);
+}
+.arkusz.odslon-gotowe .arkusz-pasowanie { opacity: 1; transform: none; }
+
+.arkusz-numer {
+  position: absolute;
+  z-index: 0;
+  top: -0.42em;
+  left: -0.08em;
+  font-family: var(--font-ava-meridian);
+  font-weight: 900;
+  font-size: clamp(5.5rem, 13vw, 11rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 235, 82, 0.18);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arkusz, .arkusz-znacznik, .arkusz-pasowanie { transition: none; }
+  .arkusz { opacity: 1; transform: none; }
+  .arkusz-znacznik { --odsun: 0px; opacity: 1; }
+  .arkusz-pasowanie { opacity: 1; transform: none; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RUCH NA STRONIE (22.12.2026): pasek haseł, ozdobniki drukarskie,
+   karty za kursorem, ikony przy najechaniu.
+   Tylko transform/opacity. Pętle stoją poza ekranem (data-poza-ekranem)
+   i przy prefers-reduced-motion.
+   ───────────────────────────────────────────────────────────── */
+
+/* Pasek haseł */
+.marquee-row { display: flex; width: max-content; }
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.25rem;
+  padding-right: 2.25rem;
+  animation: marquee-move 48s linear infinite;
+}
+.marquee-row-rev .marquee-track { animation-direction: reverse; animation-duration: 56s; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.2vw, 1.6rem);
+  letter-spacing: -0.01em;
+}
+.marquee-row-rev .marquee-item { font-size: clamp(0.9rem, 1.6vw, 1.15rem); font-weight: 600; }
+.marquee-dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 9999px;
+  background: var(--gold, #ffeb52);
+  box-shadow: 0 0 12px rgba(255, 235, 82, 0.5);
+}
+.marquee-row-rev .marquee-dot { background: transparent; border: 1.5px solid rgba(255, 235, 82, 0.6); box-shadow: none; }
+@keyframes marquee-move { to { transform: translate3d(-100%, 0, 0); } }
+
+/* Ozdobnik drukarski: znacznik pasowania i kropki CMYK */
+.print-decor { width: 120px; height: 120px; color: rgba(255, 235, 82, 0.28); }
+.print-reg { position: absolute; top: 0; right: 0; animation: print-spin 40s linear infinite; }
+.print-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+.print-dot-c { background: #00aeef; left: 8px; top: 70px; animation: print-drift-a 13s ease-in-out infinite alternate; }
+.print-dot-m { background: #ec008c; left: 26px; top: 84px; animation: print-drift-b 17s ease-in-out infinite alternate; }
+.print-dot-y { background: #ffeb52; left: 16px; top: 98px; animation: print-drift-a 15s ease-in-out infinite alternate-reverse; }
+@keyframes print-spin { to { transform: rotate(360deg); } }
+@keyframes print-drift-a { to { transform: translate3d(18px, -14px, 0); } }
+@keyframes print-drift-b { to { transform: translate3d(-12px, 16px, 0); } }
+
+/* Ikony w kartach: obrót przy najechaniu */
+.offer-node { transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.pricing-card:hover .offer-node,
+.glass-card:hover .offer-node,
+[data-spot]:hover .offer-node { transform: rotate(-8deg) scale(1.08); }
+
+/* Karty za kursorem (CardSpotlight): pochylenie i światło, tylko z myszką */
+@media (hover: hover) and (pointer: fine) {
+  .pricing-card.is-spot,
+  .glass-card.is-spot,
+  [data-spot].is-spot {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-5px);
+    transition-duration: 0.2s;
+  }
+  .pricing-card.is-spot::after,
+  .glass-card.is-spot::after,
+  [data-spot].is-spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 235, 82, 0.11), transparent 50%);
+  }
+  .pricing-card, .glass-card, [data-spot] { position: relative; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .print-reg,
+  .print-dot { animation: none !important; }
+  .marquee-row { width: auto; flex-wrap: wrap; }
+  .marquee-track[aria-hidden] { display: none; }
+  .pricing-card:hover .offer-node,
+  .glass-card:hover .offer-node { transform: none; }
+}

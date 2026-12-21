@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { useMountTransition } from "@/lib/useMountTransition";
 import { Odslona } from "@/components/Odslona";
-import { X, ExternalLink, Maximize2, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ExternalLink, Maximize2, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { TABS, projects as projectsPl, categoryLabel, localizeProject, tabLabel, type Project } from "@/lib/projects";
 import type { Locale } from "@/lib/i18n";
 
@@ -42,6 +42,46 @@ export function PortfolioGallery({
     const tabsContainerRef = useRef<HTMLDivElement>(null);
     const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
     const [indicator, setIndicator] = useState({ left: 0, width: 0 });
+    const sekcjaRef = useRef<HTMLElement>(null);
+
+    // Lekka paralaksa zdjęć w arkuszach: tylko komputer i tylko bez „ogranicz ruch”.
+    // Jeden nasłuch przewijania na całą galerię, rysowanie w requestAnimationFrame,
+    // zmienia się wyłącznie transform (bez przeliczania układu strony).
+    useEffect(() => {
+        const sekcja = sekcjaRef.current;
+        if (!sekcja) return;
+        const duzyEkran = window.matchMedia("(min-width: 1024px)");
+        const malyRuch = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let klatka = 0;
+        const rysuj = () => {
+            klatka = 0;
+            const vh = window.innerHeight;
+            sekcja.querySelectorAll<HTMLElement>("[data-paralaksa]").forEach((el) => {
+                const r = el.parentElement!.getBoundingClientRect();
+                if (r.bottom < -100 || r.top > vh + 100) return;
+                const postep = (r.top + r.height / 2 - vh / 2) / vh;
+                el.style.transform = `translate3d(0, ${(-postep * r.height * 0.06).toFixed(1)}px, 0)`;
+            });
+        };
+        const naPrzewiniecie = () => { if (!klatka) klatka = requestAnimationFrame(rysuj); };
+        const wlacz = () => {
+            window.removeEventListener("scroll", naPrzewiniecie);
+            sekcja.querySelectorAll<HTMLElement>("[data-paralaksa]").forEach((el) => { el.style.transform = ""; });
+            if (duzyEkran.matches && !malyRuch.matches) {
+                window.addEventListener("scroll", naPrzewiniecie, { passive: true });
+                rysuj();
+            }
+        };
+        wlacz();
+        duzyEkran.addEventListener("change", wlacz);
+        malyRuch.addEventListener("change", wlacz);
+        return () => {
+            window.removeEventListener("scroll", naPrzewiniecie);
+            duzyEkran.removeEventListener("change", wlacz);
+            malyRuch.removeEventListener("change", wlacz);
+            if (klatka) cancelAnimationFrame(klatka);
+        };
+    }, [activeTab, visibleCount]);
     const { wDrzewie: panelWDrzewie, aktywny: panelAktywny } = useMountTransition(selectedProject !== null, 300);
     const { wDrzewie: podgladWDrzewie, aktywny: podgladAktywny } = useMountTransition(fullscreenSrc !== null, 220);
 
@@ -114,7 +154,7 @@ export function PortfolioGallery({
     }, [fullscreenSrc, selectedProject]);
 
     return (
-        <section id="portfolio" className="py-28 px-6 md:px-12 relative">
+        <section ref={sekcjaRef} id="portfolio" className="py-28 px-6 md:px-12 relative">
 
             {/* Decorative large background word – isolated overflow so it never adds scroll */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
@@ -126,7 +166,7 @@ export function PortfolioGallery({
                 </div>
             </div>
 
-            <div className="max-w-6xl mx-auto relative z-10">
+            <div className="max-w-[1240px] mx-auto relative z-10">
 
                 {/* Section header – editorial, left-aligned */}
                 <div className={`flex flex-col md:flex-row md:items-end md:justify-between mb-10 gap-6 ${hideHeader ? "hidden" : ""}`}>
@@ -177,64 +217,79 @@ export function PortfolioGallery({
                     </div>
                 </div>
 
-                {/* Grid */}
+                {/* „Arkusze z drukarni”: pierwsza praca na całą szerokość, dalej dwie kolumny,
+                    prawa przesunięta w dół jak rozłożone arkusze. Każdy arkusz ma znaczniki
+                    cięcia i pasowania, które wjeżdżają, gdy arkusz pojawia się na ekranie. */}
                 <div
                     key={activeTab}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+                    className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-16 md:gap-y-24 md:pb-32 pt-10"
                 >
-                    {visibleProjects.map((project, index) => (
-                        <Odslona
-                            key={project.id}
-                            className="kafel-galerii group relative overflow-hidden rounded-2xl cursor-pointer bg-white/[0.03]"
-                            kierunek="brak"
-                            margines="0px"
-                            onClick={() => openPanel(project)}
-                            // Opóźnienie jako zmienna CSS, a nie transition-delay w stylu —
-                            // inaczej styl przy elemencie wygrywałby z regułą :hover
-                            // i powiększenie kafla też startowałoby z opóźnieniem.
-                            style={{ height: "280px", "--opoznienie": `${Math.min(index, 8) * 0.05}s` } as React.CSSProperties}
-                        >
-                                {/* Image */}
-                                <Image
-                                    src={project.image}
-                                    alt={project.title}
-                                    fill
-                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                    priority={naPierwszymEkranie && index < 3}
-                                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                                    style={project.cardObjectPosition ? { objectPosition: project.cardObjectPosition } : undefined}
-                                />
-
-                                {/* Base gradient */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent z-10" />
-
-                                {/* Hover overlay */}
-                                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
-
-                                {/* Category chip */}
-                                <div className="absolute top-4 right-4 z-20 opacity-0 -translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-250">
-                                    <span className="text-xs uppercase tracking-[0.15em] font-bold text-white/80 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10">
-                                        {categoryLabel(project.category, locale)}
-                                    </span>
-                                </div>
-
-                                {/* Bottom info */}
-                                <div className="absolute bottom-0 left-0 right-0 z-20 p-5">
-                                    <div className="translate-y-1.5 group-hover:translate-y-0 transition-transform duration-300">
-                                        <h3 className="text-white font-bold text-base leading-tight">
-                                            {project.title}
-                                        </h3>
-                                        {project.desc && (
-                                            <p className="text-white/50 text-xs mt-1.5 line-clamp-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">
-                                                {project.desc}
-                                            </p>
-                                        )}
-                                    </div>
-                                    {/* Gold line */}
-                                    <div className="h-[2px] bg-gold mt-3 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-400 ease-out" />
-                                </div>
-                        </Odslona>
-                    ))}
+                    {visibleProjects.map((project, index) => {
+                        const szeroki = index === 0;
+                        const prawy = !szeroki && (index - 1) % 2 === 1;
+                        const [branza] = (project.desc ?? "").split(" · ");
+                        const nr = String(index + 1).padStart(2, "0");
+                        return (
+                            <div
+                                key={project.id}
+                                className={`relative ${szeroki ? "md:col-span-2" : ""} ${prawy ? "md:translate-y-28 lg:translate-y-36" : ""}`}
+                            >
+                                <span className="arkusz-numer" aria-hidden>{nr}</span>
+                                <Odslona
+                                    className="arkusz relative z-10"
+                                    kierunek="brak"
+                                    margines="-60px"
+                                    style={{ "--opoznienie": `${(index % 2) * 0.08}s` } as React.CSSProperties}
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => openPanel(project)}
+                                        aria-label={`${t.podglad}: ${project.title}`}
+                                        className="arkusz-przycisk group block w-full text-left rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                                    >
+                                        <div className="arkusz-ramka relative">
+                                            <span className="arkusz-znacznik" data-rog="lg" aria-hidden />
+                                            <span className="arkusz-znacznik" data-rog="pg" aria-hidden />
+                                            <span className="arkusz-znacznik" data-rog="ld" aria-hidden />
+                                            <span className="arkusz-znacznik" data-rog="pd" aria-hidden />
+                                            <svg className="arkusz-pasowanie" viewBox="0 0 20 20" aria-hidden>
+                                                <circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" strokeWidth="1" />
+                                                <path d="M10 0v20M0 10h20" stroke="currentColor" strokeWidth="1" />
+                                            </svg>
+                                            <div className={`relative overflow-hidden rounded-sm bg-white/[0.03] ${szeroki ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/3] md:aspect-[5/4]"}`}>
+                                                <div data-paralaksa className="absolute -inset-y-[7%] inset-x-0 will-change-transform">
+                                                    <Image
+                                                        src={project.image}
+                                                        alt={project.title}
+                                                        fill
+                                                        sizes={szeroki ? "(max-width: 768px) 100vw, 1200px" : "(max-width: 768px) 100vw, 600px"}
+                                                        priority={naPierwszymEkranie && index < 1}
+                                                        loading={naPierwszymEkranie && index < 1 ? undefined : "lazy"}
+                                                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                                                        style={project.cardObjectPosition ? { objectPosition: project.cardObjectPosition } : undefined}
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="mt-5 flex items-start justify-between gap-6 px-1">
+                                            <div className="min-w-0">
+                                                <h3 className={`font-bold text-white leading-tight ${szeroki ? "text-2xl md:text-4xl" : "text-xl md:text-2xl"}`}>
+                                                    {project.title}
+                                                </h3>
+                                                <p className="mt-2 text-gold text-[11px] uppercase tracking-[0.2em] font-bold">
+                                                    {categoryLabel(project.category, locale)}
+                                                    {branza ? <span className="text-gold/60"> · {branza}</span> : null}
+                                                </p>
+                                            </div>
+                                            <span className="shrink-0 grid place-items-center w-12 h-12 md:w-14 md:h-14 rounded-full border border-gold/40 text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-navy-dark group-focus-visible:bg-gold group-focus-visible:text-navy-dark" aria-hidden>
+                                                <ArrowUpRight size={22} className="transition-transform duration-300 group-hover:rotate-45 group-focus-visible:rotate-45" />
+                                            </span>
+                                        </div>
+                                    </button>
+                                </Odslona>
+                            </div>
+                        );
+                    })}
                 </div>
 
                 {/* Load more */}
