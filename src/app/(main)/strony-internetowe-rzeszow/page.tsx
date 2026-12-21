@@ -116,7 +116,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Ile trwa zbudowanie strony internetowej?",
-        a: "Termin podam po briefie, gdy wiem, ile jest pracy. Czas zależy głównie od tego, jak szybko dostanę od Ciebie teksty i zdjęcia.",
+        a: "Termin potwierdzam po uzgodnieniu zakresu prac. Czas zależy głównie od tego, jak szybko dostanę od Ciebie teksty i zdjęcia.",
     },
     {
         q: "Czy tworzysz strony dla firm spoza Rzeszowa?",
@@ -148,13 +148,13 @@ const compareRows: { label: string; values: [string, string, string] }[] = [
     { label: "Działa na telefonie", values: ["tak", "tak", "tak"] },
     { label: "Domena i serwer na 1. rok", values: ["w cenie", "w cenie", "w cenie"] },
     { label: "Od 2. roku", values: ["domena i serwer po kosztach", "domena i serwer po kosztach", "domena i serwer po kosztach"] },
-    { label: "Czas realizacji", values: ["po briefie", "po briefie", "po briefie"] },
+    { label: "Czas realizacji", values: ["po uzgodnieniu zakresu", "po uzgodnieniu zakresu", "po uzgodnieniu zakresu"] },
 ];
 
 const steps = [
     { title: "Piszesz albo dzwonisz", desc: "Mówisz, czym się zajmujesz i czego oczekujesz od strony. Kilka pytań, bez formularzy na pół godziny." },
     { title: "Wycena w 24 godziny", desc: "Dostajesz stałą cenę i zakres. Zaliczka 50% na start, reszta po akceptacji." },
-    { title: "Projekt i poprawki", desc: "Pokazuję projekt, poprawiamy do Twojej akceptacji bez dopłat. Termin potwierdzam po briefie." },
+    { title: "Projekt i poprawki", desc: "Pokazuję projekt, poprawiamy do Twojej akceptacji bez dopłat. Termin potwierdzam po uzgodnieniu zakresu prac." },
     { title: "Uruchomienie i Google", desc: "Podpinam domenę, zgłaszam stronę do Google przez Search Console i oddaję Ci dane dostępu." },
 ];
 
@@ -162,7 +162,7 @@ const packages = [
     {
         name: "One-Page",
         price: "od 2 699 zł",
-        time: "termin po briefie",
+        time: "termin po uzgodnieniu zakresu",
         desc: "Jedna strona, jeden cel. Dobra dla freelancerów, coachów i nowych firm, które chcą szybko pojawić się w internecie.",
         items: ["Projekt graficzny pod Twoją firmę", "Strona pisana od zera (Next.js)", "Formularz kontaktowy", "Ustawienia pod Google (SEO)", "Domena i hosting na 1. rok w cenie"],
         highlight: false,
@@ -170,7 +170,7 @@ const packages = [
     {
         name: "Multi-Page",
         price: "3 999 zł",
-        time: "termin po briefie",
+        time: "termin po uzgodnieniu zakresu",
         desc: "Strona z podstronami i blogiem, ustawiona pod wiele haseł w Google. Dla firm, które chcą, żeby klienci trafiali do nich z wyszukiwarki.",
         items: ["Wszystko z One-Page, a do tego:", "Każda usługa na osobnej podstronie", "Blog gotowy do publikacji", "Dane strukturalne dla Google (schema)", "Podpięcie Google Search Console"],
         highlight: true,

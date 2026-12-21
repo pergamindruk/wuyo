@@ -26,7 +26,7 @@ export const faqs: FaqItem[] = [
     },
     {
         question: "Ile zazwyczaj trwa projekt strony WWW?",
-        answer: "Termin podam po briefie, gdy wiem, ile jest pracy. Dużo zależy od tego, jak szybko dostarczysz mi teksty i zdjęcia oraz jak szybko odpisujesz z uwagami."
+        answer: "Termin potwierdzam po uzgodnieniu zakresu prac. Dużo zależy od tego, jak szybko dostarczysz mi teksty i zdjęcia oraz jak szybko odpisujesz z uwagami."
     },
     {
         question: "Skąd będę wiedział, na jakim etapie jest mój projekt?",

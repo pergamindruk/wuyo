@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 const faqs: FaqEntry[] = [
     { q: "How much does a website cost?", a: "A one-page site starts at 2,699 PLN and a multi-page business website at 3,999 PLN. The price is fixed: you get the exact amount before work starts, and it does not change. Prices are final, what you pay." },
-    { q: "How long does it take to build a website?", a: "I confirm the timing after the brief, once I know how much work there is. It mostly depends on how quickly you send me your texts and comments." },
+    { q: "How long does it take to build a website?", a: "I confirm the deadline once we agree the scope. It mostly depends on how quickly you send me your texts and comments." },
     { q: "Will I be able to edit the content myself?", a: "Yes. If you want to add posts, projects or offers yourself, I build the site on WordPress and show you how to use the dashboard. With a Next.js site you can simply message me: small changes are quoted separately, no subscription." },
     { q: "Next.js or WordPress: which should I choose?", a: "Next.js if the site is a fast business card and I make the changes. WordPress if you want to edit content yourself in a dashboard. I build both. WordPress needs regular updates: you can run them yourself or have me do them, quoted separately." },
     { q: "Do you build WooCommerce shops?", a: "Yes. A WooCommerce shop where you add products and handle orders yourself. I connect payments (PayU, Przelewy24, Tpay or Stripe) and InPost shipping. Shops start at 8,489 PLN." },
@@ -51,7 +51,7 @@ const packages = [
         price: "from 2,699 PLN",
         desc: "One page with one goal: getting customers to call or write. Good for freelancers, coaches and new businesses.",
         includes: ["Custom design made for your business", "Next.js + React (fast loading)", "Easy to use on a phone", "Contact form", "Basic Google setup (SEO)", "Light images that load fast", "Domain and server for the first year included"],
-        time: "timing after the brief",
+        time: "deadline once we agree the scope",
         highlight: false,
     },
     {
@@ -59,7 +59,7 @@ const packages = [
         price: "3,999 PLN",
         desc: "A website with subpages and a blog, set up for many Google searches. For businesses that want customers to find them through search.",
         includes: ["Everything in One-Page, plus:", "Page addresses set up for Google", "A separate page for each service", "Blog ready to publish", "Structured data for Google (schema)", "Site map for Google (sitemap)", "Google Search Console connected"],
-        time: "timing after the brief",
+        time: "deadline once we agree the scope",
         highlight: true,
     },
     {

@@ -69,7 +69,7 @@ const faqs = [
     },
     {
         q: "Ile czekam na gotowy projekt?",
-        a: "Logo i stronę: termin potwierdzam po briefie, gdy wiem, ile jest pracy. Wizytówki z drukiem i odzież z nadrukiem: zwykle ~3 dni robocze. Masz pilny termin? Napisz, sprawdzę, co się da zrobić.",
+        a: "Logo i stronę: termin potwierdzam po uzgodnieniu zakresu prac. Wizytówki z drukiem i odzież z nadrukiem: zwykle ~3 dni robocze. Masz pilny termin? Napisz, sprawdzę, co się da zrobić.",
     },
     {
         q: "Co dostaję razem z logo?",
@@ -101,7 +101,7 @@ const faqs = [
 const localOffer = [
     {
         title: "Logo i identyfikacja",
-        text: "Logo od 1 299 zł, zaprojektowane od zera. Dostajesz pliki do drukarni, na stronę i do mediów społecznościowych oraz prawa autorskie. Termin potwierdzam po briefie.",
+        text: "Logo od 1 299 zł, zaprojektowane od zera. Dostajesz pliki do drukarni, na stronę i do mediów społecznościowych oraz prawa autorskie. Termin potwierdzam po uzgodnieniu zakresu prac.",
         href: "/logo",
         link: "Projektowanie logo",
     },

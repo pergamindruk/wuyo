@@ -34,7 +34,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "How long does a logo take?",
-        a: "I confirm the timing after the brief, once I know how much work there is. A good brief shortens that time: the more I know about your business, the closer the first proposal is.",
+        a: "I confirm the deadline once we agree the scope. A good brief shortens that time: the more I know about your business, the closer the first proposal is.",
     },
     {
         q: "What do I get with my logo?",
@@ -238,7 +238,7 @@ export default function LogoDesignPage() {
                     <AnimatedSection className="mt-6">
                         <div className="glass-card p-5 text-center">
                             <p className="text-white/60 text-sm">
-                                Timing: <strong className="text-white">confirmed after the brief</strong>, once I know how much work there is.
+                                Timing: <strong className="text-white">confirmed once we agree the scope</strong>.
                             </p>
                         </div>
                     </AnimatedSection>

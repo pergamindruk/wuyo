@@ -30,7 +30,7 @@ const faqs: FaqEntry[] = [
     { q: "How much does a website cost in Rzeszów?", a: "A one-page site starts at 2,699 PLN, a business website with up to 5 pages is 3,999 PLN and an online shop starts at 8,489 PLN. Domain and hosting for the first year are included. The price is fixed: you know the amount before we start, with no hourly rate and no surprises. Prices are final, what you pay." },
     { q: "How much is it to keep the site running after the first year?", a: "The first year is included. After that I renew the domain and hosting at the rates of the provider you choose, with no markup and no subscription. You can also take them over yourself. Small changes are quoted separately." },
     { q: "Can I get a cheap website in Rzeszów?", a: "My cheapest option is a one-page site from 2,699 PLN: one page, one goal, a contact form, a basic Google setup, and a domain and server for a year. Enough for a new business, a freelancer or a single service. Cheaper offers are usually a ready-made template that is hard to get high in Google." },
-    { q: "How long does it take to build a website?", a: "I confirm the timing after the brief, once I know how much work there is. It mostly depends on how quickly you send me your texts." },
+    { q: "How long does it take to build a website?", a: "I confirm the deadline once we agree the scope. It mostly depends on how quickly you send me your texts." },
     { q: "Can the website be in English, Polish or both?", a: "Yes. I can build the site in English, Polish or both languages with a language switch, so you can reach both Polish customers and other foreigners in Rzeszów." },
     { q: "Can I edit the content myself?", a: "Yes. If you want to add posts, projects or products yourself, I build the site on WordPress and show you the dashboard. With a Next.js site just message me: small changes are quoted separately, no subscription." },
     { q: "Next.js or WordPress: which should I choose?", a: "Next.js if the site is a fast business card and I make the changes. WordPress if you want to edit content yourself or run a WooCommerce shop. I build both. WordPress needs regular updates: you can run them yourself or have me do them, quoted separately." },
@@ -57,8 +57,8 @@ const priceTable = [
 ];
 
 const packages = [
-    { name: "One-page", price: "from 2,699 PLN", time: "timing after the brief", desc: "One page, one goal. Good for freelancers, coaches and new businesses that want to get online fast.", items: ["Custom design", "Next.js + React", "Contact form", "Basic Google setup (SEO)", "Domain and server for the first year included"], highlight: false },
-    { name: "Multi-page", price: "3,999 PLN", time: "timing after the brief", desc: "A website with subpages and a blog, set up for many Google searches. For businesses that want customers to find them through search.", items: ["Everything in One-Page, plus:", "A separate page for each service", "Blog ready to publish", "Structured data for Google (schema)", "Google Search Console connected"], highlight: true },
+    { name: "One-page", price: "from 2,699 PLN", time: "deadline once we agree the scope", desc: "One page, one goal. Good for freelancers, coaches and new businesses that want to get online fast.", items: ["Custom design", "Next.js + React", "Contact form", "Basic Google setup (SEO)", "Domain and server for the first year included"], highlight: false },
+    { name: "Multi-page", price: "3,999 PLN", time: "deadline once we agree the scope", desc: "A website with subpages and a blog, set up for many Google searches. For businesses that want customers to find them through search.", items: ["Everything in One-Page, plus:", "A separate page for each service", "Blog ready to publish", "Structured data for Google (schema)", "Google Search Console connected"], highlight: true },
 ];
 
 const benefits = [
