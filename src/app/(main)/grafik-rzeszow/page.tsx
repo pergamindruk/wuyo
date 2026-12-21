@@ -14,7 +14,7 @@ import { faqPageSchema } from "@/lib/faq-schema";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Grafika Rzeszów: studio graficzne dla małych firm",
-    description: "Grafik w Rzeszowie dla małych firm: logo od 1 099 zł, strony od 2 449 zł, wizytówki od 129 zł, nadruki na odzieży. Stała cena przed startem.",
+    description: "Grafik w Rzeszowie dla małych firm: logo od 1 299 zł, strony od 2 699 zł, wizytówki od 129 zł, nadruki na odzieży. Stała cena przed startem.",
     keywords: [
         "grafika Rzeszów",
         "grafik Rzeszów",
@@ -32,7 +32,7 @@ const metadata: Metadata = {
         locale: "pl_PL",
         siteName: "WUYO",
         title: "Grafika Rzeszów: studio graficzne WUYO",
-        description: "Studio graficzne w Rzeszowie. Logo od 1 099 zł, strony od 2 449 zł, druk wizytówek i nadruki na odzieży. Wycena bez opłat w 24 h.",
+        description: "Studio graficzne w Rzeszowie. Logo od 1 299 zł, strony od 2 699 zł, druk wizytówek i nadruki na odzieży. Wycena bez opłat w 24 h.",
         url: "https://wuyo.pl/grafik-rzeszow",
         type: "website",
     },
@@ -61,7 +61,7 @@ const localSchema = {
 const faqs = [
     {
         q: "Ile kosztuje grafik w Rzeszowie?",
-        a: "Logo: od 1 099 zł. Logo z mini księgą znaku: 1 469 zł. Strona internetowa: od 2 449 zł. Wizytówki 50 szt. z projektem i drukiem: od 369 zł, sam druk z Twojego pliku: od 129 zł. To kwoty do zapłaty. Wszystkie ceny są stałe. Podaję je przed startem, nie po.",
+        a: "Logo: od 1 299 zł. Logo z mini księgą znaku: 1 699 zł. Strona internetowa: od 2 699 zł. Wizytówki 50 szt. z projektem i drukiem: od 369 zł, sam druk z Twojego pliku: od 129 zł. To kwoty do zapłaty. Wszystkie ceny są stałe. Podaję je przed startem, nie po.",
     },
     {
         q: "Czy obsługujesz firmy spoza Rzeszowa?",
@@ -101,13 +101,13 @@ const faqs = [
 const localOffer = [
     {
         title: "Logo i identyfikacja",
-        text: "Logo od 1 099 zł, zaprojektowane od zera. Dostajesz pliki do drukarni, na stronę i do mediów społecznościowych oraz prawa autorskie. Gotowe w 7–10 dni roboczych od briefu.",
+        text: "Logo od 1 299 zł, zaprojektowane od zera. Dostajesz pliki do drukarni, na stronę i do mediów społecznościowych oraz prawa autorskie. Gotowe w 7–10 dni roboczych od briefu.",
         href: "/logo",
         link: "Projektowanie logo",
     },
     {
         title: "Strony internetowe",
-        text: "Strona jednostronicowa od 2 449 zł, strona do 5 podstron 3 679 zł. Piszę ją od zera albo robię na WordPressie, jeśli chcesz sam zmieniać treść. Domena i serwer na pierwszy rok są w cenie.",
+        text: "Strona jednostronicowa od 2 699 zł, strona do 5 podstron 3 999 zł. Piszę ją od zera albo robię na WordPressie, jeśli chcesz sam zmieniać treść. Domena i serwer na pierwszy rok są w cenie.",
         href: "/strony-www",
         link: "Strony internetowe",
     },
@@ -172,14 +172,14 @@ const faqSchema = faqPageSchema(faqs);
 const services = [
     {
         title: "Logo i identyfikacja wizualna",
-        price: "od 1 099 zł",
+        price: "od 1 299 zł",
         desc: "Projekt od zera dla Twojej firmy, bez szablonów i Canvy. Dostajesz gotowe pliki do drukarni, na stronę i do mediów społecznościowych. Prawa autorskie w cenie, bez dodatkowych opłat.",
         href: "/logo",
         items: ["Logo, sam znak i warianty", "Pliki SVG, PNG i PDF do każdego użytku", "Kolory CMYK i HEX", "Prawa autorskie majątkowe"],
     },
     {
         title: "Strony internetowe",
-        price: "od 2 449 zł",
+        price: "od 2 699 zł",
         desc: "Robię strony od zera w Next.js albo na WordPressie, gdy chcesz sam zmieniać treść. Strona ładuje się szybko, działa na telefonie i Google ją widzi od pierwszego dnia.",
         href: "/strony-www",
         items: ["Szybka, wynik w PageSpeed sprawdzam przed oddaniem", "Ustawiona pod Google od startu", "Wygląda i działa na każdym telefonie", "Stawiam ją na Twoim serwerze"],

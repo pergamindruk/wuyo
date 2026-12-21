@@ -129,8 +129,8 @@ export const COMBO_PACKAGES: ComboPackage[] = [
         name: "Firma w Sieci",
         forWho: "Chcesz, żeby klient znalazł Cię w Google i miał wizytówkę w ręku.",
         items: ["Strona One-Page (domena i serwer na pierwszy rok w cenie)", "100 wizytówek z projektem i drukiem", "Kod QR na wizytówce prowadzący do strony"],
-        price: 264900,
-        separately: 288800, // 2 449 + 439
+        price: 289900,
+        separately: 313800, // 2 699 + 439
         bridge: true,
     },
 ];
@@ -138,7 +138,7 @@ export const COMBO_PACKAGES: ComboPackage[] = [
 // ─── Grafika ───────────────────────────────────────────────────────────────
 
 export const DESIGN_ROWS = [
-    { name: "Logo i podstawowa identyfikacja", note: "3 kierunki do wyboru, pliki do druku i internetu", price: "od 1 099 zł" },
+    { name: "Logo i podstawowa identyfikacja", note: "3 kierunki do wyboru, pliki do druku i internetu", price: "od 1 299 zł" },
     { name: "Ulotki, plakaty, menu, katalogi", note: "ulotka od 239 zł, menu A4 349 zł, plakat 439 zł", price: "od 239 zł" },
     { name: "Banery i wielki format", note: "sam projekt i plik pod dowolną drukarnię", price: "od 409 zł" },
     { name: "Grafiki do sieci i mediów społecznościowych", note: "pojedyncza grafika 189 zł, 4 grafiki 649 zł", price: "od 189 zł" },
@@ -150,8 +150,8 @@ export const HOURLY_RATE = "169 zł";
 // ─── Strony WWW ────────────────────────────────────────────────────────────
 
 export const WEBSITES = [
-    { name: "Strona One-Page", price: "od 2 449 zł", note: "Jedna przewijana strona: oferta, realizacje, kontakt. Domena i serwer na pierwszy rok w cenie." },
-    { name: "Strona firmowa (do 5 podstron)", price: "3 679 zł", note: "Osobne podstrony usług, pod Google i telefon. Next.js albo WordPress." },
+    { name: "Strona One-Page", price: "od 2 699 zł", note: "Jedna przewijana strona: oferta, realizacje, kontakt. Domena i serwer na pierwszy rok w cenie." },
+    { name: "Strona firmowa (do 5 podstron)", price: "3 999 zł", note: "Osobne podstrony usług, pod Google i telefon. Next.js albo WordPress." },
 ];
 
 /** Po pierwszym roku: bez abonamentu (abonamenty opieki wycofane 21.12.2026). */

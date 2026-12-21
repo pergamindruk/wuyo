@@ -20,7 +20,7 @@ export const priceRanges: PriceRangeGroup[] = [
         title: "Projekt graficzny",
         note: "Sam projekt. Druk liczony osobno. Masz gotowe logo, zdjęcia i teksty? To skład, a nie projekt, więc taniej.",
         items: [
-            { name: "Logo i identyfikacja wizualna", price: "1 099 – 1 469 zł" },
+            { name: "Logo i identyfikacja wizualna", price: "1 299 – 1 699 zł" },
             { name: "Materiały do druku (wizytówka, ulotka, plakat, menu)", price: "199 – 599 zł" },
             { name: "Projekt reklamy zewnętrznej (baner, roll-up, szyld)", price: "409 – 809 zł" },
             { name: "Skład baneru z kompletnych materiałów", price: "od 329 zł" },
@@ -53,8 +53,8 @@ export const priceRanges: PriceRangeGroup[] = [
         title: "Strony internetowe",
         note: "Next.js, SEO lokalne, dopracowana wersja mobilna. Domena i serwer na pierwszy rok w cenie. Po roku przedłużenie domeny i serwera po kosztach, drobne zmiany wyceniam osobno. Bez abonamentu.",
         items: [
-            { name: "Strona jednostronicowa (one-page)", price: "od 2 449 zł" },
-            { name: "Strona firmowa do 5 podstron", price: "3 679 zł" },
+            { name: "Strona jednostronicowa (one-page)", price: "od 2 699 zł" },
+            { name: "Strona firmowa do 5 podstron", price: "3 999 zł" },
             { name: "Sklep internetowy", price: "od 8 489 zł" },
         ],
     },

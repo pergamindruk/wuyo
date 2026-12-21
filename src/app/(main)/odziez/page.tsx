@@ -573,7 +573,7 @@ export default function OdziezPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-1">Nie masz logo?</p>
                                 <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors">Logo dla firmy →</Link>
-                                <p className="text-white/60 text-xs mt-1">od {pln(109900)}</p>
+                                <p className="text-white/60 text-xs mt-1">od {pln(129900)}</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-1">Potrzebujesz wizytówek?</p>

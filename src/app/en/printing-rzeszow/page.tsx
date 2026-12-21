@@ -141,7 +141,7 @@ export default function PrintingRzeszowPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Need a logo too?</p>
                                 <Link href={route("logo", "en")} className="font-bold text-white hover:text-gold transition-colors text-sm">Logo design →</Link>
-                                <p className="text-white/60 text-xs mt-1">from 1,099 PLN · designed from scratch</p>
+                                <p className="text-white/60 text-xs mt-1">from 1,299 PLN · designed from scratch</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Designer in Rzeszów</p>

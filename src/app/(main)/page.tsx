@@ -426,7 +426,7 @@ export default function Home() {
                     />
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
                         {[
-                            { icon: "logo" as const, title: "Logo i identyfikacja wizualna", price: "od 1 099 zł", note: "3 kierunki do wyboru, wersja pozioma, pionowa i jednokolorowa. Pliki na własność.", href: "/logo" },
+                            { icon: "logo" as const, title: "Logo i identyfikacja wizualna", price: "od 1 299 zł", note: "3 kierunki do wyboru, wersja pozioma, pionowa i jednokolorowa. Pliki na własność.", href: "/logo" },
                             { icon: "design" as const, title: "Projekty do druku (również wielki format)", price: "od 239 zł", note: "Ulotki, plakaty, menu, banery i roll-upy. Plik gotowy pod dowolną drukarnię.", href: "/cennik#grafika" },
                             { icon: "social" as const, title: "Grafiki do internetu i mediów społecznościowych", price: "od 189 zł", note: "Posty, karuzele i okładki w jednym stylu z Twoją firmą.", href: "/cennik#grafika" },
                         ].map((c, i) => (

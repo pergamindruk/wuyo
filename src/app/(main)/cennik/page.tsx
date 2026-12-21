@@ -32,7 +32,7 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Cennik odzieży z nadrukiem, druku i grafiki w Rzeszowie",
-    description: "Koszulka z nadrukiem od 99 zł (60 zł od 20 szt.), wizytówki od 129 zł, logo od 1 099 zł, strona od 2 449 zł. Ceny brutto, bez ukrytych dopłat.",
+    description: "Koszulka z nadrukiem od 99 zł (60 zł od 20 szt.), wizytówki od 129 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny brutto, bez ukrytych dopłat.",
     openGraph: {
         type: "website",
         locale: "pl_PL",
@@ -44,7 +44,7 @@ const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "Cennik | WUYO Dobra Grafa",
-        description: "Koszulka z nadrukiem od 99 zł, wizytówki od 129 zł, logo od 1 099 zł, strona od 2 449 zł. Ceny brutto.",
+        description: "Koszulka z nadrukiem od 99 zł, wizytówki od 129 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny brutto.",
     },
     alternates: alternatesFor("pricing", "pl"),
 };

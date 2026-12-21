@@ -254,7 +254,7 @@ export default function BaneryRzeszowPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Nie masz jeszcze logo?</p>
                                 <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors text-sm">Logo dla firmy →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 1 099 zł · projekt od zera</p>
+                                <p className="text-white/60 text-xs mt-1">od 1 299 zł · projekt od zera</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Druk w Rzeszowie</p>

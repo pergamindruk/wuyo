@@ -14,12 +14,12 @@ import { alternatesFor, route } from "@/lib/i18n";
 // Ceny 1:1 z polskiej /strony-internetowe-rzeszow. Zmiana ceny = zmiana w obu plikach.
 
 export const metadata: Metadata = {
-    title: "Web design in Rzeszów: websites from 2,449 PLN",
-    description: "Websites for businesses in Rzeszów, Poland: one-page from 2,449 PLN, up to 5 pages 3,679 PLN, online shop from 8,489 PLN. Domain and hosting for a year included.",
+    title: "Web design in Rzeszów: websites from 2,699 PLN",
+    description: "Websites for businesses in Rzeszów, Poland: one-page from 2,699 PLN, up to 5 pages 3,999 PLN, online shop from 8,489 PLN. Domain and hosting for a year included.",
     alternates: alternatesFor("websitesRzeszow", "en"),
     openGraph: {
         title: "Web design in Rzeszów | WUYO",
-        description: "Fast websites on Next.js or WordPress for businesses in Rzeszów. One-page from 2,449 PLN. Quote within 24h.",
+        description: "Fast websites on Next.js or WordPress for businesses in Rzeszów. One-page from 2,699 PLN. Quote within 24h.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/en/web-design-rzeszow",
         locale: "en_GB",
@@ -27,14 +27,14 @@ export const metadata: Metadata = {
 };
 
 const faqs: FaqEntry[] = [
-    { q: "How much does a website cost in Rzeszów?", a: "A one-page site starts at 2,449 PLN, a business website with up to 5 pages is 3,679 PLN and an online shop starts at 8,489 PLN. Domain and hosting for the first year are included. The price is fixed: you know the amount before we start, with no hourly rate and no surprises. Prices are final, what you pay." },
+    { q: "How much does a website cost in Rzeszów?", a: "A one-page site starts at 2,699 PLN, a business website with up to 5 pages is 3,999 PLN and an online shop starts at 8,489 PLN. Domain and hosting for the first year are included. The price is fixed: you know the amount before we start, with no hourly rate and no surprises. Prices are final, what you pay." },
     { q: "How much is it to keep the site running after the first year?", a: "The first year is included. After that I renew the domain and hosting at the rates of the provider you choose, with no markup and no subscription. You can also take them over yourself. Small changes are quoted separately." },
-    { q: "Can I get a cheap website in Rzeszów?", a: "My cheapest option is a one-page site from 2,449 PLN: one page, one goal, a contact form, a basic Google setup, and a domain and server for a year. Enough for a new business, a freelancer or a single service. Cheaper offers are usually a ready-made template that is hard to get high in Google." },
+    { q: "Can I get a cheap website in Rzeszów?", a: "My cheapest option is a one-page site from 2,699 PLN: one page, one goal, a contact form, a basic Google setup, and a domain and server for a year. Enough for a new business, a freelancer or a single service. Cheaper offers are usually a ready-made template that is hard to get high in Google." },
     { q: "How long does it take to build a website?", a: "7–14 working days, for both one-page and multi-page sites. It mostly depends on how quickly you send me your texts." },
     { q: "Can the website be in English, Polish or both?", a: "Yes. I can build the site in English, Polish or both languages with a language switch, so you can reach both Polish customers and other foreigners in Rzeszów." },
     { q: "Can I edit the content myself?", a: "Yes. If you want to add posts, projects or products yourself, I build the site on WordPress and show you the dashboard. With a Next.js site just message me: small changes are quoted separately, no subscription." },
     { q: "Next.js or WordPress: which should I choose?", a: "Next.js if the site is a fast business card and I make the changes. WordPress if you want to edit content yourself or run a WooCommerce shop. I build both. WordPress needs regular updates: you can run them yourself or have me do them, quoted separately." },
-    { q: "Do you build WordPress websites in Rzeszów?", a: "Yes. A WordPress business website with up to 5 pages is 3,679 PLN, the same as a site written from scratch. A WooCommerce shop with up to 30 products starts at 8,489 PLN. A one-hour dashboard training, recorded for you, is included. It needs regular updates, which you can run yourself or have me do." },
+    { q: "Do you build WordPress websites in Rzeszów?", a: "Yes. A WordPress business website with up to 5 pages is 3,999 PLN, the same as a site written from scratch. A WooCommerce shop with up to 30 products starts at 8,489 PLN. A one-hour dashboard training, recorded for you, is included. It needs regular updates, which you can run yourself or have me do." },
     { q: "A cheap website: what should I check?", a: "Before you pay a deposit, ask four things. Whose name the domain will be registered in. How much you will pay in the second year. Whether the site is yours after payment or just rented in a website builder. And whether it is designed for your business or a ready-made template. A cheap offer is not always bad, but you should know what you are paying for." },
 ];
 
@@ -49,16 +49,16 @@ const serviceSchema = {
 };
 
 const priceTable = [
-    { name: "One-page website", price: "from 2,449 PLN" },
-    { name: "Business website up to 5 pages", price: "3,679 PLN" },
+    { name: "One-page website", price: "from 2,699 PLN" },
+    { name: "Business website up to 5 pages", price: "3,999 PLN" },
     { name: "Online shop", price: "from 8,489 PLN" },
     { name: "Extra section on an existing site", price: "from 129 PLN" },
     { name: "Domain and hosting after the first year", price: "at cost" },
 ];
 
 const packages = [
-    { name: "One-page", price: "from 2,449 PLN", time: "7–14 working days", desc: "One page, one goal. Good for freelancers, coaches and new businesses that want to get online fast.", items: ["Custom design", "Next.js + React", "Contact form", "Basic Google setup (SEO)", "Domain and server for the first year included"], highlight: false },
-    { name: "Multi-page", price: "3,679 PLN", time: "7–14 working days", desc: "A website with subpages and a blog, set up for many Google searches. For businesses that want customers to find them through search.", items: ["Everything in One-Page, plus:", "A separate page for each service", "Blog ready to publish", "Structured data for Google (schema)", "Google Search Console connected"], highlight: true },
+    { name: "One-page", price: "from 2,699 PLN", time: "7–14 working days", desc: "One page, one goal. Good for freelancers, coaches and new businesses that want to get online fast.", items: ["Custom design", "Next.js + React", "Contact form", "Basic Google setup (SEO)", "Domain and server for the first year included"], highlight: false },
+    { name: "Multi-page", price: "3,999 PLN", time: "7–14 working days", desc: "A website with subpages and a blog, set up for many Google searches. For businesses that want customers to find them through search.", items: ["Everything in One-Page, plus:", "A separate page for each service", "Blog ready to publish", "Structured data for Google (schema)", "Google Search Console connected"], highlight: true },
 ];
 
 const benefits = [
@@ -99,7 +99,7 @@ export default function WebDesignRzeszowPage() {
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
                             { stat: "< 1s", label: "loading time (LCP)" },
-                            { stat: "2,449 PLN", label: "one-page from" },
+                            { stat: "2,699 PLN", label: "one-page from" },
                             { stat: "24h", label: "to get a quote" },
                         ].map((item) => (
                             <div key={item.label}>
@@ -190,7 +190,7 @@ export default function WebDesignRzeszowPage() {
                         <div className="glass-card p-6 md:p-8">
                             <h3 className="text-xl font-bold text-white mb-3">WordPress websites: what you get and what it costs</h3>
                             <p className="text-white/60 text-sm leading-relaxed mb-4">
-                                A WordPress business website with up to 5 pages is 3,679 PLN, the same as a site written from scratch: you don&apos;t pay extra for the dashboard. A WooCommerce shop with up to 30 products starts at 8,489 PLN. Every WordPress site comes with a one-hour dashboard training that I record for you.
+                                A WordPress business website with up to 5 pages is 3,999 PLN, the same as a site written from scratch: you don&apos;t pay extra for the dashboard. A WooCommerce shop with up to 30 products starts at 8,489 PLN. Every WordPress site comes with a one-hour dashboard training that I record for you.
                             </p>
                             <p className="text-white/60 text-sm leading-relaxed">
                                 The difference: WordPress has a dashboard where you edit the content yourself. A site written from scratch has no dashboard, I make the changes when you ask, but it loads faster and needs no weekly updates. So WordPress needs regular updates, a custom site hardly any. More in{" "}
@@ -212,7 +212,7 @@ export default function WebDesignRzeszowPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Need a logo too?</p>
                                 <Link href={route("logo", "en")} className="font-bold text-white hover:text-gold transition-colors text-sm">Logo design →</Link>
-                                <p className="text-white/60 text-xs mt-1">from 1,099 PLN · designed from scratch</p>
+                                <p className="text-white/60 text-xs mt-1">from 1,299 PLN · designed from scratch</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Designer in Rzeszów</p>

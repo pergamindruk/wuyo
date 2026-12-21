@@ -13,20 +13,20 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
-    title: "Projektowanie logo Rzeszów: od 1 099 zł, 3 koncepcje",
-    description: "Projekt logo dla firmy z Rzeszowa i okolic: 3 koncepcje, pliki do druku i internetu, prawa autorskie w cenie. Od 1 099 zł. Zobacz zakres i cennik.",
+    title: "Projektowanie logo Rzeszów: od 1 299 zł, 3 koncepcje",
+    description: "Projekt logo dla firmy z Rzeszowa i okolic: 3 koncepcje, pliki do druku i internetu, prawa autorskie w cenie. Od 1 299 zł. Zobacz zakres i cennik.",
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Logo dla firmy od 1 099 zł | WUYO Rzeszów",
-        description: "Logo z procesem, plikami wektorowymi i prawami autorskimi. Od 1 099 zł. Termin 7–10 dni roboczych. Wycena w 24h.",
+        title: "Logo dla firmy od 1 299 zł | WUYO Rzeszów",
+        description: "Logo z procesem, plikami wektorowymi i prawami autorskimi. Od 1 299 zł. Termin 7–10 dni roboczych. Wycena w 24h.",
         url: "https://wuyo.pl/logo",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
         title: "Projektowanie Logo dla Firm | WUYO",
-        description: "Logo od 1 099 zł — pełen pakiet plików, CMYK, prawa autorskie. Rzeszów i cała Polska.",
+        description: "Logo od 1 299 zł — pełen pakiet plików, CMYK, prawa autorskie. Rzeszów i cała Polska.",
     },
     alternates: alternatesFor("logo", "pl"),
     keywords: [
@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztuje zaprojektowanie logo?",
-        a: "Logotyp od 1 099 zł, logo z mini księgą znaku 1 469 zł, lifting istniejącego logo od 1 239 zł. Wizytówki z nowym logo zamówisz osobno w konfiguratorze druku, od 129 zł za sam druk. Cena jest stała i znasz ją przed startem, nie po.",
+        a: "Logotyp od 1 299 zł, logo z mini księgą znaku 1 699 zł, lifting istniejącego logo od 1 239 zł. Wizytówki z nowym logo zamówisz osobno w konfiguratorze druku, od 129 zł za sam druk. Cena jest stała i znasz ją przed startem, nie po.",
     },
     {
         q: "Ile trwa projekt logo?",
@@ -122,12 +122,12 @@ const serviceSchema = {
             {
                 "@type": "Offer",
                 "itemOffered": { "@type": "Service", "name": "Logotyp (baza)" },
-                "priceSpecification": { "@type": "PriceSpecification", "price": "1099", "priceCurrency": "PLN", "minPrice": "1099" },
+                "priceSpecification": { "@type": "PriceSpecification", "price": "1299", "priceCurrency": "PLN", "minPrice": "1299" },
             },
             {
                 "@type": "Offer",
                 "itemOffered": { "@type": "Service", "name": "Logo + mini księga znaku" },
-                "priceSpecification": { "@type": "PriceSpecification", "price": "1469", "priceCurrency": "PLN" },
+                "priceSpecification": { "@type": "PriceSpecification", "price": "1699", "priceCurrency": "PLN" },
             },
             {
                 "@type": "Offer",
@@ -142,7 +142,7 @@ const serviceSchema = {
 const packages = [
     {
         name: "Logotyp",
-        price: "od 1 099 zł",
+        price: "od 1 299 zł",
         desc: "Podstawa: logo gotowe do użycia od razu.",
         includes: [
             "Logo w kolorze i w wersji czarno-białej",
@@ -156,7 +156,7 @@ const packages = [
     },
     {
         name: "Logo + mini księga znaku",
-        price: "1 469 zł",
+        price: "1 699 zł",
         desc: "Logo z zasadami użycia. Drukarnia, hafciarnia czy grawer wiedzą, jak znak ma wyglądać.",
         includes: [
             "Wszystko z pakietu Logotyp, a do tego:",

@@ -14,8 +14,8 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
-    title: "Strony internetowe Rzeszów: od 2 449 zł, też WordPress",
-    description: "Strony internetowe w Rzeszowie: strona od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. Domena i serwer na rok w cenie. Wycena w 24 h.",
+    title: "Strony internetowe Rzeszów: od 2 699 zł, też WordPress",
+    description: "Strony internetowe w Rzeszowie: strona od 2 699 zł, do 5 podstron 3 999 zł, sklep od 8 489 zł. Domena i serwer na rok w cenie. Wycena w 24 h.",
     keywords: [
         "strony internetowe Rzeszów",
         "strony internetowe Rzeszów cennik",
@@ -35,15 +35,15 @@ const metadata: Metadata = {
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Strony internetowe Rzeszów: cennik od 2 449 zł | WUYO",
-        description: "Cennik stron dla firm: od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. Strona pisana od zera albo WordPress w tej samej cenie. Wycena w 24 h.",
+        title: "Strony internetowe Rzeszów: cennik od 2 699 zł | WUYO",
+        description: "Cennik stron dla firm: od 2 699 zł, do 5 podstron 3 999 zł, sklep od 8 489 zł. Strona pisana od zera albo WordPress w tej samej cenie. Wycena w 24 h.",
         url: "https://wuyo.pl/strony-internetowe-rzeszow",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Strony internetowe Rzeszów: cennik od 2 449 zł | WUYO",
-        description: "Strony dla firm: od 2 449 zł, do 5 podstron 3 679 zł, sklep od 8 489 zł. Też WordPress.",
+        title: "Strony internetowe Rzeszów: cennik od 2 699 zł | WUYO",
+        description: "Strony dla firm: od 2 699 zł, do 5 podstron 3 999 zł, sklep od 8 489 zł. Też WordPress.",
     },
     alternates: alternatesFor("websitesRzeszow", "pl"),
 };
@@ -72,8 +72,8 @@ const localSchema = {
         "@type": "OfferCatalog",
         "name": "Pakiety stron internetowych",
         "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Strona One-Page" }, "priceSpecification": { "@type": "PriceSpecification", "price": "2449", "priceCurrency": "PLN", "minPrice": "2449" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Strona firmowa do 5 podstron" }, "priceSpecification": { "@type": "PriceSpecification", "price": "3679", "priceCurrency": "PLN" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Strona One-Page" }, "priceSpecification": { "@type": "PriceSpecification", "price": "2699", "priceCurrency": "PLN", "minPrice": "2699" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Strona firmowa do 5 podstron" }, "priceSpecification": { "@type": "PriceSpecification", "price": "3999", "priceCurrency": "PLN" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sklep internetowy" }, "priceSpecification": { "@type": "PriceSpecification", "price": "8489", "priceCurrency": "PLN", "minPrice": "8489" } },
         ],
     },
@@ -84,15 +84,15 @@ const localSchema = {
 const faqs: FaqEntry[] = [
     {
         q: "Gdzie zrobić tanią stronę internetową w Rzeszowie?",
-        a: "Najtańsza sensowna opcja to strona jednostronicowa od 2 449 zł: jedna strona z ofertą, galerią, opiniami, mapą i formularzem, działająca na telefonie, z podstawowym SEO lokalnym. Domena i hosting na pierwszy rok są w cenie. Taniej da się zrobić stronę z szablonu, ale zwykle bez SEO i z dopłatami za każdą zmianę. Na co uważać przy tanich ofertach, opisałem we wpisie o tanich stronach internetowych.",
+        a: "Najtańsza sensowna opcja to strona jednostronicowa od 2 699 zł: jedna strona z ofertą, galerią, opiniami, mapą i formularzem, działająca na telefonie, z podstawowym SEO lokalnym. Domena i hosting na pierwszy rok są w cenie. Taniej da się zrobić stronę z szablonu, ale zwykle bez SEO i z dopłatami za każdą zmianę. Na co uważać przy tanich ofertach, opisałem we wpisie o tanich stronach internetowych.",
     },
     {
         q: "Ile kosztuje strona internetowa w Rzeszowie? Jaki masz cennik?",
-        a: "Strona jednostronicowa (one-page) od 2 449 zł, strona firmowa do 5 podstron 3 679 zł, sklep internetowy od 8 489 zł. Dodatkowa sekcja na gotowej stronie od 129 zł. Domena i hosting na pierwszy rok są w cenie. To kwoty do zapłaty, na fakturze nic nie dochodzi. Cena jest stała. Znasz kwotę przed startem, bez stawki godzinowej i niespodzianek po fakturze.",
+        a: "Strona jednostronicowa (one-page) od 2 699 zł, strona firmowa do 5 podstron 3 999 zł, sklep internetowy od 8 489 zł. Dodatkowa sekcja na gotowej stronie od 129 zł. Domena i hosting na pierwszy rok są w cenie. To kwoty do zapłaty, na fakturze nic nie dochodzi. Cena jest stała. Znasz kwotę przed startem, bez stawki godzinowej i niespodzianek po fakturze.",
     },
     {
         q: "Czy robisz strony na WordPressie w Rzeszowie?",
-        a: "Tak. Strona firmowa na WordPressie do 5 podstron kosztuje 3 679 zł, tyle samo co strona pisana od zera. Sklep na WooCommerce do 30 produktów od 8 489 zł. W cenie jest godzina szkolenia z panelu, nagrana dla Ciebie. Taka strona potrzebuje regularnych aktualizacji. Możesz robić je sam w panelu albo zlecić mi, wtedy wyceniam je osobno.",
+        a: "Tak. Strona firmowa na WordPressie do 5 podstron kosztuje 3 999 zł, tyle samo co strona pisana od zera. Sklep na WooCommerce do 30 produktów od 8 489 zł. W cenie jest godzina szkolenia z panelu, nagrana dla Ciebie. Taka strona potrzebuje regularnych aktualizacji. Możesz robić je sam w panelu albo zlecić mi, wtedy wyceniam je osobno.",
     },
     {
         q: "WordPress czy strona pisana od zera: czym się różnią?",
@@ -131,8 +131,8 @@ const faqs: FaqEntry[] = [
 const faqSchema = faqPageSchema(faqs);
 
 const priceTable = [
-    { name: "Strona jednostronicowa (one-page)", price: "od 2 449 zł" },
-    { name: "Strona firmowa do 5 podstron", price: "3 679 zł" },
+    { name: "Strona jednostronicowa (one-page)", price: "od 2 699 zł" },
+    { name: "Strona firmowa do 5 podstron", price: "3 999 zł" },
     { name: "Sklep internetowy", price: "od 8 489 zł" },
     { name: "Dodatkowa sekcja na istniejącej stronie", price: "od 129 zł" },
     { name: "Domena i serwer po pierwszym roku", price: "po kosztach" },
@@ -141,7 +141,7 @@ const priceTable = [
 // Porównanie wariantów. Ceny jak w CENNIK.md 4.1 i 4.3 (zmiana tam = zmiana tu).
 const compareCols = ["Strona jednostronicowa", "Strona firmowa", "Sklep internetowy"];
 const compareRows: { label: string; values: [string, string, string] }[] = [
-    { label: "Cena", values: ["od 2 449 zł", "3 679 zł", "od 8 489 zł"] },
+    { label: "Cena", values: ["od 2 699 zł", "3 999 zł", "od 8 489 zł"] },
     { label: "Wielkość", values: ["jedna strona: oferta, galeria, opinie, mapa, formularz", "do 5 podstron, osobna podstrona dla każdej usługi", "do 30 produktów"] },
     { label: "Na czym", values: ["Next.js", "Next.js albo WordPress", "WordPress + WooCommerce"] },
     { label: "Sam zmieniasz treść", values: ["nie, zmiany robię ja", "tak, jeśli wybierzesz WordPress", "tak, w panelu sklepu"] },
@@ -161,7 +161,7 @@ const steps = [
 const packages = [
     {
         name: "One-Page",
-        price: "od 2 449 zł",
+        price: "od 2 699 zł",
         time: "7–14 dni roboczych",
         desc: "Jedna strona, jeden cel. Dobra dla freelancerów, coachów i nowych firm, które chcą szybko pojawić się w internecie.",
         items: ["Projekt graficzny pod Twoją firmę", "Strona pisana od zera (Next.js)", "Formularz kontaktowy", "Ustawienia pod Google (SEO)", "Domena i hosting na 1. rok w cenie"],
@@ -169,7 +169,7 @@ const packages = [
     },
     {
         name: "Multi-Page",
-        price: "3 679 zł",
+        price: "3 999 zł",
         time: "7–14 dni roboczych",
         desc: "Strona z podstronami i blogiem, ustawiona pod wiele haseł w Google. Dla firm, które chcą, żeby klienci trafiali do nich z wyszukiwarki.",
         items: ["Wszystko z One-Page, a do tego:", "Każda usługa na osobnej podstronie", "Blog gotowy do publikacji", "Dane strukturalne dla Google (schema)", "Podpięcie Google Search Console"],
@@ -216,7 +216,7 @@ export default function StronyInternetowerRzeszowPage() {
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
                             { stat: "< 1s", label: "czas ładowania (LCP)" },
-                            { stat: "od 2 449 zł", label: "strona One-Page" },
+                            { stat: "od 2 699 zł", label: "strona One-Page" },
                             { stat: "24h", label: "czas na wycenę" },
                         ].map((item, i) => (
                             <div key={i}>
@@ -353,9 +353,9 @@ export default function StronyInternetowerRzeszowPage() {
 
                     <AnimatedSection className="mt-6">
                         <div className="glass-card p-6 border-l-2 border-gold">
-                            <h3 className="font-bold text-white mb-2">Tanie strony internetowe w Rzeszowie: kiedy wystarczy one-page za 2 449 zł</h3>
+                            <h3 className="font-bold text-white mb-2">Tanie strony internetowe w Rzeszowie: kiedy wystarczy one-page za 2 699 zł</h3>
                             <p className="text-white/60 text-sm leading-relaxed">
-                                Jeśli dopiero startujesz albo sprzedajesz jedną usługę, wystarczy strona jednostronicowa od 2 449 zł. Jedna strona, jeden cel, formularz kontaktowy i SEO od pierwszego dnia. Rozbudujesz ją później, gdy firma urośnie. Nie płacisz za podstrony, których dziś nikt nie czyta. Porównanie znajdziesz we wpisie{" "}
+                                Jeśli dopiero startujesz albo sprzedajesz jedną usługę, wystarczy strona jednostronicowa od 2 699 zł. Jedna strona, jeden cel, formularz kontaktowy i SEO od pierwszego dnia. Rozbudujesz ją później, gdy firma urośnie. Nie płacisz za podstrony, których dziś nikt nie czyta. Porównanie znajdziesz we wpisie{" "}
                                 <Link href="/blog/strona-one-page-czy-multi-page" className="text-gold hover:underline">one page czy multi page</Link>.
                             </p>
                         </div>
@@ -391,7 +391,7 @@ export default function StronyInternetowerRzeszowPage() {
                         <div className="glass-card p-6 md:p-8">
                             <h3 className="text-xl font-bold text-white mb-3">Strony na WordPressie: co dostajesz i ile to kosztuje</h3>
                             <p className="text-white/60 text-sm leading-relaxed mb-4">
-                                Tak, robię strony na WordPressie. Strona firmowa do 5 podstron kosztuje 3 679 zł, tyle samo co strona pisana od zera. Za panel nie dopłacasz. Sklep na WooCommerce do 30 produktów kosztuje od 8 489 zł. Do każdej strony na WordPressie dostajesz godzinę szkolenia z panelu. Nagrywam ją, więc za pół roku odtworzysz, jak dodać zdjęcie albo zmienić cennik.
+                                Tak, robię strony na WordPressie. Strona firmowa do 5 podstron kosztuje 3 999 zł, tyle samo co strona pisana od zera. Za panel nie dopłacasz. Sklep na WooCommerce do 30 produktów kosztuje od 8 489 zł. Do każdej strony na WordPressie dostajesz godzinę szkolenia z panelu. Nagrywam ją, więc za pół roku odtworzysz, jak dodać zdjęcie albo zmienić cennik.
                             </p>
                             <p className="text-white/60 text-sm leading-relaxed mb-4">
                                 Różnica jest jedna. WordPress ma panel, w którym sam zmieniasz treść. Strona pisana od zera panelu nie ma, zmiany robię ja, gdy do mnie napiszesz. Za to ładuje się szybciej i nie trzeba jej co tydzień aktualizować. WordPress wymaga więc regularnych aktualizacji, strona pisana od zera prawie wcale.
@@ -471,7 +471,7 @@ export default function StronyInternetowerRzeszowPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz też logo?</p>
                                 <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors text-sm">Logo dla firmy →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 1 099 zł · projekt od zera</p>
+                                <p className="text-white/60 text-xs mt-1">od 1 299 zł · projekt od zera</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Grafik z Rzeszowa</p>

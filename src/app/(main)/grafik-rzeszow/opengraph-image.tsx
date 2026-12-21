@@ -5,5 +5,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-    return ogCard({ eyebrow: "Grafik Rzeszów", title: "Logo, strony i druk dla małych firm z Rzeszowa", price: "logo od 1 099 zł" });
+    return ogCard({ eyebrow: "Grafik Rzeszów", title: "Logo, strony i druk dla małych firm z Rzeszowa", price: "logo od 1 299 zł" });
 }

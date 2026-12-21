@@ -9,7 +9,7 @@ export const priceRangesEn: PriceRangeGroup[] = [
         title: "Design",
         note: "Design only, print priced separately. Have a ready logo, photos and text? That's layout, not design, and it's cheaper.",
         items: [
-            { name: "Logo and brand identity", price: "1,099 – 1,469 PLN" },
+            { name: "Logo and brand identity", price: "1,299 – 1,699 PLN" },
             { name: "Print materials (business card, flyer, poster, menu)", price: "199 – 599 PLN" },
             { name: "Outdoor advertising (banner, roll-up, sign)", price: "329 – 809 PLN" },
             { name: "Packaging and labels", price: "from 229 PLN" },
@@ -41,8 +41,8 @@ export const priceRangesEn: PriceRangeGroup[] = [
         title: "Websites",
         note: "Next.js, local SEO, polished mobile version. Domain and hosting for the first year included. After that, domain and hosting renewal at cost, small changes quoted separately. No subscription.",
         items: [
-            { name: "Landing page / one-page", price: "from 2,449 PLN" },
-            { name: "Business website up to 5 pages", price: "3,679 PLN" },
+            { name: "Landing page / one-page", price: "from 2,699 PLN" },
+            { name: "Business website up to 5 pages", price: "3,999 PLN" },
             { name: "Online shop", price: "from 8,489 PLN" },
         ],
     },

@@ -130,12 +130,12 @@ export default function PrintingPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Need a logo too?</p>
                                 <Link href={route("logo", "en")} className="font-bold text-white hover:text-gold transition-colors text-sm">Logo design →</Link>
-                                <p className="text-white/60 text-xs mt-1">from 1,099 PLN · 7–10 days</p>
+                                <p className="text-white/60 text-xs mt-1">from 1,299 PLN · 7–10 days</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Need a website?</p>
                                 <Link href={route("websites", "en")} className="font-bold text-white hover:text-gold transition-colors text-sm">Websites →</Link>
-                                <p className="text-white/60 text-xs mt-1">from 2,449 PLN · Next.js</p>
+                                <p className="text-white/60 text-xs mt-1">from 2,699 PLN · Next.js</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">T-shirts, hoodies?</p>

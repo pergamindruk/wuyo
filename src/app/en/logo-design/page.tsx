@@ -14,11 +14,11 @@ import { alternatesFor, route } from "@/lib/i18n";
 // Ceny i zakresy 1:1 z polskiej strony /logo. Zmiana ceny = zmiana w obu plikach.
 
 export const metadata: Metadata = {
-    title: "Logo design in Rzeszów, Poland: from 1,099 PLN",
-    description: "Logo design from scratch, no templates. 3 concepts, all files and full copyright included. Logo from 1,099 PLN, with a mini brand book 1,469 PLN. Quote within 24 hours.",
+    title: "Logo design in Rzeszów, Poland: from 1,299 PLN",
+    description: "Logo design from scratch, no templates. 3 concepts, all files and full copyright included. Logo from 1,299 PLN, with a mini brand book 1,699 PLN. Quote within 24 hours.",
     alternates: alternatesFor("logo", "en"),
     openGraph: {
-        title: "Logo design from 1,099 PLN | WUYO, Rzeszów",
+        title: "Logo design from 1,299 PLN | WUYO, Rzeszów",
         description: "A logo with a real process, vector files and full copyright. Quote within 24 hours.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/en/logo-design",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const faqs: FaqEntry[] = [
     {
         q: "How much does a logo cost?",
-        a: "A logo starts at 1,099 PLN, a logo with a mini brand book is 1,469 PLN, and refreshing an existing logo starts at 1,239 PLN. Business cards with your new logo are ordered separately in the print configurator, from 129 PLN for printing only. Every quote is fixed: you know the price before we start, not after. Prices are final, what you pay.",
+        a: "A logo starts at 1,299 PLN, a logo with a mini brand book is 1,699 PLN, and refreshing an existing logo starts at 1,239 PLN. Business cards with your new logo are ordered separately in the print configurator, from 129 PLN for printing only. Every quote is fixed: you know the price before we start, not after. Prices are final, what you pay.",
     },
     {
         q: "How long does a logo take?",
@@ -64,14 +64,14 @@ const serviceSchema = {
 const packages = [
     {
         name: "Logo",
-        price: "from 1,099 PLN",
+        price: "from 1,299 PLN",
         desc: "The starting point: a logo ready to use straight away.",
         includes: ["Logo in colour and black and white", "The symbol on its own (site icon, profile picture)", "Colour palette (HEX + CMYK)", "Brand fonts", "Files: SVG, PNG, PDF", "Full copyright"],
         highlight: false,
     },
     {
         name: "Logo + mini brand book",
-        price: "1,469 PLN",
+        price: "1,699 PLN",
         desc: "A logo with usage rules, so a printer, embroiderer or engraver knows exactly how it should look.",
         includes: ["Everything in Logo +", "Mini brand book (PDF)", "Clear space and minimum size", "HEX, RGB and CMYK colours", "What not to do with the logo"],
         highlight: false,
