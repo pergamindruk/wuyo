@@ -20,7 +20,6 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 import { PrintDecor } from "@/components/motion/PrintDecor";
-import { Marquee } from "@/components/motion/Marquee";
 import { APPAREL_TIERS, formatPln } from "@/data/offer";
 export const metadata: Metadata = {
     title: { absolute: "WUYO: logo design, websites & print | Rzeszów, Poland" },
@@ -163,13 +162,6 @@ export default function HomeEn() {
                 <ScrollIndicator locale="en" />
             </section>
 
-            <Marquee
-                label="What I do"
-                rows={[
-                    [`T-shirts with your print from ${formatPln(APPAREL_TIERS[0].prices[0])}`, "Business cards, always laminated", "Gift vouchers", "Logo design", "Websites", "Pickup in Rzeszów or delivery"],
-                    ["DTF printing on my own press", "From 1 piece, no minimum", "Free preview before printing", "200 g/m² 100% cotton T-shirts", "320 g/m² hoodies"],
-                ]}
-            />
 
             {/* ═══════════════════════ SERVICES ═══════════════════════ */}
             <section id="oferta" className="relative pt-12 pb-28 md:py-28 px-6 md:px-12">

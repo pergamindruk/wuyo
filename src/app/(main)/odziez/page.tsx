@@ -33,7 +33,6 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 import { PrintDecor } from "@/components/motion/PrintDecor";
-import { Marquee } from "@/components/motion/Marquee";
 const metadata: Metadata = {
     title: "Koszulki z nadrukiem Rzeszów: nadruk DTF od 1 sztuki",
     description: "Markowe koszulki z nadrukiem DTF w Rzeszowie, bez minimum: 1 koszulka 99 zł, od 20 szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. Wycena w 24 h.",
@@ -313,7 +312,6 @@ export default function OdziezPage() {
             </section>
 
             {/* ═══ OBIETNICE ═══ */}
-            <Marquee label="Odzież z nadrukiem" rows={[["Koszulki od 1 sztuki", "Nadruk DTF na własnej prasie", "Darmowy podgląd przed wgrzaniem", "Imiona i numery z listy"], ["Koszulki 200 g/m² ze 100% bawełny", "Bluzy 320 g/m²", "Haft od 5 sztuk", "Zwykle ~3 dni robocze"]]} />
 
             <section className="px-6 md:px-12 pb-16">
                 <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">

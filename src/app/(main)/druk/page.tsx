@@ -16,7 +16,6 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 import { PrintDecor } from "@/components/motion/PrintDecor";
-import { Marquee } from "@/components/motion/Marquee";
 const metadata: Metadata = {
     title: "Wizytówki i ulotki z projektem, zamów online",
     description: "Projekt i druk wizytówek, ulotek i voucherów z wysyłką w całej Polsce. Wizytówki 50 szt. z projektem od 369 zł, sam druk od 129 zł.",
@@ -166,7 +165,6 @@ export default function DrukPage() {
             </section>
 
             {/* ═══ PRODUKTY ═══ */}
-            <Marquee label="Druk firmowy" rows={[["Wizytówki zawsze z laminatem", "Vouchery z laminatem", "Naklejki cięte po obrysie", "Plik sprawdzam za darmo"], ["Projekt i druk w jednym miejscu", "Małe nakłady", "Paczkomat albo kurier", "Zwykle ~3 dni robocze"]]} />
 
             <section className="py-24 px-6 md:px-12 relative">
                 <div className="section-glow" />

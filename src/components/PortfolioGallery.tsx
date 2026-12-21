@@ -262,7 +262,8 @@ export function PortfolioGallery({
                                                         src={project.image}
                                                         alt={project.title}
                                                         fill
-                                                        sizes={szeroki ? "(max-width: 768px) 100vw, 1200px" : "(max-width: 768px) 100vw, 600px"}
+                                                        sizes={szeroki ? "(max-width: 768px) 100vw, 1240px" : "(max-width: 768px) 100vw, 620px"}
+                                                        quality={90}
                                                         priority={naPierwszymEkranie && index < 1}
                                                         loading={naPierwszymEkranie && index < 1 ? undefined : "lazy"}
                                                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"

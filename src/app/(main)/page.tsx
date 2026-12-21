@@ -12,7 +12,6 @@ import { HeroWebThreads } from "@/components/HeroWebThreads";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
 import { WorkshopPicks } from "@/components/home/WorkshopPicks";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
-import { Marquee } from "@/components/motion/Marquee";
 import { PrintDecor } from "@/components/motion/PrintDecor";
 import { CountUp } from "@/components/motion/CountUp";
 import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
@@ -171,13 +170,6 @@ export default function Home() {
             </section>
 
             {/* Pasek haseł: ruch między hero a ofertą. Ceny z @/data/offer. */}
-            <Marquee
-                label="Co robię"
-                rows={[
-                    [`Koszulki z nadrukiem od ${formatPln(APPAREL_TIERS[0].prices[0])}`, "Wizytówki zawsze z laminatem", "Vouchery z laminatem", "Logo od zera", "Strony WWW", "Odbiór w Rzeszowie albo wysyłka"],
-                    ["Nadruk DTF na własnej prasie", "Od 1 sztuki, bez minimum", "Darmowy podgląd przed drukiem", "Koszulki 200 g/m² ze 100% bawełny", "Bluzy 320 g/m²", "Zwykle ~3 dni robocze"],
-                ]}
-            />
 
             {/* ═══════════════════════ 01 · ODZIEŻ ═══════════════════════ */}
             <section id="odziez" className="relative py-24 md:py-28 px-6 md:px-12 scroll-mt-24">
@@ -185,7 +177,7 @@ export default function Home() {
                 <div className="section-glow" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
-                        eyebrow="01 · Odzież z nadrukiem"
+                        eyebrow="Odzież z nadrukiem"
                         title="Koszulki i bluzy na prezent, imprezę albo dla całej ekipy"
                         gold="dla całej ekipy"
                         lead="Robię nadruki DTF, folią flex/flock, a przy małych seriach firmowych także haft. Przed wgrzaniem dostajesz podgląd: najpierw widzisz, jak wzór siądzie na materiale, dopiero potem odpalam prasę."
@@ -297,7 +289,7 @@ export default function Home() {
                 <PrintDecor side="left" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
-                        eyebrow="02 · Wizytówki, vouchery i naklejki"
+                        eyebrow="Wizytówki, vouchery i naklejki"
                         title="Wizytówki, vouchery i naklejki bez czekania na wielką drukarnię"
                         gold="bez czekania"
                         lead="Projektuję i drukuję u siebie, od małych nakładów na start. Wizytówki i papeterię laminuję, więc wytrzymają lata w portfelu i na ladzie. Płacisz za sam druk z gotowego pliku albo robimy projekt od zera, który zostaje u Ciebie pod tańsze dodruki."
@@ -357,7 +349,7 @@ export default function Home() {
                 <div className="section-glow" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
-                        eyebrow="03 · Pakiety łączone"
+                        eyebrow="Pakiety łączone"
                         title="Zamiast klikać po kolei, wybierz zestaw pod konkretną sytuację"
                         gold="wybierz zestaw"
                         center
@@ -411,13 +403,6 @@ export default function Home() {
                 </div>
             </section>
 
-            <Marquee
-                label="Dlaczego WUYO"
-                rows={[
-                    ["Projekt i druk w jednym miejscu", "Bez pośredników", "Cena przed startem", "Plik sprawdzam za darmo", "Markowe koszulki, nie najtańsze"],
-                    ["Wizytówki", "Vouchery", "Naklejki", "Koszulki", "Bluzy", "Logo", "Ulotki", "Strony WWW"],
-                ]}
-            />
 
             {/* ═══════════════════════ 04 · REALIZACJE ═══════════════════════ */}
             <WorkshopPicks />
@@ -431,7 +416,7 @@ export default function Home() {
                 <PrintDecor side="right" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
-                        eyebrow="05 · Projekty graficzne i logo"
+                        eyebrow="Projekty graficzne i logo"
                         title="Potrzebujesz samego projektu? Logo, materiały do druku i grafiki do sieci"
                         gold="Logo, materiały do druku"
                         lead="Nie musisz zamawiać u mnie druku, żeby zlecić grafikę. Projektuję znaki i materiały, które od razu nadają się do produkcji: u mnie albo w dowolnej innej drukarni."
@@ -463,7 +448,7 @@ export default function Home() {
             <section id="www" className="relative py-20 md:py-24 px-6 md:px-12 scroll-mt-24 bg-white/[0.015] border-y border-white/5">
                 <div className="max-w-5xl mx-auto relative z-10">
                     <SectionHead
-                        eyebrow="06 · Strony internetowe"
+                        eyebrow="Strony internetowe"
                         title="Kiedy wydruk już nie wystarcza, robię też stronę WWW"
                         gold="stronę WWW"
                     />
