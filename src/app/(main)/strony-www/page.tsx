@@ -45,7 +45,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Ile trwa zbudowanie strony internetowej?",
-        a: "Strona powstaje w 7–14 dni roboczych, zarówno jednostronicowa, jak i z podstronami. Czas zależy głównie od tego, jak szybko dostanę od Ciebie teksty i uwagi.",
+        a: "Termin podam po briefie, gdy wiem, ile jest pracy. Czas zależy głównie od tego, jak szybko dostanę od Ciebie teksty i uwagi.",
     },
     {
         q: "Czy będę mógł samodzielnie edytować treści na stronie?",
@@ -114,7 +114,7 @@ const packages = [
             "Lekkie zdjęcia, które szybko się ładują",
             "Domena i serwer na pierwszy rok w cenie",
         ],
-        time: "7–14 dni roboczych",
+        time: "termin po briefie",
         highlight: false,
     },
     {
@@ -130,7 +130,7 @@ const packages = [
             "Mapa strony dla Google (sitemap)",
             "Podpięcie Google Search Console",
         ],
-        time: "7–14 dni roboczych",
+        time: "termin po briefie",
         highlight: true,
     },
     {

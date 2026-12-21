@@ -14,7 +14,7 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Druk wizytówek Rzeszów: odbiór osobisty, od 369 zł",
-    description: "Druk wizytówek, ulotek i naklejek w Rzeszowie. Drukuję u siebie, odbierasz osobiście w 1–3 dni robocze. 50 szt. z projektem od 369 zł, sam druk od 129 zł →",
+    description: "Druk wizytówek, ulotek i naklejek w Rzeszowie. Drukuję u siebie, zwykle ~3 dni robocze. 50 szt. z projektem od 369 zł, sam druk od 129 zł →",
     keywords: [
         "druk wizytówek Rzeszów",
         "druk ulotek Rzeszów",
@@ -74,7 +74,7 @@ const faqs = [
     },
     {
         q: "Ile czekam na wydruk z odbiorem w Rzeszowie?",
-        a: "Standardowo 1–3 dni robocze od zatwierdzenia projektu, a przy pilnych zleceniach nawet następnego dnia. Odbierzesz osobiście w Rzeszowie, w umówionym miejscu, bez czekania na kuriera. Drukuję u siebie, więc nic nie jeździ do zewnętrznej drukarni i z powrotem.",
+        a: "Zwykle ~3 dni robocze od zatwierdzenia projektu. Pilne zlecenie? Napisz, sprawdzę, co się da zrobić. Odbierzesz osobiście w Rzeszowie, w umówionym miejscu, bez czekania na kuriera. Drukuję u siebie, więc nic nie jeździ do zewnętrznej drukarni i z powrotem.",
     },
     {
         q: "Czy zrobisz 50 wizytówek na ostatnią chwilę?",

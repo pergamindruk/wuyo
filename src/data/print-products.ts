@@ -36,7 +36,7 @@ export const PRINT_PRODUCTS: PrintProductData[] = [
         ],
     },
     {
-        id: "vouchery", name: "Vouchery / bony", note: "", designFee: 229,
+        id: "vouchery", name: "Vouchery / bony", note: "z laminatem", designFee: 229,
         variants: [
             { qty: "50 szt.", price: "139 zł", priceNum: 139, designFee: 220 },
             { qty: "100 szt.", price: "229 zł", priceNum: 229, designFee: 220 },

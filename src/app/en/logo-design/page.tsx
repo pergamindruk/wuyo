@@ -34,7 +34,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "How long does a logo take?",
-        a: "Usually 7–10 working days from the approved brief. A good brief shortens that time: the more I know about your business, the closer the first proposal is.",
+        a: "I confirm the timing after the brief, once I know how much work there is. A good brief shortens that time: the more I know about your business, the closer the first proposal is.",
     },
     {
         q: "What do I get with my logo?",
@@ -238,7 +238,7 @@ export default function LogoDesignPage() {
                     <AnimatedSection className="mt-6">
                         <div className="glass-card p-5 text-center">
                             <p className="text-white/60 text-sm">
-                                Average turnaround: <strong className="text-white">7–10 working days</strong> from the approved brief.
+                                Timing: <strong className="text-white">confirmed after the brief</strong>, once I know how much work there is.
                             </p>
                         </div>
                     </AnimatedSection>

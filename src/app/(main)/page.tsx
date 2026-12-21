@@ -304,8 +304,8 @@ export default function Home() {
                     {/* 3 produkty */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
                         {[
-                            { title: "Wizytówki", price: `sam druk od ${formatPln(BUSINESS_CARDS.fileOnly)}, z projektem od ${formatPln(BUSINESS_CARDS.withDesign)} / ${BUSINESS_CARDS.qty}`, note: "Opcjonalnie kod QR do strony albo wizytówki Google." },
-                            { title: "Vouchery podarunkowe", price: `z projektem od ${formatPln(VOUCHERS.withDesign)} / ${VOUCHERS.qty}`, note: `Sam druk z Twojego pliku od ${formatPln(VOUCHERS.fileOnly)}.` },
+                            { title: "Wizytówki", price: `sam druk od ${formatPln(BUSINESS_CARDS.fileOnly)}, z projektem od ${formatPln(BUSINESS_CARDS.withDesign)} / ${BUSINESS_CARDS.qty}`, note: "Zawsze z laminatem. Opcjonalnie kod QR do strony albo wizytówki Google." },
+                            { title: "Vouchery podarunkowe", price: `z projektem od ${formatPln(VOUCHERS.withDesign)} / ${VOUCHERS.qty}`, note: `Zawsze z laminatem. Sam druk z Twojego pliku od ${formatPln(VOUCHERS.fileOnly)}.` },
                             { title: "Naklejki", price: `z projektem od ${formatPln(STICKERS.withDesign)}`, note: `Cięte po obrysie. Sam druk ${STICKERS.qty} od ${formatPln(STICKERS.fileOnly)}.` },
                         ].map((c, i) => (
                             <AnimatedSection key={c.title} delay={0.06 * i} className="h-full">

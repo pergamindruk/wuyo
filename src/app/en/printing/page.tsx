@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const faqs: FaqEntry[] = [
     { q: "How much do business cards with design cost?", a: "50 business cards from 129 PLN if you already have a design. With design from 369 PLN, 100 cards with design from 439 PLN. Includes double-sided print on 300 g paper with gloss lamination. Prices are final, what you pay." },
     { q: "Are the business cards laminated?", a: "Yes. I laminate business cards and stationery, so they don't wear out in a wallet, don't soak up moisture from hands and the corners don't fray. They last for years. Many print shops sell cheaper cards without lamination, and after a few weeks of carrying them you can tell." },
-    { q: "How quickly will I get my prints?", a: "I print business cards and stickers in-house, usually 1–3 working days after you approve the design. Courier delivery or pick-up in Rzeszów." },
+    { q: "How quickly will I get my prints?", a: "I print business cards and stickers in-house, usually about 3 working days after you approve the design. Courier delivery or pick-up in Rzeszów." },
     { q: "Can I order a small run, e.g. 50 business cards?", a: "Yes. I print business cards, flyers and stickers in-house from 50 pieces. No minimum runs like at industrial print shops, which usually start at 250." },
     { q: "Do you only design, or print as well?", a: "Both, in one place. You don't need to find a designer and a print shop separately, explain what and how to print, or send files in the right formats. You get the finished product." },
     { q: "Who prints, and what if the file isn't ready for print?", a: "I print everything myself, no subcontractors. I check every file before printing: scale, bleed, colours and resolution. If something is off, I tell you what to fix or fix it myself. A mistake in a file I prepared is fixed at my own cost. Content changes after you approve the design count as new work." },
@@ -131,7 +131,7 @@ export default function PrintingPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Need a logo too?</p>
                                 <Link href={route("logo", "en")} className="font-bold text-white hover:text-gold transition-colors text-sm">Logo design →</Link>
-                                <p className="text-white/60 text-xs mt-1">from 1,299 PLN · 7–10 days</p>
+                                <p className="text-white/60 text-xs mt-1">from 1,299 PLN</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Need a website?</p>

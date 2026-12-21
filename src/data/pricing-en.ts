@@ -54,6 +54,6 @@ export const faqsEn = [
     { question: "What if I don't like the design?", answer: "Before I start designing, we do a solid brief where I ask you about everything. That way I know what you need. After the design there are rounds of revisions to polish it, and I keep working until you're happy." },
     { question: "What if the print shop sends the file back with comments?", answer: "I fix it at my own cost. Preparing the file correctly is my job: scale, bleed, colours, resolution. This doesn't cover content changes after you approve the design, as that is new work." },
     { question: "Do I get editable / source files?", answer: "Of course. You're the boss and you pay for the design, so it's yours. I hand over all production packages, backgrounds, fonts, instructions and full vectors." },
-    { question: "How long does a website usually take?", answer: "A one-page site is quick: 7–14 working days from collecting the materials. A lot depends on how fast you send content and photos and give feedback." },
+    { question: "How long does a website usually take?", answer: "I confirm the timing after the brief, once I know how much work there is. A lot depends on how fast you send content and photos and give feedback." },
     { question: "How will I know what stage my project is at?", answer: "You get your own client panel with a link where you can follow progress live, from the brief through design and revisions to final handover. Like tracking a parcel, except it actually works." },
 ];

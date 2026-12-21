@@ -51,7 +51,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Jak szybko dostanę wydruk?",
-        a: "Wizytówki i naklejki drukuję u siebie. Zwykle trwa to 1–3 dni robocze od zatwierdzenia projektu. Wysyłka kurierem lub odbiór osobisty w Rzeszowie.",
+        a: "Wizytówki i naklejki drukuję u siebie. Zwykle ~3 dni robocze od zatwierdzenia projektu. Wysyłka kurierem lub odbiór osobisty w Rzeszowie.",
     },
     {
         q: "Czy mogę zamówić mały nakład, np. 50 wizytówek?",
@@ -203,7 +203,7 @@ export default function DrukPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz też logo?</p>
                                 <Link href="/logo" className="font-bold text-white hover:text-gold transition-colors text-sm">Logo dla firmy →</Link>
-                                <p className="text-white/60 text-xs mt-1">od 1 299 zł · 7–10 dni</p>
+                                <p className="text-white/60 text-xs mt-1">od 1 299 zł</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Potrzebujesz strony?</p>

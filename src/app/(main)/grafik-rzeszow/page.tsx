@@ -69,7 +69,7 @@ const faqs = [
     },
     {
         q: "Ile czekam na gotowy projekt?",
-        a: "Logo: 7–10 dni roboczych od briefu. Strona internetowa: 7–14 dni roboczych. Wizytówki z drukiem: 1–3 dni robocze. Masz pilny termin? Napisz, dogadamy się.",
+        a: "Logo i stronę: termin potwierdzam po briefie, gdy wiem, ile jest pracy. Wizytówki z drukiem i odzież z nadrukiem: zwykle ~3 dni robocze. Masz pilny termin? Napisz, sprawdzę, co się da zrobić.",
     },
     {
         q: "Co dostaję razem z logo?",
@@ -101,7 +101,7 @@ const faqs = [
 const localOffer = [
     {
         title: "Logo i identyfikacja",
-        text: "Logo od 1 299 zł, zaprojektowane od zera. Dostajesz pliki do drukarni, na stronę i do mediów społecznościowych oraz prawa autorskie. Gotowe w 7–10 dni roboczych od briefu.",
+        text: "Logo od 1 299 zł, zaprojektowane od zera. Dostajesz pliki do drukarni, na stronę i do mediów społecznościowych oraz prawa autorskie. Termin potwierdzam po briefie.",
         href: "/logo",
         link: "Projektowanie logo",
     },
@@ -187,7 +187,7 @@ const services = [
     {
         title: "Druk i papeteria",
         price: "od 129 zł",
-        desc: "Mam własny sprzęt i drukuję u siebie, bez zewnętrznej drukarni. Wizytówki możesz mieć następnego dnia. Już od 50 sztuk, bez tygodnia czekania.",
+        desc: "Mam własny sprzęt i drukuję u siebie, bez zewnętrznej drukarni. Już od 50 sztuk, zwykle w ~3 dni robocze.",
         href: "/druk",
         items: ["Wizytówki, ulotki, vouchery, naklejki", "Projekt + druk w jednym miejscu", "Małe nakłady, od 50 sztuk", "Nawet na następny dzień"],
     },
@@ -204,7 +204,7 @@ const reasons = [
     { n: "01", title: "Wiesz, co dostajesz, zanim zapłacisz", desc: "Przed każdym projektem dostajesz stałą wycenę. Nie stawkę godzinową i nie „zależy od zakresu”, tylko konkretną kwotę i termin. Jeśli coś zmienisz w trakcie, mówię Ci o tym od razu, a nie dopiero na fakturze." },
     { n: "02", title: "Piszesz do mnie, nie do firmy", desc: "Nie ma tu działu obsługi klienta ani project managera. Piszesz do mnie, ja odpisuję i ja projektuję. Dzięki temu idzie szybciej i nie ma nieporozumień, które zdarzają się w agencjach." },
     { n: "03", title: "Logo, strona i druk w jednym zleceniu", desc: "Większość firm potrzebuje tych trzech rzeczy naraz. Możesz zlecić wszystko jednej osobie i nie szukać osobno grafika, programisty i drukarni." },
-    { n: "04", title: "Małe nakłady drukuję u siebie", desc: "Wizytówki, ulotki i naklejki drukuję sam, bez zewnętrznej drukarni. Możesz zamówić 50 sztuk zamiast 500 i mieć je następnego dnia." },
+    { n: "04", title: "Małe nakłady drukuję u siebie", desc: "Wizytówki, ulotki i naklejki drukuję sam, bez zewnętrznej drukarni. Możesz zamówić 50 sztuk zamiast 500, zwykle w ~3 dni robocze." },
 ];
 
 export default function GrafikRzeszowPage() {

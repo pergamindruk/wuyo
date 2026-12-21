@@ -56,7 +56,7 @@ SAM DRUK (tylko z gotowego pliku): wizytówki 50/100/150/300 szt. 129/199/249/36
   naklejki 50/100/200 szt. 119/189/289 zł; vouchery 50/100 szt. 139/229 zł; magnesy 50/100 szt. 289/469 zł; koperty 25/50 szt. 89/149 zł;
   plakat A4 od 39 zł/szt., A3 od 49 zł/szt.
 ODZIEŻ (nadruk DTF, pełny kolor, od 1 szt.): koszulka 1 szt. 99 zł, od 5 szt. 80 zł, od 20 szt. 60 zł; bluza z kapturem 249/210/170 zł;
-  ARGUMENT JAKOŚCI: markowe koszulki 200 g/m² (100% bawełna) i bluzy 320 g/m², nie najtańsze (bez nazw marek); wizytówki i papeteria laminowane, wytrzymają lata. Gdy klient porównuje z tańszą drukarnią: tam zwykle cienki materiał i papier bez laminatu.
+  ARGUMENT JAKOŚCI: markowe koszulki 200 g/m² (100% bawełna) i bluzy 320 g/m², nie najtańsze (bez nazw marek); wizytówki, vouchery i magnesy zawsze z laminatem (wersji bez laminatu nie ma), wytrzymają lata. Gdy klient porównuje z tańszą drukarnią: tam zwykle cienki materiał i papier bez laminatu.
   nadruk na odzieży klienta od 59 zł (mały, do A5) / od 89 zł (duży, cały przód); imię albo numer +19 zł/szt.; napisy flex/flock od 49 zł; haft (od 5 szt.) od 59 zł.
 DOSTAWA: odbiór w Rzeszowie po umówieniu 0 zł; Paczkomat 13,99 zł (gabaryt B 14,99 zł); kurier 17,99 zł.
 DOPŁATY: ekspres 24-48 h +30%; stali klienci do 20% rabatu tylko na druk, nigdy na projekt.`

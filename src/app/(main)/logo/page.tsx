@@ -19,7 +19,7 @@ const metadata: Metadata = {
         locale: "pl_PL",
         siteName: "WUYO",
         title: "Logo dla firmy od 1 299 zł | WUYO Rzeszów",
-        description: "Logo z procesem, plikami wektorowymi i prawami autorskimi. Od 1 299 zł. Termin 7–10 dni roboczych. Wycena w 24h.",
+        description: "Logo z procesem, plikami wektorowymi i prawami autorskimi. Od 1 299 zł. Termin potwierdzam po briefie. Wycena w 24 godziny.",
         url: "https://wuyo.pl/logo",
         type: "website",
     },
@@ -55,7 +55,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Ile trwa projekt logo?",
-        a: "Zwykle 7–10 dni roboczych od zatwierdzenia briefu. Dobry brief skraca ten czas. Im więcej wiem o Twojej firmie, tym lepiej trafiam pierwszą propozycją.",
+        a: "Termin podam po briefie, gdy wiem, ile jest pracy. Dobry brief skraca ten czas. Im więcej wiem o Twojej firmie, tym lepiej trafiam pierwszą propozycją.",
     },
     {
         q: "Co dostaję razem z logo?",
@@ -381,7 +381,7 @@ export default function LogoPage() {
                     <AnimatedSection className="mt-6">
                         <div className="glass-card p-5 text-center">
                             <p className="text-white/60 text-sm">
-                                Średni czas realizacji: <strong className="text-white">7–10 dni roboczych</strong> od zatwierdzenia briefu.
+                                Termin: <strong className="text-white">potwierdzam po briefie</strong>, gdy wiem, ile jest pracy.
                             </p>
                         </div>
                     </AnimatedSection>
