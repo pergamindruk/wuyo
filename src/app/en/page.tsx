@@ -19,7 +19,6 @@ import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { alternatesFor, route } from "@/lib/i18n";
 
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
-import { PrintDecor } from "@/components/motion/PrintDecor";
 import { APPAREL_TIERS, formatPln } from "@/data/offer";
 export const metadata: Metadata = {
     title: { absolute: "WUYO: logo design, websites & print | Rzeszów, Poland" },
@@ -165,7 +164,6 @@ export default function HomeEn() {
 
             {/* ═══════════════════════ SERVICES ═══════════════════════ */}
             <section id="oferta" className="relative pt-12 pb-28 md:py-28 px-6 md:px-12">
-                <PrintDecor />
                 <div className="section-glow" />
 
                 <AnimatedSection className="text-center mb-20 relative z-10">

@@ -13,7 +13,6 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
-import { PrintDecor } from "@/components/motion/PrintDecor";
 const metadata: Metadata = {
     title: "Strony internetowe od 2 699 zł: Next.js i WordPress, SEO",
     description: "Strony na Next.js albo WordPressie — szybkie, z SEO od pierwszego dnia. Sklepy WooCommerce. One-page od 2 699 zł, multi-page 3 999 zł. Wycena w 24h →",
@@ -198,7 +197,6 @@ export default function StronyWwwPage() {
 
             {/* Hero */}
             <section className="relative min-h-[70vh] flex flex-col items-center justify-center text-center px-6 pt-40 pb-20 md:pt-48 overflow-hidden">
-                <PrintDecor top="top-36 md:top-56" />
                 <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
                 <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>
                     <p className="eyebrow mb-4">Strony WWW · Rzeszów i cała Polska</p>

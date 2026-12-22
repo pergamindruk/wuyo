@@ -5,6 +5,7 @@ import ChatBotLoader from "@/components/ChatBotLoader";
 import { MobileContactBar } from "@/components/MobileContactBar";
 import { SkipLink } from "@/components/SkipLink";
 import { CardSpotlight } from "@/components/motion/CardSpotlight";
+import { SideStitch } from "@/components/motion/SideStitch";
 
 export default function MainLayout({
     children,
@@ -20,6 +21,7 @@ export default function MainLayout({
             <MobileContactBar />
             <ScrollToTop />
             <CardSpotlight />
+            <SideStitch />
             <ChatBotLoader />
         </div>
     );

@@ -15,7 +15,6 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
-import { PrintDecor } from "@/components/motion/PrintDecor";
 const metadata: Metadata = {
     title: "Wizytówki i ulotki z projektem, zamów online",
     description: "Projekt i druk wizytówek, ulotek i voucherów z wysyłką w całej Polsce. Wizytówki 50 szt. z projektem od 369 zł, sam druk od 129 zł.",
@@ -137,7 +136,6 @@ export default function DrukPage() {
 
             {/* ═══ HERO ═══ */}
             <section className="relative min-h-[60vh] flex flex-col items-center justify-center text-center px-6 pt-40 pb-20 md:pt-48 overflow-hidden">
-                <PrintDecor top="top-36 md:top-56" />
                 <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
 
                 <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>

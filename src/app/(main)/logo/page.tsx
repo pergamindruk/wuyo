@@ -13,7 +13,6 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
-import { PrintDecor } from "@/components/motion/PrintDecor";
 const metadata: Metadata = {
     title: "Projektowanie logo Rzeszów: od 1 299 zł, 3 koncepcje",
     description: "Projekt logo dla firmy z Rzeszowa i okolic: 3 koncepcje, pliki do druku i internetu, prawa autorskie w cenie. Od 1 299 zł. Zobacz zakres i cennik.",
@@ -222,7 +221,6 @@ export default function LogoPage() {
 
             {/* Hero */}
             <section className="relative min-h-[70vh] flex flex-col items-center justify-center text-center px-6 pt-40 pb-20 md:pt-48 overflow-hidden">
-                <PrintDecor top="top-36 md:top-56" />
                 <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
                 <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>
                     <p className="eyebrow mb-4">Rzeszów · Podkarpacie · cała Polska</p>

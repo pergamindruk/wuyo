@@ -12,7 +12,6 @@ import { HeroWebThreads } from "@/components/HeroWebThreads";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
 import { WorkshopPicks } from "@/components/home/WorkshopPicks";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
-import { PrintDecor } from "@/components/motion/PrintDecor";
 import { CountUp } from "@/components/motion/CountUp";
 import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -173,7 +172,6 @@ export default function Home() {
 
             {/* ═══════════════════════ 01 · ODZIEŻ ═══════════════════════ */}
             <section id="odziez" className="relative py-24 md:py-28 px-6 md:px-12 scroll-mt-24">
-                <PrintDecor side="right" />
                 <div className="section-glow" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
@@ -286,7 +284,6 @@ export default function Home() {
 
             {/* ═══════════════════════ 02 · DRUK ═══════════════════════ */}
             <section id="druk" className="relative py-24 md:py-28 px-6 md:px-12 scroll-mt-24 bg-white/[0.015] border-y border-white/5">
-                <PrintDecor side="left" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
                         eyebrow="Wizytówki, vouchery i naklejki"
@@ -413,7 +410,6 @@ export default function Home() {
 
             {/* ═══════════════════════ 05 · GRAFIKA ═══════════════════════ */}
             <section id="grafika" className="relative py-24 md:py-28 px-6 md:px-12 scroll-mt-24">
-                <PrintDecor side="right" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
                         eyebrow="Projekty graficzne i logo"
