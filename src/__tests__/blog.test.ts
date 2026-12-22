@@ -74,7 +74,8 @@ describe("getRelatedPosts", () => {
             const related = getRelatedPosts(post.slug);
             expect(related.map((r) => r.slug), post.slug).not.toContain(post.slug);
         }
-    });
+        // Przechodzi przez wszystkie wpisy; przy rosnącym blogu i równoległych testach 5 s to za mało.
+    }, 30_000);
 
     it("każdy wpis dostaje trzy propozycje", () => {
         for (const post of getAllPosts()) {

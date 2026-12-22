@@ -8,6 +8,7 @@ import { ArrowRight, Check, Mail, MessageCircle, Package, Phone, ShoppingBag, Sp
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { HeroClientEffects, ScrollIndicator, HeroAmbientOrbs } from "@/components/HeroClientEffects";
 import { HeroProducts } from "@/components/HeroProducts";
+import { SectionVisual, type VisualPart } from "@/components/home/SectionVisual";
 import { HeroWebThreads } from "@/components/HeroWebThreads";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
 import { WorkshopPicks } from "@/components/home/WorkshopPicks";
@@ -83,6 +84,25 @@ function SectionHead({ eyebrow, title, lead, center = false, gold }: { eyebrow: 
         </AnimatedSection>
     );
 }
+
+// Grafiki do kart sekcji „Projekty graficzne” i „Strony WWW” (/public/sekcje, przezroczyste tło).
+const VIS_LOGO: VisualPart[] = [
+    { src: "/sekcje/logo-kafel.webp", w: 443, h: 433, alt: "Logo na czarnym kaflu z napisem Twoje logo", className: "left-[6%] top-[4%] h-[92%]" },
+    { src: "/sekcje/logo-warianty.webp", w: 423, h: 466, alt: "Trzy wersje logo: kolorowa, biała i na żółtym tle", className: "right-[4%] top-[16%] h-[78%]", delay: "-2s" },
+];
+const VIS_DRUK: VisualPart[] = [
+    { src: "/sekcje/druk-plakat.webp", w: 533, h: 466, alt: "Projekt ulotki i plakatu", className: "left-[2%] top-[6%] h-[90%]" },
+    { src: "/sekcje/druk-rollup.webp", w: 284, h: 489, alt: "Projekt roll-upu", className: "right-[6%] top-0 h-full", delay: "-3s" },
+];
+const VIS_SOCIAL: VisualPart[] = [
+    { src: "/sekcje/social.webp", w: 493, h: 465, alt: "Telefon z postami w mediach społecznościowych", className: "left-1/2 -translate-x-1/2 top-0 h-full" },
+];
+const VIS_ONEPAGE: VisualPart[] = [
+    { src: "/sekcje/www-onepage.webp", w: 653, h: 466, alt: "Laptop ze stroną one-page", className: "left-1/2 -translate-x-1/2 top-0 h-full" },
+];
+const VIS_PODSTRONY: VisualPart[] = [
+    { src: "/sekcje/www-podstrony.webp", w: 580, h: 428, alt: "Tablet i telefon ze stroną firmową z podstronami", className: "left-1/2 -translate-x-1/2 top-0 h-full", delay: "-2s" },
+];
 
 export default function Home() {
     return (
@@ -418,13 +438,13 @@ export default function Home() {
                     />
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
                         {[
-                            { icon: "logo" as const, title: "Logo i identyfikacja wizualna", price: "od 1 299 zł", note: "3 kierunki do wyboru, wersja pozioma, pionowa i jednokolorowa. Pliki na własność.", href: "/logo" },
-                            { icon: "design" as const, title: "Projekty do druku (również wielki format)", price: "od 239 zł", note: "Ulotki, plakaty, menu, banery i roll-upy. Plik gotowy pod dowolną drukarnię.", href: "/cennik#grafika" },
-                            { icon: "social" as const, title: "Grafiki do internetu i mediów społecznościowych", price: "od 189 zł", note: "Posty, karuzele i okładki w jednym stylu z Twoją firmą.", href: "/cennik#grafika" },
+                            { visual: VIS_LOGO, title: "Logo i identyfikacja wizualna", price: "od 1 299 zł", note: "3 kierunki do wyboru, wersja pozioma, pionowa i jednokolorowa. Pliki na własność.", href: "/logo" },
+                            { visual: VIS_DRUK, title: "Projekty do druku (również wielki format)", price: "od 239 zł", note: "Ulotki, plakaty, menu, banery i roll-upy. Plik gotowy pod dowolną drukarnię.", href: "/cennik#grafika" },
+                            { visual: VIS_SOCIAL, title: "Grafiki do internetu i mediów społecznościowych", price: "od 189 zł", note: "Posty, karuzele i okładki w jednym stylu z Twoją firmą.", href: "/cennik#grafika" },
                         ].map((c, i) => (
                             <AnimatedSection key={c.title} delay={0.06 * i} className="h-full">
                                 <Link href={c.href} className="block h-full rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-300 hover:border-gold/30 hover:bg-white/[0.04] hover:-translate-y-1 group">
-                                    <div className="mb-5"><DrawnIcon name={c.icon} /></div>
+                                    <SectionVisual parts={c.visual} />
                                     <h3 className="text-lg font-bold text-white mb-2 group-hover:text-gold transition-colors">{c.title}</h3>
                                     <p className="text-gold/90 font-bold text-sm mb-3">{c.price}</p>
                                     <p className="text-white/55 text-sm leading-relaxed">{c.note}</p>
@@ -450,8 +470,8 @@ export default function Home() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
                         {WEBSITES.map((w, i) => (
                             <AnimatedSection key={w.name} delay={0.06 * i} className="h-full">
-                                <div className="glass-card h-full p-6 flex gap-5">
-                                    <div className="shrink-0"><DrawnIcon name="www" /></div>
+                                <div className="glass-card group h-full p-6">
+                                    <SectionVisual parts={i === 0 ? VIS_ONEPAGE : VIS_PODSTRONY} tall />
                                     <div>
                                         <h3 className="text-lg font-bold text-white mb-1">{w.name}</h3>
                                         <p className="text-gold font-bold mb-2">{w.price}</p>

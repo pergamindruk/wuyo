@@ -1873,7 +1873,7 @@ body {
 }
 /* Paralaksa: --px/--py (od -1 do 1) z ruchu myszy, --d to głębokość warstwy */
 .hero-glebia {
-  transform: translate3d(calc(var(--px, 0) * var(--d) * -14px), calc(var(--py, 0) * var(--d) * -9px), 0);
+  transform: translate3d(calc(var(--px, 0) * var(--d) * -8px), calc(var(--py, 0) * var(--d) * -5px), 0);
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* Połysk laminatu: jasny pas przejeżdża po karcie, maska = kształt karty */
