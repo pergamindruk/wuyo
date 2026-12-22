@@ -116,12 +116,12 @@ export default function Home() {
                     {/* Tekst + CTA: na telefonie do lewej, na tablecie na środku, od xl obok bluzy */}
                     <AnimatedSection className="text-left md:text-center xl:text-left min-w-0 w-full max-w-5xl" animateOnMount={true} hero={true}>
                         <h1 className="mb-6 text-[2.15rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-[2.55rem] min-[1440px]:text-[2.8rem] 2xl:text-[3rem] lg:whitespace-nowrap font-bold text-white tracking-tight">
-                            <span className="hero-word block gold-flow">Odzież z nadrukiem</span>
-                            <span className="hero-word block" style={{ animationDelay: "0.06s" }}>Wizytówki, ulotki, vouchery</span>
-                            <span className="hero-word block text-white/85" style={{ animationDelay: "0.12s" }}>Projekty graficzne</span>
+                            <span className="hero-word block gold-flow">Projekty graficzne</span>
+                            <span className="hero-word block" style={{ animationDelay: "0.06s" }}>Odzież z nadrukiem</span>
+                            <span className="hero-word block text-white/85" style={{ animationDelay: "0.12s" }}>Wizytówki, ulotki, vouchery</span>
                         </h1>
                         <p className="hero-word text-white/75 text-base md:text-lg leading-relaxed max-w-xl md:mx-auto xl:mx-0 mb-7" style={{ animationDelay: "0.16s" }}>
-                            Markowe koszulki i bluzy z grubego materiału. Wizytówki laminowane, na lata. Od 1 sztuki, zwykle ~3 dni robocze.
+                            Markowe koszulki i bluzy z grubego materiału. Wizytówki laminowane, na lata.
                         </p>
                         {/* Ceny startowe z @/data/offer, jak w cenniku. Kafelki 2×2 na telefonie, 4 w rzędzie na komputerze. */}
                         <ul className="hero-word grid grid-cols-2 md:grid-cols-4 gap-2.5 max-w-3xl md:mx-auto xl:mx-0 xl:max-w-2xl mb-7 md:text-left" style={{ animationDelay: "0.2s" }} aria-label="Ceny startowe">
