@@ -1800,7 +1800,7 @@ body {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   RUCH NA STRONIE (22.12.2026): szew po bokach,
+   RUCH NA STRONIE (22.12.2026):
    karty za kursorem, ikony przy najechaniu.
    Tylko transform/opacity. Pętle stoją poza ekranem (data-poza-ekranem)
    i przy prefers-reduced-motion.
@@ -1836,69 +1836,4 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pricing-card:hover .offer-node,
   .glass-card:hover .offer-node { transform: none; }
-}
-
-/* ─────────────────────────────────────────────────────────────
-   SZEW PO BOKACH (SideStitch): nić rośnie z przewijaniem, igła na końcu.
-   Tylko od 1360 px i z myszką, w marginesie obok treści.
-   ───────────────────────────────────────────────────────────── */
-.szew-boki { display: none; }
-@media (min-width: 1360px) and (hover: hover) and (pointer: fine) {
-  .szew-boki { display: block; }
-  .szew {
-    position: fixed;
-    top: 120px;
-    bottom: 40px;
-    width: 14px;
-    z-index: 5;
-    pointer-events: none;
-    --szew-x: max(20px, calc((100vw - 72rem) / 4 - 7px));
-  }
-  .szew-left { left: var(--szew-x); }
-  .szew-right { right: var(--szew-x); }
-  /* Dziurki po igle: cały tor szwu, ledwo widoczny */
-  .szew-slad,
-  .szew-nic { position: absolute; inset: 0; }
-  .szew-slad::before,
-  .szew-nic::before {
-    content: "";
-    position: absolute;
-    top: 0; bottom: 0; left: 6px;
-    width: 2px;
-    border-radius: 1px;
-    background: repeating-linear-gradient(to bottom, currentColor 0 10px, transparent 10px 17px);
-  }
-  .szew-slad { color: rgba(255, 235, 82, 0.09); }
-  /* Nić: złota przerywana linia i krzyżyki co 136 px */
-  .szew-nic {
-    color: rgba(255, 235, 82, 0.55);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='136'%3E%3Cpath d='M2 61l10 10M12 61L2 71' stroke='%23FFEB52' stroke-opacity='.75' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y;
-    filter: drop-shadow(0 0 4px rgba(255, 235, 82, 0.35));
-  }
-  .szew-right .szew-nic { background-position: 0 -40px; }
-  .szew-right .szew-nic::before { background-position: 0 8px; }
-  .szew-igla-tor { position: absolute; inset: 0; display: none; }
-  .szew-igla { position: absolute; left: 0; top: -40px; filter: drop-shadow(0 0 6px rgba(255, 235, 82, 0.45)); }
-
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .szew-nic {
-        animation: szew-rosnie linear both;
-        animation-timeline: scroll(root);
-      }
-      .szew-igla-tor {
-        display: block;
-        animation: szew-igla linear both;
-        animation-timeline: scroll(root);
-      }
-    }
-  }
-}
-@keyframes szew-rosnie {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-@keyframes szew-igla {
-  from { transform: translateY(0); }
-  to { transform: translateY(100%); }
 }

@@ -7,7 +7,6 @@ import Image from "next/image";
 import { ArrowRight, Check, Mail, MessageCircle, Package, Phone, ShoppingBag, Sparkles, Star } from "lucide-react";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { HeroClientEffects, ScrollIndicator, HeroAmbientOrbs } from "@/components/HeroClientEffects";
-import { HeroProjectTilesLoader as HeroProjectTiles } from "@/components/HeroProjectTilesLoader";
 import { HeroWebThreads } from "@/components/HeroWebThreads";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
 import { WorkshopPicks } from "@/components/home/WorkshopPicks";
@@ -109,22 +108,22 @@ export default function Home() {
                 <HeroAmbientOrbs />
                 <HeroWebThreads />
                 {/* Przyciemnienie pod tekstem: na telefonie nitki i poświata wchodzą pod nagłówek */}
-                <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-navy/80 via-navy/40 to-transparent lg:from-navy/60 lg:via-navy/10" aria-hidden />
+                <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-navy/80 via-navy/40 to-transparent lg:hidden" aria-hidden />
 
-                <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 md:min-h-[90vh] lg:min-h-screen grid grid-cols-1 xl:grid-cols-[1.1fr_1fr] gap-8 xl:gap-12 items-center pt-32 md:pt-44 lg:pt-48 pb-24 md:pb-20">
+                <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 md:min-h-[90vh] lg:min-h-screen flex items-center justify-center pt-32 md:pt-44 lg:pt-48 pb-24 md:pb-20">
 
-                    {/* LEWA: tekst + CTA */}
-                    <AnimatedSection className="text-left min-w-0" animateOnMount={true} hero={true}>
-                        <h1 className="mb-6 text-[2.15rem] leading-[1.1] sm:text-5xl lg:text-[3.2rem] xl:text-[2.55rem] min-[1440px]:text-[2.8rem] 2xl:text-[3rem] xl:whitespace-nowrap font-bold text-white tracking-tight">
+                    {/* Tekst + CTA: na telefonie do lewej, od tabletu na środku */}
+                    <AnimatedSection className="text-left md:text-center min-w-0 w-full max-w-5xl" animateOnMount={true} hero={true}>
+                        <h1 className="mb-6 text-[2.15rem] leading-[1.1] sm:text-5xl lg:text-6xl 2xl:text-[4.25rem] lg:whitespace-nowrap font-bold text-white tracking-tight">
                             <span className="hero-word block gold-flow">Odzież z nadrukiem</span>
                             <span className="hero-word block" style={{ animationDelay: "0.06s" }}>Wizytówki, ulotki, vouchery</span>
                             <span className="hero-word block text-white/85" style={{ animationDelay: "0.12s" }}>Projekty graficzne</span>
                         </h1>
-                        <p className="hero-word text-white/75 text-base md:text-lg leading-relaxed max-w-xl mb-7" style={{ animationDelay: "0.16s" }}>
+                        <p className="hero-word text-white/75 text-base md:text-lg leading-relaxed max-w-xl md:mx-auto mb-7" style={{ animationDelay: "0.16s" }}>
                             Markowe koszulki i bluzy z grubego materiału. Wizytówki laminowane, na lata. Od 1 sztuki, zwykle ~3 dni robocze.
                         </p>
                         {/* Ceny startowe z @/data/offer, jak w cenniku. Kafelki 2×2 na telefonie, 4 w rzędzie na komputerze. */}
-                        <ul className="hero-word grid grid-cols-2 xl:grid-cols-4 gap-2.5 max-w-2xl mb-7" style={{ animationDelay: "0.2s" }} aria-label="Ceny startowe">
+                        <ul className="hero-word grid grid-cols-2 md:grid-cols-4 gap-2.5 max-w-3xl md:mx-auto mb-7 md:text-left" style={{ animationDelay: "0.2s" }} aria-label="Ceny startowe">
                             {[
                                 { name: "Koszulka z nadrukiem", price: `od ${formatPln(APPAREL_TIERS[0].prices[0])}`, href: "/cennik#odziez" },
                                 { name: "Wizytówki", price: `od ${formatPln(BUSINESS_CARDS.fileOnly)}`, href: "/cennik#druk" },
@@ -139,7 +138,7 @@ export default function Home() {
                                 </li>
                             ))}
                         </ul>
-                        <div className="hero-word grid grid-cols-1 sm:grid-cols-[auto_auto] sm:justify-start gap-3 mb-5" style={{ animationDelay: "0.24s" }}>
+                        <div className="hero-word grid grid-cols-1 sm:grid-cols-[auto_auto] sm:justify-start md:justify-center gap-3 mb-5" style={{ animationDelay: "0.24s" }}>
                             <Link href="#odziez" className="btn-gold whitespace-nowrap px-8 py-4 inline-flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)]">
                                 <span className="font-bold text-lg text-navy">Zamów odzież lub druk</span>
                                 <ArrowRight size={20} className="text-navy transition-transform group-hover:translate-x-1" aria-hidden />
@@ -148,7 +147,7 @@ export default function Home() {
                                 <MessageCircle size={20} className="text-gold" aria-hidden /> Napisz na WhatsApp
                             </a>
                         </div>
-                        <div className="hero-word flex flex-wrap items-center gap-x-6 gap-y-1 text-sm" style={{ animationDelay: "0.28s" }}>
+                        <div className="hero-word flex flex-wrap items-center md:justify-center gap-x-6 gap-y-1 text-sm" style={{ animationDelay: "0.28s" }}>
                             <a href="tel:+48725182053" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">
                                 <Phone size={16} className="text-gold" aria-hidden /> 725 182 053
                             </a>
@@ -158,17 +157,11 @@ export default function Home() {
                             </a>
                         </div>
                     </AnimatedSection>
-
-                    {/* PRAWA: ruchome kafelki z realizacjami (tylko desktop) */}
-                    <div className="hidden xl:block relative h-[82vh] max-h-[960px] min-w-0">
-                        <HeroProjectTiles />
-                    </div>
                 </div>
 
                 <ScrollIndicator />
             </section>
 
-            {/* Pasek haseł: ruch między hero a ofertą. Ceny z @/data/offer. */}
 
             {/* ═══════════════════════ 01 · ODZIEŻ ═══════════════════════ */}
             <section id="odziez" className="relative py-24 md:py-28 px-6 md:px-12 scroll-mt-24">

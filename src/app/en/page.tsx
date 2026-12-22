@@ -13,7 +13,6 @@ import { HeroText } from "@/components/HeroText";
 import { BlogTeaser } from "@/components/BlogTeaser";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { HeroClientEffects, ScrollIndicator, HeroAmbientOrbs } from "@/components/HeroClientEffects";
-import { HeroProjectTilesLoader as HeroProjectTiles } from "@/components/HeroProjectTilesLoader";
 import { HeroWebThreads } from "@/components/HeroWebThreads";
 import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { alternatesFor, route } from "@/lib/i18n";
@@ -136,14 +135,14 @@ export default function HomeEn() {
                 <HeroAmbientOrbs />
                 <HeroWebThreads />
 
-                <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 md:min-h-[90vh] lg:min-h-screen grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-center pt-32 md:pt-44 lg:pt-52 pb-28 md:pb-20">
-                    <AnimatedSection className="text-left min-w-0" animateOnMount={true} hero={true}>
+                <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 md:min-h-[90vh] lg:min-h-screen flex items-center justify-center pt-32 md:pt-44 lg:pt-52 pb-28 md:pb-20">
+                    <AnimatedSection className="text-left md:text-center min-w-0 w-full max-w-4xl" animateOnMount={true} hero={true}>
                         <HeroText locale="en" />
-                        <p className="text-base md:text-lg text-white/70 max-w-xl mb-12 leading-relaxed font-medium">
+                        <p className="text-base md:text-lg text-white/70 max-w-xl md:mx-auto mb-12 leading-relaxed font-medium">
                             I design and print what people judge your business by{" "}
                             <span className="text-[#FFEB52] font-semibold whitespace-nowrap">in the first three seconds.</span>
                         </p>
-                        <div className="flex flex-col sm:flex-row gap-6">
+                        <div className="flex flex-col sm:flex-row md:justify-center gap-6">
                             <Link href="#oferta" className="btn-gold px-10 py-4 inline-flex items-center justify-center relative overflow-hidden group shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)]">
                                 <span className="font-bold text-lg text-navy">See services</span>
                             </Link>
@@ -152,10 +151,6 @@ export default function HomeEn() {
                             </Link>
                         </div>
                     </AnimatedSection>
-
-                    <div className="hidden lg:block relative h-[82vh] max-h-[960px] min-w-0">
-                        <HeroProjectTiles />
-                    </div>
                 </div>
 
                 <ScrollIndicator locale="en" />
