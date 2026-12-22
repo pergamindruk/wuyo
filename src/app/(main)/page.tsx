@@ -185,8 +185,9 @@ export default function Home() {
                     </div>
                 </div>
 
-                <ScrollIndicator />
             </section>
+
+            <ScrollIndicator />
 
 
             {/* ═══════════════════════ 01 · ODZIEŻ ═══════════════════════ */}

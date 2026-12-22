@@ -144,8 +144,9 @@ export default function HomeEn() {
                     </AnimatedSection>
                 </div>
 
-                <ScrollIndicator locale="en" />
             </section>
+
+            <ScrollIndicator locale="en" />
 
 
             {/* ═══════════════════════ SERVICES ═══════════════════════ */}
