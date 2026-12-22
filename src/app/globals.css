@@ -1892,14 +1892,9 @@ body {
   0%, 55% { background-position: 150% 0; }
   85%, 100% { background-position: -50% 0; }
 }
-/* Złoty pierścień: poświata i błysk biegnący dookoła (obie połówki w tym samym tempie) */
-.hero-pierscien { overflow: visible; filter: drop-shadow(0 0 3px rgba(255, 210, 63, 0.7)) drop-shadow(0 0 10px rgba(234, 142, 8, 0.45)); }
-.hero-pierscien-blysk { animation: hero-pierscien 6s linear infinite; }
-@keyframes hero-pierscien { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .hero-swiatlo-wiazka,
   .hero-unosi,
-  .hero-pierscien-blysk,
   .hero-wlot,
   .hero-polysk { animation: none; }
   .hero-glebia { transform: none; }

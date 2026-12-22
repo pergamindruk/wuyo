@@ -88,7 +88,7 @@ function SectionHead({ eyebrow, title, lead, center = false, gold }: { eyebrow: 
 // Grafiki do kart sekcji „Projekty graficzne” i „Strony WWW” (/public/sekcje, przezroczyste tło).
 const VIS_LOGO: VisualPart[] = [
     { src: "/sekcje/logo-kafel.webp", w: 443, h: 433, alt: "Logo na czarnym kaflu z napisem Twoje logo", className: "left-[6%] top-[4%] h-[92%]" },
-    { src: "/sekcje/logo-warianty.webp", w: 423, h: 466, alt: "Trzy wersje logo: kolorowa, biała i na żółtym tle", className: "right-[4%] top-[16%] h-[78%]", delay: "-2s" },
+    { src: "/sekcje/logo-warianty.webp", w: 423, h: 466, alt: "Trzy wersje logo: kolorowa, biała i na żółtym tle", className: "left-[52%] top-[16%] h-[78%]", delay: "-2s" },
 ];
 const VIS_DRUK: VisualPart[] = [
     { src: "/sekcje/druk-plakat.webp", w: 533, h: 466, alt: "Projekt ulotki i plakatu", className: "left-[2%] top-[6%] h-[90%]" },
@@ -180,7 +180,7 @@ export default function Home() {
                     </AnimatedSection>
 
                     {/* PRAWA: zdjęcie odzieży i druku ze światłem z lewej góry (tylko od xl) */}
-                    <div className="hidden xl:flex min-w-0 w-full items-center justify-center">
+                    <div className="hidden xl:flex min-w-0 w-full items-center justify-start">
                         <HeroProducts />
                     </div>
                 </div>

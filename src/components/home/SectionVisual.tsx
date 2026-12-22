@@ -9,7 +9,7 @@ export type VisualPart = { src: string; w: number; h: number; alt: string; class
 
 export function SectionVisual({ parts, tall = false }: { parts: VisualPart[]; tall?: boolean }) {
     return (
-        <div className={`relative ${tall ? "h-56 md:h-64" : "h-44 md:h-48"} mb-5 -mx-2`}>
+        <div className={`relative ${tall ? "h-[180px] md:h-[205px]" : "h-[140px] md:h-[154px]"} mb-5 -mx-2`}>
             <div className="absolute inset-x-[12%] inset-y-[18%] rounded-full bg-[radial-gradient(closest-side,rgba(255,200,61,0.22),transparent)] blur-2xl" aria-hidden />
             {parts.map((p) => (
                 <div key={p.src} className={`absolute ${p.className}`}>
