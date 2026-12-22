@@ -1837,3 +1837,45 @@ body {
   .pricing-card:hover .offer-node,
   .glass-card:hover .offer-node { transform: none; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   ŚWIATŁO NA ZDJĘCIU W HERO (HeroProducts): z lewej góry, ciepłe,
+   jak odbicia na ubraniach. Tylko transform/opacity.
+   ───────────────────────────────────────────────────────────── */
+.hero-swiatlo-wiazka {
+  position: absolute;
+  left: 2%;
+  top: -42%;
+  width: 46%;
+  height: 150%;
+  transform-origin: 50% 0;
+  background: linear-gradient(180deg, rgba(255, 196, 70, 0.30), rgba(255, 170, 40, 0.10) 50%, transparent 78%);
+  filter: blur(30px);
+  mix-blend-mode: screen;
+  border-radius: 50%;
+  animation: hero-wiazka 10s ease-in-out infinite alternate;
+}
+.hero-swiatlo-blysk {
+  position: absolute;
+  left: 8%;
+  top: 6%;
+  width: 34%;
+  height: 34%;
+  background: radial-gradient(closest-side, rgba(255, 205, 90, 0.42), rgba(255, 170, 40, 0.12) 55%, transparent);
+  filter: blur(12px);
+  mix-blend-mode: screen;
+  animation: hero-blysk 12s ease-in-out infinite alternate;
+}
+@keyframes hero-wiazka {
+  from { transform: rotate(-40deg); opacity: 0.55; }
+  to { transform: rotate(-24deg); opacity: 0.95; }
+}
+@keyframes hero-blysk {
+  0% { transform: translate3d(0, 0, 0); opacity: 0.35; }
+  50% { transform: translate3d(95%, 25%, 0); opacity: 0.75; }
+  100% { transform: translate3d(140%, 8%, 0); opacity: 0.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-swiatlo-wiazka,
+  .hero-swiatlo-blysk { animation: none; }
+}

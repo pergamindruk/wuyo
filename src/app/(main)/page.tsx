@@ -7,7 +7,7 @@ import Image from "next/image";
 import { ArrowRight, Check, Mail, MessageCircle, Package, Phone, ShoppingBag, Sparkles, Star } from "lucide-react";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { HeroClientEffects, ScrollIndicator, HeroAmbientOrbs } from "@/components/HeroClientEffects";
-import { HeroHoodie } from "@/components/HeroHoodie";
+import { HeroProducts } from "@/components/HeroProducts";
 import { HeroWebThreads } from "@/components/HeroWebThreads";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
 import { WorkshopPicks } from "@/components/home/WorkshopPicks";
@@ -159,9 +159,9 @@ export default function Home() {
                         </div>
                     </AnimatedSection>
 
-                    {/* PRAWA: wideo z bluzą (tylko od xl) */}
+                    {/* PRAWA: zdjęcie odzieży i druku ze światłem z lewej góry (tylko od xl) */}
                     <div className="hidden xl:flex min-w-0 w-full items-center justify-center">
-                        <HeroHoodie />
+                        <HeroProducts />
                     </div>
                 </div>
 

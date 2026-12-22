@@ -17,7 +17,8 @@ export function HeroClientEffects() {
         <>
             <MouseSpotlight />
             <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#FFEB52" />
-            <Spotlight className="top-10 left-full md:right-40 md:top-20" fill="white" />
+            {/* Druga wiązka też ciepła: na zdjęciu w hero światło na ubraniach jest złote, nie białe */}
+            <Spotlight className="top-10 left-full md:right-40 md:top-20" fill="#f5a524" />
         </>
     );
 }
