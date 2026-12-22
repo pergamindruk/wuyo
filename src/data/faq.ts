@@ -6,7 +6,7 @@ export interface FaqItem {
 export const faqs: FaqItem[] = [
     {
         question: "Ile to wszystko będzie kosztować?",
-        answer: "Gram w otwarte karty. W Cenniku masz pakiety z konkretnymi cenami i widełki dla pojedynczych usług, więc od razu wiesz, ile to mniej więcej kosztuje. Napisz, czego potrzebujesz, a przed startem prac policzę dokładnie, co do złotówki."
+        answer: "Gram w otwarte karty. W Cenniku masz konkretne ceny usług i zestawy druku i odzieży, więc od razu wiesz, ile to mniej więcej kosztuje. Napisz, czego potrzebujesz, a przed startem prac policzę dokładnie, co do złotówki."
     },
     {
         question: "Jak wygląda rozliczenie zapłaty?",

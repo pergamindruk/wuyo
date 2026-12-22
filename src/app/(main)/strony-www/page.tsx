@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BUSINESS_REF, SERVICE_IDS } from "@/lib/business-schema";
 import { seoMeta } from "@/lib/seo-overrides";
 import { PageFaq, type FaqEntry } from "@/components/PageFaq";
 import { faqPageSchema } from "@/lib/faq-schema";
@@ -67,20 +68,10 @@ const faqSchema = faqPageSchema(faqs);
 const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": SERVICE_IDS.stronyWww,
     "name": "Tworzenie Stron Internetowych dla Firm",
     "description": "Projektowanie i programowanie stron internetowych na Next.js i WordPressie — one-page, multi-page, sklepy WooCommerce. Szybkie, responsywne, zoptymalizowane pod SEO.",
-    "provider": {
-        "@type": "Person",
-        "name": "Mateusz Machoś",
-        "url": "https://wuyo.pl",
-        "jobTitle": "Web Developer & Projektant",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Rzeszów",
-            "addressRegion": "Podkarpacie",
-            "addressCountry": "PL",
-        },
-    },
+    "provider": BUSINESS_REF,
     "areaServed": ["Rzeszów", "Polska", "Europa"],
     "hasOfferCatalog": {
         "@type": "OfferCatalog",

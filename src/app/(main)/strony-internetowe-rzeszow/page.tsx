@@ -197,7 +197,7 @@ export default function StronyInternetowerRzeszowPage() {
                         <span className="text-gold">dla firm z Rzeszowa</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Robię strony od zera w Next.js albo na WordPressie, jeśli chcesz sam zmieniać treść. Strona szybko się ładuje, Google ją widzi od pierwszego dnia, a Ty znasz cenę przed startem.
+                        Prostą stronę wizytówkę dla firmy z Rzeszowa robię od 2 699 zł. To jedna przewijana strona z ofertą, realizacjami i kontaktem, wygodna na telefonie. Strona do 5 podstron kosztuje 3 999 zł. Domena i serwer na pierwszy rok są w cenie. Bez abonamentu.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">
@@ -358,6 +358,49 @@ export default function StronyInternetowerRzeszowPage() {
                                 Jeśli dopiero startujesz albo sprzedajesz jedną usługę, wystarczy strona jednostronicowa od 2 699 zł. Jedna strona, jeden cel, formularz kontaktowy i SEO od pierwszego dnia. Rozbudujesz ją później, gdy firma urośnie. Nie płacisz za podstrony, których dziś nikt nie czyta. Porównanie znajdziesz we wpisie{" "}
                                 <Link href="/blog/strona-one-page-czy-multi-page" className="text-gold hover:underline">one page czy multi page</Link>.
                             </p>
+                        </div>
+                    </AnimatedSection>
+                </div>
+            </section>
+
+            {/* INTENCJE: STRONA WIZYTÓWKA I ODŚWIEŻENIE STAREJ STRONY */}
+            <section className="py-20 px-6 md:px-12">
+                <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
+                    <AnimatedSection>
+                        <div id="strona-wizytowka" className="glass-card p-7 h-full scroll-mt-28">
+                            <p className="eyebrow mb-3">Na start</p>
+                            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Prosta strona wizytówka dla firmy z Rzeszowa</h2>
+                            <p className="text-white/65 text-sm leading-relaxed mb-5">
+                                Strona wizytówka to jedna przewijana strona: kim jesteś, co robisz, realizacje, opinie i kontakt z mapą.
+                                Większości małych firm to wystarczy na start. Kosztuje od {"2\u00a0699"} zł, domena i serwer na pierwszy rok
+                                są w cenie, bez abonamentu. Termin potwierdzam po uzgodnieniu zakresu prac.
+                            </p>
+                            <ul className="space-y-2">
+                                {["Oferta, galeria i opinie klientów", "Mapa i formularz kontaktowy", "Wygodna na telefonie", "Podstawowe SEO lokalne, żeby Google pokazywał ją w Rzeszowie"].map((x) => (
+                                    <li key={x} className="flex items-center gap-2 text-white/60 text-sm">
+                                        <CheckCircle2 size={14} className="text-green-400 shrink-0" aria-hidden />
+                                        {x}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </AnimatedSection>
+                    <AnimatedSection delay={0.1}>
+                        <div id="odswiezenie" className="glass-card p-7 h-full scroll-mt-28">
+                            <p className="eyebrow mb-3">Masz już stronę</p>
+                            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Odświeżenie starej strony</h2>
+                            <p className="text-white/65 text-sm leading-relaxed mb-4">
+                                Jeśli strona działa i wystarczy zmienić teksty, zdjęcia albo cennik, robię drobne poprawki za 169 zł
+                                za godzinę. Kwotę podaję przed startem.
+                            </p>
+                            <p className="text-white/65 text-sm leading-relaxed mb-5">
+                                Gdy strona wolno się ładuje, źle wygląda na telefonie albo stoi na starym systemie, którego nikt nie
+                                aktualizuje, taniej wychodzi nowa: od {"2\u00a0699"} zł za jednostronicową albo {"3\u00a0999"} zł za stronę do 5 podstron.
+                            </p>
+                            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                                <Link href="/audyt" className="text-gold font-semibold hover:underline">Bezpłatny przegląd Twojej strony →</Link>
+                                <Link href="/blog/przebudowa-strony-internetowej-ile-kosztuje" className="text-gold/80 hover:underline">Ile kosztuje przebudowa strony</Link>
+                            </div>
                         </div>
                     </AnimatedSection>
                 </div>

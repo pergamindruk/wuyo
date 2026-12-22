@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Printer, Scissors, Thermometer, Zap } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { BUSINESS_REF, BUSINESS_SAME_AS } from "@/lib/business-schema";
+import { BUSINESS_REF, BUSINESS_SAME_AS, PERSON_ID, PERSON_NAME } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
@@ -40,7 +40,9 @@ export async function generateMetadata(): Promise<Metadata> {
 const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Mateusz Machoś",
+    // Ten sam węzeł co founder w layout.tsx i autor wpisów na blogu.
+    "@id": PERSON_ID,
+    "name": PERSON_NAME,
     "alternateName": "WUYO",
     "jobTitle": "Projektant graficzny i web developer",
     "description": "Projektant graficzny i web developer z Rzeszowa. Założyciel studia WUYO. Specjalizuje się w logo, identyfikacji wizualnej, stronach internetowych na Next.js oraz druku dla małych i średnich firm.",
@@ -58,6 +60,9 @@ const personSchema = {
     "knowsAbout": [
         "Projektowanie logo",
         "Identyfikacja wizualna",
+        "Nadruk DTF",
+        "Haft",
+        "Druk wizytówek",
         "Web design",
         "Next.js",
         "React",

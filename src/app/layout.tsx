@@ -7,7 +7,7 @@ import { PageTracker } from "@/components/PageTracker";
 import { CookieConsent } from "@/components/CookieConsent";
 import { MetaPixel } from "@/components/MetaPixel";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
-import { BUSINESS_ID, BUSINESS_NAME, BUSINESS_SAME_AS } from "@/lib/business-schema";
+import { BUSINESS_ID, BUSINESS_NAME, BUSINESS_SAME_AS, PERSON_ID, PERSON_NAME, SERVICE_IDS } from "@/lib/business-schema";
 import Script from "next/script";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
@@ -141,7 +141,7 @@ const jsonLd = {
     "@id": BUSINESS_ID,
     "name": BUSINESS_NAME,
     "alternateName": "WUYO",
-    "description": "Studio graficzne z Rzeszowa. Projektowanie logo, identyfikacja wizualna, strony internetowe na Next.js, druk wizytówek i ulotek dla małych i średnich firm.",
+    "description": "Studio z Rzeszowa: koszulki i bluzy z nadrukiem DTF od 1 sztuki, haft od 5 sztuk, projekt i druk wizytówek, ulotek, voucherów i naklejek od 50 sztuk, projektowanie logo, przerysowanie logo do wektora, strony internetowe dla małych firm. Pracownia za Rzeszowem, odbiór w Rzeszowie po umówieniu albo wysyłka.",
     "url": "https://wuyo.pl",
     "logo": "https://wuyo.pl/logo_wuya2.webp",
     "image": ["https://wuyo.pl/logo_wuya2.webp"],
@@ -149,7 +149,8 @@ const jsonLd = {
     "telephone": "+48725182053",
     "founder": {
         "@type": "Person",
-        "name": "Mateusz Machoś",
+        "@id": PERSON_ID,
+        "name": PERSON_NAME,
         "jobTitle": "Projektant graficzny i twórca stron internetowych",
         "url": "https://wuyo.pl/o-mnie",
     },
@@ -174,6 +175,25 @@ const jsonLd = {
         "addressLocality": "Rzeszów",
         "addressRegion": "Podkarpacie",
         "addressCountry": "PL",
+    },
+    "knowsAbout": [
+        "Nadruk DTF na koszulkach i bluzach",
+        "Haft na odzieży",
+        "Koszulki firmowe z logo",
+        "Druk wizytówek i ulotek w małym nakładzie",
+        "Projektowanie logo",
+        "Przerysowanie logo do wektora",
+        "Strony internetowe dla małych firm",
+    ],
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Usługi WUYO",
+        "itemListElement": [
+            SERVICE_IDS.odziez,
+            SERVICE_IDS.druk,
+            SERVICE_IDS.logo,
+            SERVICE_IDS.stronyWww,
+        ].map((id) => ({ "@type": "Offer", "itemOffered": { "@id": id } })),
     },
     "contactPoint": {
         "@type": "ContactPoint",

@@ -24,3 +24,22 @@ export const BUSINESS_REF = {
 
 // Bez AggregateRating dla własnej firmy (self-serving review, Google go nie pokazuje
 // i walidator ostrzega). Opinie są w treści strony z linkiem do profilu Google.
+
+/** Osoba prowadząca studio. Ten sam węzeł w stopce firmy, na /o-mnie i jako autor wpisów. */
+export const PERSON_ID = "https://wuyo.pl/o-mnie#person";
+export const PERSON_NAME = "Mateusz Machoś";
+
+export const PERSON_REF = {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: PERSON_NAME,
+    url: "https://wuyo.pl/o-mnie",
+} as const;
+
+/** @id usług. Strony usług podają je w swoim Service, katalog firmy w layout.tsx się do nich odwołuje. */
+export const SERVICE_IDS = {
+    odziez: "https://wuyo.pl/odziez#service",
+    druk: "https://wuyo.pl/druk#service",
+    logo: "https://wuyo.pl/logo#service",
+    stronyWww: "https://wuyo.pl/strony-www#service",
+} as const;

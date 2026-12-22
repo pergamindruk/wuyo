@@ -22,6 +22,26 @@ describe("extractFaq", () => {
         expect(faq).toHaveLength(1);
     });
 
+    it("przyjmuje nagłówek „Najczęstsze pytania” i odpowiedź zaraz pod pytaniem", () => {
+        const faq = extractFaq(
+            "## Najczęstsze pytania\n\n**Czy wystarczy Facebook?**\nNa początek może wystarczyć.\n\n**Czy zmienię coś sam?**\nTak, w WordPressie.\n"
+        );
+        expect(faq).toEqual([
+            { question: "Czy wystarczy Facebook?", answer: "Na początek może wystarczyć." },
+            { question: "Czy zmienię coś sam?", answer: "Tak, w WordPressie." },
+        ]);
+    });
+
+    it("przyjmuje pytania jako nagłówki H3", () => {
+        const faq = extractFaq(
+            "## FAQ\n\n### Czy domena będzie moja?\n\nTak, rejestruję ją na Twoją firmę.\n\n### Co jest w cenie?\n\nProjekt i serwer.\n\n## Kontakt\n\nTekst.\n"
+        );
+        expect(faq).toEqual([
+            { question: "Czy domena będzie moja?", answer: "Tak, rejestruję ją na Twoją firmę." },
+            { question: "Co jest w cenie?", answer: "Projekt i serwer." },
+        ]);
+    });
+
     it("zwraca pustą tablicę gdy artykuł nie ma sekcji FAQ", () => {
         expect(extractFaq("## Wstęp\n\nTekst bez FAQ.\n")).toEqual([]);
     });
@@ -34,6 +54,9 @@ describe("artykuły na blogu", () => {
             .filter((post) => post.faq.length > 0);
 
         expect(withFaq.length).toBeGreaterThan(0);
+        const slugs = withFaq.map((post) => post.slug);
+        expect(slugs).toContain("strona-internetowa-dla-malej-firmy");
+        expect(slugs).toContain("tania-strona-internetowa-na-co-uwazac");
         for (const post of withFaq) {
             for (const item of post.faq) {
                 expect(item.question, post.slug).toMatch(/\?$/);

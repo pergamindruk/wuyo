@@ -525,7 +525,7 @@ export default function Home() {
                         <p className="eyebrow mb-4">Kto to robi</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">Cześć, jestem Mateusz</h2>
                         <p className="text-white/60 leading-relaxed mb-4">
-                            Pracuję sam, bez działu obsługi i pośredników. Rozmawiasz z osobą, która projektuje Twoją grafikę i robi Twoje koszulki, a cenę i termin znasz, zanim zaczniemy.
+                            WUYO to studio z Rzeszowa: projektuję logo i strony, sam drukuję wizytówki, ulotki i naklejki, a koszulki i bluzy z nadrukiem DTF robię od 1 sztuki. Pracuję sam, bez działu obsługi i pośredników. Rozmawiasz z osobą, która projektuje Twoją grafikę i robi Twoje koszulki, a cenę i termin znasz, zanim zaczniemy.
                             Robię dla firm z Rzeszowa i okolic, ale też dla osób prywatnych: koszulka na prezent, na wieczór kawalerski czy dla całej rodziny.
                         </p>
                         <Link href="/o-mnie" className="group inline-flex items-center gap-1.5 text-gold font-bold hover:underline">

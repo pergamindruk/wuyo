@@ -113,6 +113,11 @@ export default function PricingPage() {
                         <h1 className="text-3xl md:text-5xl font-bold text-white max-w-3xl leading-tight">
                             Konkretne stawki <span className="text-gold">bez zgadywania</span> i ukrytych dopłat
                         </h1>
+                        <p className="mt-4 max-w-3xl text-white/70 leading-relaxed">
+                            Wszystkie ceny są brutto, czyli tyle płacisz. Koszulka z nadrukiem DTF od 99 zł, od 20 sztuk 60 zł.
+                            Nadruk na Twojej odzieży od 59 zł. 50 wizytówek od 129 zł. Logo od 1 299 zł. Strona jednostronicowa
+                            od 2 699 zł, do 5 podstron 3 999 zł. Bez abonamentów. Ceny aktualne na: grudzień 2026.
+                        </p>
                         <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-4 py-2 text-sm text-white/80">
                             <ShieldCheck size={16} className="text-gold shrink-0" aria-hidden />
                             {VAT_NOTE}

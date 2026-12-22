@@ -73,6 +73,7 @@ const faqSchema = faqPageSchema(faqs);
 const drukSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": "https://wuyo.pl/druk#service",
     "name": "Druk wizytówek, ulotek i voucherów",
     "description": "Projekt graficzny i druk małej papeterii — wizytówki, ulotki, vouchery, bannery, naklejki. Projekt + druk w jednym miejscu.",
     "provider": BUSINESS_REF,
@@ -147,7 +148,7 @@ export default function DrukPage() {
                         </span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projekt i druk w jednym miejscu. Nie musisz szukać drukarni, tłumaczyć, co i jak wydrukować, ani przesyłać plików w 5 formatach. Wizytówki i papeterię laminuję, więc wytrzymają lata. Gotową rzecz dostajesz pod drzwi. Jesteś z Rzeszowa?{" "}
+                        Projektuję i drukuję wizytówki, ulotki, vouchery i naklejki od 50 sztuk. 50 wizytówek z gotowego pliku kosztuje 129 zł, z projektem 369 zł, 100 sztuk z projektem 439 zł. Druk dwustronny, papier 300 g, laminat w cenie. Wysyłam w całej Polsce. Jesteś z Rzeszowa?{" "}
                         <Link href="/druk-rzeszow" className="text-gold hover:underline">Odbierz wizytówki osobiście</Link>.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">

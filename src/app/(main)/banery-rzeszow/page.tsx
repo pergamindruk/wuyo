@@ -142,7 +142,7 @@ export default function BaneryRzeszowPage() {
                         <span className="text-gold">w Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Baner, roll-up albo szyld, który widać z ulicy. Projektuję go od zera i przygotowuję plik, który przyjmie każda drukarnia. Cenę projektu znasz przed startem.
+                        Projektuję banery, roll-upy i szyldy. Nie drukuję ich: dostajesz plik, który przyjmie każda drukarnia. Projekt baneru do 3 m² kosztuje 439 zł, roll-upu 409 zł, szyldu od 559 zł. Skład z Twoich materiałów od 329 zł.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">

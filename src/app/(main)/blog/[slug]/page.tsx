@@ -9,7 +9,12 @@ import { alternatesForPaths } from "@/lib/i18n";
 import { mdxComponents } from "@/components/blog/MDXComponents";
 import type { Metadata } from "next";
 import remarkGfm from "remark-gfm";
-import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
+import { BUSINESS_REF, PERSON_REF } from "@/lib/business-schema";
+import { breadcrumbSchema } from "@/lib/breadcrumbs";
+
+function formatDate(date: string): string {
+    return new Date(date).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
+}
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -72,6 +77,8 @@ export default async function ArticlePage({ params }: Props) {
     const imageUrl = post.image ? `https://wuyo.pl${post.image}` : "https://wuyo.pl/og-image.webp";
     // Zdjęcia pionowe zwężamy, żeby nie spychały treści artykułu poza ekran.
     const isPortrait = !!post.imageSize && post.imageSize.height > post.imageSize.width;
+    // Widoczna data aktualizacji: AI i Google czytają ją z treści, nie tylko ze schematu.
+    const updated = post.dateModified && post.dateModified !== post.date ? post.dateModified : null;
 
     return (
         <div className="flex-1 w-full">
@@ -80,22 +87,29 @@ export default async function ArticlePage({ params }: Props) {
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
-                        "@type": "Article",
+                        "@type": "BlogPosting",
                         headline: post.title,
                         description: post.excerpt,
                         image: [imageUrl],
                         datePublished: post.date,
                         dateModified: post.dateModified ?? post.date,
-                        author: { "@type": "Person", name: "Mateusz Machoś", url: "https://wuyo.pl" },
+                        inLanguage: "pl-PL",
+                        articleSection: post.category,
+                        author: PERSON_REF,
+                        // Ten sam węzeł co w layout.tsx, więc ten sam typ (LocalBusiness).
                         publisher: {
-                            "@type": "Organization",
-                            "@id": BUSINESS_ID,
-                            name: BUSINESS_NAME,
-                            url: "https://wuyo.pl",
+                            ...BUSINESS_REF,
                             logo: { "@type": "ImageObject", url: "https://wuyo.pl/logo_wuya2.webp" },
                         },
                         mainEntityOfPage: { "@type": "WebPage", "@id": `https://wuyo.pl/blog/${slug}` },
                     }),
+                }}
+            />
+
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(breadcrumbSchema([["Blog", "/blog"], [post.title, `/blog/${slug}`]])),
                 }}
             />
 
@@ -124,14 +138,22 @@ export default async function ArticlePage({ params }: Props) {
                     >
                         <ArrowLeft size={14} aria-hidden="true" /> Wróć do bloga
                     </Link>
-                    <div className="flex items-center gap-3 mb-6">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-6">
                         <span className="eyebrow text-xs">{post.category}</span>
                         <span className="text-white/20" aria-hidden="true">·</span>
                         <span className="text-white/60 text-xs">{post.readTime} czytania</span>
                         <span className="text-white/20" aria-hidden="true">·</span>
                         <time className="text-white/60 text-xs" dateTime={post.date}>
-                            {new Date(post.date).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" })}
+                            {formatDate(post.date)}
                         </time>
+                        {updated && (
+                            <>
+                                <span className="text-white/20" aria-hidden="true">·</span>
+                                <span className="text-white/60 text-xs">
+                                    Zaktualizowano: <time dateTime={updated}>{formatDate(updated)}</time>
+                                </span>
+                            </>
+                        )}
                     </div>
                     <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-6">{post.title}</h1>
                     <p className="text-lg text-white/60 leading-relaxed">{post.excerpt}</p>

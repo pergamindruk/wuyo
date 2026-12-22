@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BUSINESS_REF, SERVICE_IDS } from "@/lib/business-schema";
 import { seoMeta } from "@/lib/seo-overrides";
 import { PageFaq, type FaqEntry } from "@/components/PageFaq";
 import { faqPageSchema } from "@/lib/faq-schema";
@@ -101,20 +102,10 @@ const faqSchema = faqPageSchema(faqs);
 const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": SERVICE_IDS.logo,
     "name": "Projektowanie Logo i Identyfikacja Wizualna",
     "description": "Projektowanie logo, logotypów i pełnej identyfikacji wizualnej dla firm i freelancerów. Projekt od zera, pliki wektorowe, prawa autorskie w cenie.",
-    "provider": {
-        "@type": "Person",
-        "name": "Mateusz Machoś",
-        "url": "https://wuyo.pl",
-        "jobTitle": "Projektant Graficzny",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Rzeszów",
-            "addressRegion": "Podkarpacie",
-            "addressCountry": "PL",
-        },
-    },
+    "provider": BUSINESS_REF,
     "areaServed": ["Rzeszów", "Polska", "Europa"],
     "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -355,6 +346,34 @@ export default function LogoPage() {
                         Wizytówki z nowym logo drukuję sam. Dobierzesz je w{" "}
                         <Link href="/druk" className="text-gold font-bold underline underline-offset-4">konfiguratorze druku wizytówek</Link>, od 129 zł za 50 sztuk.
                     </p>
+                </div>
+            </section>
+
+            {/* Logo i wizytówki na start (intencja: nowa firma) */}
+            <section id="na-start" className="scroll-mt-28 py-16 px-6 md:px-12">
+                <div className="max-w-3xl mx-auto">
+                    <AnimatedSection>
+                        <div className="glass-card p-7 md:p-9 border border-gold/20">
+                            <p className="eyebrow mb-3">Nowa firma</p>
+                            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Logo i wizytówki na start</h2>
+                            <p className="text-white/65 leading-relaxed mb-4">
+                                Najpierw logo, potem wizytówki w tym samym stylu. Logo kosztuje od 1 299 zł. Wizytówki z nowym logo:
+                                50 sztuk z projektem 369 zł, 100 sztuk 439 zł, a jeśli projekt masz gotowy, sam druk od 129 zł.
+                                Wizytówki są dwustronne, na papierze 300 g z laminatem.
+                            </p>
+                            <p className="text-white/50 text-sm leading-relaxed mb-5">
+                                Zamawiasz kilka rzeczy naraz? Dostajesz jedną wspólną wycenę. Termin potwierdzam po uzgodnieniu zakresu prac.
+                            </p>
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-2">
+                                <Link href="/druk" className="text-gold font-semibold inline-flex items-center gap-2 hover:underline">
+                                    Wizytówki i druk <ArrowRight size={16} aria-hidden />
+                                </Link>
+                                <Link href="/poprawa-logo-z-canvy" className="text-gold/80 hover:underline">
+                                    Masz logo z Canvy? Poprawię je do druku
+                                </Link>
+                            </div>
+                        </div>
+                    </AnimatedSection>
                 </div>
             </section>
 

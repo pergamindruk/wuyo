@@ -143,30 +143,51 @@ function stripMarkdown(text: string): string {
         .trim();
 }
 
+/** Nagłówek sekcji FAQ: "## FAQ" albo "## Najczęstsze pytania". */
+const FAQ_HEADING = /^##\s+(?:FAQ|Najczęstsze pytania)\s*$/m;
+
+/** Pytanie jako "**Pytanie?**" albo "### Pytanie?" w osobnej linii. */
+function matchQuestion(line: string): string | null {
+    const bold = line.match(/^\*\*(.+?)\*\*$/);
+    if (bold) return bold[1];
+    const h3 = line.match(/^###\s+(.+?)\s*$/);
+    return h3 ? h3[1] : null;
+}
+
 /**
- * Wyciąga pary pytanie/odpowiedź z sekcji "## FAQ" artykułu.
- * Format: **Pytanie?** + pusta linia + akapit odpowiedzi.
+ * Wyciąga pary pytanie/odpowiedź z sekcji "## FAQ" (albo "## Najczęstsze pytania").
+ * Pytanie: "**Pytanie?**" albo "### Pytanie?", odpowiedź w tym samym bloku
+ * (linia niżej) albo w kolejnych akapitach.
  * Zwraca pustą tablicę, jeśli artykuł nie ma sekcji FAQ.
  */
 export function extractFaq(content: string): FaqItem[] {
-    const afterHeading = content.split(/^##\s+FAQ\s*$/m)[1];
-    if (!afterHeading) return [];
+    const match = FAQ_HEADING.exec(content);
+    if (!match) return [];
 
+    const afterHeading = content.slice(match.index + match[0].length);
     const section = afterHeading.split(/^##\s+/m)[0];
     const items: FaqItem[] = [];
     let current: FaqItem | null = null;
+
+    const addAnswer = (text: string) => {
+        if (!current) return;
+        const answer = stripMarkdown(text);
+        if (!answer) return;
+        current.answer = current.answer ? `${current.answer} ${answer}` : answer;
+    };
 
     for (const raw of section.split(/\n\s*\n/)) {
         const block = raw.trim();
         if (!block) continue;
 
-        const question = block.match(/^\*\*([\s\S]+?)\*\*$/);
+        const [firstLine, ...rest] = block.split("\n");
+        const question = matchQuestion(firstLine.trim());
         if (question) {
             if (current) items.push(current);
-            current = { question: stripMarkdown(question[1]), answer: "" };
-        } else if (current) {
-            const answer = stripMarkdown(block);
-            current.answer = current.answer ? `${current.answer} ${answer}` : answer;
+            current = { question: stripMarkdown(question), answer: "" };
+            addAnswer(rest.join("\n"));
+        } else {
+            addAnswer(block);
         }
     }
     if (current) items.push(current);

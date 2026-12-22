@@ -79,7 +79,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Gdzie zrobić nadruk na koszulce w Rzeszowie?",
-        a: "U mnie, w Rzeszowie. Spotykamy się po umówieniu, żeby przekazać odzież albo odebrać gotowe koszulki. Do innych miast wysyłam kurierem. Wzór możesz wysłać na WhatsApp, a podgląd na koszulce dostajesz przed drukiem.",
+        a: "Pracownia jest za Rzeszowem, odbiór w Rzeszowie po umówieniu: tak przekażesz odzież i odbierzesz gotowe koszulki. Do innych miast wysyłam kurierem albo do Paczkomatu. Wzór możesz wysłać na WhatsApp, a podgląd na koszulce dostajesz przed drukiem.",
     },
     {
         q: "Czy robisz nadruki na bluzach i torbach?",
@@ -120,7 +120,9 @@ const faqSchema = faqPageSchema(faqs);
 const clothingSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": "https://wuyo.pl/odziez#service",
     "name": "Nadruki na odzieży i personalizacja",
+    "serviceType": "Nadruk DTF na odzieży",
     "description": "Nadruk DTF na koszulkach i bluzach, personalizacja imienna, napisy flex/flock, haft. Projekt i nadruk w jednym miejscu.",
     "provider": BUSINESS_REF,
     "areaServed": [
@@ -133,6 +135,11 @@ const clothingSchema = {
         { "@type": "Offer", "name": "Nadruk na własnej odzieży klienta — mały wzór do A5", "price": "59", "priceCurrency": "PLN" },
         { "@type": "Offer", "name": "Koszulka z nadrukiem DTF — 1 szt.", "price": "99", "priceCurrency": "PLN" },
         { "@type": "Offer", "name": "Bluza z nadrukiem DTF — 1 szt.", "price": "249", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Koszulka z nadrukiem DTF — od 5 szt.", "price": "80", "priceCurrency": "PLN", "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": 5, "unitCode": "C62" } },
+        { "@type": "Offer", "name": "Bluza z nadrukiem DTF — od 5 szt.", "price": "210", "priceCurrency": "PLN", "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": 5, "unitCode": "C62" } },
+        { "@type": "Offer", "name": "Haft na odzieży — od 5 szt.", "price": "59", "priceCurrency": "PLN", "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": 5, "unitCode": "C62" } },
+        { "@type": "Offer", "name": "Napis flex lub flock", "price": "49", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Imię lub numer na koszulce (dopłata)", "price": "19", "priceCurrency": "PLN" },
     ],
 };
 
@@ -243,8 +250,9 @@ export default function OdziezPage() {
                             </span>
                         </h1>
                         <p className="text-lg text-white/70 max-w-xl mb-8 leading-relaxed">
-                            Masz gotowy projekt? Nadrukuję go tak, jak jest. Nie masz? Jestem grafikiem, więc przygotuję
-                            wzór od zera i dopasuję go do nadruku: kolory, wielkość i plik, który dobrze wyjdzie na materiale.
+                            Koszulki i bluzy z nadrukiem DTF robię od 1 sztuki, bez minimum. Koszulka 200 g/m² z nadrukiem
+                            w pełnym kolorze kosztuje 99 zł, od 5 sztuk 80 zł, od 20 sztuk 60 zł. Haft od 5 sztuk, od 59 zł.
+                            Przed drukiem dostajesz podgląd na koszulce. Nie masz wzoru? Jestem grafikiem, przygotuję go od zera.
                         </p>
 
                         {/* Ceny na wierzchu: klient pyta najpierw „ile” */}
@@ -375,6 +383,7 @@ export default function OdziezPage() {
                         <p className="text-center text-white/50 text-sm mt-8">
                             Projekt wzoru od zera wyceniam osobno. Gotowy plik albo zdjęcie z telefonu wykorzystam od razu.
                         </p>
+                        <p className="text-center text-white/40 text-xs mt-2">Ceny aktualne na: grudzień 2026.</p>
                     </AnimatedSection>
                 </div>
             </section>
@@ -557,6 +566,43 @@ export default function OdziezPage() {
                             </AnimatedSection>
                         ))}
                     </div>
+                </div>
+            </section>
+
+            {/* ═══ KOSZULKI DLA EKIPY 10–30 SZT. (intencja: zamówienie dla firmy) ═══ */}
+            <section id="ekipa" className="scroll-mt-28 py-16 px-6 md:px-12">
+                <div className="max-w-5xl mx-auto">
+                    <AnimatedSection>
+                        <p className="eyebrow mb-4">Dla firm</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">Koszulki dla ekipy: 10–30 sztuk</h2>
+                        <p className="text-white/70 max-w-3xl leading-relaxed mb-8">
+                            Przy 10–30 koszulkach z logo najlepiej sprawdza się nadruk DTF: logo w pełnym kolorze, bez kosztów
+                            przygotowania i bez minimum. Od 5 sztuk koszulka z nadrukiem kosztuje 80 zł, od 20 sztuk 60 zł.
+                            Na polary, polówki i czapki robocze lepszy jest haft, od 5 sztuk, od 59 zł za sztukę.
+                        </p>
+                    </AnimatedSection>
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        {[
+                            { qty: "10 koszulek", total: pln(10 * 8000), note: "80 zł za sztukę" },
+                            { qty: "15 koszulek", total: pln(15 * 8000), note: "80 zł za sztukę" },
+                            { qty: "20 koszulek", total: pln(20 * 6000), note: "60 zł za sztukę" },
+                            { qty: "30 koszulek", total: pln(30 * 6000), note: "60 zł za sztukę" },
+                        ].map((r) => (
+                            <div key={r.qty} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                                <p className="text-white font-semibold">{r.qty}</p>
+                                <p className="text-gold text-2xl font-bold mt-1">{r.total}</p>
+                                <p className="text-white/50 text-sm mt-1">{r.note}, logo w pełnym kolorze</p>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="mt-5 text-white/70 text-sm max-w-3xl">
+                        Przy 15 sztukach zapłacisz tyle samo co przy 20, więc warto dobrać koszulki na zapas albo dla nowych osób.
+                    </p>
+                    <ul className="mt-6 space-y-2 text-white/65 text-sm max-w-3xl">
+                        <li>Logo na piersi, nazwa firmy i telefon na plecach. Drugie miejsce nadruku wyceniam przy zamówieniu.</li>
+                        <li>Rozmiary zbieram w tabelce: imię i rozmiar dla każdej osoby, od XS do 5XL.</li>
+                        <li>Przed realizacją dostajesz podgląd nadruku na koszulce. Termin potwierdzam po uzgodnieniu zakresu prac.</li>
+                    </ul>
                 </div>
             </section>
 

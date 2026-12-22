@@ -126,7 +126,7 @@ export default function DrukRzeszowPage() {
                         <span className="text-gold">i ulotek w Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projekt i druk w jednym miejscu. Nie musisz szukać grafika, potem drukarni, a potem tłumaczyć im, co i jak. Zamawiasz, ja projektuję i drukuję. Wizytówki i papeterię laminuję, więc wytrzymają lata. Odbierasz osobiście albo wysyłam kurierem.
+                        Wizytówki, ulotki, vouchery i naklejki projektuję i drukuję sam, od 50 sztuk. 50 wizytówek z Twojego pliku kosztuje 129 zł, z projektem 369 zł. Papier 300 g z laminatem na błysk, więc wytrzymają lata. Odbiór w Rzeszowie po umówieniu albo wysyłka kurierem.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">

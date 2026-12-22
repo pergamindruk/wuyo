@@ -30,6 +30,7 @@ const PL_PRIORITY: Record<RouteKey, number> = {
 const PL_ONLY: { path: string; priority: number }[] = [
     { path: "/kontakt", priority: 0.7 },
     { path: "/banery-rzeszow", priority: 0.8 },
+    { path: "/poprawa-logo-z-canvy", priority: 0.8 },
 ];
 
 // hreflang w mapie strony, a nie tylko w <head>: Google dostaje pary PL/EN
