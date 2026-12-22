@@ -210,6 +210,7 @@ const guides = [
     { href: "/blog/ile-kosztuje-nadruk-na-koszulce", title: "Ile kosztuje nadruk na koszulce", desc: "Ceny za 1, 5 i 20 sztuk, dopłaty za imię i numer, przykłady wycen." },
     { href: "/blog/nadruk-na-koszulki-dtf-czy-sitodruk", title: "DTF, sitodruk czy haft", desc: "Co wybrać przy 10–50 sztukach: koszt przygotowania, cena za sztukę i trwałość." },
     { href: "/blog/koszulka-z-nadrukiem-na-prezent", title: "Koszulka z nadrukiem na prezent", desc: "Rysunek dziecka, zdjęcie psa, rodzinny żart. Jak dobrać rozmiar po cichu." },
+    { href: "/blog/koszulki-na-urodziny-z-nadrukiem", title: "Koszulki na urodziny z nadrukiem", desc: "Pomysły na 18., 40. i 50. urodziny, zdjęcie jubilata, jubilat w innym kolorze." },
     { href: "/blog/koszulki-firmowe-z-logo", title: "Koszulki firmowe z logo", desc: "Gdzie logo, a gdzie telefon, ile sztuk na osobę i jak zebrać rozmiary ekipy." },
     { href: "/blog/koszulki-na-wieczor-kawalerski", title: "Koszulki na wieczór kawalerski", desc: "Napisy bez wstydu na zdjęciach, imiona na plecach, pan młody w innym kolorze." },
     { href: "/blog/koszulki-z-numerami-i-nazwiskami", title: "Koszulki z numerami i nazwiskami", desc: "Tabelka nazwisk i rozmiarów dla drużyny, flex czy DTF, herb klubu na piersi." },
