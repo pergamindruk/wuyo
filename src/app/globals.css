@@ -1855,27 +1855,22 @@ body {
   border-radius: 50%;
   animation: hero-wiazka 10s ease-in-out infinite alternate;
 }
-.hero-swiatlo-blysk {
-  position: absolute;
-  left: 8%;
-  top: 6%;
-  width: 34%;
-  height: 34%;
-  background: radial-gradient(closest-side, rgba(255, 205, 90, 0.42), rgba(255, 170, 40, 0.12) 55%, transparent);
-  filter: blur(12px);
-  mix-blend-mode: screen;
-  animation: hero-blysk 12s ease-in-out infinite alternate;
-}
 @keyframes hero-wiazka {
   from { transform: rotate(-40deg); opacity: 0.55; }
   to { transform: rotate(-24deg); opacity: 0.95; }
 }
-@keyframes hero-blysk {
-  0% { transform: translate3d(0, 0, 0); opacity: 0.35; }
-  50% { transform: translate3d(95%, 25%, 0); opacity: 0.75; }
-  100% { transform: translate3d(140%, 8%, 0); opacity: 0.4; }
+/* Rzeczy w kompozycji wolno się unoszą, każda z innym przesunięciem w czasie */
+.hero-unosi { animation: hero-unosi 7s ease-in-out infinite alternate; will-change: transform; }
+@keyframes hero-unosi {
+  from { transform: translate3d(0, 6px, 0); }
+  to { transform: translate3d(0, -10px, 0); }
 }
+/* Złoty pierścień: poświata i błysk biegnący dookoła (obie połówki w tym samym tempie) */
+.hero-pierscien { overflow: visible; filter: drop-shadow(0 0 3px rgba(255, 210, 63, 0.7)) drop-shadow(0 0 10px rgba(234, 142, 8, 0.45)); }
+.hero-pierscien-blysk { animation: hero-pierscien 6s linear infinite; }
+@keyframes hero-pierscien { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .hero-swiatlo-wiazka,
-  .hero-swiatlo-blysk { animation: none; }
+  .hero-unosi,
+  .hero-pierscien-blysk { animation: none; }
 }
