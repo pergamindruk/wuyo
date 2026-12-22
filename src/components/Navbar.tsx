@@ -25,7 +25,6 @@ const USLUGI: Record<Locale, Usluga[]> = {
         { href: route("apparel", "pl"), label: "Odzież z nadrukiem", icon: "apparel" },
         { href: "/#oferta-social", label: "Posty i grafiki", icon: "social", sekcja: true },
         { href: "/#oferta-design", label: "Etykiety i banery", icon: "design", sekcja: true },
-        { href: "/#oferta-automation", label: "Automatyzacje AI", icon: "automation", sekcja: true },
     ],
     en: [
         { href: route("logo", "en"), label: "Logo", icon: "logo" },
@@ -34,7 +33,6 @@ const USLUGI: Record<Locale, Usluga[]> = {
         { href: route("apparel", "en"), label: "Printed apparel", icon: "apparel" },
         { href: "/en#oferta-social", label: "Social posts", icon: "social", sekcja: true },
         { href: "/en#oferta-design", label: "Labels and banners", icon: "design", sekcja: true },
-        { href: "/en#oferta-automation", label: "AI automation", icon: "automation", sekcja: true },
     ],
 };
 

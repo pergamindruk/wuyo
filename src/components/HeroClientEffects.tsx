@@ -93,9 +93,10 @@ export function HeroBackgroundText() {
 
 export function ScrollIndicator({ locale = "pl" }: { locale?: Locale }) {
     return (
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/50 pointer-events-none select-none scroll-indicator-bounce">
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-0.5 text-white/50 pointer-events-none select-none">
             <span className="text-xs uppercase tracking-[0.2em]">{locale === "en" ? "Explore" : "Odkryj"}</span>
-            <ChevronDown size={20} />
+            {/* Miganie samą przezroczystością: liczy to karta graficzna, więc pętla nie obciąża strony. */}
+            <ChevronDown size={20} className="scroll-indicator-blink text-gold" />
         </div>
     );
 }

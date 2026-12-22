@@ -18,7 +18,7 @@ export const DELIVERY_FACTS = [
     "Od 1 sztuki bez minimum",
     "Darmowy podgląd przed drukiem",
     "Odbiór w Rzeszowie (po umówieniu) lub wysyłka",
-    "Zwykle ~3 dni robocze",
+    "Termin po uzgodnieniu zakresu prac",
 ];
 
 // ─── Odzież ────────────────────────────────────────────────────────────────
@@ -173,7 +173,7 @@ export const AFTER_FIRST_YEAR = [
 export const PRICING_FAQ = [
     {
         q: "Ile trwa realizacja?",
-        a: "Przeważnie ok. 3 dni robocze od akceptacji podglądu. Konkretny termin ustalamy przy zamówieniu, bo zależy od projektu, nakładu i kolejki.",
+        a: "Termin potwierdzam po uzgodnieniu zakresu prac. Konkretną datę podaję przy zamówieniu, bo zależy od projektu, nakładu i kolejki.",
     },
     {
         q: "Jak dostarczyć plik albo pomysł?",

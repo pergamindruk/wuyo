@@ -6,7 +6,6 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import { Spotlight } from "@/components/ui/spotlight";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactBrief } from "@/components/ContactBrief";
-import { BusinessPackages } from "@/components/BusinessPackages";
 import { Suspense } from "react";
 import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
@@ -14,7 +13,7 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Druk wizytówek Rzeszów: odbiór osobisty, od 369 zł",
-    description: "Druk wizytówek, ulotek i naklejek w Rzeszowie. Drukuję u siebie, zwykle ~3 dni robocze. 50 szt. z projektem od 369 zł, sam druk od 129 zł →",
+    description: "Druk wizytówek, ulotek i naklejek w Rzeszowie. Drukuję u siebie. 50 szt. z projektem od 369 zł, sam druk od 129 zł →",
     keywords: [
         "druk wizytówek Rzeszów",
         "druk ulotek Rzeszów",
@@ -74,7 +73,7 @@ const faqs = [
     },
     {
         q: "Ile czekam na wydruk z odbiorem w Rzeszowie?",
-        a: "Zwykle ~3 dni robocze od zatwierdzenia projektu. Pilne zlecenie? Napisz, sprawdzę, co się da zrobić. Odbierzesz osobiście w Rzeszowie, w umówionym miejscu, bez czekania na kuriera. Drukuję u siebie, więc nic nie jeździ do zewnętrznej drukarni i z powrotem.",
+        a: "Termin potwierdzam po uzgodnieniu zakresu prac. Pilne zlecenie? Napisz, sprawdzę, co się da zrobić. Odbierzesz osobiście w Rzeszowie, w umówionym miejscu, bez czekania na kuriera. Drukuję u siebie, więc nic nie jeździ do zewnętrznej drukarni i z powrotem.",
     },
     {
         q: "Czy zrobisz 50 wizytówek na ostatnią chwilę?",
@@ -120,7 +119,7 @@ export default function DrukRzeszowPage() {
                 <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>
                     <div className="inline-flex items-center gap-2 text-gold/80 text-sm font-medium mb-5 border border-gold/20 bg-gold/5 px-4 py-1.5 rounded-full">
                         <MapPin size={13} />
-                        Rzeszów · realizacja 1–3 dni
+                        Rzeszów · odbiór po umówieniu
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
                         Druk wizytówek<br className="hidden md:block" />
@@ -149,7 +148,7 @@ export default function DrukRzeszowPage() {
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
                             { stat: "od 369 zł", label: "wizytówki 50 szt. z projektem" },
-                            { stat: "1–3 dni", label: "standardowy czas realizacji" },
+                            { stat: "0 zł", label: "odbiór w Rzeszowie po umówieniu" },
                             { stat: "bez min.", label: "małe nakłady bez problemu" },
                         ].map((item, i) => (
                             <div key={i}>
@@ -160,8 +159,6 @@ export default function DrukRzeszowPage() {
                     </div>
                 </div>
             </AnimatedSection>
-
-            <BusinessPackages />
 
             {/* PRODUKTY */}
             <section className="py-20 px-6 md:px-12">

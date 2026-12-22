@@ -30,8 +30,8 @@ export const metadata: Metadata = {
 const faqs: FaqEntry[] = [
     { q: "How much does a graphic designer in Rzeszów cost?", a: "A logo starts at 1,299 PLN, a logo with a mini brand book is 1,699 PLN, a website starts at 2,699 PLN and business cards cost from 129 PLN for print only or from 369 PLN for 50 with design. All prices are fixed and final, what you pay. You get the price before we start, not after." },
     { q: "Do you work with businesses outside Rzeszów?", a: "Yes. I'm based in Rzeszów, but I work with businesses from all over Poland. Design works just as well remotely. We can talk on WhatsApp, Messenger or email, and I ship print by courier." },
-    { q: "How long will I wait for the finished project?", a: "Logo and website: I confirm the deadline once we agree the scope. Printed business cards and printed clothing: usually about 3 working days. Urgent deadline? Write to me and I'll check what's possible." },
-    { q: "Can I pick up my prints in person in Rzeszów?", a: "Yes. Business cards, flyers and stickers can be picked up in person in Rzeszów, no waiting for a courier. They are usually ready within 1–3 working days after you approve the design. I can also send them by courier." },
+    { q: "How long will I wait for the finished project?", a: "I confirm the deadline once we agree the scope. Urgent deadline? Write to me and I'll check what's possible." },
+    { q: "Can I pick up my prints in person in Rzeszów?", a: "Yes. Business cards, flyers and stickers can be picked up in person in Rzeszów, no waiting for a courier. I confirm the deadline once we agree the scope. I can also send them by courier." },
     { q: "Where in Rzeszów can I get a logo, website and business cards in one place?", a: "With me. I design the logo and website myself, print business cards in-house and also make T-shirts with your logo. Everything matches in colour and style because one person does it all." },
     { q: "Can we work in English?", a: "Yes. You can write to me in English and all files, quotes and the brief can be in English. Your logo, website or print can be in English, Polish or both." },
 ];
@@ -39,7 +39,7 @@ const faqs: FaqEntry[] = [
 const services = [
     { title: "Logo and brand identity", price: "from 1,299 PLN", desc: "Not a template, not Canva: a design made from scratch for your business. You get files ready for print, web and social media. Copyright included, no extra fees.", href: route("logo", "en"), items: ["Logo + icon + variants", "SVG, PNG, PDF, ready everywhere", "CMYK and HEX colours", "Full copyright"] },
     { title: "Websites", price: "from 2,699 PLN", desc: "I build sites from scratch in Next.js, or on WordPress if you want to edit content yourself. The site loads fast, works on phones and Google sees it from day one.", href: route("websites", "en"), items: ["Fast, I check the PageSpeed score before handover", "Set up for Google from the start", "Works on every phone", "I put it on your server"] },
-    { title: "Print and stationery", price: "from 129 PLN", desc: "I have my own equipment and print in-house, not at an outside print shop. From 50 pieces, usually in about 3 working days.", href: route("print", "en"), items: ["Business cards, flyers, vouchers, stickers", "Design + print in one place", "Small runs from 50 pieces", "Express turnaround"] },
+    { title: "Print and stationery", price: "from 129 PLN", desc: "I have my own equipment and print in-house, not at an outside print shop. From 50 pieces.", href: route("print", "en"), items: ["Business cards, flyers, vouchers, stickers", "Design + print in one place", "Small runs from 50 pieces", "Express turnaround"] },
     { title: "Advertising graphics", price: "individual quote", desc: "Social media posts and carousels, banners, roll-ups, packaging, labels. If you need your brand to look consistent on every medium, this is it.", href: null, items: ["Posts, stories, carousels", "Banners and roll-ups", "Packaging and labels", "Presentations and infographics"] },
 ];
 
@@ -47,7 +47,7 @@ const reasons = [
     { n: "01", title: "You know what you get before you pay", desc: "Before every project you get a fixed quote. Not an hourly rate, not \"it depends\". A specific amount and a specific deadline. If something changes along the way, I tell you right away, not on the invoice." },
     { n: "02", title: "You write to me, not to a company", desc: "There's no customer service department or project manager. You write to me, I reply, I design. It saves time and avoids the misunderstandings common at agencies." },
     { n: "03", title: "Logo, website and print in one order", desc: "Most businesses need all three at once. You can give everything to one person instead of finding a designer, a web developer and a print shop separately." },
-    { n: "04", title: "Small runs printed in-house", desc: "I print business cards, flyers and stickers myself. You can order 50 instead of 500, usually in about 3 working days." },
+    { n: "04", title: "Small runs printed in-house", desc: "I print business cards, flyers and stickers myself. You can order 50 instead of 500." },
 ];
 
 export default function GraphicDesignerRzeszowPage() {

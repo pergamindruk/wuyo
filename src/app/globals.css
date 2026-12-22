@@ -170,6 +170,9 @@ body {
      trzymała przeglądarkę w ciągłym przeliczaniu klatek. */
   animation: scroll-bounce 1.5s ease-in-out 6;
 }
+/* Strzałka pod „Odkryj” miga bez końca (tylko opacity, bez przeliczania układu). */
+@keyframes scroll-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+.scroll-indicator-blink { animation: scroll-blink 1.2s ease-in-out infinite; }
 
 /* Hero heading words — slide-up entrance, CSS zamiast Framer Motion */
 /* Brak opacity:0 — tekst widoczny od razu (LCP), animacja tylko dodaje ruch */
@@ -215,7 +218,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-orb { animation: none; }
-  .scroll-indicator-bounce { animation: none; }
+  .scroll-indicator-bounce, .scroll-indicator-blink { animation: none; }
 }
 
 /* Na mobile wyłącz orby — GPU mobilne sobie nie radzi z dużym blur */

@@ -95,7 +95,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Ile czasu zajmuje realizacja?",
-        a: "Termin ustalam indywidualnie przy wycenie. Zależy od ilości, od tego, czy potrzebujesz projektu od zera, i od bieżących zleceń. Podaję konkretną datę, zanim zapłacisz zaliczkę.",
+        a: "Termin potwierdzam po uzgodnieniu zakresu prac. Zależy od ilości, od tego, czy potrzebujesz projektu od zera, i od bieżących zleceń. Podaję konkretną datę, zanim zapłacisz zaliczkę.",
     },
     {
         q: "Czemu koszulka u Ciebie kosztuje więcej niż w niektórych drukarniach?",
@@ -173,7 +173,7 @@ const products = [
         name: "Nadruk na Twojej odzieży",
         desc: "Masz już koszulki, bluzy albo torby? Przekazujesz mi swoje, ja wprasowuję nadruk w Twoim wzorze.",
         price: `od ${pln(5900)}`,
-        details: ["Mały wzór do A5: 59 zł, cały przód: 89 zł", "Bez minimum ilościowego", "Termin ustalany indywidualnie"],
+        details: ["Mały wzór do A5: 59 zł, cały przód: 89 zł", "Bez minimum ilościowego", "Termin po uzgodnieniu zakresu"],
     },
     {
         icon: Users,
@@ -187,14 +187,14 @@ const products = [
         name: "Napisy flex i flock",
         desc: "Jednokolorowy napis albo numer wycinany z folii. Dobre do prostych logo i numerów.",
         price: `od ${pln(4900)}/szt`,
-        details: ["Flex gładki albo flock aksamitny", "Jeden kolor, prosty kształt", "Termin ustalany indywidualnie"],
+        details: ["Flex gładki albo flock aksamitny", "Jeden kolor, prosty kształt", "Termin po uzgodnieniu zakresu"],
     },
     {
         icon: Shirt,
         name: "Haft",
         desc: "Czapki, polówki, odzież robocza. Haft trzyma się latami, ale trzeba na niego dłużej poczekać.",
         price: `od ${pln(5900)}/szt`,
-        details: ["Czapki, polo, kurtki robocze", "Minimum 5 szt.", "Termin ustalany indywidualnie"],
+        details: ["Czapki, polo, kurtki robocze", "Minimum 5 szt.", "Termin po uzgodnieniu zakresu"],
     },
 ];
 
@@ -217,7 +217,7 @@ const guides = [
 const promises = [
     { icon: Shirt, title: "Od 1 sztuki", desc: "Bez minimum i bez dopłat za kolory" },
     { icon: Eye, title: "Podgląd przed drukiem", desc: "Widzisz wzór na koszulce, zanim go wgrzeję" },
-    { icon: Clock, title: "Termin ustalany indywidualnie", desc: "Konkretną datę dostajesz przy wycenie" },
+    { icon: Clock, title: "Termin po uzgodnieniu zakresu", desc: "Konkretną datę dostajesz przy wycenie" },
     { icon: Truck, title: "Odbiór lub kurier", desc: "W Rzeszowie po umówieniu albo kurierem w całej Polsce" },
 ];
 
@@ -522,7 +522,7 @@ export default function OdziezPage() {
                                 po wzorze, a posłuży długo. Sprawdza się na bawełnie, mieszankach i na ciemnych kolorach.
                             </p>
                             <p>
-                                Gotowe koszulki przekażę Ci osobiście w Rzeszowie, w umówionym miejscu, albo wyślę kurierem. Termin ustalamy indywidualnie
+                                Gotowe koszulki przekażę Ci osobiście w Rzeszowie, w umówionym miejscu, albo wyślę kurierem. Termin potwierdzam po uzgodnieniu zakresu prac
                                 przy wycenie. Jeśli masz już swoją odzież, przekaż mi ją, a ja wprasuję nadruk w Twoim wzorze.
                             </p>
                             <p>
@@ -566,13 +566,13 @@ export default function OdziezPage() {
                     <AnimatedSection>
                         <div className="glass-card border border-gold/30 p-8 h-full flex flex-col">
                             <p className="eyebrow mb-3">Dla firm usługowych</p>
-                            <h2 className="text-2xl font-bold text-white mb-2">Pakiet Ekipa: {pln(149000)}</h2>
+                            <h2 className="text-2xl font-bold text-white mb-2">Ekipa w Terenie: {pln(74900)}</h2>
                             <p className="text-white/60 text-sm mb-5">
-                                Projekt znakowania, 4 grube koszulki (logo z przodu, duży nadruk na plecach), 2 czapki
-                                i 100 wizytówek albo 50 naklejek na sprzęt.
+                                5 koszulek 200 g/m² z Twoim logo i 100 wizytówek z projektem i drukiem. Przed realizacją
+                                dostajesz podgląd nadruku.
                             </p>
                             <Link href="/cennik#pakiety" className="mt-auto text-gold font-semibold inline-flex items-center gap-2 hover:underline">
-                                Pakiety dla firm w cenniku <ArrowRight size={16} />
+                                Zestawy w cenniku <ArrowRight size={16} />
                             </Link>
                         </div>
                     </AnimatedSection>

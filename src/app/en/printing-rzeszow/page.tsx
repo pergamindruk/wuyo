@@ -16,11 +16,11 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "Business card printing in Rzeszów: pick-up in person",
-    description: "Business card and flyer printing in Rzeszów, Poland, with design. 50 business cards with design from 369 PLN, print only from 129 PLN. Ready in 1–3 days, pick up in person.",
+    description: "Business card and flyer printing in Rzeszów, Poland, with design. 50 business cards with design from 369 PLN, print only from 129 PLN. Pick up in person.",
     alternates: alternatesFor("printRzeszow", "en"),
     openGraph: {
         title: "Business card printing in Rzeszów | WUYO",
-        description: "Design and print in one place. Ready in 1–3 days, pick up in Rzeszów.",
+        description: "Design and print in one place. Pick up in Rzeszów.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/en/printing-rzeszow",
         locale: "en_GB",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const faqs: FaqEntry[] = [
     { q: "How much do business cards cost in Rzeszów?", a: "50 with design from 369 PLN, 100 with design from 439 PLN. Already have a file? Print only starts at 129 PLN for 50. The price includes a design made from scratch (not a template) and double-sided print on 300 g paper with gloss lamination. Prices are final, what you pay." },
     { q: "Are the business cards laminated?", a: "Yes. I laminate business cards and stationery, so they don't wear out in a wallet, don't soak up moisture from hands and the corners don't fray. They last for years. Many print shops sell cheaper cards without lamination, and after a few weeks of carrying them you can tell." },
-    { q: "How long until I can pick up my prints in Rzeszów?", a: "Usually about 3 working days after you approve the design. Urgent order? Write to me and I'll check what's possible. You collect in person in Rzeszów at an agreed place and time, without waiting for a courier: I print in-house, so nothing goes back and forth to an outside print shop." },
+    { q: "How long until I can pick up my prints in Rzeszów?", a: "I confirm the deadline once we agree the scope. Urgent order? Write to me and I'll check what's possible. You collect in person in Rzeszów at an agreed place and time, without waiting for a courier: I print in-house, so nothing goes back and forth to an outside print shop." },
     { q: "Can you do 50 business cards at the last minute?", a: "Yes. I print in-house on A3+ equipment, so I don't wait for a shared print sheet to fill up and there's no industrial minimum run. Need 50 cards for a meeting in Rzeszów tomorrow? I'll make them." },
     { q: "What if my file isn't ready for print?", a: "I check every file before printing and tell you straight what's wrong. Most often bleed is missing, colours are RGB instead of CMYK or the resolution is too low. I fix small things along the way, and if the file needs rebuilding I give you the price before doing anything." },
     { q: "Can the cards be in English?", a: "Of course. I can design your business cards and flyers in English, Polish or double-sided with one language on each side." },
@@ -69,7 +69,7 @@ export default function PrintingRzeszowPage() {
                 <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>
                     <div className="inline-flex items-center gap-2 text-gold/80 text-sm font-medium mb-5 border border-gold/20 bg-gold/5 px-4 py-1.5 rounded-full">
                         <MapPin size={13} />
-                        Rzeszów · ready in 1–3 days
+                        Rzeszów · pick-up by appointment
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
                         Business card and<br className="hidden md:block" />
@@ -90,7 +90,7 @@ export default function PrintingRzeszowPage() {
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
                             { stat: "369 PLN", label: "50 business cards with design, from" },
-                            { stat: "1–3 days", label: "standard turnaround" },
+                            { stat: "0 PLN", label: "pick-up in Rzeszów by appointment" },
                             { stat: "no min.", label: "small runs welcome" },
                         ].map((item) => (
                             <div key={item.label}>

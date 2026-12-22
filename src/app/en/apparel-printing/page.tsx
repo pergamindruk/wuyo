@@ -15,7 +15,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "T-shirt printing in Rzeszów: DTF from 1 piece",
-    description: "DTF printing on T-shirts and hoodies in Rzeszów, Poland. No minimum: 1 T-shirt 99 PLN, 20+ pcs 60 PLN each. Printing on your own clothes from 59 PLN. I can also design the artwork for print. Turnaround agreed individually.",
+    description: "DTF printing on T-shirts and hoodies in Rzeszów, Poland. No minimum: 1 T-shirt 99 PLN, 20+ pcs 60 PLN each. Printing on your own clothes from 59 PLN. I can also design the artwork for print. Deadline agreed once we agree the scope.",
     alternates: alternatesFor("apparel", "en"),
     openGraph: {
         title: "Apparel printing: T-shirts, hoodies, personalisation | WUYO",
@@ -31,7 +31,7 @@ const faqs: FaqEntry[] = [
     { q: "What is the minimum order?", a: "DTF-printed T-shirts and hoodies start from 1 piece, no minimum. Embroidery has a minimum of 5 pieces, as it's a different technology." },
     { q: "Can I supply my own T-shirt to be printed?", a: "Yes. Hand me your own clothes (T-shirt, hoodie, bag) in person in Rzeszów by appointment, or send them by courier, and I'll print your design onto them. The price depends on the print size, not the garment." },
     { q: "Why does your T-shirt cost more than at some print shops?", a: "Because I print on branded 200 g/m² 100% cotton T-shirts, not the cheapest ones. A thin T-shirt stretches and loses its shape after a few washes, even when the print is good. Hoodies are 320 g/m² and soft inside. For a few zloty more you get clothing that gets worn, not left in a drawer." },
-    { q: "How long does it take?", a: "I agree the turnaround individually with the quote. It depends on the quantity, whether you need a design from scratch and my current orders. You get a specific date before you pay the deposit." },
+    { q: "How long does it take?", a: "I confirm the deadline once we agree the scope. It depends on the quantity, whether you need a design from scratch and my current orders. You get a specific date before you pay the deposit." },
     { q: "Do you also design the print?", a: "Yes, design and print in one place. If you have a ready file, I'll use it straight away. If not, I'll design the graphic around your idea." },
     { q: "Print or embroidery for team shirts?", a: "For numbers, names and simple logos on sports shirts, DTF or flex printing is better: cheaper and faster. Embroidery works well on caps, polo shirts and workwear that gets washed more often." },
 ];

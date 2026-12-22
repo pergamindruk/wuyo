@@ -58,7 +58,7 @@ ${rangesText()}
 ` : ""}
 ## Terminy (tak jak na stronie)
 - Projekty (logo, grafika, strona, sklep): nie podawaj liczby dni. Mów: „Termin potwierdzam po uzgodnieniu zakresu prac.”
-- Odzież z nadrukiem i druk (wizytówki, vouchery, ulotki, naklejki): „zwykle ~3 dni robocze” od akceptacji projektu. Nic krótszego nie obiecuj.
+- Odzież z nadrukiem i druk (wizytówki, vouchery, ulotki, naklejki): „termin potwierdzam po uzgodnieniu zakresu prac”. Żadnej liczby dni nie obiecuj.
 - Pilne zlecenie: ekspres za dopłatą${SHOW_PRICES ? " +30% do całości" : ""} — czy się da i w jakim terminie, potwierdza Mateusz.
 
 ## Specyfikacja i zasady druku

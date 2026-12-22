@@ -52,7 +52,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Jak szybko dostanę wydruk?",
-        a: "Wizytówki i naklejki drukuję u siebie. Zwykle ~3 dni robocze od zatwierdzenia projektu. Wysyłka kurierem lub odbiór osobisty w Rzeszowie.",
+        a: "Wizytówki i naklejki drukuję u siebie. Termin potwierdzam po uzgodnieniu zakresu prac. Wysyłka kurierem lub odbiór osobisty w Rzeszowie.",
     },
     {
         q: "Czy mogę zamówić mały nakład, np. 50 wizytówek?",
@@ -116,7 +116,7 @@ const products = [
         name: "Rollup / Banner",
         desc: "Na wydarzenia i targi. Projekt w stylu Twojej firmy, gotowy do druku w dużym formacie.",
         price: "od 329 zł",
-        details: ["Projekt graficzny", "Plik gotowy do druku (300 dpi)", "Pomoc w doborze wymiarów", "Druk na życzenie", "Termin do 5 dni"],
+        details: ["Projekt graficzny", "Plik gotowy do druku (300 dpi)", "Pomoc w doborze wymiarów", "Druk na życzenie", "Termin po uzgodnieniu zakresu"],
     },
     {
         name: "Naklejki i etykiety",
@@ -221,7 +221,7 @@ export default function DrukPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Jesteś z Rzeszowa?</p>
                                 <Link href="/druk-rzeszow" className="font-bold text-white hover:text-gold transition-colors text-sm">Druk w Rzeszowie →</Link>
-                                <p className="text-white/60 text-xs mt-1">odbiór osobisty · 1–3 dni</p>
+                                <p className="text-white/60 text-xs mt-1">odbiór osobisty po umówieniu</p>
                             </div>
                         </div>
                     </AnimatedSection>

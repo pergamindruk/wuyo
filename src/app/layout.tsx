@@ -162,7 +162,7 @@ const jsonLd = {
     ],
     "priceRange": "119–8489 PLN",
     "currenciesAccepted": "PLN",
-    "paymentAccepted": "Przelew bankowy",
+    "paymentAccepted": "Przelew bankowy, płatność online Paynow (BLIK, karta, szybki przelew)",
     "openingHoursSpecification": [{
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
