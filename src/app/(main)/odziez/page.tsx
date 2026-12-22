@@ -34,7 +34,7 @@ import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 const metadata: Metadata = {
     title: "Koszulki z nadrukiem Rzeszów: nadruk DTF od 1 sztuki",
-    description: "Markowe koszulki z nadrukiem DTF w Rzeszowie, bez minimum: 1 koszulka 99 zł, od 20 szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. Wycena w 24 h.",
+    description: "Wysokiej jakości koszulki z nadrukiem DTF w Rzeszowie, bez minimum: 1 koszulka 99 zł, od 20 szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. Wycena w 24 h.",
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",

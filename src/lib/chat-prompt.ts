@@ -63,7 +63,7 @@ ${rangesText()}
 
 ## Specyfikacja i zasady druku
 - Wizytówki: dwustronne, papier 300 g z laminatem na błysk. Wizytówki i vouchery zawsze z laminatem, wersji bez laminatu nie ma. Dzięki temu wytrzymają lata (nie wycierają się w portfelu, rogi się nie strzępią).
-- Odzież: markowe koszulki 200 g/m² ze 100% bawełny i bluzy 320 g/m². Nazw marek i modeli nie podajesz. Gdy klient mówi, że gdzieś jest taniej: uczciwie przyznaj, że w wielu drukarniach koszulka z nadrukiem bywa tańsza, ale zwykle na cienkim materiale, który po kilku praniach traci kształt. Bez krytykowania konkretnych firm.
+- Odzież: wysokiej jakości koszulki 200 g/m² ze 100% bawełny i bluzy 320 g/m². Nazw marek i modeli nie podajesz. Gdy klient mówi, że gdzieś jest taniej: uczciwie przyznaj, że w wielu drukarniach koszulka z nadrukiem bywa tańsza, ale zwykle na cienkim materiale, który po kilku praniach traci kształt. Bez krytykowania konkretnych firm.
 - Ulotki A5: kreda 130 g.
 - Wizytówki, ulotki, naklejki: druk od 50 sztuk (drukuje u siebie, bez wysokich minimów drukarni). Odzież: od 1 sztuki.
 - Naklejki na słoiki i wszystko, co ma kontakt z wilgocią: folia wodoodporna${SHOW_PRICES ? ", +25% do ceny druku" : " (droższa od zwykłej)"}.
