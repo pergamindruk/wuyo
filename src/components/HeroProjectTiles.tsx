@@ -118,7 +118,9 @@ export function HeroProjectTiles() {
                                 alt={project.title}
                                 fill
                                 className="object-cover"
-                                sizes="336px"
+                                // Karta po najechaniu rośnie do 1.18, stąd obraz na 400 px i jakość 90.
+                                sizes="400px"
+                                quality={90}
                                 // Wszystkie 7 kart widać w pierwszym ekranie, a jedna z nich
                                 // (zwykle „Billboard Wege”) jest LCP na desktopie. Leniwe
                                 // ładowanie opóźniało ją o kilkaset ms. Środek pasa dostaje pierwszeństwo.
