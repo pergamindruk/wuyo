@@ -12,7 +12,7 @@ export function formatPln(grosze: number): string {
     return `${String(zl).replace(/\B(?=(\d{3})+$)/g, NBSP)}${NBSP}zł`;
 }
 
-export const VAT_NOTE = "Wszystkie podane kwoty to ceny brutto (sprzedawca zwolniony z VAT).";
+export const VAT_NOTE = "Wszystkie podane kwoty to ceny ostateczne (sprzedawca zwolniony z VAT).";
 
 export const DELIVERY_FACTS = [
     "Od 1 sztuki bez minimum",

@@ -141,7 +141,7 @@ export default function Home() {
                             <span className="hero-word block text-white/85" style={{ animationDelay: "0.12s" }}>Wizytówki, ulotki, vouchery</span>
                         </h1>
                         <p className="hero-word text-white/75 text-base md:text-lg leading-relaxed max-w-xl md:mx-auto xl:mx-0 mb-7" style={{ animationDelay: "0.16s" }}>
-                            Markowe koszulki i bluzy z grubego materiału. Wizytówki laminowane, na lata.
+                            Wysokiej jakości koszulki i bluzy z trwałego materiału. Wizytówki laminowane, powlekane folią soft-touch lub mat oraz vouchery i naklejki spójne z Twoim brandem.
                         </p>
                         {/* Ceny startowe z @/data/offer, jak w cenniku. Kafelki 2×2 na telefonie, 4 w rzędzie na komputerze. */}
                         <ul className="hero-word grid grid-cols-2 md:grid-cols-4 gap-2.5 max-w-3xl md:mx-auto xl:mx-0 xl:max-w-2xl mb-7 md:text-left" style={{ animationDelay: "0.2s" }} aria-label="Ceny startowe">
@@ -271,7 +271,7 @@ export default function Home() {
                     {/* Jakość odzieży (decyzja 21.12.2026): markowe koszulki zamiast najtańszych. */}
                     <AnimatedSection className="mb-5">
                         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:p-6">
-                            <p className="text-white font-bold mb-1.5">Markowe koszulki, nie najtańsze</p>
+                            <p className="text-white font-bold mb-1.5">Wysokiej jakości koszulki</p>
                             <p className="text-white/70 text-sm leading-relaxed">
                                 W wielu drukarniach koszulkę z nadrukiem kupisz taniej, ale na cienkim materiale, który po kilku praniach traci kształt.
                                 Ja drukuję na markowych koszulkach 200 g/m² ze 100% bawełny i bluzach 320 g/m². Płacisz trochę więcej, a ubranie nosi się długo.
