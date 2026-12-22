@@ -48,13 +48,16 @@ export function Footer({ locale = "pl" }: { locale?: Locale }) {
                         </Link>
                         <p className="text-white/55 text-xs sm:text-sm max-w-md leading-relaxed">{t.opis}</p>
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                    {/* Kontakt na środku, między opisem a ikonami */}
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm md:flex-1 md:justify-center">
                         <TrackedLink href="https://wa.me/48725182053" trackAs="whatsapp" target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-[40px] items-center gap-2 ${link}`}>
                             <MessageCircle size={18} className="text-gold" /> WhatsApp
                         </TrackedLink>
                         <Link href="mailto:kontakt@wuyo.pl" className="inline-flex min-h-[40px] items-center gap-2 text-gold hover:text-white transition-colors">
                             <Mail size={18} /> kontakt@wuyo.pl
                         </Link>
+                    </div>
+                    <div className="flex items-center gap-3">
                         <Link href="https://www.instagram.com/wuyo.pl/" target="_blank" aria-label="Instagram" className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 ${link}`}>
                             <Instagram size={18} />
                         </Link>
@@ -82,7 +85,7 @@ export function Footer({ locale = "pl" }: { locale?: Locale }) {
                 </nav>
 
                 <div className="border-t border-white/5 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/45">
-                    <p className="text-center md:text-left">&copy; 2026 WUYO Dobra Grafa · {COMPANY.name} · NIP {COMPANY.nip} · REGON {COMPANY.regon}</p>
+                    <p className="text-center md:text-left">&copy; 2026 WUYO Dobra Grafa · NIP {COMPANY.nip.replace(/-/g, "")} · REGON {COMPANY.regon}</p>
                     {/* Na telefonie jeden pod drugim: w jednym wierszu „Ustawienia ciasteczek"
                         sięgały prawego rogu, gdzie leżą dymek czatu i „na górę". */}
                     <div className="flex flex-col items-center sm:flex-row sm:gap-6">
