@@ -102,7 +102,7 @@ a
 
 1. Wynagrodzenie wynosi {{KWOTA}}, zgodnie z Załącznikiem nr 1. ${VAT_ZW}
 2. Zamawiający wpłaca zaliczkę w wysokości 50% wynagrodzenia ({{ZALICZKA}}) w terminie 7 dni od zawarcia umowy. Wykonawca rozpoczyna pracę po wpływie zaliczki, z zastrzeżeniem § 10 ust. 2.
-3. Pozostałe 50% Zamawiający płaci po odbiorze Dzieła, w terminie 7 dni od otrzymania rachunku (osoba prywatna) albo faktury (firma albo na żądanie), a przy druku i publikacji strony przed wydaniem wydruków albo przekazaniem dostępów.
+3. Pozostałe 50% Zamawiający płaci po odbiorze Dzieła, w terminie 7 dni od otrzymania potwierdzenia sprzedaży (osoba prywatna) albo faktury (firma albo na żądanie), a przy druku i publikacji strony przed wydaniem wydruków albo przekazaniem dostępów.
 4. Płatność przelewem na rachunek bankowy Wykonawcy: ${KONTO}. W razie opóźnienia Wykonawca może naliczyć odsetki ustawowe za opóźnienie.
 
 ## § 5. Odbiór
@@ -198,7 +198,7 @@ Załączniki: 1. Zakres, cena i harmonogram. 2. Informacja o prawie odstąpienia
 | Wynagrodzenie | {{KWOTA}} do zapłaty (bez VAT, zwolnienie z art. 113 ust. 1 ustawy o VAT), zaliczka 50%: {{ZALICZKA}} |
 | Termin pierwszego projektu | [liczba dni roboczych od zaliczki i materiałów; u konsumenta bez żądania z § 10 ust. 3 liczony od upływu 14 dni od zawarcia umowy] |
 | Termin oddania | [DATA albo liczba dni roboczych od akceptacji projektu] |
-| Dokument sprzedaży | [rachunek: osoba prywatna / faktura: firma albo na żądanie] na dane: {{ZAMAWIAJACY}} |
+| Dokument sprzedaży | [potwierdzenie sprzedaży: osoba prywatna / faktura: firma albo na żądanie] na dane: {{ZAMAWIAJACY}} |
 
 Prace dodatkowe: ${STAWKA}, po akceptacji Zamawiającego mailem.`,
     },
@@ -330,7 +330,7 @@ Dotyczą odzieży z nadrukiem, druków i drobnych projektów zamawianych na odle
 
 1. Przedmiot zamówienia: {{DZIELO}}. Szczegóły (rozmiary, kolory, ilości, miejsce nadruku): [lista albo „jak na makiecie”].
 2. Cena łączna: {{KWOTA}}, w tym dostawa [kwota albo „odbiór po umówieniu, bez dopłat”]. ${VAT_ZW}
-3. Płatność: przelewem na rachunek ${KONTO}, w tytule numer zamówienia, [w całości przed produkcją / zaliczka {{ZALICZKA}} przed produkcją, reszta przy odbiorze przelewem]. Kupujący otrzymuje rachunek.
+3. Płatność: przelewem na rachunek ${KONTO}, w tytule numer zamówienia, [w całości przed produkcją / zaliczka {{ZALICZKA}} przed produkcją, reszta przy odbiorze przelewem]. Kupujący otrzymuje potwierdzenie sprzedaży albo, na żądanie, fakturę.
 
 ## 3. Zawarcie umowy i projekt
 

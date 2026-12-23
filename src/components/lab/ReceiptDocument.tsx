@@ -1,15 +1,15 @@
-import { KIND_LABEL, legalLines, amountInWords, formatDatePl, formatPln, type ReceiptData } from '@/lib/lab/receipt'
+import { docLabel, legalLines, amountInWords, formatDatePl, formatPln, type ReceiptData } from '@/lib/lab/receipt'
 
 /** Dokument do druku (A4): stały układ, czarno na białym, bez ozdobników. */
 export function ReceiptDocument({ data, id }: { data: ReceiptData; id?: string }) {
     const isProtocol = data.kind === 'protokol'
-    // „zapłacono przelewem” / „zapłacono gotówką” (dawniej „zapłacono”): rachunek opłacony z góry.
+    // „zapłacono przelewem” / „zapłacono gotówką” (dawniej „zapłacono”): dokument opłacony z góry.
     const isPaid = data.payment.startsWith('zapłacono')
     return (
         <div id={id} className="mx-auto w-full max-w-[794px] bg-white px-8 py-10 font-sans text-[13px] leading-relaxed text-zinc-900 sm:px-12 print:max-w-none print:px-0 print:py-0">
             <div className="flex items-start justify-between gap-6 border-b-2 border-zinc-900 pb-5">
                 <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">{KIND_LABEL[data.kind]}</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">{docLabel(data)}</p>
                     <h1 className="mt-1 text-2xl font-bold tracking-tight">nr {data.number}</h1>
                 </div>
                 <dl className="grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-right text-[12px]">

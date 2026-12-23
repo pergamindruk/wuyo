@@ -185,6 +185,6 @@ export const PRICING_FAQ = [
     },
     {
         q: "Jak wygląda płatność i dokument sprzedaży?",
-        a: "Ceny są cenami brutto, sprzedawca zwolniony z VAT. Płacisz przelewem: przy drobnych zamówieniach całość przed realizacją, przy większych 50% zaliczki na start i resztę przy odbiorze. Osoba prywatna dostaje rachunek, firma fakturę bez VAT.",
+        a: "Ceny są cenami brutto, sprzedawca zwolniony z VAT. Płacisz przelewem: przy drobnych zamówieniach całość przed realizacją, przy większych 50% zaliczki na start i resztę przy odbiorze. Osoba prywatna dostaje potwierdzenie sprzedaży, firma fakturę bez VAT.",
     },
 ];

@@ -142,7 +142,7 @@ export type DocumentInput = {
     notes: string
 }
 
-/** Rachunek / protokół ze stałego szablonu (bez AI). Numer: kolejny w miesiącu wystawienia, np. 02/11/2026. */
+/** Potwierdzenie sprzedaży / protokół ze stałego szablonu (bez AI). Numer: kolejny w miesiącu wystawienia, np. Z1/12/2026. */
 export async function createDocument(input: DocumentInput): Promise<{ success: true; data: ReceiptData } | { success: false; error: string }> {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
@@ -160,7 +160,7 @@ export async function createDocument(input: DocumentInput): Promise<{ success: t
         .filter((d): d is ReceiptData => !!d && d.regime === 'firma' && d.kind !== 'protokol' && d.issueDate.startsWith(`${y}-${m}`)).length
     const number = input.kind === 'protokol'
         ? `P/${input.issueDate.replace(/-/g, '')}`
-        : `${String(sameMonth + 1).padStart(2, '0')}/${m}/${y}`
+        : `Z${sameMonth + 1}/${m}/${y}`
 
     const data: ReceiptData = {
         kind: input.kind,

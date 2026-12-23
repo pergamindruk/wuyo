@@ -1,6 +1,6 @@
 /**
  * Dane firmy z CEIDG (działalność od 15.12.2026). Jedno źródło dla stopki, polityki prywatności i dokumentów w /lab.
- * Adres rejestrowy (Nosówka) tylko tam, gdzie prawo go wymaga (rachunki, umowy). Na stronie: nazwa, NIP, REGON.
+ * Adres rejestrowy (Nosówka) tylko tam, gdzie prawo go wymaga (potwierdzenia sprzedaży, umowy). Na stronie: nazwa, NIP, REGON.
  */
 export const COMPANY = {
     name: 'WUYO Mateusz Machoś',

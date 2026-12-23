@@ -572,7 +572,7 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                 )}
 
                                 <fieldset>
-                                    <legend className="text-white/60 text-xs mb-1.5">Rachunek lub faktura</legend>
+                                    <legend className="text-white/60 text-xs mb-1.5">Potwierdzenie sprzedaży lub faktura</legend>
                                     <div className="flex gap-2">
                                         {(["osoba", "firma"] as const).map((k) => (
                                             <label

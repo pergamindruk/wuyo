@@ -9,7 +9,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ReceiptDocument } from '@/components/lab/ReceiptDocument'
 import { ClientDocuments } from './ClientDocuments'
-import { FIRM_START, KIND_LABEL, SELLER, formatDatePl, parseReceipt, type ReceiptData, type ReceiptKind } from '@/lib/lab/receipt'
+import { FIRM_START, KIND_LABEL, SELLER, docLabel, formatDatePl, parseReceipt, type ReceiptData, type ReceiptKind } from '@/lib/lab/receipt'
 
 /**
  * Limity firmy w roku, w groszach. 2026 liczony proporcjonalnie od startu 15.12.2026 (wyliczenie księgowej z 14.12.2026).
@@ -144,14 +144,14 @@ export default function FinancesLab() {
                 <PageHeader
                     icon={FileText}
                     eyebrow="Finanse i dokumenty"
-                    title={view === 'rachunki' ? 'Rachunki' : 'Dokumenty dla klienta'}
+                    title={view === 'rachunki' ? 'Sprzedaż' : 'Dokumenty dla klienta'}
                     subtitle={view === 'rachunki' ? `Firma od ${formatDatePl(FIRM_START)} · ${SELLER[0]}, ${SELLER[3]} · rachunki dla osób prywatnych` : 'Umowa, protokół odbioru, odstąpienie, RODO, powierzenie, regulamin. Dane klienta wpisują się ze zlecenia.'}
                     actions={
                         <div className="lab-pill flex p-1">
                             {(['rachunki', 'dokumenty'] as const).map((v) => (
                                 <button key={v} onClick={() => { setView(v); history.replaceState(null, '', v === 'dokumenty' ? '#dokumenty' : '#') }}
                                     className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${view === v ? 'bg-yellow-400 text-zinc-950' : 'text-zinc-400 hover:text-white'}`}>
-                                    {v === 'rachunki' ? <><Receipt size={14} strokeWidth={1.8} /> Rachunki</> : <><FileSignature size={14} strokeWidth={1.8} /> Umowy i dokumenty</>}
+                                    {v === 'rachunki' ? <><Receipt size={14} strokeWidth={1.8} /> Sprzedaż</> : <><FileSignature size={14} strokeWidth={1.8} /> Umowy i dokumenty</>}
                                 </button>
                             ))}
                         </div>
@@ -172,7 +172,7 @@ export default function FinancesLab() {
                         <div className={`lab-bar h-full rounded-full ${pct >= 100 ? 'bg-red-500' : pct >= 80 ? 'bg-orange-400' : 'bg-yellow-400 shadow-[0_0_16px_-2px_rgba(255,214,10,0.7)]'}`} style={{ width: `${pct}%` }} />
                     </div>
                     <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
-                        <div className="rounded-2xl bg-white/[0.03] px-3 py-2"><p className="text-zinc-500">Rachunki (stąd)</p><p className="font-semibold tabular-nums text-white">{zl(runningGr)}</p></div>
+                        <div className="rounded-2xl bg-white/[0.03] px-3 py-2"><p className="text-zinc-500">Potwierdzenia (stąd)</p><p className="font-semibold tabular-nums text-white">{zl(runningGr)}</p></div>
                         <label className="rounded-2xl bg-white/[0.03] px-3 py-2"><span className="text-zinc-500">Faktury z mBanku</span>
                             <input inputMode="decimal" value={invoicesZl} placeholder="0"
                                 onChange={(e) => { setInvoicesZl(e.target.value); localStorage.setItem(`wuyo-faktury-${year}`, e.target.value) }}
@@ -215,7 +215,7 @@ export default function FinancesLab() {
                     {rows.length === 0 ? (
                         <div className="flex flex-col items-center gap-2 py-6 text-center">
                             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/[0.06] text-zinc-500"><ClipboardList size={20} strokeWidth={1.8} /></span>
-                            <p className="text-sm text-zinc-500">Czysta karta. Wystaw pierwszy rachunek niżej.</p>
+                            <p className="text-sm text-zinc-500">Czysta karta. Wystaw pierwsze potwierdzenie sprzedaży niżej.</p>
                         </div>
                     ) : (
                         <table className="w-full text-left text-xs text-zinc-300">
@@ -255,12 +255,12 @@ export default function FinancesLab() {
                 </section>
 
                 <section className="lab-card border-yellow-400/25 p-5 sm:p-6 xl:col-span-5">
-                    <SectionTitle icon={AlertTriangle} title="Rachunek stąd: tylko dla osób prywatnych" />
+                    <SectionTitle icon={AlertTriangle} title="Potwierdzenie sprzedaży stąd: tylko dla osób prywatnych" />
                     <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-zinc-300">
-                        <li>Osoba prywatna nie chce faktury: rachunek stąd. Ma Twoje dane z CEIDG, NIP i dopisek o zwolnieniu z VAT (art. 113). Każdy trafia od razu do ewidencji sprzedaży bez faktury, której chce księgowa.</li>
-                        <li>Ktoś chce fakturę (firma albo osoba prywatna): wystaw ją w mBanku (mOrganizer). Idzie do KSeF i do księgowej sama, tu jej nie dopisuj. Rachunek nie zastępuje faktury.</li>
+                        <li>Osoba prywatna nie chce faktury: potwierdzenie sprzedaży stąd. Ma Twoje dane z CEIDG, NIP i dopisek o zwolnieniu z VAT (art. 113). Każdy trafia od razu do ewidencji sprzedaży bez faktury, której chce księgowa.</li>
+                        <li>Ktoś chce fakturę (firma albo osoba prywatna): wystaw ją w mBanku (mOrganizer). Idzie do KSeF i do księgowej sama, tu jej nie dopisuj. Potwierdzenie sprzedaży nie zastępuje faktury.</li>
                         <li>Do paska limitu VAT przepisz raz w miesiącu sumę faktur z mBanku.</li>
-                        <li>Na koniec miesiąca pobierz CSV i wyślij księgowej razem z PDF-ami rachunków.</li>
+                        <li>Na koniec miesiąca pobierz CSV i wyślij księgowej razem z PDF-ami potwierdzeń sprzedaży.</li>
                     </ul>
                     <p className="mt-3 text-[11px] text-zinc-500">Stan na 17.12.2026. To nie porada podatkowa. W razie wątpliwości pytaj księgową.</p>
                 </section>
@@ -273,7 +273,7 @@ export default function FinancesLab() {
                         {(['dn', 'dzielo', 'protokol'] as const).map((k) => (
                             <button key={k} type="button" onClick={() => setKind(k)}
                                 className={`flex-1 rounded-full px-3 py-1.5 text-xs font-semibold ${kind === k ? 'bg-yellow-400 text-zinc-950' : 'text-zinc-400 hover:text-white'}`}>
-                                {k === 'dn' ? 'Rachunek' : k === 'dzielo' ? 'Umowa o dzieło' : 'Protokół odbioru'}
+                                {k === 'dn' ? 'Potwierdzenie sprzedaży' : k === 'dzielo' ? 'Umowa o dzieło' : 'Protokół odbioru'}
                             </button>
                         ))}
                     </div>
@@ -378,7 +378,7 @@ function DocumentModal({ item, onClose, onSaved }: { item: any; onClose: () => v
     const handlePrint = () => window.print()
 
     const receipt = parseReceipt(item.markdownContent)
-    const handleDownloadPDF = () => savePdf('modal-printable-document', receipt ? `${KIND_LABEL[receipt.kind].replace(/\s+/g, '_')}_${receipt.number.replace(/\//g, '-')}.pdf` : `Rachunek_${item.date}.pdf`)
+    const handleDownloadPDF = () => savePdf('modal-printable-document', receipt ? `${docLabel(receipt).replace(/\s+/g, '_')}_${receipt.number.replace(/\//g, '-')}.pdf` : `Rachunek_${item.date}.pdf`)
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 print:p-0">
@@ -564,7 +564,7 @@ function TransactionHistory({ ewidencja, title, archived = false, getDisplayStat
                                                             <td className="py-2.5 px-3 max-w-[140px] truncate" title={e.clientInfo}>{e.clientInfo?.split(',')[0]}</td>
                                                             <td className="py-2.5 px-3 max-w-[200px] truncate text-zinc-400" title={e.description}>{e.description}</td>
                                                             <td className="py-2.5 px-3 text-zinc-500 whitespace-nowrap">
-                                                                {e.documentType?.includes('Faktura') ? 'Faktura' : e.documentType?.includes('Umowa') ? 'Umowa' : e.documentType?.includes('Protokół') ? 'Protokół' : 'Rachunek'}
+                                                                {e.documentType?.includes('Faktura') ? 'Faktura' : e.documentType?.includes('Umowa') ? 'Umowa' : e.documentType?.includes('Protokół') ? 'Protokół' : e.documentType?.includes('Potwierdzenie') ? 'Potwierdzenie' : 'Rachunek'}
                                                             </td>
                                                             <td className="whitespace-nowrap px-3 py-2.5 font-bold tabular-nums text-emerald-300">+{e.amount.toFixed(2)} zł</td>
                                                             <td className="py-2.5 px-3">

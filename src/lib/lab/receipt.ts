@@ -32,10 +32,22 @@ import { COMPANY } from '@/lib/company'
 /** Dane sprzedawcy z CEIDG (stałe miejsce wykonywania działalności: Nosówka 290, gm. Boguchwała). */
 export const SELLER = [COMPANY.name, COMPANY.street, COMPANY.postal, `NIP ${COMPANY.nip}`, `REGON ${COMPANY.regon}`]
 
+/** Nazwy dokumentów firmy (od 15.12.2026). Sprzedawca zwolniony z VAT nie wystawia „rachunku” (od 2014 r.). */
 export const KIND_LABEL: Record<ReceiptKind, string> = {
+    dn: 'Potwierdzenie sprzedaży',
+    dzielo: 'Potwierdzenie sprzedaży do umowy o dzieło',
+    protokol: 'Protokół odbioru',
+}
+
+/** Nazwy ze starych dokumentów działalności nierejestrowanej (archiwum, do 14.12.2026). */
+const ARCHIVE_LABEL: Record<ReceiptKind, string> = {
     dn: 'Rachunek',
     dzielo: 'Rachunek do umowy o dzieło',
     protokol: 'Protokół odbioru',
+}
+
+export function docLabel(d: Pick<ReceiptData, 'kind' | 'regime'>): string {
+    return (d.regime === 'firma' ? KIND_LABEL : ARCHIVE_LABEL)[d.kind]
 }
 
 /** Dopiski na dokumentach z działalności nierejestrowanej (archiwum, do 14.12.2026). */
@@ -52,17 +64,20 @@ const LEGAL_DN: Record<ReceiptKind, string[]> = {
     ],
 }
 
-const VAT_113 = 'Sprzedawca korzysta ze zwolnienia z podatku od towarów i usług na podstawie art. 113 ust. 1 ustawy o VAT.'
+/** Ust. 9 (start działalności w trakcie roku) dotyczy tylko 2026 r. Od 2027 r. podstawą jest sam ust. 1. */
+const VAT_113 = 'Sprzedawca zwolniony z VAT, art. 113 ust. 1 i 9 ustawy o VAT.'
+const VAT_113_PO_ROKU_STARTU = 'Sprzedawca zwolniony z VAT, art. 113 ust. 1 ustawy o VAT.'
 
 /** Dopiski na dokumentach firmy (od 15.12.2026). */
 const LEGAL_FIRMA: Record<ReceiptKind, string[]> = {
-    dn: [VAT_113, 'Rachunek wystawiony na podstawie art. 87 § 1 Ordynacji podatkowej.'],
-    dzielo: [LEGAL_DN.dzielo[0], VAT_113],
+    dn: [VAT_113],
+    dzielo: ['Dokument wystawiony do umowy o dzieło. Z chwilą zapłaty wynagrodzenia autorskie prawa majątkowe do dzieła przechodzą na Zamawiającego w zakresie określonym w umowie.', VAT_113],
     protokol: LEGAL_DN.protokol,
 }
 
 export function legalLines(d: ReceiptData): string[] {
-    return (d.regime === 'firma' ? LEGAL_FIRMA : LEGAL_DN)[d.kind]
+    const lines = (d.regime === 'firma' ? LEGAL_FIRMA : LEGAL_DN)[d.kind]
+    return d.regime === 'firma' && d.issueDate >= '2027-01-01' ? lines.map((l) => (l === VAT_113 ? VAT_113_PO_ROKU_STARTU : l)) : lines
 }
 
 const RECEIPT_TAG = 'rachunek-json'
