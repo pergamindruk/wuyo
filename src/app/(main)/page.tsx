@@ -11,6 +11,7 @@ import { HeroProducts } from "@/components/HeroProducts";
 import { SectionVisual, type VisualPart } from "@/components/home/SectionVisual";
 import { HeroWebThreads } from "@/components/HeroWebThreads";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
+import { ProductIcon } from "@/components/home/ProductIcon";
 import { WorkshopPicks } from "@/components/home/WorkshopPicks";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 import { CountUp } from "@/components/motion/CountUp";
@@ -205,24 +206,24 @@ export default function Home() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
                         {[
                             {
-                                title: "Prezent / 1 sztuka",
+                                title: "Prezent / 1 sztuka", icon: "/ikony/odziez-prezent.webp",
                                 lines: [`Gruba koszulka 200 g/m²: ${formatPln(APPAREL_TIERS[0].prices[0])}`, `Bluza 320 g/m²: ${formatPln(APPAREL_TIERS[1].prices[0])}`],
                                 note: "Urodziny, kawalerski, rodzinny wyjazd. Bez minimum.",
                             },
                             {
-                                title: "Ekipa / wyjazd / impreza",
+                                title: "Ekipa / wyjazd / impreza", icon: "/ikony/odziez-ekipa.webp",
                                 lines: [`Koszulka ${formatPln(APPAREL_TIERS[0].prices[1])} od 5 szt.`, `${formatPln(APPAREL_TIERS[0].prices[2])} od 20 szt.`, "Imię albo numer +19 zł/szt."],
                                 note: "Drużyna, firma, zjazd. Lista nazwisk i rozmiarów w jednej tabelce.",
                             },
                             {
-                                title: "Odzież firmowa / własne ubrania",
+                                title: "Odzież firmowa / własne ubrania", icon: "/ikony/odziez-firma.webp",
                                 lines: [`Twoja odzież: ${formatPln(OWN_GARMENT.small)} (do A5) / ${formatPln(OWN_GARMENT.large)} (cały przód)`, "Haft od 59 zł (od 5 szt.)"],
                                 note: "Masz swoje koszulki lub polary? Nadrukuję od 1 sztuki, po sprawdzeniu metki.",
                             },
                         ].map((c, i) => (
                             <AnimatedSection key={c.title} delay={0.06 * i} className="h-full">
                                 <div className="pricing-card h-full p-6 flex flex-col">
-                                    <div className="mb-5"><DrawnIcon name="apparel" /></div>
+                                    <ProductIcon src={c.icon} index={i} />
                                     <h3 className="text-xl font-bold text-white mb-3">{c.title}</h3>
                                     <ul className="space-y-1.5 mb-4">
                                         {c.lines.map((l) => (
@@ -333,13 +334,13 @@ export default function Home() {
                     {/* 3 produkty */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
                         {[
-                            { title: "Wizytówki", price: `sam druk od ${formatPln(BUSINESS_CARDS.fileOnly)}, z projektem od ${formatPln(BUSINESS_CARDS.withDesign)} / ${BUSINESS_CARDS.qty}`, note: "Zawsze z laminatem. Opcjonalnie kod QR do strony albo wizytówki Google." },
-                            { title: "Vouchery podarunkowe", price: `z projektem od ${formatPln(VOUCHERS.withDesign)} / ${VOUCHERS.qty}`, note: `Zawsze z laminatem. Sam druk z Twojego pliku od ${formatPln(VOUCHERS.fileOnly)}.` },
-                            { title: "Naklejki", price: `z projektem od ${formatPln(STICKERS.withDesign)}`, note: `Cięte po obrysie. Sam druk ${STICKERS.qty} od ${formatPln(STICKERS.fileOnly)}.` },
+                            { title: "Wizytówki", icon: "/ikony/druk-wizytowki.webp", price: `sam druk od ${formatPln(BUSINESS_CARDS.fileOnly)}, z projektem od ${formatPln(BUSINESS_CARDS.withDesign)} / ${BUSINESS_CARDS.qty}`, note: "Zawsze z laminatem. Opcjonalnie kod QR do strony albo wizytówki Google." },
+                            { title: "Vouchery podarunkowe", icon: "/ikony/druk-voucher.webp", price: `z projektem od ${formatPln(VOUCHERS.withDesign)} / ${VOUCHERS.qty}`, note: `Zawsze z laminatem. Sam druk z Twojego pliku od ${formatPln(VOUCHERS.fileOnly)}.` },
+                            { title: "Naklejki", icon: "/ikony/druk-naklejki.webp", price: `z projektem od ${formatPln(STICKERS.withDesign)}`, note: `Cięte po obrysie. Sam druk ${STICKERS.qty} od ${formatPln(STICKERS.fileOnly)}.` },
                         ].map((c, i) => (
                             <AnimatedSection key={c.title} delay={0.06 * i} className="h-full">
                                 <div className="glass-card h-full p-6">
-                                    <div className="mb-5"><DrawnIcon name="print" /></div>
+                                    <ProductIcon src={c.icon} index={i} />
                                     <h3 className="text-xl font-bold text-white mb-2">{c.title}</h3>
                                     <p className="text-gold font-bold text-sm mb-3">{c.price}</p>
                                     <p className="text-white/55 text-sm leading-relaxed">{c.note}</p>
