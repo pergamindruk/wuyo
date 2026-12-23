@@ -22,6 +22,8 @@ export type ReceiptData = {
     notes: string
     /** 'firma' = wystawiony przez JDG (od 15.12.2026). Brak pola = stary dokument z działalności nierejestrowanej. */
     regime?: 'dn' | 'firma'
+    /** Towar według specyfikacji klienta (koszulka, wizytówki): dopisek o braku prawa odstąpienia. Nie dla samej usługi projektowej. */
+    personalized?: boolean
 }
 
 /** Dzień startu firmy (CEIDG). Dokumenty wystawione wcześniej idą do archiwum działalności nierejestrowanej. */
@@ -75,9 +77,13 @@ const LEGAL_FIRMA: Record<ReceiptKind, string[]> = {
     protokol: LEGAL_DN.protokol,
 }
 
+/** Art. 38 ust. 1 pkt 3 (od 2023 r. art. 38 dzieli się na ustępy). Dotyczy tylko towaru, nie usługi projektowej. */
+const NO_WITHDRAWAL = `Produkt wykonany według specyfikacji klienta, prawo odstąpienia od umowy nie przysługuje (art. 38 ust. 1 pkt 3 ustawy o prawach konsumenta). Reklamacje: ${COMPANY.email}, tel. ${COMPANY.phone}.`
+
 export function legalLines(d: ReceiptData): string[] {
-    const lines = (d.regime === 'firma' ? LEGAL_FIRMA : LEGAL_DN)[d.kind]
-    return d.regime === 'firma' && d.issueDate >= '2027-01-01' ? lines.map((l) => (l === VAT_113 ? VAT_113_PO_ROKU_STARTU : l)) : lines
+    const base = (d.regime === 'firma' ? LEGAL_FIRMA : LEGAL_DN)[d.kind]
+    const lines = d.regime === 'firma' && d.issueDate >= '2027-01-01' ? base.map((l) => (l === VAT_113 ? VAT_113_PO_ROKU_STARTU : l)) : base
+    return d.regime === 'firma' && d.personalized && d.kind !== 'protokol' ? [...lines, NO_WITHDRAWAL] : lines
 }
 
 const RECEIPT_TAG = 'rachunek-json'

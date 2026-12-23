@@ -140,6 +140,7 @@ export type DocumentInput = {
     payment: string
     dueDays: number
     notes: string
+    personalized: boolean
 }
 
 /** Potwierdzenie sprzedaży / protokół ze stałego szablonu (bez AI). Numer: kolejny w miesiącu wystawienia, np. Z1/12/2026. */
@@ -178,6 +179,7 @@ export async function createDocument(input: DocumentInput): Promise<{ success: t
         dueDays: input.dueDays,
         notes: input.notes.trim(),
         regime: 'firma',
+        personalized: input.kind !== 'protokol' && input.personalized,
     }
 
     await addEwidencja({

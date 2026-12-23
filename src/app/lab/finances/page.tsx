@@ -69,6 +69,7 @@ export default function FinancesLab() {
     const [payment, setPayment] = useState('przelew')
     const [dueDays, setDueDays] = useState('7')
     const [notes, setNotes] = useState('')
+    const [personalized, setPersonalized] = useState(true)
     const [saleDate, setSaleDate] = useState(today())
     const [issueDate, setIssueDate] = useState(today())
 
@@ -87,7 +88,7 @@ export default function FinancesLab() {
         const r = await createDocument({
             kind, buyer, description, unit, qty: Number(qty) || 1,
             totalZl: Number(amount.replace(',', '.')) || 0, advanceZl: Number(advance.replace(',', '.')) || 0,
-            saleDate, issueDate, payment, dueDays: Number(dueDays) || 0, notes,
+            saleDate, issueDate, payment, dueDays: Number(dueDays) || 0, notes, personalized,
         })
         if (r.success) {
             setDoc(r.data)
@@ -304,6 +305,12 @@ export default function FinancesLab() {
                             <label className="flex flex-col gap-1.5"><span className={label}>Termin dni</span>
                                 <input type="number" min="0" value={dueDays} onChange={(e) => setDueDays(e.target.value)} className={field} disabled={payment !== 'przelew'} /></label>
                         </div>
+                    )}
+                    {kind !== 'protokol' && (
+                        <label className="flex items-start gap-2 text-xs text-zinc-300">
+                            <input type="checkbox" checked={personalized} onChange={(e) => setPersonalized(e.target.checked)} className="mt-0.5 accent-yellow-400" />
+                            <span>Towar według specyfikacji klienta (koszulka, wizytówki, nadruk): dopisek „prawo odstąpienia nie przysługuje”. Odznacz przy samym projekcie logo albo strony.</span>
+                        </label>
                     )}
                     <label className="flex flex-col gap-1.5"><span className={label}>Uwagi (opcjonalnie)</span>
                         <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} className={`${field} resize-none`} /></label>
