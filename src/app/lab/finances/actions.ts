@@ -151,7 +151,7 @@ export async function createDocument(input: DocumentInput): Promise<{ success: t
 
     const total = Math.round(input.totalZl * 100)
     const advance = Math.round(Math.max(0, input.advanceZl) * 100)
-    if (!input.buyer.trim() || !input.description.trim()) return { success: false, error: 'Uzupełnij nabywcę i opis usługi.' }
+    if (!input.buyer.trim() || !input.description.trim()) return { success: false, error: 'Uzupełnij nabywcę i nazwę towaru/usługi.' }
     if (input.kind !== 'protokol' && total <= 0) return { success: false, error: 'Kwota musi być większa od zera.' }
 
     const [y, m] = input.issueDate.split('-')

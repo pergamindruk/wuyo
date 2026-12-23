@@ -26,7 +26,7 @@ const zl = (grosze: number) => (grosze / 100).toLocaleString('pl-PL', { minimumF
 function downloadCsv(rows: { lp: number; date: string; issueDate: string; number: string; clientInfo: string; description: string; amount: number; payment: string; runningTotal: number }[], filename: string) {
     const esc = (v: string) => `"${v.replace(/"/g, '""').replace(/\s*\n\s*/g, ', ')}"`
     const lines = [
-        ['Lp.', 'Data wykonania', 'Data wystawienia', 'Numer rachunku', 'Nabywca', 'Usługa', 'Kwota zł', 'Narastająco zł', 'Zapłata'].join(';'),
+        ['Lp.', 'Data sprzedaży', 'Data wystawienia', 'Numer dokumentu', 'Nabywca', 'Towar/usługa', 'Kwota zł', 'Narastająco zł', 'Zapłata'].join(';'),
         ...rows.map((r) => [r.lp, r.date, r.issueDate, esc(r.number), esc(r.clientInfo ?? ''), esc(r.description ?? ''), r.amount.toFixed(2).replace('.', ','), r.runningTotal.toFixed(2).replace('.', ','), r.payment].join(';')),
     ]
     const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })
@@ -101,7 +101,7 @@ export default function FinancesLab() {
     const current = ewidencja.filter((e: any) => !e.archived)
     const archive = ewidencja.filter((e: any) => e.archived)
 
-    // Ewidencja sprzedaży w roku (wg daty wykonania usługi), narastająco.
+    // Ewidencja sprzedaży w roku (wg daty sprzedaży), narastająco.
     const year = new Date(saleDate).getFullYear()
     const inYear = current
         .filter((e: any) => e.date && new Date(e.date).getFullYear() === year && e.amount > 0)
@@ -198,7 +198,7 @@ export default function FinancesLab() {
                     </div>
 
                     <p className="mt-4 text-[11px] leading-relaxed text-zinc-500">
-                        Do limitu VAT liczy się cała sprzedaż: rachunki stąd i faktury z KSeF. Sumę faktur przepisz z mBanku raz w miesiącu. Liczy się sprzedaż od {formatDatePl(FIRM_START)} według daty wykonania usługi. Limity na {year} r.: {year === 2026 ? 'proporcjonalnie od startu firmy, wyliczenie księgowej' : '200 000 zł VAT, 20 000 zł kasa'}.
+                        Do limitu VAT liczy się cała sprzedaż: potwierdzenia sprzedaży stąd i faktury z KSeF. Sumę faktur przepisz z mBanku raz w miesiącu. Liczy się sprzedaż od {formatDatePl(FIRM_START)} według daty sprzedaży. Limity na {year} r.: {year === 2026 ? 'proporcjonalnie od startu firmy, wyliczenie księgowej' : '200 000 zł VAT, 20 000 zł kasa'}.
                         Przelew na konto firmy nie wchodzi do limitu kasy. Limity potwierdź z księgową.
                     </p>
                 </section>
@@ -279,14 +279,14 @@ export default function FinancesLab() {
                         ))}
                     </div>
                     <div className="grid grid-cols-2 gap-3">
-                        <label className="flex flex-col gap-1.5"><span className={label}>{kind === 'protokol' ? 'Data odbioru' : 'Data wykonania'}</span>
+                        <label className="flex flex-col gap-1.5"><span className={label}>{kind === 'protokol' ? 'Data odbioru' : 'Data sprzedaży'}</span>
                             <input required type="date" value={saleDate} onChange={(e) => setSaleDate(e.target.value)} className={field} /></label>
                         <label className="flex flex-col gap-1.5"><span className={label}>Data wystawienia</span>
                             <input required type="date" value={issueDate} onChange={(e) => setIssueDate(e.target.value)} className={field} /></label>
                     </div>
                     <label className="flex flex-col gap-1.5"><span className={label}>Nabywca (każda linia osobno)</span>
                         <textarea required rows={3} value={buyer} onChange={(e) => setBuyer(e.target.value)} placeholder={'Imię i nazwisko\nul. Przykładowa 1\n35-001 Rzeszów'} className={`${field} resize-none`} /></label>
-                    <label className="flex flex-col gap-1.5"><span className={label}>Nazwa usługi</span>
+                    <label className="flex flex-col gap-1.5"><span className={label}>Nazwa towaru/usługi</span>
                         <input required value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Projekt i druk 500 wizytówek" className={field} /></label>
                     <div className="grid grid-cols-3 gap-3">
                         <label className="flex flex-col gap-1.5"><span className={label}>J.m.</span>
