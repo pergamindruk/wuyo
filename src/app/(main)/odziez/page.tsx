@@ -219,6 +219,7 @@ const guides = [
     { href: "/blog/jak-prac-koszulki-z-nadrukiem", title: "Jak prać koszulki z nadrukiem", desc: "Lewa strona, 30 stopni, bez suszarki bębnowej. Skąd biorą się pęknięcia." },
     { href: "/blog/plik-do-nadruku-na-koszulke", title: "Plik do nadruku na koszulkę", desc: "PNG czy PDF, ile pikseli na wzór 25 cm, skąd białe obwódki na czarnej koszulce." },
     { href: "/blog/nadruk-na-wlasnej-koszulce", title: "Nadruk na własnej koszulce", desc: "Co się nada po metce, czego nie wezmę i jak przygotować odzież." },
+    { href: "/blog/torby-bawelniane-z-nadrukiem", title: "Torby bawełniane z nadrukiem", desc: "Jaką torbę kupić pod nadruk, gdzie dać wzór, czego nie zadrukuję i ile to kosztuje." },
     { href: "/blog/koszulki-na-wyjazd-integracyjny", title: "Koszulki na wyjazd integracyjny", desc: "Jeden wzór dla grupy, inny kolor dla organizatora, tabelka rozmiarów." },
 ];
 
