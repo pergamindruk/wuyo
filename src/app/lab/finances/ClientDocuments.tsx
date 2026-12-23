@@ -22,7 +22,7 @@ const SCENARIOS: { who: string; send: string; then: string }[] = [
     { who: 'Osoba prywatna: koszulki, wizytówki, mały projekt', send: 'Makieta + Warunki zamówienia (5) + RODO (6)', then: 'Klient odpisuje „akceptuję”, płaci przelewem, Ty robisz i wystawiasz potwierdzenie sprzedaży w zakładce Sprzedaż.' },
     { who: 'Osoba prywatna: logo, strona, większy projekt', send: 'Umowa (1) + Załącznik (2) + Odstąpienie (4) + RODO (6)', then: 'Akceptacja mailem, zaliczka 50%. Przy oddaniu protokół (3) podpisany długopisem, reszta kwoty, potwierdzenie sprzedaży.' },
     { who: 'Firma (do jej pracy)', send: 'Umowa (1) + Załącznik (2) + RODO (6), bez Odstąpienia', then: 'To samo, ale zamiast potwierdzenia sprzedaży faktura w mBanku (od 2027 r. w KSeF).' },
-    { who: 'Opieka nad stroną (abonament)', send: 'Regulamin Opieki (8) + RODO (6), konsumentowi też Odstąpienie (4); formularz na stronie: Powierzenie (7)', then: 'Co miesiąc potwierdzenie sprzedaży albo faktura, płatne do 10.' },
+    { who: 'Strona z formularzem kontaktowym', send: 'Do umowy (1) + (2) dołącz Powierzenie danych (7)', then: 'Klient akceptuje PDF mailem. Po roku domena i serwer po kosztach, drobne zmiany 169 zł/h.' },
 ]
 
 const EMPTY: LegalFields = {

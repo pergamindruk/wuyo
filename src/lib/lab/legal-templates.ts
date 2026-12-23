@@ -371,7 +371,7 @@ Zamówione rzeczy są wykonywane według projektu i specyfikacji Kupującego. Dl
 1. **Administrator danych:** {{WYKONAWCA}}, e-mail kontakt@wuyo.pl, tel. 725 182 053.
 2. **Cele i podstawy przetwarzania:**
     - przygotowanie oferty i wykonanie umowy (art. 6 ust. 1 lit. b RODO),
-    - wystawienie rachunków i faktur, w tym w Krajowym Systemie e-Faktur, prowadzenie ewidencji sprzedaży i księgowości (art. 6 ust. 1 lit. c RODO w zw. z przepisami podatkowymi),
+    - wystawienie potwierdzeń sprzedaży i faktur, w tym w Krajowym Systemie e-Faktur, prowadzenie ewidencji sprzedaży i księgowości (art. 6 ust. 1 lit. c RODO w zw. z przepisami podatkowymi),
     - dochodzenie i obrona roszczeń oraz kontakt w sprawach związanych ze współpracą (art. 6 ust. 1 lit. f RODO, uzasadniony interes administratora).
 3. **Odbiorcy danych:** biuro rachunkowe, bank i jego program do faktur, dostawcy poczty e-mail i serwerów (np. Google, Vercel, Supabase), drukarnie i firmy kurierskie, gdy realizują Państwa zamówienie, oraz organy uprawnione na podstawie przepisów.
 4. **Przekazywanie poza Europejski Obszar Gospodarczy:** część dostawców usług IT ma siedzibę w USA. Dane są przekazywane na podstawie decyzji Komisji Europejskiej (EU-US Data Privacy Framework) albo standardowych klauzul umownych.
