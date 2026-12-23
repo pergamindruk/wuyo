@@ -38,16 +38,20 @@ function downloadCsv(rows: { lp: number; date: string; issueDate: string; number
 }
 
 async function savePdf(elementId: string, filename: string) {
-    const html2pdf = (await import('html2pdf.js')).default
     const element = document.getElementById(elementId)
-    if (!element) return
-    html2pdf().set({
-        margin: 12,
-        filename,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, windowWidth: 794, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-    }).from(element).save()
+    if (!element) return alert('Nie widzę dokumentu na ekranie. Odśwież stronę i otwórz go z ewidencji.')
+    try {
+        const html2pdf = (await import('html2pdf.js')).default
+        await html2pdf().set({
+            margin: 12,
+            filename,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, windowWidth: 794, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        }).from(element).save()
+    } catch (e) {
+        alert(`Nie udało się zapisać PDF: ${e instanceof Error ? e.message : String(e)}. Użyj „Drukuj” i wybierz „Zapisz jako PDF”.`)
+    }
 }
 
 // Dzisiejsza data w Polsce (toISOString daje UTC, po północy byłby wczorajszy dzień).
@@ -85,16 +89,22 @@ export default function FinancesLab() {
         e.preventDefault()
         setLoading(true)
         setError('')
-        const r = await createDocument({
-            kind, buyer, description, unit, qty: Number(qty) || 1,
-            totalZl: Number(amount.replace(',', '.')) || 0, advanceZl: Number(advance.replace(',', '.')) || 0,
-            saleDate, issueDate, payment, dueDays: Number(dueDays) || 0, notes, personalized,
-        })
-        if (r.success) {
-            setDoc(r.data)
-            loadEwidencja()
-        } else setError(r.error)
-        setLoading(false)
+        try {
+            const r = await createDocument({
+                kind, buyer, description, unit, qty: Number(qty) || 1,
+                totalZl: Number(amount.replace(',', '.')) || 0, advanceZl: Number(advance.replace(',', '.')) || 0,
+                saleDate, issueDate, payment, dueDays: Number(dueDays) || 0, notes, personalized,
+            })
+            if (r.success) {
+                setDoc(r.data)
+                loadEwidencja()
+            } else setError(r.error)
+        } catch (e) {
+            // Najczęściej: strona otwarta przed nowym wdrożeniem. Sprawdź ewidencję, zanim klikniesz drugi raz.
+            setError(`Błąd zapisu: ${e instanceof Error ? e.message : String(e)}. Odśwież stronę (Ctrl+Shift+R) i sprawdź ewidencję, czy dokument już jest, zanim wystawisz go ponownie.`)
+        } finally {
+            setLoading(false)
+        }
     }
 
     // ── Firma (od 15.12.2026) i archiwum działalności nierejestrowanej ──

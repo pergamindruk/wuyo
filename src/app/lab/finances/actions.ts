@@ -182,7 +182,7 @@ export async function createDocument(input: DocumentInput): Promise<{ success: t
         personalized: input.kind !== 'protokol' && input.personalized,
     }
 
-    await addEwidencja({
+    const saved = await addEwidencja({
         documentType: KIND_LABEL[input.kind],
         date: input.saleDate,
         clientInfo: input.buyer.trim(),
@@ -190,6 +190,7 @@ export async function createDocument(input: DocumentInput): Promise<{ success: t
         amount: input.kind === 'protokol' ? 0 : total / 100,
         markdownContent: serializeReceipt(data),
     })
+    if (!saved) return { success: false, error: 'Baza nie przyjęła dokumentu. Spróbuj za chwilę, a jeśli się powtórzy, daj znać.' }
     return { success: true, data }
 }
 
