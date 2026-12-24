@@ -99,7 +99,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Czemu koszulka u Ciebie kosztuje więcej niż w niektórych drukarniach?",
-        a: "Bo drukuję na markowych koszulkach 200 g/m² ze 100% bawełny, a nie na najtańszych. Cienka koszulka po kilku praniach rozciąga się i traci kształt, nawet gdy nadruk jest dobry. Bluzy mają 320 g/m² i są miękkie w środku. Za kilka złotych więcej masz ubranie, które się nosi, a nie leży w szafie.",
+        a: "Bo drukuję na grubszych koszulkach 200 g/m² ze 100% bawełny, a nie na najtańszych. Cienka koszulka po kilku praniach rozciąga się i traci kształt, nawet gdy nadruk jest dobry. Bluzy mają 320 g/m² i są miękkie w środku. Za kilka złotych więcej masz ubranie, które się nosi, a nie leży w szafie.",
     },
     {
         q: "Czy nadruk DTF wytrzyma pranie?",
@@ -348,7 +348,7 @@ export default function OdziezPage() {
                         <h2 className="text-3xl md:text-5xl font-bold text-white">Cennik koszulek z nadrukiem: im więcej sztuk, tym taniej</h2>
                         <p className="text-white/60 mt-4 max-w-xl mx-auto">
                             Cena za sztukę z nadrukiem w pełnym kolorze. Liczba kolorów we wzorze nie zmienia ceny.
-                            Tyle płacisz, bez dopisków drobnym drukiem. Drukuję na markowych koszulkach 200 g/m², nie na najtańszych:
+                            Tyle płacisz, bez dopisków drobnym drukiem. Drukuję na grubszych koszulkach 200 g/m², nie na najtańszych:
                             w wielu drukarniach znajdziesz taniej, ale na cienkim materiale, który po kilku praniach traci kształt.
                         </p>
                     </AnimatedSection>
@@ -371,7 +371,7 @@ export default function OdziezPage() {
                                                 </span>
                                                 <span className={`font-bold text-lg ${t.best ? "text-gold" : "text-white"}`}>
                                                     {pln(t.grosze)}
-                                                    <span className="text-white/40 text-xs font-normal">/szt</span>
+                                                    <span className="text-white/60 text-xs font-normal">/szt</span>
                                                 </span>
                                             </li>
                                         ))}
@@ -385,7 +385,7 @@ export default function OdziezPage() {
                         <p className="text-center text-white/50 text-sm mt-8">
                             Projekt wzoru od zera wyceniam osobno. Gotowy plik albo zdjęcie z telefonu wykorzystam od razu.
                         </p>
-                        <p className="text-center text-white/40 text-xs mt-2">Ceny aktualne na: grudzień 2026.</p>
+                        <p className="text-center text-white/60 text-xs mt-2">Ceny aktualne na: grudzień 2026.</p>
                     </AnimatedSection>
                 </div>
             </section>
@@ -413,7 +413,7 @@ export default function OdziezPage() {
                                         <p className="font-bold text-white">{o.label}</p>
                                         <p className="text-white/50 text-sm">{o.hint}</p>
                                     </div>
-                                    <ArrowRight size={18} className="text-white/30 group-hover:text-gold group-hover:translate-x-1 transition-all" />
+                                    <ArrowRight size={18} className="text-white/60 group-hover:text-gold group-hover:translate-x-1 transition-all" />
                                 </a>
                             </AnimatedSection>
                         ))}
@@ -661,7 +661,7 @@ export default function OdziezPage() {
                             >
                                 Napisz na WhatsApp <ArrowRight size={18} />
                             </a>
-                            <p className="text-white/40 text-xs mt-3">
+                            <p className="text-white/60 text-xs mt-3">
                                 Albo zadzwoń: <a href="tel:+48725182053" className="hover:text-gold">725 182 053</a> ·{" "}
                                 <a href="https://www.instagram.com/wuyo.pl/" target="_blank" rel="noopener noreferrer" className="hover:text-gold">Instagram</a>
                             </p>

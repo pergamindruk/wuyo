@@ -8,8 +8,8 @@ const guarantees = [
     {
         icon: <Clock size={28} />,
         ruch: "zegar",
-        title: "Termin murowany",
-        desc: "Umawiamy się na konkretny dzień i tego dnia dostajesz projekt. Bez wymówek i przesuwania terminów.",
+        title: "Termin znasz przed startem",
+        desc: "Potwierdzam go po uzgodnieniu zakresu prac, zanim cokolwiek zapłacisz. Gdy coś się zmienia, mówię o tym od razu.",
     },
     {
         icon: <ShieldCheck size={28} />,
@@ -27,13 +27,13 @@ const guarantees = [
 
 const EN = {
     items: [
-        ["Deadline you can count on", "We agree on a specific day, and on that day you get your project. No excuses, no moving deadlines."],
+        ["You know the deadline up front", "I confirm it once we agree the scope, before you pay anything. If something changes, I tell you straight away."],
         ["Quote = final price", "The amount I give you before we start is the amount on the invoice. No surprises, no extra charges for revisions."],
         ["See progress online", "You get your own client panel and can see what stage your project is at. No need to ask how your order is doing."],
     ],
     eyebrow: "Peace of mind",
     h2: "Firm rules, not promises",
-    lead: "I am still growing the studio, so every project is my business card. That is why the rules are in black and white.",
+    lead: "Every project is my business card. That is why the rules are in black and white.",
 } as const;
 
 export function TrustedBySection({ locale = "pl" }: { locale?: Locale }) {
@@ -48,7 +48,7 @@ export function TrustedBySection({ locale = "pl" }: { locale?: Locale }) {
                         {locale === "en" ? EN.h2 : "Na co si\u0119 umawiamy"}
                     </h2>
                     <p className="text-white/60 max-w-xl mx-auto">
-                        {locale === "en" ? EN.lead : "Dopiero rozkręcam firmę, więc każdy projekt to moja wizytówka. Dlatego zasady masz czarno na białym."}
+                        {locale === "en" ? EN.lead : "Każdy projekt to moja wizytówka. Dlatego zasady masz czarno na białym."}
                     </p>
                 </AnimatedSection>
 

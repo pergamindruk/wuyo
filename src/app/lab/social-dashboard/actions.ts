@@ -1,5 +1,6 @@
 'use server'
 
+import { assertLabUser } from '@/lib/lab/require-user'
 import { addCalendarEvent } from '../calendar/actions'
 import { generateWithFallback } from '@/lib/gemini'
 
@@ -62,6 +63,7 @@ ZAKAZ: żadnych nagłówków w stylu [STATUS:], [ENGINE:], [OPERATIONAL] ani pod
 // [MAP] — Research Trendów FB/IG
 // ═══════════════════════════════════════════════════════
 export async function runMAP() {
+    await assertLabUser()
     try {
         const now = new Date()
         const monthYear = now.toLocaleString('pl-PL', { month: 'long', year: 'numeric' })
@@ -105,6 +107,7 @@ Tabela: Platforma | Najlepsze dni | Godziny | Częstotliwość/tydzień
 // [NAIL] — Strategia & Hooki (5 pomysłów z Pain Blockami)
 // ═══════════════════════════════════════════════════════
 export async function runNAIL(context?: string) {
+    await assertLabUser()
     try {
         // model via Claude
         const extraContext = context ? `\n\nDodatkowy kontekst od użytkownika: "${context}"` : ''
@@ -148,6 +151,7 @@ ZASADY:
 // [EXECUTE] — Gotowe Copy + Prompty graficzne
 // ═══════════════════════════════════════════════════════
 export async function runEXECUTE(postIdea: string) {
+    await assertLabUser()
     try {
         // model via Claude
 
@@ -194,6 +198,7 @@ ZASADY:
 // [WD-40] — Analiza & Wyostrzanie przekazu
 // ═══════════════════════════════════════════════════════
 export async function runWD40(recentContent: string) {
+    await assertLabUser()
     try {
         // model via Claude
 
@@ -245,6 +250,7 @@ Bądź BRUTALNIE szczery. Zero dyplomacji. Konkretne, actionable feedback.`
 // [Moduł 2] Publish na FB (bez calendar_events)
 // ═══════════════════════════════════════════════════════
 export async function publishDashboardToFB(message: string, imageUrl?: string) {
+    await assertLabUser()
     const accessToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN
     const pageId = process.env.FACEBOOK_PAGE_ID
 
@@ -285,6 +291,7 @@ export async function publishDashboardToFB(message: string, imageUrl?: string) {
 // [Moduł 2] Publish na IG (bez calendar_events)
 // ═══════════════════════════════════════════════════════
 export async function publishDashboardToIG(imageUrl: string, caption: string) {
+    await assertLabUser()
     const accessToken = process.env.INSTAGRAM_ACCESS_TOKEN
     const userId = process.env.INSTAGRAM_USER_ID
 
@@ -329,6 +336,7 @@ export async function publishDashboardToIG(imageUrl: string, caption: string) {
 // [Moduł 4a] A/B Hook — generuj wariant
 // ═══════════════════════════════════════════════════════
 export async function generateHookVariant(originalHook: string) {
+    await assertLabUser()
     try {
         // model via Claude
         const prompt = `${WUYO_CONTEXT}
@@ -351,6 +359,7 @@ Odpowiedz TYLKO hookiem — jedna linia, bez cudzysłowów, bez wyjaśnień.`
 // [Moduł 4c] Integracja z kalendarzem
 // ═══════════════════════════════════════════════════════
 export async function addDashboardToCalendar(content: string, platform: string, date: string) {
+    await assertLabUser()
     try {
         const topic = content.slice(0, 80).replace(/[#*\n]/g, ' ').trim()
         const result = await addCalendarEvent({
@@ -404,6 +413,7 @@ function getNextWeekday(target: number): string {
 }
 
 export async function generateWeeklyBatch(contextHint?: string): Promise<WeeklyBatchResult> {
+    await assertLabUser()
     try {
         // ── KROK 1: MAP (skrócony) ────────────────────────────────────────────
         const now = new Date()
@@ -555,6 +565,7 @@ ZASADY: Zaczyna się od hooka. Bez AI slopu. Bez korporacyjnego języka. Gotowe 
 // [Moduł 4d] Analytics — Insights z FB/IG
 // ═══════════════════════════════════════════════════════
 export async function getFBPostInsights(fbPostId: string) {
+    await assertLabUser()
     const accessToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN
     if (!accessToken) return null
 
@@ -574,6 +585,7 @@ export async function getFBPostInsights(fbPostId: string) {
 }
 
 export async function getIGPostInsights(igMediaId: string) {
+    await assertLabUser()
     const accessToken = process.env.INSTAGRAM_ACCESS_TOKEN
     if (!accessToken) return null
 

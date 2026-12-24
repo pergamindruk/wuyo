@@ -1,5 +1,6 @@
 'use server'
 
+import { assertLabUser } from '@/lib/lab/require-user'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { generateWithFallback } from '@/lib/gemini'
@@ -8,6 +9,7 @@ import { PRICING, RULES, clean } from '@/lib/lab/ai/context'
 import { warsawIsoDate } from '@/lib/lab/today/format'
 
 export async function getCalendar() {
+    await assertLabUser()
     const supabase = await createClient()
     const { data, error } = await supabase
         .from('calendar_events')
@@ -51,6 +53,7 @@ export async function addCalendarEvent(event: {
     generateAI?: boolean
     content?: string
 }) {
+    await assertLabUser()
     const supabase = await createClient()
 
     let content: string | undefined
@@ -85,6 +88,7 @@ export async function addCalendarEvent(event: {
 }
 
 export async function updateEventStatus(id: string, status: string) {
+    await assertLabUser()
     const supabase = await createClient()
     await supabase
         .from('calendar_events')
@@ -93,6 +97,7 @@ export async function updateEventStatus(id: string, status: string) {
 }
 
 export async function updateEventContent(id: string, content: string) {
+    await assertLabUser()
     const supabase = await createClient()
     await supabase
         .from('calendar_events')
@@ -101,6 +106,7 @@ export async function updateEventContent(id: string, content: string) {
 }
 
 export async function schedulePost(eventId: string, scheduledAt: string) {
+    await assertLabUser()
     const supabase = await createClient()
     const { error } = await supabase
         .from('calendar_events')
@@ -118,6 +124,7 @@ export async function schedulePost(eventId: string, scheduledAt: string) {
 }
 
 export async function updateEventImageUrl(id: string, imageUrl: string) {
+    await assertLabUser()
     const supabase = await createClient()
     const { error } = await supabase
         .from('calendar_events')
@@ -132,6 +139,7 @@ export async function updateEventImageUrl(id: string, imageUrl: string) {
 }
 
 export async function getScheduledPosts() {
+    await assertLabUser()
     const supabase = await createClient()
     const { data, error } = await supabase
         .from('calendar_events')

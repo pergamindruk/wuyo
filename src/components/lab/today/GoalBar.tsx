@@ -1,5 +1,4 @@
 import { formatPLN, warsawDaysInMonth, warsawParts } from '@/lib/lab/today/format'
-import { SERVICES } from '@/lib/lab/today/constants'
 import type { MonthGoal } from '@/lib/lab/today/types'
 import { CountUp } from '@/components/lab/fx/CountUp'
 import { AreaChart } from '@/components/lab/fx/AreaChart'
@@ -14,8 +13,6 @@ export function GoalBar({ goal }: { goal: MonthGoal }) {
     const expectedPct = Math.min(Math.round((day / daysInMonth) * 100), 100)
     const behind = pct < expectedPct
 
-    const pack = SERVICES.find((s) => s.key === 'strona_5')
-    const packs = pack && pack.priceGrosze > 0 && missing > 0 ? Math.ceil(missing / pack.priceGrosze) : 0
     const tip = `${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')} · ${formatPLN(earnedGrosze)}`
 
     return (
@@ -30,7 +27,7 @@ export function GoalBar({ goal }: { goal: MonthGoal }) {
                 </div>
                 <div className="flex flex-wrap gap-2 text-xs">
                     <span className="lab-pill px-3 py-1.5 text-zinc-300">Zostało <b className="text-white">{daysLeft}</b> dni</span>
-                    {pipelineGrosze > 0 && <span className="lab-pill px-3 py-1.5 text-zinc-300">W lejku <b className="text-white">{formatPLN(pipelineGrosze)}</b></span>}
+                    {pipelineGrosze > 0 && <span className="lab-pill px-3 py-1.5 text-zinc-300">W zleceniach <b className="text-white">{formatPLN(pipelineGrosze)}</b></span>}
                 </div>
             </div>
 
@@ -53,7 +50,6 @@ export function GoalBar({ goal }: { goal: MonthGoal }) {
             <AreaChart id="goal" values={[0, ...cumulative]} slots={daysInMonth + 1} height={190} label={tip} className="-mx-2 mt-auto h-36 pt-6 sm:h-44" />
             <p className="mt-2 text-[11px] text-zinc-600">
                 Wpłaty narastająco w tym miesiącu · biała kreska: gdzie powinieneś być dziś ({expectedPct}%)
-                {packs > 0 && pack && <> · ≈ {packs} × {pack.label}, żeby domknąć</>}
             </p>
         </section>
     )

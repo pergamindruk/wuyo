@@ -272,7 +272,7 @@ export default function StronyWwwPage() {
                     {/* WP vs Next.js tabela */}
                     <AnimatedSection>
                         <div className="glass-card overflow-hidden">
-                            <div className="overflow-x-auto">
+                            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Porównanie Next.js i WordPress">
                                 <table className="w-full text-sm">
                                     <thead>
                                         <tr className="border-b border-white/10">
@@ -285,7 +285,7 @@ export default function StronyWwwPage() {
                                         {[
                                             { c: "Dla kogo", a: "Wizytówka, rzadkie zmiany, liczy się szybkość", b: "Blog, realizacje, oferta zmieniana często, sklep" },
                                             { c: "Kto zmienia treść", a: "Ja, gdy napiszesz", b: "Ty, sam w panelu" },
-                                            { c: "Czas ładowania", a: "< 1s", b: "Szybki przy lekkim motywie, który stosuję" },
+                                            { c: "Czas ładowania", a: "Ok. 1,2 s na telefonie (wuyo.pl)", b: "Szybki przy lekkim motywie, który stosuję" },
                                             { c: "SEO", a: "Wbudowane w kod", b: "Wtyczka Rank Math, ustawiona przeze mnie" },
                                             { c: "Bezpieczeństwo", a: "Brak bazy danych do ataku", b: "Regularne aktualizacje, robię je ja" },
                                             { c: "Sklep", a: "Na zamówienie, pod wycenę", b: "WooCommerce: produkty i zamówienia w panelu" },

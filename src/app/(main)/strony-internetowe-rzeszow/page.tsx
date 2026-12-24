@@ -215,7 +215,7 @@ export default function StronyInternetowerRzeszowPage() {
                 <div className="py-8 px-6 border-y border-white/5">
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
-                            { stat: "< 1s", label: "czas ładowania (LCP)" },
+                            { stat: "< 2,5 s", label: "ładowanie treści (próg Google)" },
                             { stat: "od 2 699 zł", label: "strona One-Page" },
                             { stat: "24h", label: "czas na wycenę" },
                         ].map((item, i) => (
@@ -295,7 +295,7 @@ export default function StronyInternetowerRzeszowPage() {
                             <p className="text-white/60 text-sm leading-relaxed mb-6">
                                 Cena zależy od trzech rzeczy: ile podstron potrzebujesz, czy chcesz sam zmieniać treść i czy sprzedajesz przez internet. Poniżej masz, co dokładnie dostajesz w każdym wariancie.
                             </p>
-                            <div className="overflow-x-auto -mx-2 px-2">
+                            <div className="overflow-x-auto -mx-2 px-2" tabIndex={0} role="region" aria-label="Porównanie">
                                 <table className="w-full text-xs md:text-sm min-w-[560px]">
                                     <thead>
                                         <tr className="text-left text-white/50 border-b border-white/10">
@@ -416,7 +416,7 @@ export default function StronyInternetowerRzeszowPage() {
                     </AnimatedSection>
                     <div className="grid md:grid-cols-3 gap-4">
                         {[
-                            { icon: <Zap size={20} className="text-gold" />, title: "Next.js: ładuje się w < 1s", desc: <span>Każda dodatkowa sekunda ładowania to -7% konwersji. Sprawdź swoją aktualną stronę w <a href="https://pagespeed.web.dev" target="_blank" rel="noopener noreferrer" className="text-gold/70 hover:text-gold underline decoration-dotted">PageSpeed Insights</a>. Jeśli wynik jest niższy niż 90, czas coś zmienić.</span> },
+                            { icon: <Zap size={20} className="text-gold" />, title: "Next.js: szybkie ładowanie", desc: <span>Każda dodatkowa sekunda ładowania to -7% konwersji. Sprawdź swoją aktualną stronę w <a href="https://pagespeed.web.dev" target="_blank" rel="noopener noreferrer" className="text-gold/70 hover:text-gold underline decoration-dotted">PageSpeed Insights</a>. Jeśli wynik jest niższy niż 90, czas coś zmienić.</span> },
                             { icon: <Shield size={20} className="text-gold" />, title: "Next.js: nic do zhakowania", desc: <span>Nie ma bazy danych wystawionej na świat. <a href="https://nextjs.org" target="_blank" rel="noopener noreferrer" className="text-gold/70 hover:text-gold underline decoration-dotted">Next.js</a> generuje statyczne pliki, więc nie ma czego hakować ani aktualizować co tydzień.</span> },
                             { icon: <PenLine size={20} className="text-gold" />, title: "WordPress: sam zmieniasz treść", desc: "Wpisy, realizacje, oferta albo sklep WooCommerce edytujesz w panelu. Aktualizacje możesz robić sam albo zlecić mi." },
                         ].map((item, i) => (

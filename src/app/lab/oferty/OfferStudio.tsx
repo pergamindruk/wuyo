@@ -118,7 +118,7 @@ function JobPanel({ job }: { job: StudioJob }) {
         if (!r.ok) return setMsg({ ok: false, text: r.error })
         setToken(r.data)
         if (markSent) await navigator.clipboard?.writeText(`${origin}/oferta/${r.data}`)
-        setMsg({ ok: true, text: markSent ? 'Zapisane, zlecenie w lejku na etapie „Oferta wysłana”. Link do oferty skopiowany.' : 'Oferta zapisana.' })
+        setMsg({ ok: true, text: markSent ? 'Zapisane, zlecenie na etapie „Oferta wysłana”. Link do oferty skopiowany.' : 'Oferta zapisana.' })
     })
 
     return (

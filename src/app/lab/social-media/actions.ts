@@ -1,5 +1,6 @@
 'use server'
 
+import { assertLabUser } from '@/lib/lab/require-user'
 import { createClient } from '@/lib/supabase/server'
 import { generateWithFallback } from '@/lib/gemini'
 import { aiConfigured } from '@/lib/ai-endpoint'
@@ -43,6 +44,7 @@ function stripMarkdown(text: string): string {
 // ─── Status połączeń ─────────────────────────────────────────────────────────
 
 export async function getPlatformStatus() {
+    await assertLabUser()
     return {
         instagram: !!(process.env.INSTAGRAM_ACCESS_TOKEN && process.env.INSTAGRAM_USER_ID),
         facebook: !!(process.env.FACEBOOK_PAGE_ACCESS_TOKEN && process.env.FACEBOOK_PAGE_ID),
@@ -53,6 +55,7 @@ export async function getPlatformStatus() {
 // ─── Opublikowane posty ───────────────────────────────────────────────────────
 
 export async function getPublishedPosts() {
+    await assertLabUser()
     const supabase = await createClient()
     const { data } = await supabase
         .from('calendar_events')
@@ -91,6 +94,7 @@ export async function publishToInstagram(
     imageUrl: string,
     caption: string
 ): Promise<{ success: true; postId: string } | { success: false; error: string }> {
+    await assertLabUser()
     const accessToken = process.env.INSTAGRAM_ACCESS_TOKEN
     const userId = process.env.INSTAGRAM_USER_ID
 
@@ -171,6 +175,7 @@ export async function publishToFacebook(
     message: string,
     imageUrl?: string
 ): Promise<{ success: true; postId: string } | { success: false; error: string }> {
+    await assertLabUser()
     const accessToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN
     const pageId = process.env.FACEBOOK_PAGE_ID
 
@@ -242,6 +247,7 @@ export async function generateYouTubeMetadata(
     topic: string,
     content: string
 ): Promise<{ success: true; data: YtMetadata } | { success: false; error: string }> {
+    await assertLabUser()
     if (!aiConfigured()) {
         return { success: false, error: 'Brak konfiguracji AI (GCP_SA_KEY_B64 albo WUYO_GEMINI_KEY)' }
     }

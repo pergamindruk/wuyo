@@ -74,7 +74,7 @@ export function BlogIndex({ posts, locale }: Props) {
                                     <p className="text-lg text-white/75 leading-relaxed mb-6">{featured.excerpt}</p>
                                     <p className="flex items-center gap-2 text-sm text-white/60 mb-8">
                                         <Clock size={14} aria-hidden /> {featured.readTime} {t.read}
-                                        <span className="text-white/25">·</span>
+                                        <span className="text-white/60">·</span>
                                         {new Date(featured.date).toLocaleDateString(t.dateLocale, { day: "numeric", month: "long", year: "numeric" })}
                                     </p>
                                     <span className="btn-gold inline-flex items-center gap-2 rounded-full px-8 py-3 font-bold text-sm">

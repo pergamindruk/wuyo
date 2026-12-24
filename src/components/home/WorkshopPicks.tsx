@@ -11,6 +11,13 @@ type Pick = { title: string; category: string; image: string; alt: string; text:
 
 const PICKS: Pick[] = [
     {
+        title: "Koszulka Czysta Gablota",
+        category: "Odzież",
+        image: "/realizacje/cg-tshirt.webp",
+        alt: "Zielona koszulka z logo Czysta Gablota na piersi i metka z rozmiarami",
+        text: "Projekt koszulki firmowej i metki dla studia detailingu.",
+    },
+    {
         title: "Billboard Dobrze Rozegrane",
         category: "Reklama",
         image: "/realizacje/dobrze-rozegrane-billboard.webp",
@@ -37,13 +44,6 @@ const PICKS: Pick[] = [
         image: "/realizacje/memorial-wizytowki-hq.webp",
         alt: "Dwustronne wizytówki zakładu kamieniarskiego Memorial",
         text: "Projekt i druk dwustronnej wizytówki dla zakładu kamieniarskiego.",
-    },
-    {
-        title: "Logo Arkom",
-        category: "Grafika",
-        image: "/realizacje/logo_arkom.webp",
-        alt: "Logo Arkom jako przestrzenny napis na szklanej ścianie biura",
-        text: "Identyfikacja wizualna od zera dla firmy technologicznej.",
     },
 ];
 

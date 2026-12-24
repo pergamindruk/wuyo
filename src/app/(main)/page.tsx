@@ -141,7 +141,7 @@ export default function Home() {
                             <span className="hero-word block text-white/85" style={{ animationDelay: "0.12s" }}>Wizytówki, ulotki, vouchery</span>
                         </h1>
                         <p className="hero-word text-white/75 text-base md:text-lg leading-relaxed max-w-xl md:mx-auto xl:mx-0 mb-7" style={{ animationDelay: "0.16s" }}>
-                            Wysokiej jakości koszulki i bluzy z trwałego materiału. Wizytówki laminowane, powlekane folią soft-touch lub mat oraz vouchery i naklejki spójne z Twoim brandem.
+                            Wysokiej jakości koszulki i bluzy z trwałego materiału. Wizytówki z laminatem błysk, mat albo soft-touch, do tego ulotki, vouchery i naklejki w stylu Twojej firmy.
                         </p>
                         {/* Ceny startowe z @/data/offer, jak w cenniku. Kafelki 2×2 na telefonie, 4 w rzędzie na komputerze. */}
                         <ul className="hero-word grid grid-cols-2 md:grid-cols-4 gap-2.5 max-w-3xl md:mx-auto xl:mx-0 xl:max-w-2xl mb-7 md:text-left" style={{ animationDelay: "0.2s" }} aria-label="Ceny startowe">
@@ -237,26 +237,26 @@ export default function Home() {
 
                     {/* Tabela progowa */}
                     <AnimatedSection className="mb-6">
-                        <div className="rounded-2xl border border-white/10 bg-navy-dark/80 overflow-x-auto">
-                            <table className="w-full text-sm min-w-[480px]">
+                        <div className="rounded-2xl border border-white/10 bg-navy-dark/80 overflow-x-auto" tabIndex={0} role="region" aria-label="Ceny odzieży z nadrukiem">
+                            <table className="w-full text-[13px] sm:text-sm sm:min-w-[480px]">
                                 <caption className="sr-only">Ceny odzieży z nadrukiem w zależności od liczby sztuk</caption>
                                 <thead>
                                     <tr className="text-left text-white/50 text-xs uppercase tracking-wider border-b border-white/5">
-                                        <th scope="col" className="px-5 py-3 font-bold">Z nadrukiem</th>
+                                        <th scope="col" className="pl-4 pr-1 sm:px-5 py-3 font-bold">Z nadrukiem</th>
                                         {APPAREL_TIER_LABELS.map((l) => (
-                                            <th key={l} scope="col" className="px-4 py-3 font-bold text-right">{l}</th>
+                                            <th key={l} scope="col" className="px-1.5 last:pr-4 sm:px-4 py-3 font-bold text-right normal-case sm:uppercase tracking-normal sm:tracking-wider">{l}</th>
                                         ))}
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-white/5">
                                     {APPAREL_TIERS.map((t) => (
                                         <tr key={t.name} className="hover:bg-white/5 transition-colors">
-                                            <th scope="row" className="px-5 py-3 text-left font-normal">
+                                            <th scope="row" className="pl-4 pr-1 sm:px-5 py-3 text-left font-normal">
                                                 <span className="text-white font-bold">{t.name}</span>
-                                                <span className="block text-white/45 text-xs">{t.spec}</span>
+                                                <span className="block text-white/60 text-xs">{t.spec}</span>
                                             </th>
                                             {t.prices.map((p, i) => (
-                                                <td key={i} className={`px-4 py-3 text-right font-bold whitespace-nowrap ${i === 2 ? "text-gold" : "text-white/85"}`}>{formatPln(p)}</td>
+                                                <td key={i} className={`px-1.5 last:pr-4 sm:px-4 py-3 text-right font-bold whitespace-nowrap ${i === 2 ? "text-gold" : "text-white/85"}`}>{formatPln(p)}</td>
                                             ))}
                                         </tr>
                                     ))}
@@ -266,16 +266,16 @@ export default function Home() {
                                 {APPAREL_EXTRAS.map((e) => `${e.name} ${e.price}`).join(" · ")}
                             </p>
                         </div>
-                        <p className="text-white/45 text-xs mt-3">{VAT_NOTE}</p>
+                        <p className="text-white/60 text-xs mt-3">{VAT_NOTE}</p>
                     </AnimatedSection>
 
-                    {/* Jakość odzieży (decyzja 21.12.2026): markowe koszulki zamiast najtańszych. */}
+                    {/* Jakość odzieży (decyzja 21.12.2026): solidne koszulki zamiast najtańszych. */}
                     <AnimatedSection className="mb-5">
                         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:p-6">
                             <p className="text-white font-bold mb-1.5">Wysokiej jakości koszulki</p>
                             <p className="text-white/70 text-sm leading-relaxed">
                                 W wielu drukarniach koszulkę z nadrukiem kupisz taniej, ale na cienkim materiale, który po kilku praniach traci kształt.
-                                Ja drukuję na markowych koszulkach 200 g/m² ze 100% bawełny i bluzach 320 g/m². Płacisz trochę więcej, a ubranie nosi się długo.
+                                Ja drukuję na grubszych koszulkach 200 g/m² ze 100% bawełny i bluzach 320 g/m². Płacisz trochę więcej, a ubranie nosi się długo.
                             </p>
                         </div>
                     </AnimatedSection>
@@ -352,7 +352,7 @@ export default function Home() {
                         <div className="text-white/60 text-sm md:text-base max-w-xl space-y-2">
                             <p>
                                 <Sparkles size={16} className="inline text-gold mr-1.5 -mt-0.5" aria-hidden />
-                                Potrzebujesz ulotki, plakatu albo dużego banera? Przygotuję sam plik pod dowolną drukarnię.
+                                Ulotki i plakaty też projektuję i drukuję u siebie. Przy banerach i dużych formatach przygotowuję plik pod dowolną drukarnię.
                             </p>
                             <Link href="/cennik#druk" className="inline-flex items-center gap-1 text-gold font-bold text-sm hover:underline">Pełny cennik druku →</Link>
                         </div>
@@ -393,7 +393,7 @@ export default function Home() {
                                     </ul>
                                     <div className="mt-auto pt-4 border-t border-white/10">
                                         <p className="text-3xl font-bold text-white"><CountUp grosze={p.price} /></p>
-                                        <p className="text-white/45 text-xs mt-1">osobno {formatPln(p.separately)} · cena brutto</p>
+                                        <p className="text-white/60 text-xs mt-1">osobno {formatPln(p.separately)} · cena brutto</p>
                                     </div>
                                 </div>
                             </AnimatedSection>
@@ -440,7 +440,7 @@ export default function Home() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
                         {[
                             { visual: VIS_LOGO, title: "Logo i identyfikacja wizualna", price: "od 1 299 zł", note: "3 kierunki do wyboru, wersja pozioma, pionowa i jednokolorowa. Pliki na własność.", href: "/logo" },
-                            { visual: VIS_DRUK, title: "Projekty do druku (również wielki format)", price: "od 239 zł", note: "Ulotki, plakaty, menu, banery i roll-upy. Plik gotowy pod dowolną drukarnię.", href: "/cennik#grafika" },
+                            { visual: VIS_DRUK, title: "Projekty do druku (również wielki format)", price: "od 239 zł", note: "Ulotki, plakaty i menu wydrukuję u siebie. Baner i roll-up dostajesz jako plik pod dowolną drukarnię.", href: "/cennik#grafika" },
                             { visual: VIS_SOCIAL, title: "Grafiki do internetu i mediów społecznościowych", price: "od 189 zł", note: "Posty, karuzele i okładki w jednym stylu z Twoją firmą.", href: "/cennik#grafika" },
                         ].map((c, i) => (
                             <AnimatedSection key={c.title} delay={0.06 * i} className="h-full">
@@ -454,7 +454,7 @@ export default function Home() {
                         ))}
                     </div>
                     <AnimatedSection className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                        <p className="text-white/55 text-sm max-w-xl">Dokładna kwota zależy od zakresu. Stawki pojedynczych projektów są w <Link href="/cennik#grafika" className="text-gold hover:underline">cenniku</Link>.</p>
+                        <p className="text-white/55 text-sm max-w-xl">Dokładna kwota zależy od zakresu. Stawki pojedynczych projektów są w <Link href="/cennik#grafika" className="text-gold underline underline-offset-2">cenniku</Link>.</p>
                         <WhatsappButton href={WA_DESIGN} outline>Zapytaj o projekt graficzny</WhatsappButton>
                     </AnimatedSection>
                 </div>
@@ -553,7 +553,7 @@ export default function Home() {
                                 Wyślij e-mail
                             </a>
                         </div>
-                        <p className="relative text-white/40 text-xs mt-6">Wolisz formularz? Jest niżej.</p>
+                        <p className="relative text-white/60 text-xs mt-6">Wolisz formularz? Jest niżej.</p>
                     </div>
                 </AnimatedSection>
             </section>
@@ -564,7 +564,7 @@ export default function Home() {
 
             {/* Zapowiedź sklepu: bez linku, sklep jeszcze w budowie */}
             <div className="px-6 md:px-12 pb-12">
-                <p className="max-w-3xl mx-auto flex items-center justify-center gap-2.5 text-center text-xs md:text-sm text-white/45 border border-dashed border-white/10 rounded-full px-5 py-3">
+                <p className="max-w-3xl mx-auto flex items-center justify-center gap-2.5 text-center text-xs md:text-sm text-white/60 border border-dashed border-white/10 rounded-full px-5 py-3">
                     <ShoppingBag size={16} className="text-gold/70 shrink-0" aria-hidden />
                     W przygotowaniu: sklep online z gotowymi kartkami okolicznościowymi, limitowanymi koszulkami i plakatami.
                 </p>

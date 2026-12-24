@@ -1,5 +1,6 @@
 'use server'
 
+import { assertLabUser } from '@/lib/lab/require-user'
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import type { Project } from '@/lib/types'
@@ -7,6 +8,7 @@ import { logAuditEvent } from '@/lib/audit'
 import { createDownloadUrl, listClientFiles, removeClientFile } from '@/lib/lab/client-files'
 
 export async function getProjects() {
+    await assertLabUser()
     const supabase = await createClient()
     const { data, error } = await supabase
         .from('projects')
@@ -21,6 +23,7 @@ export async function getProjects() {
 }
 
 export async function createProject(data: Pick<Project, 'name' | 'client'>) {
+    await assertLabUser()
     const supabase = await createClient()
 
     const now = new Date().toISOString()
@@ -50,6 +53,7 @@ export async function createProject(data: Pick<Project, 'name' | 'client'>) {
 }
 
 export async function updateProjectStatus(id: string, status: string, progress: number, note?: string) {
+    await assertLabUser()
     const supabase = await createClient()
 
     // Fetch current updates array
@@ -83,6 +87,7 @@ export async function updateProjectStatus(id: string, status: string, progress: 
 }
 
 export async function deleteProject(id: string) {
+    await assertLabUser()
     const supabase = await createClient()
     const { error } = await supabase
         .from('projects')

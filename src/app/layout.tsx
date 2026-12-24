@@ -97,7 +97,7 @@ export const metadata: Metadata = {
         url: "https://wuyo.pl",
         siteName: "WUYO Dobra Grafa",
         title: "WUYO Dobra Grafa | Strony internetowe i grafika",
-        description: "Grafik, który mówi prosto z mostu. Strony www, identyfikacja wizualna i grafiki social media. Logo od 1 299 zł. Termin murowany, cena bez niespodzianek.",
+        description: "Grafik, który mówi prosto z mostu. Strony www, identyfikacja wizualna i grafiki social media. Logo od 1 299 zł. Termin i cenę znasz przed startem.",
         images: [
             {
                 url: "/og-image.webp",

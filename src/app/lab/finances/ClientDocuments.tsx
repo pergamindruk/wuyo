@@ -86,7 +86,7 @@ export function ClientDocuments() {
 
                 <div className="lab-card flex flex-col gap-3 p-5">
                     <SectionTitle icon={Pencil} title="Dane do dokumentu" />
-                    <label className="flex flex-col gap-1.5"><span className={label}>Zlecenie z lejka</span>
+                    <label className="flex flex-col gap-1.5"><span className={label}>Zlecenie</span>
                         <select value={jobId} onChange={(e) => pickJob(e.target.value)} className={field}>
                             <option value="">bez zlecenia, wpiszę ręcznie</option>
                             {jobs.map((j) => <option key={j.id} value={j.id}>{j.client || 'Bez nazwy'} · {j.title}</option>)}

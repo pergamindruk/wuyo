@@ -98,7 +98,7 @@ export default function WebDesignRzeszowPage() {
                 <div className="py-8 px-6 border-y border-white/5">
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
-                            { stat: "< 1s", label: "loading time (LCP)" },
+                            { stat: "< 2.5 s", label: "content load (Google's threshold)" },
                             { stat: "2,699 PLN", label: "one-page from" },
                             { stat: "24h", label: "to get a quote" },
                         ].map((item) => (

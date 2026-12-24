@@ -142,7 +142,7 @@ function LanguageSwitch({ locale, onNavigate, className = "" }: { locale: Locale
             <span className={`inline-flex items-center gap-1.5 transition-colors ${locale === "pl" ? "text-gold" : "group-hover:text-white"}`}>
                 <span className={locale === "pl" ? "inline-flex" : FLAGA_HOVER}><FlagPL /></span> PL
             </span>
-            <span aria-hidden="true" className="text-white/25">/</span>
+            <span aria-hidden="true" className="text-white/60">/</span>
             <span className={`inline-flex items-center gap-1.5 transition-colors ${locale === "en" ? "text-gold" : "group-hover:text-white"}`}>
                 <span className={locale === "en" ? "inline-flex" : FLAGA_HOVER}><FlagGB /></span> EN
             </span>

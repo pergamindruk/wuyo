@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 const faqs: FaqEntry[] = [
-    { q: "How much do business cards cost in Rzeszów?", a: "50 with design from 369 PLN, 100 with design from 439 PLN. Already have a file? Print only starts at 129 PLN for 50. The price includes a design made from scratch (not a template) and double-sided print on 300 g paper with gloss lamination. Prices are final, what you pay." },
+    { q: "How much do business cards cost in Rzeszów?", a: "50 with design from 369 PLN, 100 with design from 439 PLN. Already have a file? Print only starts at 129 PLN for 50. The price includes a design made from scratch (not a template) and double-sided print on 300 g paper with gloss, matt or soft-touch lamination. Prices are final, what you pay." },
     { q: "Are the business cards laminated?", a: "Yes. I laminate business cards and stationery, so they don't wear out in a wallet, don't soak up moisture from hands and the corners don't fray. They last for years. Many print shops sell cheaper cards without lamination, and after a few weeks of carrying them you can tell." },
     { q: "How long until I can pick up my prints in Rzeszów?", a: "I confirm the deadline once we agree the scope. Urgent order? Write to me and I'll check what's possible. You collect in person in Rzeszów at an agreed place and time, without waiting for a courier: I print in-house, so nothing goes back and forth to an outside print shop." },
     { q: "Can you do 50 business cards at the last minute?", a: "Yes. I print in-house on A3+ equipment, so I don't wait for a shared print sheet to fill up and there's no industrial minimum run. Need 50 cards for a meeting in Rzeszów tomorrow? I'll make them." },
@@ -52,7 +52,7 @@ const printSchema = {
 };
 
 const products = [
-    { name: "Business cards", price: "from 369 PLN / 50 pcs", desc: "A design from scratch and double-sided print on 300 g paper with gloss lamination. You can order from just 50 pieces.", items: ["Design", "Double-sided 300 g print", "Gloss finish", "From 50 pcs"] },
+    { name: "Business cards", price: "from 369 PLN / 50 pcs", desc: "A design from scratch and double-sided print on 300 g paper with gloss, matt or soft-touch lamination. You can order from just 50 pieces.", items: ["Design", "Double-sided 300 g print", "Gloss, matt or soft-touch", "From 50 pcs"] },
     { name: "Flyers", price: "from 559 PLN / 100 pcs", desc: "A5, A6 or DL. A design that actually gets people to act, not just looks nice.", items: ["Design", "A5 / A6 / DL format", "130 g coated paper", "From 50 pcs"] },
     { name: "Vouchers", price: "from 359 PLN / 50 pcs", desc: "A voucher that looks elegant. Perforation and numbering optional.", items: ["Design", "Any format", "Optional perforation", "From 50 pcs"] },
     { name: "Stickers and labels", price: "from 279 PLN", desc: "For products, packaging and mailing. Contour-cut to any shape.", items: ["Design", "Any shape", "Standard and premium vinyl", "From 50 pcs"] },

@@ -71,7 +71,7 @@ export function BlogGrid({ posts, locale, basePath }: Props) {
                                     : "border-white/15 text-white/80 hover:border-gold/60 hover:text-white"
                             }`}
                         >
-                            {g.label} <span className={on ? "text-black/60" : "text-white/40"}>{count}</span>
+                            {g.label} <span className={on ? "text-black/60" : "text-white/60"}>{count}</span>
                         </button>
                     );
                 })}
@@ -106,7 +106,7 @@ export function BlogGrid({ posts, locale, basePath }: Props) {
                                 <p className="text-white/75 leading-relaxed line-clamp-3 mb-5">{post.excerpt}</p>
                                 <p className="mt-auto flex items-center gap-2 text-sm text-white/60">
                                     <Clock size={14} aria-hidden /> {post.readTime} {t.read}
-                                    <span className="text-white/25">·</span>
+                                    <span className="text-white/60">·</span>
                                     {new Date(post.date).toLocaleDateString(t.dateLocale, { day: "numeric", month: "long", year: "numeric" })}
                                 </p>
                             </div>

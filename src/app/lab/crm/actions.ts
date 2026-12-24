@@ -1,5 +1,6 @@
 'use server'
 
+import { assertLabUser } from '@/lib/lab/require-user'
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import type { Lead } from '@/lib/types'
@@ -29,6 +30,7 @@ function toLead(l: Record<string, unknown>): Lead {
 }
 
 export async function getLeads() {
+    await assertLabUser()
     const supabase = await createClient()
     const { data, error } = await supabase
         .from('leads')
@@ -51,6 +53,7 @@ export async function getFilteredLeads(
     sortAsc?: boolean,
     page = 0,
 ): Promise<{ items: Lead[]; total: number; pageSize: number }> {
+    await assertLabUser()
     const supabase = await createClient()
     const from = page * PAGE_SIZE
     const to = from + PAGE_SIZE - 1
@@ -81,6 +84,7 @@ export async function getFilteredLeads(
 }
 
 export async function updateLeadStatus(id: string, status: string) {
+    await assertLabUser()
     if (!isValidStatus(status)) {
         throw new Error(`Nieprawidlowy status: ${status}`)
     }
@@ -102,6 +106,7 @@ export async function updateLeadStatus(id: string, status: string) {
 }
 
 export async function deleteLeadOrBrief(id: string, isBrief: boolean) {
+    await assertLabUser()
     const supabase = await createClient()
     const { error } = await supabase
         .from('leads')
@@ -121,7 +126,12 @@ export async function deleteLeadOrBrief(id: string, isBrief: boolean) {
 /** Usługa z cennika, jeśli typ zapytania jasno na nią wskazuje. W innym razie „Inne” z ceną 0 do uzupełnienia w lejku. */
 function guessService(type: string, details: string) {
     const t = `${type} ${details}`.toLowerCase()
-    const key = /zamow-strone|strona|stron[ęy]/.test(t) ? 'one_page' : 'inne'
+    const key = /zamow-strone|strona internet|stron[ęy] (internet|www)|sklep/.test(t) ? 'one_page'
+        : /koszul|bluz|odzie|nadruk|haft/.test(t) ? 'odziez'
+        : /wizyt|ulot|voucher|naklej|druk/.test(t) ? 'druk'
+        : /logo/.test(t) ? 'logo'
+        : /strona|stron[ęy]/.test(t) ? 'one_page'
+        : 'inne'
     return SERVICES.find((s) => s.key === key) ?? { key: 'inne', label: 'Inne', priceGrosze: 0 }
 }
 

@@ -75,7 +75,8 @@ function priceLabel(item: PricedLine): string {
 }
 
 function variantLabel(item: PricedLine): string {
-    return item.withDesign ? `${item.qty}, z projektem` : `${item.qty}, bez projektu`;
+    const finish = item.finish ? `, laminat ${item.finish}` : "";
+    return `${item.qty}${finish}, ${item.withDesign ? "z projektem" : "bez projektu"}`;
 }
 
 /** Krótki numer do rozmowy z klientem, np. WD-1220-K7QF. Bez O/0/I/1, żeby nie mylić przez telefon. */

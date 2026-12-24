@@ -3,8 +3,10 @@
 // "use client": szuflada koszyka z formularzem zamówienia (stan, walidacja, wysyłka).
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Tag, X, Loader2, CheckCircle, AlertCircle, Phone, MessageCircle } from "lucide-react";
 import { trackOrderSubmit } from "@/lib/tracking";
+import { COMPANY } from "@/lib/company";
 import { clearCart, type CartItem } from "@/lib/cart-store";
 import {
     FULFILLMENT_OPTIONS,
@@ -176,7 +178,7 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    items: items.map(({ productId, productName, qty, withDesign }) => ({ productId, productName, qty, withDesign })),
+                    items: items.map(({ productId, productName, qty, withDesign, finish }) => ({ productId, productName, qty, withDesign, finish })),
                     name: form.name.trim(),
                     email: form.email.trim(),
                     phone: form.phone.trim(),
@@ -272,7 +274,7 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                 {done.items.map((i) => (
                                     <li key={i.id} className="flex justify-between gap-3 text-white/70">
                                         <span>
-                                            {i.productName}, {i.qty}
+                                            {i.productName}, {i.qty}{i.finish ? `, ${i.finish}` : ""}
                                         </span>
                                         <span className="whitespace-nowrap">{i.priceNum === 0 ? "wycena" : i.price}</span>
                                     </li>
@@ -316,7 +318,7 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                         <div className="flex-1 min-w-0">
                                             <p className="text-white font-semibold text-sm truncate">{item.productName}</p>
                                             <p className="text-white/50 text-xs mt-0.5">
-                                                {item.qty} · {item.withDesign ? "z projektem" : "własny projekt"}
+                                                {item.qty}{item.finish ? ` · ${item.finish}` : ""} · {item.withDesign ? "z projektem" : "własny projekt"}
                                             </p>
                                         </div>
                                         <span className={`font-bold text-sm whitespace-nowrap ${item.priceNum === 0 ? "text-white/50 text-xs" : "text-[#ffeb52]"}`}>
@@ -679,6 +681,15 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                     ))}
                                 </ol>
                                 <p className="text-white/50 text-xs -mt-2">Płacisz dopiero po potwierdzeniu ceny i terminu.</p>
+                                <div className="text-white/60 text-xs space-y-2 border-t border-white/10 pt-4">
+                                    <p>
+                                        Administratorem danych jest {COMPANY.name} (NIP {COMPANY.nip}). Używam ich do wyceny i realizacji zamówienia.{" "}
+                                        <Link href="/polityka-prywatnosci" className="underline hover:text-white">Polityka prywatności</Link>
+                                    </p>
+                                    <p>
+                                        Drukuję na indywidualne zamówienie, więc nie ma tu 14 dni na odstąpienie od umowy (art. 38 ustawy o prawach konsumenta). Gdy coś jest źle wydrukowane, zgłoś reklamację na kontakt@wuyo.pl.
+                                    </p>
+                                </div>
                             </form>
                         </>
                     )}

@@ -1,5 +1,6 @@
 'use server'
 
+import { assertLabUser } from '@/lib/lab/require-user'
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { generateWithFallback } from '@/lib/gemini'
@@ -20,6 +21,7 @@ export type ClientAnswer = { analysis: string; reply: string }
 
 export async function answerClient(clientMessage: string, channel: 'mail' | 'whatsapp'):
     Promise<{ success: true; data: ClientAnswer } | { success: false; error: string }> {
+    await assertLabUser()
     const message = clientMessage.trim().slice(0, 6000)
     if (!message) return { success: false, error: 'Wklej wiadomość od klienta.' }
     const prompt = `${STUDIO_CONTEXT}
@@ -78,6 +80,7 @@ const REFINE: Record<string, string> = {
 }
 
 export async function refineText(text: string, mode: string, custom = ''): Promise<Result> {
+    await assertLabUser()
     const instruction = mode === 'wlasne' ? custom.trim().slice(0, 500) : REFINE[mode]
     if (!instruction || !text.trim()) return { success: false, error: 'Brak tekstu albo polecenia.' }
     const prompt = `${VOICE}\n\n${RULES}\n\n${PRICING}\n\nTEKST:\n"""\n${text.slice(0, 8000)}\n"""\n\nPOLECENIE: ${instruction}\n\nZwróć TYLKO poprawiony tekst, bez komentarzy i bez cudzysłowów.`
@@ -105,6 +108,7 @@ export type CallCandidate = {
 }
 
 export async function getCallCandidates(limit = 12): Promise<CallCandidate[]> {
+    await assertLabUser()
     const supabase = await createClient()
     const { data } = await supabase
         .from('call_queue')
@@ -117,6 +121,7 @@ export async function getCallCandidates(limit = 12): Promise<CallCandidate[]> {
 }
 
 export async function generateCallScript(queueId: string): Promise<Result> {
+    await assertLabUser()
     const supabase = await createClient()
     const { data: firm } = await supabase
         .from('call_queue')
@@ -175,6 +180,7 @@ const TONE_GUIDE: Record<string, string> = {
 }
 
 export async function generatePostForPlatform(topic: string, tone: string, platform: string, extraContext: string): Promise<Result> {
+    await assertLabUser()
     const prompt = `${VOICE}\n\n${PRICING}
 
 Piszesz post Mateusza (WUYO, Rzeszów). Odbiorca: właściciel małej firmy, 40-55 lat, nie zna się na grafice.
@@ -196,6 +202,7 @@ Zwróć TYLKO gotowy post do skopiowania.`
 // ─── Pipeline: Create project from quote ─────────────────────────────────────
 
 export async function createProjectFromQuote(clientName: string, projectName: string, leadId?: string) {
+    await assertLabUser()
     const { createProject } = await import('../projects/actions')
     const project = await createProject({ name: projectName, client: clientName })
 
@@ -231,6 +238,7 @@ async function saveGeneration(type: 'content' | 'quote', inputData: Record<strin
 }
 
 export async function getGenerations(limit = 20): Promise<Generation[]> {
+    await assertLabUser()
     const supabase = await createClient()
     const { data, error } = await supabase
         .from('ai_generations')
@@ -253,6 +261,7 @@ export async function getGenerations(limit = 20): Promise<Generation[]> {
 }
 
 export async function deleteGeneration(id: string) {
+    await assertLabUser()
     const supabase = await createClient()
     const { error } = await supabase.from('ai_generations').delete().eq('id', id)
     if (error) {
@@ -271,6 +280,7 @@ export async function publishDirectPost(
     targets: string[],
     imageUrl?: string
 ): Promise<Record<string, { success: boolean; postId?: string; error?: string }>> {
+    await assertLabUser()
     const { publishToFB, publishToIG } = await import('@/lib/social-publish')
     const supabase = await createClient()
 

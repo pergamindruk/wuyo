@@ -86,7 +86,7 @@ describe("/api/order", () => {
             source: "google",
         }));
         // 199 zł druk + 240 zł projekt (designFee wariantu), a nie 1 zł z żądania
-        expect(lead.details).toContain("Wizytówki (100 szt., z projektem): 439 zł");
+        expect(lead.details).toContain("Wizytówki (100 szt., laminat błysk, z projektem): 439 zł");
         expect(lead.details).toContain("Suma orientacyjna: 439 zł");
         expect(lead.details).toContain("Notatka: Na piątek");
         expect(lead.details).toMatch(/^Nr zamówienia: WD-/);
@@ -95,6 +95,15 @@ describe("/api/order", () => {
         expect(mockSendMail).toHaveBeenCalledTimes(2);
         expect(mockSendMail.mock.calls[0][0].html).toContain("439 zł");
         expect(mockSendMail.mock.calls[0][0].html).not.toContain(">1 zł<");
+    });
+
+    it("TC-1b zapisuje wybrany laminat, a nieznany zamienia na domyślny", async () => {
+        for (const [finish, zapis] of [["soft-touch", "soft-touch"], ["złocenie", "błysk"]]) {
+            vi.clearAllMocks();
+            mockLimit.mockResolvedValue({ data: [], error: null });
+            await POST(makeReq({ ...ok, items: [{ productId: "wizytowki", qty: "100 szt.", withDesign: true, finish }] }));
+            expect(mockInsert.mock.calls[0][0][0].details).toContain(`laminat ${zapis}, z projektem): 439`);
+        }
     });
 
     it("TC-2 odrzuca pozycję spoza oferty i niczego nie zapisuje", async () => {

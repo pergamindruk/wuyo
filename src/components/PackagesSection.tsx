@@ -96,6 +96,7 @@ interface ProductCardProps {
 function ProductCard({ product, onAddToCart }: ProductCardProps) {
     const [selectedVariant, setSelectedVariant] = useState<Variant | null>(null);
     const [withDesign, setWithDesign] = useState<boolean | null>(null);
+    const [finish, setFinish] = useState(product.finishes?.[0]);
     const [justAdded, setJustAdded] = useState(false);
 
     const totalPrice = selectedVariant
@@ -122,6 +123,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
             price: priceLabel,
             priceNum: totalPrice,
             withDesign,
+            finish,
             designFee: withDesign ? designFee : 0,
         });
         setJustAdded(true);
@@ -166,6 +168,29 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                     })}
                 </div>
             </div>
+
+            {product.finishes && (
+                <div role="group" aria-label="Laminat">
+                    <p className="text-white/60 text-xs uppercase tracking-widest mb-2">Laminat (ta sama cena)</p>
+                    <div className="flex flex-wrap gap-2">
+                        {product.finishes.map((f) => (
+                            <button
+                                key={f}
+                                type="button"
+                                aria-pressed={finish === f}
+                                onClick={() => setFinish(f)}
+                                className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
+                                    finish === f
+                                        ? "border-[#ffeb52] bg-[#ffeb52]/10 text-[#ffeb52]"
+                                        : "border-white/20 text-white/60 hover:border-white/40 hover:text-white/80"
+                                }`}
+                            >
+                                {f}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             {/* Projekt toggle */}
             <div>

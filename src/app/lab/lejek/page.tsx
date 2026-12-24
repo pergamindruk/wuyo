@@ -54,8 +54,7 @@ export default async function LejekPage({ searchParams }: { searchParams: Promis
         <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6">
             <PageHeader
                 icon={Kanban}
-                eyebrow="Zlecenia"
-                title="Lejek"
+                title="Zlecenia"
                 subtitle="Każde zlecenie od briefu do rachunku. Przeciągnij kartę do następnej kolumny."
                 actions={<NewJobForm clients={clients} initialOpen={nowe === "1"} />}
             />

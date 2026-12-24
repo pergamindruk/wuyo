@@ -34,14 +34,6 @@ vi.mock("framer-motion", () => {
     };
 });
 
-vi.mock("nodemailer", () => ({
-    default: {
-        createTransport: vi.fn().mockReturnValue({
-            sendMail: vi.fn().mockResolvedValue({ messageId: "mock-id" }),
-        }),
-    },
-}));
-
 vi.mock("@supabase/ssr", () => ({
     createServerClient: vi.fn().mockReturnValue({
         from: vi.fn().mockReturnValue({

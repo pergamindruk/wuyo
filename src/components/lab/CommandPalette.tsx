@@ -5,12 +5,8 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { ComponentType, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
-import {
-    BarChart3, Bot, Briefcase, Building2, Calendar, Clock, CornerDownLeft, FileSignature, FileText,
-    FolderOpen, Inbox, Hourglass, Kanban, LogOut, Mail, Phone, Plus, Radar, Search, Shield,
-    Sparkles, User, Wallet, Wand2,
-    SearchCheck, Sun,
-} from 'lucide-react'
+import { Briefcase, Building2, Clock, CornerDownLeft, CreditCard, LogOut, Phone, Plus, Search, User } from 'lucide-react'
+import { LAB_SECTIONS, LAB_TOOLS, TOOLS_PAGE } from '@/lib/lab/nav'
 import { searchLab, type SearchResult } from '@/app/lab/search/actions'
 import { telHref } from '@/lib/lab/today/format'
 
@@ -39,26 +35,16 @@ interface RecentEntry {
 const RECENT_KEY = 'wuyo.lab.palette.recent'
 const RECENT_MAX = 5
 
+const PAGE_KEYS: Record<string, string[]> = {
+    '/lab': ['g', 'd'], '/lab/lejek': ['g', 'l'], '/lab/crm': ['g', 'z'], '/lab/wyceny': ['g', 'w'], '/lab/finances': ['g', 'f'], '/lab/platnosci': ['g', 'p'],
+}
+
+// Te same strony co w menu (lib/lab/nav), więc paleta nie rozjeżdża się z panelem.
 const PAGES: { id: string; label: string; href: string; icon: IconType; keys?: string[] }[] = [
-    { id: 'p-today', label: 'Dziś', href: '/lab', icon: Sun, keys: ['g', 'd'] },
-    { id: 'p-funnel', label: 'Lejek', href: '/lab/lejek', icon: Kanban, keys: ['g', 'l'] },
-    { id: 'p-offers', label: 'Brief i oferta', href: '/lab/oferty', icon: FileSignature },
-    { id: 'p-centrum', label: 'Centrum Dowodzenia', href: '/lab/centrum', icon: Radar, keys: ['g', 'c'] },
-    { id: 'p-pliki', label: 'Raporty i pliki', href: '/lab/centrum/pliki', icon: FolderOpen, keys: ['g', 'r'] },
-    { id: 'p-maile', label: 'Maile do zatwierdzenia', href: '/lab/maile', icon: Mail, keys: ['g', 'm'] },
-    { id: 'p-crm', label: 'Zapytania (CRM)', href: '/lab/crm', icon: Inbox, keys: ['g', 'k'] },
-    { id: 'p-projects', label: 'Portal klienta', href: '/lab/projects', icon: Hourglass },
-    { id: 'p-finances', label: 'Finanse i dokumenty', href: '/lab/finances', icon: FileText },
-    { id: 'p-doradca', label: 'Doradca: koszty, terminy, pamięć', href: '/lab/doradca', icon: Wallet },
-    { id: 'p-legal-docs', label: 'Umowy i dokumenty dla klienta', href: '/lab/finances#dokumenty', icon: FileText },
-    { id: 'p-ai', label: 'AI Studio', href: '/lab/ai-studio', icon: Bot },
-    { id: 'p-pomysly', label: 'Pomysły dnia (gotowe posty od automatu)', href: '/lab/pomysly', icon: Sparkles },
-    { id: 'p-post', label: 'Generator postów (research + okładka)', href: '/lab/post', icon: Wand2 },
-    { id: 'p-calendar', label: 'Posty i kalendarz', href: '/lab/calendar', icon: Calendar },
-    { id: 'p-analytics', label: 'Analityka', href: '/lab/analytics', icon: BarChart3 },
-    { id: 'p-seo', label: 'SEO-radca', href: '/lab/seo', icon: SearchCheck },
-    { id: 'p-audit', label: 'Dziennik zdarzeń', href: '/lab/audit-log', icon: Shield },
-]
+    ...LAB_SECTIONS.flatMap((s) => s.tabs ?? [s]),
+    TOOLS_PAGE,
+    ...LAB_TOOLS.flatMap((g) => g.items),
+].map((p) => ({ id: `p-${p.href}`, label: p.label, href: p.href, icon: p.icon, keys: PAGE_KEYS[p.href] }))
 
 /** Bez wielkości liter i polskich znaków, długość tekstu zachowana. */
 function fold(s: string): string {
@@ -223,11 +209,11 @@ export default function CommandPalette() {
         }))
         const actions: PaletteItem[] = [
             { id: 'a-call', group: 'Akcje', label: 'Zacznij dzwonić', icon: Phone, keywords: 'kolejka telefon',
-              href: '/lab#kolejka', run: () => go('/lab#kolejka') },
+              href: '/lab/telefony', run: () => go('/lab/telefony') },
             { id: 'a-newjob', group: 'Akcje', label: 'Nowe zlecenie', icon: Plus, keywords: 'dodaj lejek',
               href: '/lab/lejek?nowe=1', run: () => go('/lab/lejek?nowe=1') },
-            { id: 'a-centrum', group: 'Akcje', label: 'Centrum Dowodzenia', icon: Radar,
-              href: '/lab/centrum', run: () => go('/lab/centrum') },
+            { id: 'a-pay', group: 'Akcje', label: 'Wyślij link do płatności', icon: CreditCard, keywords: 'zaliczka paynow blik',
+              href: '/lab/platnosci', run: () => go('/lab/platnosci') },
             { id: 'a-signout', group: 'Akcje', label: 'Wyloguj', icon: LogOut, keywords: 'wyjdź',
               run: () => { void signOut() } },
         ]

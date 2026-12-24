@@ -77,14 +77,14 @@ export function Footer({ locale = "pl" }: { locale?: Locale }) {
                         ))}
                     </ul>
                     <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
-                        <li className="uppercase tracking-widest text-white/35 font-bold">{t.lokalnie}</li>
+                        <li className="uppercase tracking-widest text-white/60 font-bold">{t.lokalnie}</li>
                         {lokalne.map(([href, label]) => (
                             <li key={href}><Link href={href} className="text-white/50 hover:text-white transition-colors">{label}</Link></li>
                         ))}
                     </ul>
                 </nav>
 
-                <div className="border-t border-white/5 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/45">
+                <div className="border-t border-white/5 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/60">
                     <p className="text-center md:text-left">&copy; 2026 WUYO Dobra Grafa · NIP {COMPANY.nip.replace(/-/g, "")} · REGON {COMPANY.regon}</p>
                     {/* Na telefonie jeden pod drugim: w jednym wierszu „Ustawienia ciasteczek"
                         sięgały prawego rogu, gdzie leżą dymek czatu i „na górę". */}

@@ -4,6 +4,7 @@ import Sidebar from '@/components/lab/Sidebar'
 import { Toaster } from 'sonner'
 import CommandPalette from '@/components/lab/CommandPalette'
 import ShortcutsOverlay from '@/components/lab/ShortcutsOverlay'
+import { SectionTabs } from '@/components/lab/SectionTabs'
 import { LabFx } from '@/components/lab/LabFx'
 
 export default async function LabLayout({
@@ -25,6 +26,7 @@ export default async function LabLayout({
 
             {/* Treść: przewija się sama, menu stoi. */}
             <main className="min-w-0 flex-1 p-4 sm:p-6 lg:px-10 lg:py-8 overflow-y-auto md:h-[calc(100vh-2rem)] print:p-0 print:m-0 print:overflow-visible">
+                <SectionTabs />
                 {children}
             </main>
             <CommandPalette />

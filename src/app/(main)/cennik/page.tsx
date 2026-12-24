@@ -85,7 +85,7 @@ function PriceList({ title, items }: { title: string; items: { name: string; not
                     <div key={item.name} className="flex items-start justify-between gap-3 px-5 py-3 hover:bg-white/5 transition-colors group">
                         <span className="text-sm leading-snug">
                             <span className="text-white/75 group-hover:text-white transition-colors">{item.name}</span>
-                            {item.note && <span className="block text-white/40 text-xs mt-0.5">{item.note}</span>}
+                            {item.note && <span className="block text-white/60 text-xs mt-0.5">{item.note}</span>}
                         </span>
                         <span className="text-gold font-bold text-sm shrink-0 whitespace-nowrap">{item.price}</span>
                     </div>
@@ -137,10 +137,10 @@ export default function PricingPage() {
                     <SectionTitle
                         eyebrow="Odzież z nadrukiem"
                         title="Koszulki, bluzy i nadruk na Twojej odzieży"
-                        lead="Cena za sztukę z nadrukiem w pełnym kolorze. Drugi nadruk, np. logo na piersi i duży wzór na plecach, wyceniam przy zamówieniu. Podgląd na koszulce dostajesz przed wydrukiem, za darmo. Drukuję na markowych koszulkach 200 g/m², nie na najtańszych, więc nie tracą kształtu po kilku praniach."
+                        lead="Cena za sztukę z nadrukiem w pełnym kolorze. Drugi nadruk, np. logo na piersi i duży wzór na plecach, wyceniam przy zamówieniu. Podgląd na koszulce dostajesz przed wydrukiem, za darmo. Drukuję na grubszych koszulkach 200 g/m², nie na najtańszych, więc nie tracą kształtu po kilku praniach."
                     />
                     <AnimatedSection className="mb-5">
-                        <div className="rounded-2xl border border-white/10 bg-navy-dark/80 overflow-x-auto">
+                        <div className="rounded-2xl border border-white/10 bg-navy-dark/80 overflow-x-auto" tabIndex={0} role="region" aria-label="Ceny odzieży z nadrukiem">
                             <table className="w-full text-sm min-w-[480px]">
                                 <caption className="sr-only">Ceny odzieży z nadrukiem w zależności od liczby sztuk</caption>
                                 <thead>
@@ -156,7 +156,7 @@ export default function PricingPage() {
                                         <tr key={t.name} className="hover:bg-white/5 transition-colors">
                                             <th scope="row" className="px-5 py-3 text-left font-normal">
                                                 <span className="text-white font-bold">{t.name}</span>
-                                                <span className="block text-white/45 text-xs">{t.spec}</span>
+                                                <span className="block text-white/60 text-xs">{t.spec}</span>
                                             </th>
                                             {t.prices.map((p, i) => (
                                                 <td key={i} className={`px-4 py-3 text-right font-bold whitespace-nowrap ${i === 2 ? "text-gold" : "text-white/85"}`}>{formatPln(p)}</td>
@@ -213,7 +213,7 @@ export default function PricingPage() {
                     />
                     <AnimatedSection className="mb-6">
                         <PrintModeSwitch rows={rows} />
-                        <p className="text-white/45 text-xs mt-3">Plakaty A4 od 39 zł/szt., A3 od 49 zł/szt. Większe nakłady wyceniam po jednej wiadomości.</p>
+                        <p className="text-white/60 text-xs mt-3">Plakaty A4 od 39 zł/szt., A3 od 49 zł/szt. Większe nakłady wyceniam po jednej wiadomości.</p>
                     </AnimatedSection>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
                         <AnimatedSection delay={0.05} className="h-full">
@@ -262,7 +262,7 @@ export default function PricingPage() {
                                     </ul>
                                     <div className="mt-auto pt-4 border-t border-white/10">
                                         <p className="text-2xl font-bold text-white">{formatPln(p.price)}</p>
-                                        <p className="text-white/45 text-xs mt-1">osobno {formatPln(p.separately)}</p>
+                                        <p className="text-white/60 text-xs mt-1">osobno {formatPln(p.separately)}</p>
                                     </div>
                                 </div>
                             </AnimatedSection>
@@ -289,7 +289,7 @@ export default function PricingPage() {
                     />
                     <AnimatedSection>
                         <PriceList title="Projekty graficzne" items={DESIGN_ROWS} />
-                        <p className="text-white/45 text-xs mt-3">Prace spoza listy liczę godzinowo: {HOURLY_RATE} za godzinę. Kwotę podaję przed startem.</p>
+                        <p className="text-white/60 text-xs mt-3">Prace spoza listy liczę godzinowo: {HOURLY_RATE} za godzinę. Kwotę podaję przed startem.</p>
                     </AnimatedSection>
                 </section>
 

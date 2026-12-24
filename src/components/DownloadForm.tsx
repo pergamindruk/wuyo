@@ -51,7 +51,7 @@ export function DownloadForm({ slug, consentText }: Props) {
             <label className="block">
                 <span className="text-white/70 text-sm">Twój e-mail</span>
                 <div className="mt-2 flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-4 focus-within:border-gold/60">
-                    <Mail size={16} className="text-white/40" aria-hidden="true" />
+                    <Mail size={16} className="text-white/60" aria-hidden="true" />
                     <input
                         type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)}
                         placeholder="np. jan@firma.pl" className="w-full bg-transparent py-3 text-white placeholder:text-white/30 outline-none"

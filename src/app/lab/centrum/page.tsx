@@ -6,6 +6,8 @@ import {
     Mail, MailCheck, Moon, Phone, Radar, Send, Sparkles, WifiOff,
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
+import { ConductorCard } from '@/components/lab/today/ConductorCard'
+import { getSystems } from '@/lib/lab/today/queries'
 import { AutoRefresh } from './AutoRefresh'
 import { PageHeader, SectionTitle } from '@/components/lab/ui/PageHeader'
 import { CountUp } from '@/components/lab/fx/CountUp'
@@ -194,6 +196,7 @@ export default async function CentrumPage() {
     }
 
     const d = row.data as CentrumData
+    const { dyrygent } = await getSystems(supabase)
     const h = d.harvey
     const syncMin = minutesAgo(row.updated_at as string)
     const online = syncMin <= 45
@@ -254,6 +257,8 @@ export default async function CentrumPage() {
                     <p className="pt-1.5">Dane mają ponad 45 minut. Komputer jest wyłączony, uśpiony albo nie działa synchronizacja.</p>
                 </div>
             )}
+
+            {dyrygent && <ConductorCard raport={dyrygent} />}
 
             {/* ── KPI ── */}
             <div className="lab-stagger grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-7">

@@ -1,11 +1,13 @@
 'use server'
 
+import { assertLabUser } from '@/lib/lab/require-user'
 import { createClient } from '@/lib/supabase/server'
 import { FIRM_START, KIND_LABEL, SELLER, parseReceipt, serializeReceipt, type ReceiptData, type ReceiptKind } from '@/lib/lab/receipt'
 import { revalidatePath } from 'next/cache'
 import { logAuditEvent } from '@/lib/audit'
 
 export async function getEwidencja() {
+    await assertLabUser()
     const supabase = await createClient()
     const { data, error } = await supabase
         .from('finances')
@@ -40,6 +42,7 @@ export async function getEwidencja() {
 }
 
 export async function addEwidencja(entry: any) {
+    await assertLabUser()
     const supabase = await createClient()
     const { data, error } = await supabase
         .from('finances')
@@ -72,6 +75,7 @@ export async function addEwidencja(entry: any) {
 }
 
 export async function updateMarkdownContent(id: string, markdownContent: string) {
+    await assertLabUser()
     const supabase = await createClient()
     const { error } = await supabase
         .from('finances')
@@ -89,6 +93,7 @@ export async function updateMarkdownContent(id: string, markdownContent: string)
 }
 
 export async function deleteEwidencja(id: string) {
+    await assertLabUser()
     const supabase = await createClient()
     const { error } = await supabase
         .from('finances')
@@ -106,6 +111,7 @@ export async function deleteEwidencja(id: string) {
 }
 
 export async function updatePaymentStatus(id: string, status: string) {
+    await assertLabUser()
     const validStatuses = ['Wystawiona', 'Zaplacona', 'Przeterminowana']
     if (!validStatuses.includes(status)) {
         throw new Error(`Nieprawidlowy status platnosci: ${status}`)

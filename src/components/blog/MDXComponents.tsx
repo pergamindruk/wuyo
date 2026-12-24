@@ -40,7 +40,7 @@ export const mdxComponents = {
         <a className="text-gold hover:text-gold/80 underline underline-offset-2 transition-colors" {...props} />
     ),
     table: (props: React.HTMLAttributes<HTMLTableElement>) => (
-        <div className="overflow-x-auto my-8">
+        <div className="overflow-x-auto my-8" tabIndex={0} role="group" aria-label="Tabela">
             <table className="w-full border-collapse text-sm" {...props} />
         </div>
     ),

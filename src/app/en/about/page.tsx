@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const equipment = [
     { icon: <Printer size={22} />, name: "Printing up to A3+", desc: "Standard and speciality papers, photo quality. Business cards, flyers, posters, stickers.", tag: "Print" },
     { icon: <Scissors size={22} />, name: "Cutting to any shape", desc: "Stickers and die-cuts cut along the contour, not just rectangles.", tag: "Die-cutting" },
-    { icon: <Thermometer size={22} />, name: "Laminating and trimming", desc: "Matt or gloss finish up to A3 and clean edges instead of scissors.", tag: "Finishing" },
+    { icon: <Thermometer size={22} />, name: "Laminating and trimming", desc: "Gloss, matt or soft-touch finish up to A3 and clean edges instead of scissors.", tag: "Finishing" },
     { icon: <Zap size={22} />, name: "Apparel printing", desc: "T-shirts, hoodies and bags. Personalisation with no minimum, even a single piece.", tag: "Apparel" },
 ];
 
@@ -134,7 +134,7 @@ export default function AboutPage() {
                                     <div className="w-10 h-10 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold mb-4">{eq.icon}</div>
                                     <span className="text-xs font-bold text-gold/60 uppercase tracking-widest mb-2 block">{eq.tag}</span>
                                     <h3 className="font-bold text-white mb-2 text-sm">{eq.name}</h3>
-                                    <p className="text-white/45 text-xs leading-relaxed">{eq.desc}</p>
+                                    <p className="text-white/60 text-xs leading-relaxed">{eq.desc}</p>
                                 </div>
                             </AnimatedSection>
                         ))}

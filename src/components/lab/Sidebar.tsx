@@ -6,69 +6,11 @@ import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import {
-    BarChart3, Bot, Calculator, Calendar, CreditCard, FileSignature, FileText, FolderOpen, Hourglass, Inbox, Kanban, LogOut, Mail, MapPinned,
-    Menu, PanelLeftClose, PanelLeftOpen, Radar, SearchCheck, Send, Shield, Sparkles, Sticker, Sun, TrendingUp, Users, Volume2,
-    VolumeX, Wallet, Wand2, X, type LucideIcon,
-} from 'lucide-react'
+import { LogOut, Menu, PanelLeftClose, PanelLeftOpen, Volume2, VolumeX, X } from 'lucide-react'
+import { LAB_SECTIONS, TOOLS_PAGE, activeSection, type LabPage } from '@/lib/lab/nav'
 import { playSound, setSoundEnabled, soundEnabled } from '@/lib/lab/sound'
 
-type NavItem = { href: string; label: string; icon: LucideIcon }
-
-// Kolejność = rytm dnia: najpierw sprzedaż, potem prowadzenie studia, na końcu treści.
-export const navGroups: { label: string; items: NavItem[] }[] = [
-    {
-        label: 'Sprzedaż',
-        items: [
-            { href: '/lab', label: 'Dziś', icon: Sun },
-            { href: '/lab/asystent', label: 'Asystent', icon: Sparkles },
-            { href: '/lab/crm', label: 'Zapytania', icon: Inbox },
-            { href: '/lab/szukaj-firm', label: 'Szukaj firm', icon: MapPinned },
-            { href: '/lab/klienci', label: 'Klienci', icon: Users },
-            { href: '/lab/lejek', label: 'Lejek', icon: Kanban },
-            { href: '/lab/oferty', label: 'Brief i oferta', icon: FileSignature },
-            { href: '/lab/wyceny', label: 'Wyceny', icon: Calculator },
-            { href: '/lab/platnosci', label: 'Płatności', icon: CreditCard },
-            { href: '/lab/maile', label: 'Maile Harveya', icon: Mail },
-            { href: '/lab/ai-studio', label: 'AI Studio', icon: Bot },
-            { href: '/lab/sprzedaz', label: 'Sprzedaż (liczby)', icon: TrendingUp },
-        ],
-    },
-    {
-        label: 'Studio',
-        items: [
-            { href: '/lab/centrum', label: 'Centrum Dowodzenia', icon: Radar },
-            { href: '/lab/centrum/pliki', label: 'Raporty i pliki', icon: FolderOpen },
-            { href: '/lab/projects', label: 'Portal Klienta', icon: Hourglass },
-            { href: '/lab/stickers', label: 'Sticker Studio A4', icon: Sticker },
-            { href: '/lab/finances', label: 'Finanse i dokumenty', icon: FileText },
-            { href: '/lab/doradca', label: 'Doradca i koszty', icon: Wallet },
-        ],
-    },
-    {
-        label: 'Treści i dane',
-        items: [
-            { href: '/lab/pomysly', label: 'Pomysły dnia', icon: Sparkles },
-            { href: '/lab/post', label: 'Generator postów', icon: Wand2 },
-            { href: '/lab/calendar', label: 'Posty (plan)', icon: Calendar },
-            { href: '/lab/publikuj', label: 'Publikuj', icon: Send },
-            { href: '/lab/analytics', label: 'Statystyki strony', icon: BarChart3 },
-            { href: '/lab/seo', label: 'SEO-radca', icon: SearchCheck },
-            { href: '/lab/audit-log', label: 'Dziennik zmian', icon: Shield },
-        ],
-    },
-]
-
-const ALL = navGroups.flatMap((g) => g.items)
-
-/** Aktywna pozycja = najdłuższy pasujący adres (np. /lab/centrum/pliki wygrywa z /lab/centrum). */
-function activeHref(pathname: string) {
-    return ALL.map((i) => i.href)
-        .filter((h) => pathname === h || (h !== '/lab' && pathname.startsWith(`${h}/`)))
-        .sort((a, b) => b.length - a.length)[0]
-}
-
-const NAV_KEY = 'wuyo-lab-nav'
+const NAV_KEY = 'wuyo-lab-nav-2'
 
 /** Dymek z nazwą przy wąskim pasku: pozycja liczona z elementu, rysowany poza przewijanym menu. */
 type Tip = { label: string; top: number; left: number } | null
@@ -86,7 +28,7 @@ const tipHandlers = (label: string, wide: boolean, showTip?: SetTip) => wide || 
     onBlur: () => showTip(null),
 }
 
-function NavLink({ item, active, wide, onClick, onTip }: { item: NavItem; active: boolean; wide: boolean; onClick?: () => void; onTip?: SetTip }) {
+function NavLink({ item, active, wide, onClick, onTip }: { item: LabPage; active: boolean; wide: boolean; onClick?: () => void; onTip?: SetTip }) {
     const Icon = item.icon
     return (
         <Link
@@ -96,11 +38,11 @@ function NavLink({ item, active, wide, onClick, onTip }: { item: NavItem; active
             aria-label={wide ? undefined : item.label}
             {...tipHandlers(item.label, wide, onTip)}
             className={`group/nav relative flex shrink-0 items-center gap-3 rounded-2xl transition-all duration-200
-                ${wide ? 'h-10 px-3' : 'h-11 w-11 justify-center'}
-                ${active ? 'lab-chip text-zinc-950' : 'text-zinc-500 hover:bg-white/[0.06] hover:text-white'}`}
+                ${wide ? 'h-11 !justify-start px-3' : 'h-11 w-11 justify-center'}
+                ${active ? 'lab-chip text-zinc-950' : 'text-zinc-300 hover:bg-white/[0.06] hover:text-white'}`}
         >
             <Icon size={wide ? 17 : 19} strokeWidth={active ? 2.2 : 1.8} className="shrink-0 transition-transform duration-200 group-hover/nav:scale-110" />
-            {wide && <span className={`truncate text-[13px] ${active ? 'font-bold' : 'font-medium'}`}>{item.label}</span>}
+            {wide && <span className={`truncate text-sm ${active ? 'font-bold' : 'font-medium'}`}>{item.label}</span>}
         </Link>
     )
 }
@@ -127,15 +69,15 @@ function RailButton({ label, wide, onClick, children, danger, sound, onTip }: {
 
 export default function Sidebar({ userEmail }: { userEmail?: string }) {
     const pathname = usePathname()
-    const active = activeHref(pathname)
+    const active = activeSection(pathname)?.href
     const [mobileOpen, setMobileOpen] = useState(false)
-    const [wide, setWide] = useState(false)
+    const [wide, setWide] = useState(true)
     const [sound, setSound] = useState(true)
     const [tip, setTip] = useState<Tip>(null)
 
     useEffect(() => { setTip(null) }, [pathname, wide])
     useEffect(() => {
-        try { setWide(localStorage.getItem(NAV_KEY) === 'wide') } catch { /* brak dostępu do pamięci: zostaje wąskie */ }
+        try { setWide(localStorage.getItem(NAV_KEY) !== 'rail') } catch { /* brak dostępu do pamięci: zostaje szerokie */ }
         setSound(soundEnabled())
     }, [])
     useEffect(() => { setMobileOpen(false) }, [pathname])
@@ -168,16 +110,14 @@ export default function Sidebar({ userEmail }: { userEmail?: string }) {
             </div>
 
             <nav className={`mt-6 flex flex-1 flex-col gap-4 ${isWide ? '' : 'items-center'}`}>
-                {navGroups.map((group, gi) => (
-                    <div key={group.label} className={`flex flex-col gap-1 ${isWide ? '' : 'items-center'}`}>
-                        {isWide
-                            ? <p className="mb-1 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-600">{group.label}</p>
-                            : gi > 0 && <span className="mb-2 h-px w-8 bg-white/[0.08]" />}
-                        {group.items.map((item) => (
-                            <NavLink key={item.href} item={item} active={item.href === active} wide={isWide} onClick={close} onTip={setTip} />
-                        ))}
-                    </div>
-                ))}
+                <div className={`flex flex-col gap-1.5 ${isWide ? '' : 'items-center'}`}>
+                    {LAB_SECTIONS.map((item) => (
+                        <NavLink key={item.href} item={item} active={item.href === active} wide={isWide} onClick={close} onTip={setTip} />
+                    ))}
+                </div>
+                <div className={`mt-auto ${isWide ? '' : 'flex justify-center'}`}>
+                    <NavLink item={TOOLS_PAGE} active={TOOLS_PAGE.href === active} wide={isWide} onClick={close} onTip={setTip} />
+                </div>
             </nav>
 
             <div className={`mt-6 flex flex-col gap-1 border-t border-white/[0.06] pt-4 ${isWide ? '' : 'items-center'}`}>

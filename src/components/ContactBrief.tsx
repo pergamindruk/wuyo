@@ -104,6 +104,9 @@ const T = {
 
 
 
+/** Komunikat z serwera, który klient może przeczytać i poprawić. */
+class BriefError extends Error {}
+
 export function ContactBrief() {
     const locale = localeFromPath(usePathname());
     const t = T[locale];
@@ -224,19 +227,15 @@ export function ContactBrief() {
                 // technicznej treść z serwera nic klientowi nie da, więc ogólnik.
                 if (res.status === 400) {
                     const info = await res.json().catch(() => null);
-                    if (typeof info?.error === "string") throw new Error(info.error);
+                    if (typeof info?.error === "string") throw new BriefError(info.error);
                 }
                 throw new Error("network");
             }
             trackFormSubmit(path);
             setSubmitted(true);
         } catch (err) {
-            const message = err instanceof Error ? err.message : "network";
-            setError(
-                message === "network"
-                    ? t.errNetwork
-                    : message
-            );
+            // Własny błąd z treścią od serwera pokazujemy, resztę (np. „Failed to fetch” bez internetu) zamieniamy na zrozumiały komunikat.
+            setError(err instanceof BriefError ? err.message : t.errNetwork);
         } finally {
             setSending(false);
         }
@@ -515,7 +514,7 @@ export function ContactBrief() {
                             <div className="pt-6 border-t border-white/5 flex flex-col md:flex-row items-start md:items-center gap-5 justify-between">
                                 <div className="flex-1">
                                     {error ? (
-                                        <p className="text-red-400 text-sm bg-red-400/10 px-4 py-2 rounded-lg border border-red-400/20">{error}</p>
+                                        <p role="alert" className="text-red-400 text-sm bg-red-400/10 px-4 py-2 rounded-lg border border-red-400/20">{error}</p>
                                     ) : (
                                         <p className="text-white/50 text-xs">
                                             {t.rodo}{" "}

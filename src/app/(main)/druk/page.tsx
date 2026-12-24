@@ -75,7 +75,7 @@ const drukSchema = {
     "@type": "Service",
     "@id": "https://wuyo.pl/druk#service",
     "name": "Druk wizytówek, ulotek i voucherów",
-    "description": "Projekt graficzny i druk małej papeterii — wizytówki, ulotki, vouchery, bannery, naklejki. Projekt + druk w jednym miejscu.",
+    "description": "Projekt graficzny i druk wizytówek, ulotek, voucherów, plakatów i naklejek w jednym miejscu.",
     "provider": BUSINESS_REF,
     "areaServed": [
         { "@type": "City", "name": "Rzeszów" },
@@ -91,9 +91,9 @@ const drukSchema = {
 const products = [
     {
         name: "Wizytówki",
-        desc: "Standard 85×55 mm, papier 300 g z laminatem na błysk, wytrzyma lata. Projekt od zera, bez szablonów z internetu.",
+        desc: "Standard 85×55 mm, papier 300 g z laminatem błysk, mat albo soft-touch, wytrzyma lata. Projekt od zera, bez szablonów z internetu.",
         price: "od 369 zł",
-        details: ["Projekt graficzny", "Druk dwustronny", "Papier 300 g/m²", "Wykończenie błysk", "Od 50 szt."],
+        details: ["Projekt graficzny", "Druk dwustronny", "Papier 300 g/m²", "Laminat błysk, mat lub soft-touch", "Od 50 szt."],
     },
     {
         name: "Ulotki",
@@ -114,10 +114,10 @@ const products = [
         details: ["Projekt graficzny", "Format A4 / A5 lub niestandardowy", "Druk dwustronny", "Laminowanie opcjonalne", "Od 1 szt."],
     },
     {
-        name: "Rollup / Banner",
+        name: "Roll-up i baner (projekt)",
         desc: "Na wydarzenia i targi. Projekt w stylu Twojej firmy, gotowy do druku w dużym formacie.",
         price: "od 329 zł",
-        details: ["Projekt graficzny", "Plik gotowy do druku (300 dpi)", "Pomoc w doborze wymiarów", "Druk na życzenie", "Termin po uzgodnieniu zakresu"],
+        details: ["Projekt graficzny", "Plik gotowy do druku (300 dpi)", "Pomoc w doborze wymiarów", "Druk w dowolnej drukarni", "Termin po uzgodnieniu zakresu"],
     },
     {
         name: "Naklejki i etykiety",
@@ -149,7 +149,7 @@ export default function DrukPage() {
                     </h1>
                     <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
                         Projektuję i drukuję wizytówki, ulotki, vouchery i naklejki od 50 sztuk. 50 wizytówek z gotowego pliku kosztuje 129 zł, z projektem 369 zł, 100 sztuk z projektem 439 zł. Druk dwustronny, papier 300 g, laminat w cenie. Wysyłam w całej Polsce. Jesteś z Rzeszowa?{" "}
-                        <Link href="/druk-rzeszow" className="text-gold hover:underline">Odbierz wizytówki osobiście</Link>.
+                        <Link href="/druk-rzeszow" className="text-gold underline underline-offset-2">Odbierz wizytówki osobiście</Link>.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link

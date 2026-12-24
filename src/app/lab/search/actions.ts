@@ -83,7 +83,7 @@ export async function searchLab(q: string): Promise<SearchResult[]> {
             title: r.name ?? 'Bez nazwy',
             subtitle: [r.industry, r.phone].filter(Boolean).join(' · ') || 'Kolejka telefonów',
             phone: r.phone,
-            href: '/lab#kolejka',
+            href: '/lab/telefony',
         })
     }
     for (const r of (clients.data ?? []) as ClientRow[]) {
@@ -93,7 +93,7 @@ export async function searchLab(q: string): Promise<SearchResult[]> {
             title: r.company || r.name || 'Bez nazwy',
             subtitle: [r.company ? r.name : null, r.phone ?? r.email].filter(Boolean).join(' · ') || 'Klient',
             phone: r.phone,
-            href: '/lab/crm',
+            href: `/lab/klienci/${r.id}`,
         })
     }
     for (const r of (jobs.data ?? []) as JobRow[]) {

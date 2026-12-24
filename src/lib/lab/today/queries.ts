@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { DEFAULT_MONTH_GOAL_GROSZE, STALE_OFFER_DAYS } from './constants'
 import { daysBetween, formatPLN, warsawIsoDate, warsawParts } from './format'
 import type {
-    Activity, Job, MonthGoal, OneThing, QueueItem, Renewal, Subscription, SystemsStatus,
+    Activity, Job, MonthGoal, NewLead, OneThing, QueueItem, Renewal, Subscription, SystemsStatus, UnpaidItem,
 } from './types'
 
 type Supa = Awaited<ReturnType<typeof createClient>>
@@ -68,20 +68,6 @@ export async function getQueue(supabase: Supa, limit = 25): Promise<QueueItem[]>
     return (data ?? []) as QueueItem[]
 }
 
-export async function getQueueCounts(supabase: Supa): Promise<Record<string, number>> {
-    const { data } = await supabase.from('call_queue').select('status, next_at')
-    const now = Date.now()
-    const out: Record<string, number> = { teraz: 0, pozniej: 0, nie_chce: 0, chce_oferte: 0, wszystkie: 0 }
-    for (const r of data ?? []) {
-        out.wszystkie++
-        if (r.status === 'nie_chce') out.nie_chce++
-        else if (r.status === 'chce_oferte') out.chce_oferte++
-        else if (new Date(r.next_at).getTime() <= now) out.teraz++
-        else out.pozniej++
-    }
-    return out
-}
-
 /** Zlecenia z nazwą klienta (lejek). */
 export async function getJobs(supabase: Supa): Promise<Job[]> {
     const { data } = await supabase
@@ -143,41 +129,71 @@ export async function getSystems(supabase: Supa): Promise<SystemsStatus> {
     }
 }
 
+/** Zapytania bez odpowiedzi, najstarsze pierwsze: ten klient czeka najdłużej. */
+export async function getNewLeads(supabase: Supa, limit = 5): Promise<{ items: NewLead[]; total: number }> {
+    const { data, count } = await supabase
+        .from('leads')
+        .select('id, name, email, type, created_at', { count: 'exact' })
+        .eq('status', 'Nowy')
+        .order('created_at', { ascending: true })
+        .limit(limit)
+    return { items: (data ?? []) as NewLead[], total: count ?? 0 }
+}
+
+/** Na co czekamy z wpłatą: aktywne linki Paynow i dokumenty „Wystawiona”. Najstarsze pierwsze. */
+export async function getUnpaid(supabase: Supa): Promise<UnpaidItem[]> {
+    const [links, docs] = await Promise.all([
+        supabase.from('ai_generations').select('id, input_data, created_at')
+            .eq('input_data->>kind', 'platnosc').in('input_data->>status', ['NEW', 'PENDING'])
+            .order('created_at', { ascending: true }).limit(20),
+        supabase.from('finances').select('id, client_info, description, amount, date')
+            .eq('payment_status', 'Wystawiona').gt('amount', 0)
+            .order('date', { ascending: true }).limit(20),
+    ])
+    const out: UnpaidItem[] = []
+    for (const l of links.data ?? []) {
+        const d = l.input_data as { title?: string; clientName?: string; amountGrosze?: number }
+        out.push({
+            id: `l-${l.id}`, kind: 'link do płatności', title: d.clientName || d.title || 'Płatność',
+            amountGrosze: Number(d.amountGrosze ?? 0), since: l.created_at as string, href: '/lab/platnosci',
+        })
+    }
+    for (const f of docs.data ?? []) {
+        out.push({
+            id: `f-${f.id}`, kind: 'dokument', title: ((f.client_info as string | null) || (f.description as string | null) || 'Dokument').split('\n')[0],
+            amountGrosze: Math.round(Number(f.amount ?? 0) * 100), since: f.date as string, href: '/lab/finances',
+        })
+    }
+    return out.sort((a, b) => a.since.localeCompare(b.since))
+}
+
 /**
  * Jedna rzecz teraz. Kolejność (od najważniejszej):
- * odpowiedź klienta > zaliczka do pobrania > Outbox Harveya > zaległy kontakt
- * > oferta bez ruchu > telefon z kolejki > nic.
+ * zapytanie bez odpowiedzi > zaliczka do pobrania > zaległy kontakt > oferta bez ruchu > nic.
  */
-export function pickOneThing(input: {
-    systems: SystemsStatus
-    jobs: Job[]
-    queue: QueueItem[]
-}): OneThing {
-    const { systems, jobs, queue } = input
+export function pickOneThing({ leads, jobs }: { leads: { items: NewLead[]; total: number }; jobs: Job[] }): OneThing {
     const today = warsawIsoDate()
     const open = jobs.filter((j) => j.outcome === 'w_toku')
 
-    if (systems.replies > 0) {
-        return { kind: 'odpowiedz', title: 'Klient odpisał na mail', detail: `${systems.replies} rozmów czeka w Harveyu. Odpowiedz, póki temat jest ciepły.`, href: '/lab/centrum', cta: 'Zobacz odpowiedzi' }
+    if (leads.items.length > 0) {
+        const l = leads.items[0]
+        return {
+            kind: 'zapytanie', title: `Odpisz: ${l.name || l.email || 'nowe zapytanie'}`,
+            detail: leads.total > 1 ? `Czeka najdłużej. Wszystkich zapytań bez odpowiedzi: ${leads.total}.` : 'To jedyne zapytanie bez odpowiedzi.',
+            href: '/lab/crm', cta: 'Otwórz zapytania',
+        }
     }
     const deposit = open.find((j) => j.stage === 3 || (j.stage === 4 && j.deposit_grosze === 0))
     if (deposit) {
-        return { kind: 'zaliczka', title: `Zaliczka: ${deposit.client_name}`, detail: `${deposit.title}. Wyślij prośbę o 50% (${formatPLN(Math.round(deposit.price_grosze / 2))}).`, href: '/lab/lejek', cta: 'Otwórz zlecenie' }
-    }
-    if (systems.outboxPending > 0) {
-        return { kind: 'outbox', title: `${systems.outboxPending} maili czeka na zatwierdzenie`, detail: 'Harvey je napisał. Przejrzyj, zatwierdź albo odrzuć. Przy każdej firmie masz gotowy scenariusz telefonu.', href: '/lab/maile', cta: 'Otwórz maile' }
+        return { kind: 'zaliczka', title: `Zaliczka: ${deposit.client_name}`, detail: `${deposit.title}. Wyślij link na 50% (${formatPLN(Math.round(deposit.price_grosze / 2))}).`, href: '/lab/platnosci', cta: 'Wyślij link' }
     }
     const overdue = open.find((j) => j.next_contact_at && j.next_contact_at <= today)
     if (overdue) {
-        return { kind: 'zalegly_kontakt', title: `Zaległy kontakt: ${overdue.client_name}`, detail: overdue.next_step || overdue.title, href: '/lab/lejek', cta: 'Zadzwoń teraz' }
+        return { kind: 'zalegly_kontakt', title: `Kontakt: ${overdue.client_name}`, detail: overdue.next_step || overdue.title, href: `/lab/klienci/${overdue.client_id}`, cta: 'Otwórz klienta' }
     }
     const stale = open.find((j) => j.stage === 2 && j.offer_sent_at && daysBetween(j.offer_sent_at) >= STALE_OFFER_DAYS)
     if (stale) {
-        return { kind: 'oferta_stoi', title: `Oferta stoi: ${stale.client_name}`, detail: `Wysłana ${daysBetween(stale.offer_sent_at!)} dni temu. Zadzwoń i zapytaj o decyzję.`, href: '/lab/lejek', cta: 'Przypomnij się' }
+        return { kind: 'oferta_stoi', title: `Oferta stoi: ${stale.client_name}`, detail: `Wysłana ${daysBetween(stale.offer_sent_at!)} dni temu. Zapytaj o decyzję.`, href: `/lab/klienci/${stale.client_id}`, cta: 'Otwórz klienta' }
     }
-    if (queue.length > 0) {
-        const q = queue[0]
-        return { kind: 'telefon', title: `Zadzwoń: ${q.name}`, detail: `${q.reason}. W kolejce ${queue.length} firm na dziś.`, href: '#kolejka', cta: 'Zacznij dzwonić' }
-    }
-    return { kind: 'nic', title: 'Kolejka pusta', detail: 'Dodaj firmy ręcznie albo poczekaj na nocną zmianę.', href: '/lab/centrum', cta: 'Centrum Dowodzenia' }
+    return { kind: 'nic', title: 'Nic nie czeka', detail: 'Wszystko odpisane i dopilnowane. Dobry moment na nową wycenę albo ofertę.', href: '/lab/wyceny', cta: 'Zrób wycenę' }
 }

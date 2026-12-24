@@ -96,7 +96,7 @@ export default function CRMDashboard() {
     }
 
     const handleDelete = async (id: string, type: string) => {
-        if (confirm('Na pewno usunac tego leada?')) {
+        if (confirm('Na pewno usunąć to zapytanie?')) {
             await deleteLeadOrBrief(id, type !== 'Chatbot')
             loadData()
         }
@@ -110,7 +110,7 @@ export default function CRMDashboard() {
             <PageHeader
                 icon={Inbox}
                 title="Zapytania"
-                subtitle="Wiadomości z formularzy i czatu. Odpisz, wyceń albo przenieś do lejka."
+                subtitle="Wiadomości z formularzy i czatu. Odpisz, wyceń albo zamień w zlecenie."
             />
 
             <div className="lab-stagger grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -274,7 +274,7 @@ export default function CRMDashboard() {
                                                         className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-yellow-400/15 px-3 py-1.5 text-xs font-semibold text-yellow-300 transition-colors hover:bg-yellow-400/25 disabled:opacity-50"
                                                     >
                                                         <Kanban size={12} />
-                                                        {movingId === item.id ? 'Dodaję…' : 'Do lejka'}
+                                                        {movingId === item.id ? 'Dodaję…' : 'Zrób zlecenie'}
                                                     </button>
                                                 )}
                                                 <Link

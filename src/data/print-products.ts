@@ -14,11 +14,16 @@ export type PrintProductData = {
     note: string;
     designFee: number;
     variants: PrintVariant[];
+    /** Wykończenia do wyboru w tej samej cenie. Pierwsze jest domyślne. */
+    finishes?: readonly string[];
 };
+
+export const LAMINATE_FINISHES = ["błysk", "mat", "soft-touch"] as const;
 
 export const PRINT_PRODUCTS: PrintProductData[] = [
     {
-        id: "wizytowki", name: "Wizytówki", note: "dwustronne, 300g, laminat błysk", designFee: 239,
+        id: "wizytowki", name: "Wizytówki", note: "dwustronne, 300 g, z laminatem", designFee: 239,
+        finishes: LAMINATE_FINISHES,
         variants: [
             { qty: "50 szt.", price: "129 zł", priceNum: 129, designFee: 240 },
             { qty: "100 szt.", price: "199 zł", priceNum: 199, designFee: 240 },
@@ -89,6 +94,8 @@ export type PricedLine = {
     productName: string;
     qty: string;
     withDesign: boolean;
+    /** Wybrany laminat, tylko dla produktów z `finishes`. */
+    finish?: string;
     priceNum: number;
     /** Część ceny za projekt (0 bez projektu albo przy wycenie indywidualnej). */
     designNum: number;
@@ -106,11 +113,14 @@ export function pricedLine(raw: unknown): PricedLine | null {
     const variant = product.variants.find((v) => v.qty === r.qty);
     if (!variant) return null;
     const withDesign = r.withDesign === true;
+    // Koszyk zapisany przed wprowadzeniem wyboru nie ma wykończenia: wtedy domyślne.
+    const finish = product.finishes?.find((f) => f === r.finish) ?? product.finishes?.[0];
     return {
         productId: product.id,
         productName: product.name,
         qty: variant.qty,
         withDesign,
+        ...(finish ? { finish } : {}),
         priceNum: priceFor(product, variant, withDesign),
         designNum: withDesign && variant.priceNum > 0 ? designFeeFor(product, variant) : 0,
     };

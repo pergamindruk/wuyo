@@ -41,7 +41,7 @@ export function PrintModeSwitch({ rows }: { rows: PrintRow[] }) {
                                 <Icon size={17} aria-hidden className={`transition-transform duration-300 ${active ? "scale-110" : ""}`} />
                                 {label}
                             </span>
-                            <span className={`text-[11px] md:text-xs ${active ? "text-navy/70" : "text-white/45"}`}>{sub}</span>
+                            <span className={`text-[11px] md:text-xs ${active ? "text-navy/70" : "text-white/60"}`}>{sub}</span>
                         </button>
                     );
                 })}
@@ -63,8 +63,8 @@ export function PrintModeSwitch({ rows }: { rows: PrintRow[] }) {
                             <tr key={`${r.name}-${r.qty}`} className="hover:bg-white/5 transition-colors">
                                 <td className="px-4 md:px-5 py-3 text-white/80">{r.name}</td>
                                 <td className="px-2 py-3 text-white/55 whitespace-nowrap">{r.qty}</td>
-                                <td className={`px-2 py-3 text-right whitespace-nowrap transition-all duration-300 ${mode === "file" ? "text-gold font-bold" : "text-white/40"}`}>{formatPln(r.fileOnly)}</td>
-                                <td className={`px-4 md:px-5 py-3 text-right whitespace-nowrap transition-all duration-300 ${mode === "design" ? "text-gold font-bold" : "text-white/40"}`}>{formatPln(r.withDesign)}</td>
+                                <td className={`px-2 py-3 text-right whitespace-nowrap transition-all duration-300 ${mode === "file" ? "text-gold font-bold" : "text-white/60"}`}>{formatPln(r.fileOnly)}</td>
+                                <td className={`px-4 md:px-5 py-3 text-right whitespace-nowrap transition-all duration-300 ${mode === "design" ? "text-gold font-bold" : "text-white/60"}`}>{formatPln(r.withDesign)}</td>
                             </tr>
                         ))}
                     </tbody>

@@ -82,7 +82,7 @@ const reasons = [
 const comparison = [
     { c: "Best for", a: "Business card site, rare changes, speed matters", b: "Blog, projects, frequently updated offer, shop" },
     { c: "Who edits content", a: "Me, when you ask", b: "You, in the dashboard" },
-    { c: "Loading time", a: "< 1s", b: "Fast with the lightweight theme I use" },
+    { c: "Loading time", a: "About 1.2 s on a phone (wuyo.pl)", b: "Fast with the lightweight theme I use" },
     { c: "SEO", a: "Built into the code", b: "Rank Math plugin, set up by me" },
     { c: "Security", a: "No database to attack", b: "Regular updates, done by me" },
     { c: "Shop", a: "Custom build, individual quote", b: "WooCommerce: products and orders in the dashboard" },
@@ -133,7 +133,7 @@ export default function WebsitesPage() {
                 <div className="py-8 px-6 border-y border-white/5">
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
-                            { stat: "< 1s", label: "loading time (LCP)" },
+                            { stat: "< 2.5 s", label: "content load (Google's threshold)" },
                             { stat: "90+", label: "PageSpeed score" },
                             { stat: "Next.js / WP", label: "technology chosen for you" },
                         ].map((item) => (
@@ -168,7 +168,7 @@ export default function WebsitesPage() {
                     </div>
                     <AnimatedSection>
                         <div className="glass-card overflow-hidden">
-                            <div className="overflow-x-auto">
+                            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Next.js and WordPress comparison">
                                 <table className="w-full text-sm">
                                     <thead>
                                         <tr className="border-b border-white/10">

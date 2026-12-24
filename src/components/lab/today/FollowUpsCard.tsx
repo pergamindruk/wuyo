@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, BellRing, CalendarClock, CheckCheck, Hourglass, RefreshCw } from 'lucide-react'
+import { ArrowRight, BellRing, CheckCheck, Hourglass, RefreshCw } from 'lucide-react'
 import { STALE_OFFER_DAYS } from '@/lib/lab/today/constants'
 import { daysBetween, formatPLN, warsawIsoDate } from '@/lib/lab/today/format'
 import type { Job, Renewal, Subscription } from '@/lib/lab/today/types'
@@ -9,14 +9,14 @@ const RENEWAL_WINDOW_DAYS = 30
 
 interface Item {
     key: string
-    kind: 'kontakt' | 'oferta' | 'odnowienie'
+    kind: 'oferta' | 'odnowienie'
     title: string
     detail: string
     amount: number | null
     urgency: number // większe = pilniejsze, w obrębie rodzaju
 }
 
-const KIND_ORDER = { kontakt: 0, oferta: 1, odnowienie: 2 } as const
+const KIND_ORDER = { oferta: 0, odnowienie: 1 } as const
 
 function daysUntil(iso: string, now: Date): number {
     return -daysBetween(iso, now)
@@ -34,25 +34,14 @@ export function FollowUpsCard({ jobs, renewals, subscriptions }: {
     subscriptions: Subscription[]
 }) {
     const now = new Date()
-    const today = warsawIsoDate(0, now)
     const horizon = warsawIsoDate(RENEWAL_WINDOW_DAYS, now)
     const items: Item[] = []
 
     for (const j of jobs) {
         if (j.outcome !== 'w_toku') continue
-        const overdue = !!j.next_contact_at && j.next_contact_at <= today
         const stale = j.stage === 2 && !!j.offer_sent_at && daysBetween(j.offer_sent_at, now) >= STALE_OFFER_DAYS
-        if (overdue) {
-            const late = daysBetween(j.next_contact_at as string, now)
-            items.push({
-                key: `k-${j.id}`,
-                kind: 'kontakt',
-                title: j.client_name,
-                detail: `${j.next_step || j.title} · ${late <= 0 ? 'kontakt dziś' : `${late} dni zwłoki`}`,
-                amount: j.price_grosze,
-                urgency: late,
-            })
-        } else if (stale) {
+        // Zaległe kontakty świecą na czerwono na liście „Zlecenia w toku”, tu się nie powtarzają.
+        if (stale) {
             const d = daysBetween(j.offer_sent_at as string, now)
             items.push({
                 key: `o-${j.id}`,
@@ -111,7 +100,7 @@ export function FollowUpsCard({ jobs, renewals, subscriptions }: {
                     Do pilnowania
                 </h2>
                 <Link href="/lab/lejek" className="flex items-center gap-1 text-xs font-medium text-zinc-500 transition-colors hover:text-yellow-400">
-                    Lejek <ArrowRight size={13} />
+                    Tablica <ArrowRight size={13} />
                 </Link>
             </div>
 
@@ -123,7 +112,7 @@ export function FollowUpsCard({ jobs, renewals, subscriptions }: {
             ) : (
                 <ul className="flex flex-col gap-2">
                     {shown.map((it) => {
-                        const Icon = it.kind === 'kontakt' ? CalendarClock : it.kind === 'oferta' ? Hourglass : RefreshCw
+                        const Icon = it.kind === 'oferta' ? Hourglass : RefreshCw
                         const tone = it.kind === 'odnowienie' ? 'bg-white/[0.06] text-zinc-400' : 'bg-red-400/15 text-red-300'
                         return (
                             <li key={it.key}>
@@ -151,15 +140,15 @@ export function FollowUpsCard({ jobs, renewals, subscriptions }: {
             )}
 
             {rest > 0 && (
-                <p className="mt-2 text-[11px] text-zinc-500">+ {rest} więcej w lejku</p>
+                <p className="mt-2 text-[11px] text-zinc-500">+ {rest} więcej na tablicy</p>
             )}
 
-            <div className="mt-auto pt-4">
+            {subscriptions.length > 0 && <div className="mt-auto pt-4">
                 <p className="flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3 text-[11px] text-zinc-500">
                     <span>Abonamenty: <strong className="text-zinc-300">{subscriptions.length}</strong></span>
                     <span><strong className="text-zinc-300">{formatPLN(subsSum)}</strong>/mc</span>
                 </p>
-            </div>
+            </div>}
         </section>
     )
 }

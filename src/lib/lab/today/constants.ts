@@ -16,6 +16,8 @@ export const SERVICES: { key: string; label: string; priceGrosze: number }[] = [
     { key: 'strona_5', label: 'Strona firmowa do 5 podstron', priceGrosze: 399_900 },
     { key: 'one_page', label: 'Strona jednostronicowa', priceGrosze: 269_900 },
     { key: 'logo', label: 'Logo', priceGrosze: 129_900 },
+    { key: 'odziez', label: 'Odzież z nadrukiem', priceGrosze: 0 },
+    { key: 'druk', label: 'Wizytówki, ulotki, naklejki', priceGrosze: 0 },
     { key: 'inne', label: 'Inne', priceGrosze: 0 },
 ]
 

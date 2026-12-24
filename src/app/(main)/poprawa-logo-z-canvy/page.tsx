@@ -188,7 +188,7 @@ export default function PoprawaLogoZCanvyPage() {
                             </AnimatedSection>
                         ))}
                     </div>
-                    <p className="text-center text-white/40 text-xs mt-6">Ceny brutto, aktualne na: grudzień 2026.</p>
+                    <p className="text-center text-white/60 text-xs mt-6">Ceny brutto, aktualne na: grudzień 2026.</p>
                 </div>
             </section>
 

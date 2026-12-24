@@ -26,7 +26,7 @@ export default function PrivacyPolicyEnPage() {
                     <p className="text-white/60 text-lg max-w-2xl mb-4">
                         The full, formal information on how I look after your data. No catches, just straightforward business.
                     </p>
-                    <p className="text-white/45 text-sm max-w-2xl mb-16">
+                    <p className="text-white/60 text-sm max-w-2xl mb-16">
                         This is a translation for convenience. The <Link href={route("privacy", "pl")} hrefLang="pl" className="text-gold hover:underline">Polish version</Link> is legally binding.
                     </p>
                 </AnimatedSection>

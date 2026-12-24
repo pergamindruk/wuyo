@@ -103,7 +103,7 @@ const equipment = [
     {
         icon: <Thermometer size={22} />,
         name: "Laminowanie i cięcie",
-        desc: "Wykończenie mat albo błysk do A3 i równe krawędzie zamiast nożyczek.",
+        desc: "Wykończenie błysk, mat albo soft-touch do A3 i równe krawędzie zamiast nożyczek.",
         tag: "Wykończenie",
     },
     {
@@ -241,7 +241,7 @@ export default function OmniePage() {
                                     </div>
                                     <span className="text-xs font-bold text-gold/60 uppercase tracking-widest mb-2 block">{eq.tag}</span>
                                     <h3 className="font-bold text-white mb-2 text-sm">{eq.name}</h3>
-                                    <p className="text-white/45 text-xs leading-relaxed">{eq.desc}</p>
+                                    <p className="text-white/60 text-xs leading-relaxed">{eq.desc}</p>
                                 </div>
                             </AnimatedSection>
                         ))}

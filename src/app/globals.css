@@ -427,7 +427,8 @@ body {
   border-radius: 0.75rem;
   padding: 14px 16px;
   color: #e2e8f0;
-  font-size: 0.9rem;
+  /* 16 px: poniżej tego Safari na iPhonie sam przybliża stronę po dotknięciu pola. */
+  font-size: 1rem;
   font-family: inherit;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   outline: none;
@@ -439,7 +440,7 @@ body {
 }
 
 .brief-input::placeholder {
-  color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .brief-label {
@@ -666,6 +667,11 @@ html[data-menu-mobilne="otwarte"] .okno-czatu {
 }
 
 /* Baner zgód — wjazd od dołu, ten sam czas i krzywa co wcześniej. */
+/* Otwarty koszyk albo czat: przycisk „do góry” nie może leżeć na formularzu. */
+html[data-overlay-open] .wskocz-na-gore {
+  display: none;
+}
+
 .baner-zgod {
   opacity: 0;
   transform: translateY(24px);

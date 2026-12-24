@@ -57,7 +57,7 @@ export default async function ClientCardPage({ params }: { params: Promise<{ id:
                     <SectionTitle icon={CalendarClock} title="Następny krok" />
                     {openJob ? (
                         <>
-                            <p className="text-lg font-semibold text-white">{openJob.next_step || 'Brak. Ustal go w lejku albo zapisz notatkę z rozmowy.'}</p>
+                            <p className="text-lg font-semibold text-white">{openJob.next_step || 'Brak. Ustal go na tablicy zleceń albo zapisz notatkę z rozmowy.'}</p>
                             <div className="mt-3 flex flex-wrap items-center gap-2">
                                 <span className="rounded-full bg-yellow-400/15 px-2.5 py-1 text-[11px] font-semibold text-yellow-300">{openJob.stage}. {stageLabel(openJob.stage)}</span>
                                 <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] font-semibold text-zinc-300">{openJob.next_contact_at ? `Kontakt: ${openJob.next_contact_at}` : 'Bez daty kontaktu'}</span>

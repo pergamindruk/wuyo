@@ -62,7 +62,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
                 icon={Users}
                 eyebrow="Sprzedaż"
                 title="Klienci"
-                subtitle="Każdy, kto trafił do lejka: z zapytania, z telefonu albo dodany ręcznie."
+                subtitle="Każdy, kto ma zlecenie: z zapytania, z telefonu albo dodany ręcznie."
                 actions={
                     <form className="lab-pill flex w-full max-w-sm items-center gap-2 px-4 sm:w-72" role="search">
                         <Search size={16} strokeWidth={1.8} className="shrink-0 text-zinc-500" />
@@ -80,8 +80,8 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
             {rows.length === 0 ? (
                 <div className="lab-card flex flex-col items-center gap-3 px-6 py-16 text-center">
                     <span className="lab-chip h-12 w-12"><Users size={20} strokeWidth={1.8} /></span>
-                    <p className="text-sm text-zinc-400">{q ? 'Nic nie pasuje. Spróbuj innej nazwy albo numeru.' : 'Brak klientów. Pojawią się, gdy ktoś trafi do lejka.'}</p>
-                    <Link href={q ? '/lab/klienci' : '/lab/lejek'} className="bg-yellow-400 px-5 py-2.5 text-sm font-bold">{q ? 'Pokaż wszystkich' : 'Otwórz lejek'}</Link>
+                    <p className="text-sm text-zinc-400">{q ? 'Nic nie pasuje. Spróbuj innej nazwy albo numeru.' : 'Brak klientów. Pojawią się, gdy dodasz zlecenie.'}</p>
+                    <Link href={q ? '/lab/klienci' : '/lab/lejek'} className="bg-yellow-400 px-5 py-2.5 text-sm font-bold">{q ? 'Pokaż wszystkich' : 'Otwórz zlecenia'}</Link>
                 </div>
             ) : (
                 <div className="lab-card p-3 sm:p-4">

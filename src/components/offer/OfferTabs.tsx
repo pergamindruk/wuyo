@@ -89,8 +89,8 @@ export function OfferTabs({ services }: { services: OfferService[] }) {
         <div className="offer-tabs max-w-6xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,370px)_1fr] gap-6 lg:gap-8">
             {/* Lista usług */}
             <div
-                role="tablist"
-                aria-orientation="vertical"
+                role="group"
+                aria-label="Services"
                 className="offer-list relative flex flex-col gap-2 lg:self-start"
                 style={{ ["--active" as string]: active, ["--count" as string]: services.length }}
             >
@@ -104,12 +104,10 @@ export function OfferTabs({ services }: { services: OfferService[] }) {
                                     tabsRef.current[i] = el;
                                 }}
                                 type="button"
-                                role="tab"
                                 id={`${baseId}-tab-${i}`}
-                                aria-selected={selected}
+                                aria-current={selected ? "true" : undefined}
                                 aria-expanded={selected && rozwinieta}
                                 aria-controls={`${baseId}-panel-${i}`}
-                                tabIndex={selected ? 0 : -1}
                                 onClick={() => {
                                     if (i === active) {
                                         setRozwinieta((r) => !r);
@@ -146,7 +144,7 @@ export function OfferTabs({ services }: { services: OfferService[] }) {
                     <div
                         key={s.name}
                         data-panel={i}
-                        role="tabpanel"
+                        role="region"
                         id={`${baseId}-panel-${i}`}
                         aria-labelledby={`${baseId}-tab-${i}`}
                         hidden={i !== active}

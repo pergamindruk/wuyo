@@ -23,7 +23,7 @@ type Widok = "ukryty" | "baner" | "ustawienia";
 const T = {
     pl: {
         naglowek: "Ciasteczka", ustawienia: "Ustawienia ciasteczek",
-        opis: "Analityka i marketing tylko za Twoją zgodą. Niezbędne działają zawsze, zgodę wycofasz w stopce.",
+        opis: "Analityka i marketing tylko za Twoją zgodą. Wycofasz ją w stopce.",
         akceptuje: "Akceptuję", niezbedne: "Tylko niezbędne", wybor: "Ustawienia",
         wybierz: "Wybierz, na które ciasteczka się zgadzasz.",
         kNiezbedne: "Niezbędne", kNiezbedneOpis: "Bez nich strona nie działa. Nie wymagają zgody.",
@@ -33,7 +33,7 @@ const T = {
     },
     en: {
         naglowek: "Cookies", ustawienia: "Cookie settings",
-        opis: "Analytics and marketing only with your consent. Essential cookies always run; you can withdraw consent in the footer.",
+        opis: "Analytics and marketing only with your consent. Withdraw it in the footer.",
         akceptuje: "Accept", niezbedne: "Essential only", wybor: "Settings",
         wybierz: "Choose which cookies you agree to.",
         kNiezbedne: "Essential", kNiezbedneOpis: "The site does not work without them. No consent needed.",
@@ -101,15 +101,15 @@ export function CookieConsent() {
             aria-labelledby="zgody-naglowek"
             aria-describedby="zgody-opis"
             data-widoczny={aktywny ? "tak" : undefined}
-            className="baner-zgod fixed left-0 right-0 z-[60] px-4 sm:left-6 sm:right-auto sm:px-0 sm:max-w-[22rem]"
+            className="baner-zgod fixed left-0 right-0 z-[60] px-3 sm:left-auto sm:right-24 sm:px-0 sm:max-w-[22rem]"
             style={{
                 // Podnosi się nad pasek kontaktu na telefonie, tak jak dymek czatu.
-                bottom: "calc(1rem + var(--mobile-bar-h, 0px))",
+                bottom: "calc(0.75rem + var(--mobile-bar-h, 0px))",
             }}
         >
                     {/* Tło nieprzezroczyste, nie przyszybione — baner ląduje na samej górze hero
                         i przy 95% krycia złoty przycisk pod nim przebijał przez tekst. */}
-                    <div className="rounded-3xl border border-white/10 bg-navy-dark p-3.5 sm:p-4 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.85)]">
+                    <div className="rounded-3xl border border-white/10 bg-navy-dark p-3 sm:p-4 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.85)]">
                         {/* Na telefonie w widoku banera nagłówek schowany (aria-labelledby i tak go czyta): baner ma zasłaniać jak najmniej hero. */}
                         <div className={`mb-2 items-center gap-2.5 ${widok === "baner" ? "hidden sm:flex" : "flex"}`}>
                             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold">
@@ -122,10 +122,21 @@ export function CookieConsent() {
 
                         {widok === "baner" ? (
                             <>
-                                <p id="zgody-opis" className="mb-3 text-xs leading-relaxed text-white/70">
-                                    {t.opis}
+                                <p id="zgody-opis" className="mb-2.5 text-xs leading-relaxed text-white/70">
+                                    {t.opis}{" "}
+                                    <button
+                                        type="button"
+                                        onClick={() => setWidok("ustawienia")}
+                                        className="cursor-pointer font-semibold text-white/80 underline decoration-white/40 underline-offset-2 hover:text-white"
+                                    >
+                                        {t.wybor}
+                                    </button>
+                                    {", "}
+                                    <Link href={route("privacy", locale)} className="text-white/80 underline decoration-white/40 underline-offset-2 hover:text-white">
+                                        {t.prywatnosc}
+                                    </Link>
                                 </p>
-                                <div className="flex flex-wrap gap-2">
+                                <div className="flex gap-2">
                                     <button
                                         type="button"
                                         onClick={() => zdecyduj({ analytics: true, marketing: true })}
@@ -140,21 +151,6 @@ export function CookieConsent() {
                                     >
                                         {t.niezbedne}
                                     </button>
-                                </div>
-                                <div className="mt-1 flex items-center justify-center gap-4">
-                                    <button
-                                        type="button"
-                                        onClick={() => setWidok("ustawienia")}
-                                        className="cursor-pointer px-2 py-2 text-xs font-semibold text-white/60 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
-                                    >
-                                        {t.wybor}
-                                    </button>
-                                    <Link
-                                        href={route("privacy", locale)}
-                                        className="px-2 py-2 text-xs text-white/60 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
-                                    >
-                                        {t.prywatnosc}
-                                    </Link>
                                 </div>
                             </>
                         ) : (
@@ -222,7 +218,7 @@ function Kategoria({ ikona, nazwa, opis, wlaczone, onZmiana }: KategoriaProps) {
             <span className="mt-0.5 shrink-0 text-gold/70">{ikona}</span>
             <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-white">{nazwa}</p>
-                <p className="mt-1 text-xs leading-relaxed text-white/45">{opis}</p>
+                <p className="mt-1 text-xs leading-relaxed text-white/60">{opis}</p>
             </div>
             <button
                 type="button"

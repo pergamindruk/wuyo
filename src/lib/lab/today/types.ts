@@ -87,9 +87,28 @@ export interface MonthGoal {
     cumulative?: number[]
 }
 
+/** Zapytanie ze strony albo czatu bez odpowiedzi (leads.status = 'Nowy'). */
+export interface NewLead {
+    id: string
+    name: string | null
+    email: string | null
+    type: string | null
+    created_at: string
+}
+
+/** Kwota, na którą czekamy: link Paynow albo wystawiony dokument. */
+export interface UnpaidItem {
+    id: string
+    kind: string
+    title: string
+    amountGrosze: number
+    since: string
+    href: string
+}
+
 /** Jedno najważniejsze zadanie teraz (tryb MENTOR: jedna rzecz, nie lista). */
 export interface OneThing {
-    kind: 'odpowiedz' | 'zaliczka' | 'outbox' | 'zalegly_kontakt' | 'oferta_stoi' | 'telefon' | 'nic'
+    kind: 'zapytanie' | 'zaliczka' | 'zalegly_kontakt' | 'oferta_stoi' | 'nic'
     title: string
     detail: string
     href: string

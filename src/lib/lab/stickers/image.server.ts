@@ -1,4 +1,4 @@
-import sharp from 'sharp'
+import sharp, { type OverlayOptions } from 'sharp'
 import {
     A4, bbox, cutContourFromMask, dilate, mmFromPx, pxFromMm, rasterizePolygon, regMarksSvg,
     type Mask, type Placement, type Pt,
@@ -211,7 +211,7 @@ export async function composeSheet(
     tiles: Map<string, { tile: Tile; rotated: Tile | null; geo: StickerGeometry }>,
     opts: { regMarks?: boolean } = {},
 ): Promise<Buffer> {
-    const layers: sharp.OverlayOptions[] = []
+    const layers: OverlayOptions[] = []
     for (const p of placements) {
         const t = tiles.get(p.id)
         if (!t) continue

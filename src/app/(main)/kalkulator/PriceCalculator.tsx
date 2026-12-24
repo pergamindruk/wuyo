@@ -5,26 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, Zap, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { route, type Locale } from "@/lib/i18n";
-
-type ServiceKey = "logo" | "www" | "druk" | "social";
-type TimelineKey = "standard" | "express";
-
-interface Selection {
-    service: ServiceKey | null;
-    // logo
-    logoType: "wordmark" | "monogram" | "combo" | null;
-    brandbook: boolean;
-    // www
-    wwwType: "onepage" | "multipage" | "shop" | null;
-    wwwPages: "1-5" | "5+" | null;
-    // druk
-    drukType: "wizytowka" | "ulotka" | "plakat" | "banner" | null;
-    drukPrint: boolean;
-    // social
-    socialPosts: "4" | "8" | "12+" | null;
-    // shared
-    timeline: TimelineKey;
-}
+import { calcPrice, PRINTED_IN_HOUSE, type Selection, type ServiceKey } from "./calc-price";
 
 const INIT: Selection = {
     service: null,
@@ -42,17 +23,17 @@ const SERVICES = [
     { key: "logo" as ServiceKey, label: "Logo & Identyfikacja", emoji: "✦", desc: "Logotyp, brand book, system wizualny" },
     { key: "www" as ServiceKey, label: "Strona internetowa", emoji: "⬡", desc: "One-Page, multi-page lub sklep e-com" },
     { key: "druk" as ServiceKey, label: "Materiały drukowane", emoji: "◈", desc: "Wizytówki, ulotki, plakaty, banery" },
-    { key: "social" as ServiceKey, label: "Posty i grafiki", emoji: "◉", desc: "Grafiki, karuzele, posty co miesiąc" },
+    { key: "social" as ServiceKey, label: "Posty i grafiki", emoji: "◉", desc: "Grafiki i karuzele na Facebooka i Instagram" },
 ];
 
-// Teksty w dwóch językach. Kwoty i logika liczenia wspólne (CENNIK.md).
+// Teksty w dwóch językach. Kwoty i liczenie: calc-price.ts.
 const T = {
     pl: {
         services: [
             ["Logo & Identyfikacja", "Logotyp, brand book, system wizualny"],
             ["Strona internetowa", "One-Page, multi-page lub sklep e-com"],
             ["Materiały drukowane", "Wizytówki, ulotki, plakaty, banery"],
-            ["Posty i grafiki", "Grafiki, karuzele, posty co miesiąc"],
+            ["Posty i grafiki", "Grafiki i karuzele na Facebooka i Instagram"],
         ],
         krok: (n: number) => `Krok ${n} z 3`, czego: "Czego potrzebujesz?", wroc: "Wróć", doprecyzuj: "Doprecyzuj szczegóły",
         typLogo: "Rodzaj logo", logoTypes: [["Napis", "Sama nazwa firmy"], ["Monogram", "Inicjały albo znak"], ["Znak i napis", "Znak razem z nazwą"]],
@@ -60,13 +41,13 @@ const T = {
         zobacz: "Zobacz wycenę", typStrony: "Typ strony",
         wwwTypes: [["One-Page", "Jedna strona podzielona na sekcje. Dobra na start"], ["Multi-Page", "Strona z kilkoma podstronami"], ["Sklep internetowy", "Sklep z koszykiem i płatnościami"]],
         podstrony: "Liczba podstron", pages: ["Do 5 podstron", "Powyżej 5"],
-        rodzaj: "Rodzaj materiału", druk: ["Wizytówka", "Ulotka / folder", "Plakat / billboard", "Baner / roll-up"],
-        drukU: "Druk u mnie (do A3+)", drukUDesc: "Drukuję u siebie, więc szybciej i taniej niż w zewnętrznej drukarni",
-        ilePostow: "Ile postów miesięcznie?",
-        posts: [["4 posty / miesiąc", "1 post w tygodniu"], ["8 postów / miesiąc", "2 posty w tygodniu"], ["12+ postów / miesiąc", "3 i więcej postów w tygodniu"]],
+        rodzaj: "Rodzaj materiału", druk: ["Wizytówka", "Ulotka / folder", "Plakat / billboard", "Baner / roll-up (projekt)"],
+        drukU: "Druk u mnie (do A3+)", drukUDesc: "Drukuję sam, bez podwykonawców. Cena za najmniejszy i największy nakład z cennika",
+        ilePostow: "Ile grafik potrzebujesz?",
+        posts: [["4 grafiki", "np. 1 post w tygodniu przez miesiąc"], ["8 grafik", "np. 2 posty w tygodniu przez miesiąc"], ["12 i więcej grafik", "np. 3 posty w tygodniu przez miesiąc"]],
         zmien: "Zmień szczegóły", termin: "Termin realizacji",
         timelines: [["Zwykły", "termin potwierdzam po uzgodnieniu zakresu prac", "Bez dopłat"], ["Ekspres", "szybszy termin, ustalany przy wycenie", "+30% do ceny"]],
-        orient: "Orientacyjna wycena", waluta: "zł", liczby: "pl-PL",
+        orient: "Orientacyjna wycena", waluta: "zł", od: "od", liczby: "pl-PL",
         finalna: "Dokładną wycenę podam po krótkiej rozmowie o projekcie. Jest stała, bez niespodzianek.",
         wyslij: "Wyślij zapytanie", odNowa: "Zacznij od nowa", stopka: "Kalkulator pokazuje cenę orientacyjnie. Dokładną wycenę wysyłam mailem",
     },
@@ -75,7 +56,7 @@ const T = {
             ["Logo & identity", "Logo, brand book, visual system"],
             ["Website", "One-page, multi-page or online shop"],
             ["Print materials", "Business cards, flyers, posters, banners"],
-            ["Social media", "Graphics, carousels, monthly posts"],
+            ["Social media", "Graphics and carousels for Facebook and Instagram"],
         ],
         krok: (n: number) => `Step ${n} of 3`, czego: "What do you need?", wroc: "Back", doprecyzuj: "Fine-tune the details",
         typLogo: "Logo type", logoTypes: [["Lettering", "Just the business name"], ["Monogram", "Initials or a symbol"], ["Symbol and name", "A symbol together with the name"]],
@@ -83,73 +64,17 @@ const T = {
         zobacz: "See the estimate", typStrony: "Type of website",
         wwwTypes: [["One-page", "One page split into sections. Good to start with"], ["Multi-page", "A website with several subpages"], ["Online shop", "A shop with a cart and payments"]],
         podstrony: "Number of pages", pages: ["Up to 5 pages", "More than 5"],
-        rodzaj: "Type of material", druk: ["Business card", "Flyer / brochure", "Poster / billboard", "Banner / roll-up"],
-        drukU: "Printed by me (up to A3+)", drukUDesc: "In-house print: faster and cheaper than an outside print shop",
-        ilePostow: "How many posts a month?",
-        posts: [["4 posts / month", "1 post a week"], ["8 posts / month", "2 posts a week"], ["12+ posts / month", "3 or more posts a week"]],
+        rodzaj: "Type of material", druk: ["Business card", "Flyer / brochure", "Poster / billboard", "Banner / roll-up (design)"],
+        drukU: "Printed by me (up to A3+)", drukUDesc: "I print it myself, no subcontractors. Price for the smallest and largest run on the price list",
+        ilePostow: "How many graphics do you need?",
+        posts: [["4 graphics", "e.g. 1 post a week for a month"], ["8 graphics", "e.g. 2 posts a week for a month"], ["12 or more graphics", "e.g. 3 posts a week for a month"]],
         zmien: "Change details", termin: "Turnaround",
         timelines: [["Standard", "deadline confirmed once we agree the scope", "No extra charge"], ["Express", "faster deadline, agreed with the quote", "+30% to the price"]],
-        orient: "Estimated price", waluta: "PLN", liczby: "en-GB",
+        orient: "Estimated price", waluta: "PLN", od: "from", liczby: "en-GB",
         finalna: "The final quote follows a short chat about your project. It's always fixed, with no surprises.",
         wyslij: "Send an enquiry", odNowa: "Start again", stopka: "The calculator is a guide. The exact quote always comes by email",
     },
 } as const;
-
-// Bazy niżej są w netto (CENNIK.md, części 1–4). Na stronie pokazujemy brutto,
-// czyli kwotę do zapłaty: netto × 1,23, w górę do końcówki 9 (CENNIK.md, 3C).
-const BRUTTO = 1.23;
-const doKoncowki9 = (kwota: number) => Math.ceil((kwota + 1) / 10 - 1e-9) * 10 - 1;
-
-const TIMELINE_MULT: Record<TimelineKey, number> = {
-    standard: 1,
-    // CENNIK.md, zasady: "Ekspres 24–48h: +30% do całości".
-    express: 1.3,
-};
-
-function calcPrice(s: Selection): [number, number] | null {
-    let low = 0, high = 0;
-    const m = TIMELINE_MULT[s.timeline];
-
-    if (s.service === "logo") {
-        if (!s.logoType) return null;
-        const base: Record<string, [number, number]> = {
-            wordmark: [890, 1400],
-            monogram: [1000, 1600],
-            combo: [1200, 2200],
-        };
-        [low, high] = base[s.logoType];
-        if (s.brandbook) { low += 600; high += 1000; }
-    } else if (s.service === "www") {
-        if (!s.wwwType) return null;
-        if (s.wwwType === "onepage") { low = 1990; high = 3000; }
-        else if (s.wwwType === "multipage") {
-            if (s.wwwPages === "1-5") { low = 2990; high = 5500; }
-            else { low = 5900; high = 9000; }
-        } else { low = 6900; high = 12000; }
-    } else if (s.service === "druk") {
-        if (!s.drukType) return null;
-        const base: Record<string, [number, number]> = {
-            wizytowka: [300, 500],
-            ulotka: [400, 700],
-            plakat: [500, 900],
-            banner: [400, 750],
-        };
-        [low, high] = base[s.drukType];
-        if (s.drukPrint) { low += 150; high += 400; }
-    } else if (s.service === "social") {
-        if (!s.socialPosts) return null;
-        const base: Record<string, [number, number]> = {
-            "4": [400, 650],
-            "8": [700, 1100],
-            "12+": [1000, 1600],
-        };
-        [low, high] = base[s.socialPosts];
-    } else {
-        return null;
-    }
-
-    return [doKoncowki9(low * BRUTTO * m), doKoncowki9(high * BRUTTO * m)];
-}
 
 function getStep(s: Selection): number {
     if (!s.service) return 1;
@@ -305,13 +230,13 @@ export function PriceCalculator({ locale = "pl" }: { locale?: Locale }) {
                                             ))}
                                         </div>
                                     </div>
-                                    <label className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-all ${sel.drukPrint ? "border-gold bg-gold/5" : "border-white/10 hover:border-white/20"}`}>
+                                    {(!sel.drukType || PRINTED_IN_HOUSE[sel.drukType]) && <label className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-all ${sel.drukPrint ? "border-gold bg-gold/5" : "border-white/10 hover:border-white/20"}`}>
                                         <input type="checkbox" checked={sel.drukPrint} onChange={e => update({ drukPrint: e.target.checked })} className="mt-0.5 accent-yellow-400" />
                                         <div>
                                             <p className="text-white font-semibold text-sm">{t.drukU}</p>
                                             <p className="text-white/60 text-xs mt-0.5">{t.drukUDesc}</p>
                                         </div>
-                                    </label>
+                                    </label>}
                                     {sel.drukType && (
                                         <button onClick={() => setDone(false)} className="w-full btn-gold py-3.5 font-bold flex items-center justify-center gap-2 mt-2">
                                             {t.zobacz} <ArrowRight size={16} />
@@ -377,7 +302,7 @@ export function PriceCalculator({ locale = "pl" }: { locale?: Locale }) {
                             <div className="rounded-2xl border border-gold/30 bg-gold/5 p-6 mb-6">
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">{t.orient}</p>
                                 <p className="text-4xl font-black text-gold" style={{ fontFamily: "var(--font-ava-meridian)" }}>
-                                    {price[0].toLocaleString(t.liczby)} – {price[1].toLocaleString(t.liczby)} {t.waluta}
+                                    {price[0] === price[1] ? `${t.od} ${price[0].toLocaleString(t.liczby)}` : `${price[0].toLocaleString(t.liczby)} – ${price[1].toLocaleString(t.liczby)}`} {t.waluta}
                                 </p>
                                 <p className="text-white/60 text-xs mt-2">
                                     {t.finalna}
