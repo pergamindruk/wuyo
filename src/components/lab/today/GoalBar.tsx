@@ -1,10 +1,10 @@
-import { formatPLN, warsawDaysInMonth, warsawParts } from '@/lib/lab/today/format'
+import { TZ, formatPLN, warsawDaysInMonth, warsawParts } from '@/lib/lab/today/format'
 import type { MonthGoal } from '@/lib/lab/today/types'
 import { CountUp } from '@/components/lab/fx/CountUp'
 import { AreaChart } from '@/components/lab/fx/AreaChart'
 
 export function GoalBar({ goal }: { goal: MonthGoal }) {
-    const { goalGrosze, earnedGrosze, pipelineGrosze, daysLeft, cumulative = [] } = goal
+    const { goalGrosze, earnedGrosze, pipelineGrosze, daysLeft, cumulative = [], register } = goal
     const pct = goalGrosze > 0 ? Math.round((earnedGrosze / goalGrosze) * 100) : 0
     const missing = Math.max(goalGrosze - earnedGrosze, 0)
 
@@ -49,8 +49,15 @@ export function GoalBar({ goal }: { goal: MonthGoal }) {
 
             <AreaChart id="goal" values={[0, ...cumulative]} slots={daysInMonth + 1} height={190} label={tip} className="-mx-2 mt-auto h-36 pt-6 sm:h-44" />
             <p className="mt-2 text-[11px] text-zinc-600">
-                Wpłaty narastająco w tym miesiącu · biała kreska: gdzie powinieneś być dziś ({expectedPct}%)
+                {register ? 'Sprzedaż' : 'Wpłaty'} narastająco w tym miesiącu · biała kreska: gdzie powinieneś być dziś ({expectedPct}%)
             </p>
+            {register && (
+                <p className="mt-1 text-[11px] text-zinc-500">
+                    Z arkusza „Ewidencja sprzedaży”
+                    {register.changedAt && <>, zapisanego {new Date(register.changedAt).toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: TZ })}</>}
+                    {register.incomplete > 0 && <b className="text-yellow-400"> · bez daty lub kwoty: {register.incomplete}, nie liczę ich</b>}
+                </p>
+            )}
         </section>
     )
 }

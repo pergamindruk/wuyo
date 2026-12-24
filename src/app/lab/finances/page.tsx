@@ -13,12 +13,12 @@ import { FIRM_START, KIND_LABEL, SELLER, docLabel, formatDatePl, parseReceipt, t
 
 /**
  * Limity firmy w roku, w groszach. 2026 liczony proporcjonalnie od startu 15.12.2026 (wyliczenie księgowej z 14.12.2026).
- * VAT: zwolnienie z art. 113 ust. 1 (200 000 zł rocznie). Kasa fiskalna: sprzedaż osobom prywatnym (20 000 zł rocznie),
+ * VAT: zwolnienie z art. 113 ust. 1 (240 000 zł rocznie). Kasa fiskalna: sprzedaż osobom prywatnym (20 000 zł rocznie),
  * bez sprzedaży w całości opłaconej przelewem (zwolnienie z rozporządzenia o kasach, poz. 37).
  */
 const VAT_LIMIT: Record<number, number> = { 2026: 1_117_808 }
 const KASA_LIMIT: Record<number, number> = { 2026: 93_151 }
-const vatLimit = (year: number) => VAT_LIMIT[year] ?? 20_000_000
+const vatLimit = (year: number) => VAT_LIMIT[year] ?? 24_000_000
 const kasaLimit = (year: number) => KASA_LIMIT[year] ?? 2_000_000
 const zl = (grosze: number) => (grosze / 100).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł'
 
@@ -208,7 +208,7 @@ export default function FinancesLab() {
                     </div>
 
                     <p className="mt-4 text-[11px] leading-relaxed text-zinc-500">
-                        Do limitu VAT liczy się cała sprzedaż: potwierdzenia sprzedaży stąd i faktury z KSeF. Sumę faktur przepisz z mBanku raz w miesiącu. Liczy się sprzedaż od {formatDatePl(FIRM_START)} według daty sprzedaży. Limity na {year} r.: {year === 2026 ? 'proporcjonalnie od startu firmy, wyliczenie księgowej' : '200 000 zł VAT, 20 000 zł kasa'}.
+                        Do limitu VAT liczy się cała sprzedaż: potwierdzenia sprzedaży stąd i faktury z KSeF. Sumę faktur przepisz z mBanku raz w miesiącu. Liczy się sprzedaż od {formatDatePl(FIRM_START)} według daty sprzedaży. Limity na {year} r.: {year === 2026 ? 'proporcjonalnie od startu firmy, wyliczenie księgowej' : '240 000 zł VAT, 20 000 zł kasa'}.
                         Przelew na konto firmy nie wchodzi do limitu kasy. Limity potwierdź z księgową.
                     </p>
                 </section>

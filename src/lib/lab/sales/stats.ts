@@ -10,6 +10,7 @@
 
 import { JOB_STAGES } from '@/lib/lab/today/constants'
 import { warsawParts } from '@/lib/lab/today/format'
+import { registerCovers, type SalesRegister } from './register'
 
 export interface SalesJob {
     id: string
@@ -40,6 +41,8 @@ export interface SalesInput {
     clients: SalesClient[]
     leads: SalesLead[]
     activities: SalesActivity[]
+    /** Arkusz ewidencji: od pierwszego wpisu zastępuje wpłaty z bazy. */
+    register?: SalesRegister | null
 }
 
 /** Okres w pełnych miesiącach kalendarzowych, licząc bieżący. */
@@ -228,8 +231,8 @@ export interface SalesStats {
     malaProba: boolean
 }
 
-/** Wpływy miesiąc po miesiącu: payments + finances bez dubli (ta sama reguła co getMonthGoal). */
-export function incomeByMonth(input: Pick<SalesInput, 'payments' | 'finances'>, keys: string[]): Map<string, number> {
+/** Wpływy miesiąc po miesiącu: arkusz ewidencji, a przed nim payments + finances bez dubli (ta sama reguła co getMonthGoal). */
+export function incomeByMonth(input: Pick<SalesInput, 'payments' | 'finances' | 'register'>, keys: string[]): Map<string, number> {
     const out = new Map(keys.map((k) => [k, 0]))
     const add = (iso: string | null, grosze: number) => {
         const k = monthKey(iso)
@@ -238,6 +241,11 @@ export function incomeByMonth(input: Pick<SalesInput, 'payments' | 'finances'>, 
     const linked = new Set(input.payments.map((p) => p.finance_id).filter((x): x is string => !!x))
     for (const p of input.payments) add(p.paid_at, p.amount_grosze ?? 0)
     for (const f of input.finances) if (!linked.has(f.id)) add(f.paid_at, Math.round(Number(f.amount ?? 0) * 100))
+    const { register } = input
+    if (register) {
+        for (const k of keys) if (registerCovers(register, k)) out.set(k, 0)
+        for (const r of register.rows) add(r.date, r.grosze)
+    }
     return out
 }
 

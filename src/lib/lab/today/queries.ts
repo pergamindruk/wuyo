@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { DEFAULT_MONTH_GOAL_GROSZE, STALE_OFFER_DAYS } from './constants'
 import { daysBetween, formatPLN, warsawIsoDate, warsawParts } from './format'
+import { getRegister, registerCovers } from '@/lib/lab/sales/register'
 import type {
     Activity, Job, MonthGoal, NewLead, OneThing, QueueItem, Renewal, Subscription, SystemsStatus, UnpaidItem,
 } from './types'
@@ -14,14 +15,18 @@ function monthBounds(now = new Date()) {
     return { start: iso(year, month), end: iso(year, month + 1), daysLeft: daysInMonth - day + 1 }
 }
 
-/** Cel miesiąca: lab_settings.monthlyGoalGrosze, wpłaty (payments + opłacone finances bez dubli). */
+/**
+ * Cel miesiąca: lab_settings.monthlyGoalGrosze. Kwota z arkusza ewidencji sprzedaży (wg daty sprzedaży),
+ * a za miesiące sprzed arkusza z wpłat w bazie (payments + opłacone finances bez dubli).
+ */
 export async function getMonthGoal(supabase: Supa): Promise<MonthGoal> {
     const { start, end, daysLeft } = monthBounds()
-    const [settings, payments, finances, jobs] = await Promise.all([
+    const [settings, payments, finances, jobs, register] = await Promise.all([
         supabase.from('lab_settings').select('data').eq('id', 1).maybeSingle(),
         supabase.from('payments').select('amount_grosze, finance_id, paid_at').gte('paid_at', start).lt('paid_at', end),
         supabase.from('finances').select('id, amount, paid_at').gte('paid_at', start).lt('paid_at', end),
         supabase.from('jobs').select('price_grosze, deposit_grosze, stage').eq('outcome', 'w_toku').gte('stage', 2),
+        getRegister(supabase),
     ])
     const data = (settings.data?.data ?? {}) as { monthlyGoalGrosze?: number }
     const linked = new Set((payments.data ?? []).map((p) => p.finance_id).filter(Boolean))
@@ -41,16 +46,24 @@ export async function getMonthGoal(supabase: Supa): Promise<MonthGoal> {
         const d = warsawParts(new Date(paidAt)).day
         if (d >= 1 && d <= today) perDay[d - 1] += grosze
     }
-    for (const p of payments.data ?? []) add(p.paid_at, p.amount_grosze ?? 0)
-    for (const f of finances.data ?? []) if (!linked.has(f.id)) add(f.paid_at, Math.round(Number(f.amount ?? 0) * 100))
+    const fromRegister = register && registerCovers(register, start.slice(0, 7))
+        ? register.rows.filter((r) => r.date >= start && r.date < end)
+        : null
+    if (fromRegister) {
+        for (const r of fromRegister) add(r.date, r.grosze)
+    } else {
+        for (const p of payments.data ?? []) add(p.paid_at, p.amount_grosze ?? 0)
+        for (const f of finances.data ?? []) if (!linked.has(f.id)) add(f.paid_at, Math.round(Number(f.amount ?? 0) * 100))
+    }
     const cumulative = perDay.reduce<number[]>((acc, v) => [...acc, (acc.at(-1) ?? 0) + v], [])
 
     return {
         goalGrosze: data.monthlyGoalGrosze && data.monthlyGoalGrosze > 0 ? data.monthlyGoalGrosze : DEFAULT_MONTH_GOAL_GROSZE,
-        earnedGrosze: fromPayments + fromFinances,
+        earnedGrosze: fromRegister ? fromRegister.reduce((s, r) => s + r.grosze, 0) : fromPayments + fromFinances,
         pipelineGrosze: pipeline,
         daysLeft,
         cumulative,
+        register: fromRegister && register ? { changedAt: register.changedAt, incomplete: register.incomplete } : null,
     }
 }
 

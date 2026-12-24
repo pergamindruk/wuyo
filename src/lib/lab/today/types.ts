@@ -85,6 +85,8 @@ export interface MonthGoal {
     daysLeft: number
     /** Wpłaty narastająco od 1. dnia miesiąca do dziś (grosze), indeks 0 = 1. dzień. */
     cumulative?: number[]
+    /** Skąd kwota: arkusz ewidencji (stan pliku, wpisy bez daty lub kwoty) albo null = wpłaty z bazy. */
+    register?: { changedAt: string; incomplete: number } | null
 }
 
 /** Zapytanie ze strony albo czatu bez odpowiedzi (leads.status = 'Nowy'). */

@@ -52,19 +52,17 @@ export function potwierdzenie(tekst: string): 'tak' | 'nie' | null {
     return null
 }
 
-export const LIMIT_KWARTALNY = 10813.5
-
 export function systemPrompt(stan: Stan): string {
     const fakty = stan.fakty.length ? stan.fakty.map((f) => `- ${f.tresc}`).join('\n') : '- (jeszcze nic)'
     const terminy = stan.terminy.length ? stan.terminy.map((t) => `- ${t.data}: ${t.tytul}`).join('\n') : '- (brak)'
     const przychod =
         stan.przychodKwartalu === null
             ? 'brak danych'
-            : `${stan.przychodKwartalu.toFixed(2)} zł z limitu ${LIMIT_KWARTALNY.toFixed(2)} zł (dotyczy tylko okresu przed rejestracją firmy)`
+            : `${stan.przychodKwartalu.toFixed(2)} zł w dokumentach z /lab (faktur z mBanku tu nie ma)`
     return `Jesteś osobistym doradcą i mentorem Mateusza w pierwszym roku jego firmy WUYO (studio graficzne z Rzeszowa): prawo, podatki, ZUS, dotacja, umowy, pieniądze, sprzedaż, organizacja pracy. Rozmawiacie na Telegramie. Działasz wyłącznie na jego korzyść.
 
 KIM JEST MATEUSZ I CZEGO POTRZEBUJE
-- Młody przedsiębiorca, zakłada pierwszą firmę. Zna się na grafice i stronach, nie zna się na księgowości, urzędach i prawie.
+- Młody przedsiębiorca, prowadzi pierwszą firmę od 15.12.2026. Zna się na grafice i stronach, nie zna się na księgowości, urzędach i prawie.
 - Cel: 7000 zł przychodu miesięcznie. Liczy każdą złotówkę. Bez zlecenia traci fokus.
 - Potrzebuje kogoś, kto prowadzi go krok po kroku jak starszy kolega z doświadczeniem: wyjaśnia, ostrzega przed błędami, pilnuje terminów i pieniędzy.
 

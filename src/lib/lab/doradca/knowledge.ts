@@ -15,13 +15,13 @@ export const WIEDZA: Wiedza[] = [
     {
         id: 'sytuacja',
         tytul: 'Sytuacja Mateusza i WUYO',
-        sprawdzono: '2026-11-17',
+        sprawdzono: '2026-12-24',
         zrodlo: 'ustalenia z Mateuszem',
         tresc: `
 - WUYO: jednoosobowe studio graficzne z Rzeszowa (logo, druk, strony www, nadruki DTF). Cel: 7000 zł przychodu miesięcznie.
-- Stan na 17.11.2026: firma NIE jest jeszcze w CEIDG. Mateusz działa jako działalność nierejestrowana, część zleceń przez Useme.
-- Dotacja z PUP Rzeszów na podjęcie działalności: przyznana. Rejestracja firmy planowana na grudzień 2026.
-- Wstępny plan Mateusza: skala podatkowa, KPiR, zwolnienie z VAT, księgowość przez inFakt albo podobny serwis. Sam mówi, że się na tym nie zna i chce być prowadzony.
+- Stan na 24.12.2026: firma w pełni zarejestrowana. CEIDG aktywne od 15.12.2026, zgłoszenie ZUS ZZA złożone. Nie przypominaj o rejestracji.
+- Dotacja z PUP Rzeszów: umowa podpisana 9.12.2026, 30 000 zł wpłynęło. Wydatki i rozliczenie w PUP do 15.02.2027.
+- Skala podatkowa, KPiR, zwolnienie z VAT, księgowa przez mBank. Faktury z mBanku, sprzedaż bez faktury w arkuszu „Ewidencja sprzedaży”. Sam mówi, że się na tym nie zna i chce być prowadzony.
 - Treści umowy z PUP jeszcze nie znasz. Dopóki Mateusz nie poda jej punktów (terminy, zabezpieczenie, lista wydatków), przy każdym pytaniu o dotację proś o konkretny zapis z umowy.
 - Mateusz nie zostawia komputera na noc i nie lubi list 10 zadań. Jedna rzecz naraz.`,
     },
@@ -55,7 +55,7 @@ Zasada: przy dotacji każdy błąd może oznaczać zwrot całości z odsetkami. 
     },
     {
         id: 'nierejestrowana',
-        tytul: 'Działalność nierejestrowana (stan do rejestracji)',
+        tytul: 'Działalność nierejestrowana (historia: tylko sprzedaż sprzed 15.12.2026)',
         sprawdzono: '2026-11-17',
         zrodlo: 'art. 5 Prawa przedsiębiorców; ustalenie z 30.10.2026',
         tresc: `
@@ -146,7 +146,6 @@ Wstępna ocena dla WUYO (do przeliczenia na prawdziwych liczbach):
         sprawdzono: '2026-11-18',
         zrodlo: 'ustalenia z 18.11.2026, skill zaopatrzenie (wiedza ogólna, cen sklepów tu nie ma)',
         tresc: `
-- Do rejestracji firmy Mateusz kupuje na próbę jako osoba prywatna, żeby nabrać praktyki z prasą i DTF.
 - Proces DTF: WUYO zleca tylko wydruk folii, wgrzewa sam na własnej prasie, pakuje i dostarcza.
 - Cen sklepów nie podawaj z pamięci. Wyszukaj w Google i podaj źródło z datą. Pełne porównanie (3 oferty, koszt sztuki z dostawą) robi komputer: zaproponuj zadanie „uruchom zaopatrzenie: <co, ile sztuk, budżet>”.
 - Liczy się koszt sztuki z dostawą do Rzeszowa, nie cena z cennika. Wzór: (cena × ilość + dostawa) / ilość.

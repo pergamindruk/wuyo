@@ -16,11 +16,11 @@ export const PLAYBOOK = `METODA ROZMOWY (tak dziś sprzedają najlepsze agencje;
    ("rozumiem, że temat nie jest teraz na tapecie, zamykam go u siebie; gdyby wrócił, jestem").
 8. Żadnych darmowych projektów "na próbę", żadnych rabatów w pierwszym zdaniu, żadnego naciskania.`
 
-/** Sytuacja studia (firma w rejestracji). Zmień tu, gdy firma ruszy. */
-export const START_NOTE = `TERMIN (dotyczy STUDIA WUYO, nie klienta): studio Mateusza jest w trakcie rejestracji firmy, realizacja zleceń rusza po rejestracji (plan: styczeń 2027).
-Nigdy nie pisz, że to KLIENT startuje w styczniu ani że klient zakłada firmę, chyba że wynika to wprost z notatek.
-W wiadomości i w rozmowie proponuj rezerwację terminu; zaliczki teraz NIE bierzesz, dopiero po rejestracji. Nie podawaj konkretnej daty startu.
-W tekście oferty (offer) nie pisz o terminie startu ani rejestracji, to jest w wiadomości.`
+/** Sytuacja studia: firma działa od 15.12.2026. */
+export const START_NOTE = `TERMIN (dotyczy STUDIA WUYO, nie klienta): firma WUYO działa i przyjmuje zlecenia.
+Nigdy nie podawaj konkretnej daty ani liczby dni realizacji. Pisz, że Mateusz potwierdza termin po uzgodnieniu zakresu prac.
+Praca rusza po zaliczce 50%. Nie pisz o rejestracji firmy.
+W tekście oferty (offer) nie pisz o terminie, to jest w wiadomości.`
 
 /** Źródła metody, pokazywane w panelu („Jak pisze asystent”). */
 export const PLAYBOOK_SOURCES = [
