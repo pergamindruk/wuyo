@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { VercelStats } from "@/components/VercelStats";
+import { PRIVATE_PREFIX } from "@/lib/private-path";
 import { PageTracker } from "@/components/PageTracker";
 import { CookieConsent } from "@/components/CookieConsent";
 import { MetaPixel } from "@/components/MetaPixel";
@@ -247,7 +247,7 @@ export default function RootLayout({
                         {/* traffic_type: wejścia z podglądów Vercela i localhosta oznaczamy jako
                             ruch wewnętrzny, żeby filtr w GA4 mógł je wyciąć z raportów. */}
                         <Script id="ga4-init" strategy="lazyOnload">
-                            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{traffic_type:location.hostname==='wuyo.pl'?'external':'internal'});`}
+                            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());if(!location.pathname.startsWith('${PRIVATE_PREFIX}'))gtag('config','${GA_ID}',{traffic_type:location.hostname==='wuyo.pl'?'external':'internal'});`}
                         </Script>
                     </>
                 )}
@@ -261,8 +261,7 @@ export default function RootLayout({
                 <CookieConsent />
                 {META_PIXEL_ID && <MetaPixel pixelId={META_PIXEL_ID} />}
                 <PageTracker />
-                <Analytics />
-                <SpeedInsights />
+                <VercelStats />
             </body>
         </html>
     );

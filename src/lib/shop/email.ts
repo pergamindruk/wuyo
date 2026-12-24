@@ -3,6 +3,7 @@ import { COMPANY } from "@/lib/company";
 import { deliveryLabel, invoiceLabel, type DeliveryData, type InvoiceData, type OrderFile } from "@/lib/order-server";
 import { formatFileSize, formatGrosze } from "@/lib/print-order";
 import type { PricedCart, PricedLine } from "@/lib/shop/pricing";
+import { orderPath, trackingUrl, type OrderRecord, type Stage } from "@/lib/shop/order-model";
 import { NO_RETURN_LINE, SERVICE_LINE, SERVICE_START, VAT_LINE, type ServiceStart } from "@/data/shop/legal-lines";
 import { SELLER_LINE, TERMS, TERMS_UPDATED, WITHDRAWAL_FORM, WITHDRAWAL_FORM_NOTE } from "@/data/shop/terms";
 
@@ -24,6 +25,8 @@ export type ShopOrder = {
     /** null = w koszyku nie ma usługi. */
     serviceStart: ServiceStart | null;
     payment: "online" | "link";
+    /** Prywatny link do strony zamówienia. null, gdy zapis w bazie się nie udał. */
+    link: string | null;
 };
 
 const GOLD = "#ffeb52";
@@ -34,7 +37,7 @@ function qtyLabel(l: PricedLine): string {
 }
 
 /** Treść do CRM (leads.details). Ma wystarczyć, gdyby mail nie doszedł. */
-export function orderDetailsText(o: Omit<ShopOrder, "orderNo">): string {
+export function orderDetailsText(o: Omit<ShopOrder, "orderNo" | "link">): string {
     const lines = o.cart.lines
         .map((l, i) => {
             const files = o.files[i].length ? `pliki: ${o.files[i].map((f) => f.path).join(", ")}` : l.needsFile ? "plik doślę później" : "bez pliku (projekt WUYO)";
@@ -57,6 +60,10 @@ function shell(title: string, kicker: string, body: string): string {
 <div style="padding:28px 32px;color:#eceae2;font-size:15px;line-height:1.65;">${body}</div>
 <div style="padding:18px 32px;border-top:1px solid #2d2b24;color:#8d8b80;font-size:12px;line-height:1.6;">${escapeHtml(SELLER_LINE)}<br/>
 <a href="mailto:${COMPANY.email}" style="color:${GOLD};">${COMPANY.email}</a>, ${COMPANY.phone}</div></div></body></html>`;
+}
+
+function button(href: string, label: string): string {
+    return `<p style="margin:18px 0 12px;"><a href="${escapeHtml(href)}" style="display:inline-block;background:${GOLD};color:#1c1b17;padding:11px 24px;border-radius:999px;text-decoration:none;font-weight:700;">${escapeHtml(label)}</a></p>`;
 }
 
 function linesTable(o: ShopOrder, withFiles: boolean): string {
@@ -101,6 +108,7 @@ ${p("Płatność", o.payment === "online" ? "online przez Paynow, osobny mail pr
 ${o.serviceStart ? p("Start usługi", `<strong>${escapeHtml(SERVICE_START[o.serviceStart].label)}</strong>${o.serviceStart === "later" ? ", klient nie zgodził się na wcześniejszy start" : ", klient zażądał startu przed upływem 14 dni"}`) : ""}
 <div style="height:14px;"></div>${linesTable(o, true)}
 ${o.note ? `<p style="margin:0 0 6px;color:${MUTED};">Notatka klienta:</p><p style="margin:0;white-space:pre-wrap;">${escapeHtml(o.note)}</p>` : ""}
+${o.link ? button(`https://wuyo.pl/lab/zamowienia/${o.orderNo}`, "Otwórz w panelu") : ""}
 <p style="margin:18px 0 0;color:${MUTED};font-size:12px;">Linki do plików działają 7 dni. Na stałe pliki są w prywatnym katalogu zamówień.</p>`
     );
 }
@@ -109,11 +117,11 @@ export function clientEmailHtml(o: ShopOrder): string {
     const firstName = escapeHtml(o.name.split(" ")[0] || o.name);
     const needsFile = o.cart.lines.some((l, i) => l.needsFile && o.files[i].length === 0);
     const steps = [
-        ...(needsFile ? ["Wyślij plik albo zdjęcie w odpowiedzi na ten mail."] : []),
+        ...(needsFile ? [o.link ? "Dodaj plik albo zdjęcie na stronie zamówienia albo w odpowiedzi na ten mail." : "Wyślij plik albo zdjęcie w odpowiedzi na ten mail."] : []),
         ...(o.payment === "online"
             ? ["Potwierdzenie wpłaty przyjdzie osobnym mailem. Jeśli płatność nie przeszła, wróć do niej z ekranu zamówienia albo napisz, wyślę link."]
             : ["Nic jeszcze nie płacisz. Link do płatności wyślę po sprawdzeniu pliku."]),
-        "Sprawdzam plik i wysyłam podgląd oraz termin.",
+        `Sprawdzam plik i wysyłam podgląd oraz termin.${o.link ? " Podgląd zaakceptujesz jednym kliknięciem na stronie zamówienia." : ""}`,
         "Po Twojej akceptacji drukuję i przekazuję paczkę do dostawy.",
     ];
     return shell(
@@ -123,7 +131,7 @@ export function clientEmailHtml(o: ShopOrder): string {
 ${linesTable(o, false)}
 <p style="margin:0 0 8px;"><strong>Co dalej</strong></p>
 <ol style="margin:0 0 22px;padding-left:20px;">${steps.map((s) => `<li style="margin:4px 0;">${escapeHtml(s)}</li>`).join("")}</ol>
-<p style="margin:0 0 22px;"><a href="https://wa.me/48725182053" style="display:inline-block;background:${GOLD};color:#1c1b17;padding:11px 24px;border-radius:999px;text-decoration:none;font-weight:700;">Napisz na WhatsApp</a></p>
+${o.link ? `${button(o.link, "Zobacz zamówienie")}<p style="margin:0 0 22px;color:${MUTED};font-size:13px;">Ten link jest tylko dla Ciebie: pokazuje etap, podgląd i pozwala zamówić to samo ponownie.</p>` : button("https://wa.me/48725182053", "Napisz na WhatsApp")}
 <p style="margin:0 0 10px;color:${MUTED};font-size:13px;">${escapeHtml(NO_RETURN_LINE)}</p>
 ${o.serviceStart ? `<p style="margin:0 0 10px;color:${MUTED};font-size:13px;">${escapeHtml(SERVICE_LINE)} Twój wybór przy zamówieniu: „${escapeHtml(SERVICE_START[o.serviceStart].label)}”. ${escapeHtml(SERVICE_START[o.serviceStart].text)}</p>` : ""}
 <p style="margin:0;color:${MUTED};font-size:13px;">${escapeHtml(VAT_LINE)} Regulamin jest w załączniku i na wuyo.pl/sklep/regulamin.</p>
@@ -139,6 +147,64 @@ export function paidEmailHtml(p: { name: string; orderNo: string; amount: number
 <p style="margin:0 0 14px;">Teraz sprawdzam plik i wysyłam podgląd razem z terminem. Drukuję dopiero po Twojej akceptacji.</p>
 <p style="margin:0;">Mateusz, WUYO</p>`
     );
+}
+
+const SITE = "https://wuyo.pl";
+const hello = (o: OrderRecord) => `<p style="margin:0 0 14px;">Cześć ${escapeHtml(o.name.split(" ")[0] || o.name)},</p>`;
+const bye = `<p style="margin:18px 0 0;">Mateusz, WUYO</p>`;
+const para = (text: string) => `<p style="margin:0 0 14px;white-space:pre-wrap;">${escapeHtml(text)}</p>`;
+
+export function proofEmail(o: OrderRecord, message: string): { subject: string; html: string } {
+    return {
+        subject: `Podgląd do zamówienia ${o.orderNo} czeka na Twoją akceptację`,
+        html: shell("Podgląd jest gotowy", `Zamówienie ${o.orderNo}`, `${hello(o)}${para("Sprawdź napisy, kolory i położenie. Na stronie zamówienia klikniesz „Akceptuję” albo napiszesz, co poprawić. Drukuję dopiero po akceptacji.")}
+${message ? para(message) : ""}${o.term ? para(`Termin: ${o.term}`) : ""}${button(`${SITE}${orderPath(o.token)}`, "Zobacz podgląd")}${bye}`),
+    };
+}
+
+/** Maile przy zmianie etapu. Pozostałe etapy klient widzi na stronie zamówienia. */
+export function stageEmail(o: OrderRecord, stage: Stage): { subject: string; html: string } | null {
+    const link = `${SITE}${orderPath(o.token)}`;
+    if (stage === "wyslane") {
+        const url = trackingUrl(o);
+        return {
+            subject: `Zamówienie ${o.orderNo} wysłane`,
+            html: shell("Paczka w drodze", `Zamówienie ${o.orderNo}`, `${hello(o)}${para(`Zamówienie jest wysłane. ${o.deliveryText}.`)}${o.tracking ? para(`Numer przesyłki: ${o.tracking}`) : ""}${url ? button(url, "Śledź paczkę") : button(link, "Zobacz zamówienie")}${bye}`),
+        };
+    }
+    if (stage === "odbior") {
+        return {
+            subject: `Zamówienie ${o.orderNo} gotowe do odbioru`,
+            html: shell("Gotowe do odbioru", `Zamówienie ${o.orderNo}`, `${hello(o)}${para(`Zamówienie czeka. Napisz albo zadzwoń (${COMPANY.phone}), umówimy się na odbiór w Rzeszowie.`)}${button(link, "Zobacz zamówienie")}${bye}`),
+        };
+    }
+    if (stage === "anulowane") {
+        return {
+            subject: `Zamówienie ${o.orderNo} anulowane`,
+            html: shell("Zamówienie anulowane", `Zamówienie ${o.orderNo}`, `${hello(o)}${para("Zamówienie jest anulowane. Należny zwrot robię najpóźniej w ciągu 14 dni, tą samą metodą, którą była wpłata. Jeśli to pomyłka, odpisz na ten mail.")}${bye}`),
+        };
+    }
+    return null;
+}
+
+export function paymentReminderEmail(o: OrderRecord): { subject: string; html: string } {
+    return {
+        subject: `Zamówienie ${o.orderNo} czeka na płatność`,
+        html: shell("Zamówienie czeka na płatność", `Zamówienie ${o.orderNo}`, `${hello(o)}${para(`Do zapłaty jest ${formatGrosze(o.total)}. Zapłacisz na stronie zamówienia: BLIK, szybki przelew albo karta. Drukuję po wpłacie i akceptacji podglądu.`)}${button(`${SITE}${orderPath(o.token)}`, "Przejdź do płatności")}${para("Jeśli wpłata już poszła, zignoruj tę wiadomość.")}${bye}`),
+    };
+}
+
+export function decisionOwnerHtml(o: OrderRecord, approved: boolean, note: string): string {
+    return shell(approved ? "Podgląd zaakceptowany" : "Klient prosi o poprawki", `Zamówienie ${o.orderNo}`, `${para(o.name)}${note ? para(`Uwagi: ${note}`) : ""}${button(`${SITE}/lab/zamowienia/${o.orderNo}`, "Otwórz w panelu")}`);
+}
+
+/** Dla klienta: dowód, co i kiedy zaakceptował. */
+export function approvedClientHtml(o: OrderRecord, when: string): string {
+    return shell("Mam Twoją akceptację", `Zamówienie ${o.orderNo}`, `${hello(o)}${para(`Podgląd zaakceptowany: ${when}. Zamówienie idzie do druku zgodnie z tym podglądem.`)}${button(`${SITE}${orderPath(o.token)}`, "Zobacz zamówienie")}${para("Widzisz błąd? Napisz od razu, zanim zacznę drukować.")}${bye}`);
+}
+
+export function filesOwnerHtml(o: OrderRecord, names: string[]): string {
+    return shell("Klient dosłał pliki", `Zamówienie ${o.orderNo}`, `${para(`${o.name}: ${names.join(", ")}`)}${button(`${SITE}/lab/zamowienia/${o.orderNo}`, "Otwórz w panelu")}`);
 }
 
 export type Withdrawal = { name: string; email: string; orderNo: string; scope: string; receivedAt: string };

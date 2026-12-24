@@ -24,7 +24,7 @@ type Row = {
 };
 
 /** PUT na podpisany link Supabase przez XHR, bo fetch nie daje postępu wysyłki. Ten sam format co uploadToSignedUrl z SDK. */
-function putWithProgress(url: string, file: File, onProgress: (p: number) => void): Promise<void> {
+export function putWithProgress(url: string, file: File, onProgress: (p: number) => void): Promise<void> {
     return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open("PUT", url);
@@ -39,6 +39,22 @@ function putWithProgress(url: string, file: File, onProgress: (p: number) => voi
         form.append("", file);
         xhr.send(form);
     });
+}
+
+/** Wysyła jeden plik do prywatnego bucketu. Rzuca z komunikatem dla klienta. */
+export async function uploadOrderFile(file: File, onProgress: (p: number) => void = () => {}): Promise<UploadedFile> {
+    const problem = orderFileError(file.name, file.size, file.type);
+    if (problem) throw new Error(problem);
+    const lost = "Wysyłka przerwana. Sprawdź internet i spróbuj jeszcze raz.";
+    const res = await fetch("/api/order/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fileName: file.name, size: file.size, type: file.type }),
+    }).catch(() => { throw new Error(lost); });
+    const j = (await res.json().catch(() => ({}))) as { path?: string; signedUrl?: string; error?: string };
+    if (!res.ok || !j.path || !j.signedUrl) throw new Error(j.error ?? "Nie udało się wysłać. Spróbuj jeszcze raz.");
+    await putWithProgress(j.signedUrl, file, onProgress).catch(() => { throw new Error(lost); });
+    return { path: j.path, name: file.name, size: file.size };
 }
 
 interface Props {
@@ -76,30 +92,15 @@ export function OrderFileUpload({
     const patch = (key: string, p: Partial<Row>) => setRows((r) => r.map((x) => (x.key === key ? { ...x, ...p } : x)));
 
     async function uploadOne(file: File, key: string) {
-        const problem = orderFileError(file.name, file.size, file.type);
-        if (problem) {
-            patch(key, { state: "err", error: problem });
-            return;
-        }
         try {
-            const res = await fetch("/api/order/upload", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ fileName: file.name, size: file.size, type: file.type }),
-            });
-            const j = (await res.json().catch(() => ({}))) as { path?: string; signedUrl?: string; error?: string };
-            if (!res.ok || !j.path || !j.signedUrl) {
-                patch(key, { state: "err", error: j.error ?? "Nie udało się wysłać. Spróbuj jeszcze raz." });
-                return;
-            }
-            await putWithProgress(j.signedUrl, file, (p) => patch(key, { progress: p }));
+            const sent = await uploadOrderFile(file, (p) => patch(key, { progress: p }));
             // Wysłany plik żyje już tylko w `files` (stan rodzica), więc przetrwa zamknięcie szuflady.
             setRows((r) => r.filter((x) => x.key !== key));
-            const next = [...filesRef.current, { path: j.path, name: file.name, size: file.size }];
+            const next = [...filesRef.current, sent];
             filesRef.current = next;
             onChange(next);
-        } catch {
-            patch(key, { state: "err", error: "Wysyłka przerwana. Sprawdź internet i spróbuj jeszcze raz." });
+        } catch (e) {
+            patch(key, { state: "err", error: e instanceof Error ? e.message : "Nie udało się wysłać. Spróbuj jeszcze raz." });
         }
     }
 

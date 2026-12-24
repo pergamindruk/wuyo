@@ -9,6 +9,7 @@
 // Klient, bo decyzja zależy od tego, co siedzi w pamięci tej konkretnej przeglądarki.
 
 import { useCallback, useEffect, useRef } from "react";
+import { isPrivatePath } from "@/lib/private-path";
 import { CONSENT_CHANGED_EVENT, readConsent, type ConsentChoice } from "@/lib/consent";
 
 type PixelWindow = Window & {
@@ -26,7 +27,7 @@ export function MetaPixel({ pixelId }: { pixelId: string }) {
     const wczytany = useRef(false);
 
     const wczytaj = useCallback(() => {
-        if (wczytany.current || !pixelId) return;
+        if (wczytany.current || !pixelId || isPrivatePath(window.location.pathname)) return;
         wczytany.current = true;
 
         const w = window as PixelWindow;

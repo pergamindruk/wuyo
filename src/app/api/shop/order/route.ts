@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { FROM_CLIENT, FROM_NOTIFICATION, TO_MATEUSZ, sendEmail } from "@/lib/email";
 import { newOrderNo, resolveFiles, validateContact, type OrderFile } from "@/lib/order-server";
-import { formatGrosze } from "@/lib/print-order";
+import { formatGrosze, isOrderFilePath } from "@/lib/print-order";
 import { paynowConfigured } from "@/lib/paynow";
 import { LIMITS, getClientIp, rateLimit } from "@/lib/rate-limit";
 import { isHoneypotTripped, isValidEmail, normalizeEmail } from "@/lib/sanitize";
@@ -10,6 +10,8 @@ import { isServiceStart } from "@/data/shop/legal-lines";
 import { shopDemo } from "@/lib/shop/config";
 import { shopDeliveryPrice } from "@/lib/shop/delivery";
 import { clientEmailHtml, orderDetailsText, ownerEmailHtml, termsAttachmentHtml, type ShopOrder } from "@/lib/shop/email";
+import { orderPath, withStage } from "@/lib/shop/order-model";
+import { orderByNo, recordFrom, saveOrder } from "@/lib/shop/orders";
 import { preferredMethod, siteOrigin, startShopPayment } from "@/lib/shop/payment";
 import { MAX_LINES, parseLine, priceCart, type LineInput } from "@/lib/shop/pricing";
 import { promoPercent } from "@/lib/shop/promo";
@@ -83,20 +85,20 @@ export async function POST(req: NextRequest) {
         return bad(`Cena w koszyku się zmieniła. Aktualna kwota to ${formatGrosze(total)}. Odśwież stronę i sprawdź zamówienie.`, 409);
     }
 
-    if (demo) {
-        // Podgląd na komputerze: nic nie zapisujemy, nie wysyłamy maili i nie ruszamy bramki.
-        return NextResponse.json({ success: true, demo: true, orderNo: newOrderNo("SK"), token: null, total, payment: "online" });
-    }
-
     const files: OrderFile[][] = [];
     for (const raw of rawLines) {
-        const resolved = await resolveFiles(supabase, (raw as { files?: unknown }).files);
+        const sent = (raw as { files?: unknown }).files;
+        if (demo) {
+            files.push(Array.isArray(sent) ? sent.filter((f) => isOrderFilePath(f?.path)).map((f) => ({ path: f.path, name: String(f.name), size: Number(f.size), url: "" })) : []);
+            continue;
+        }
+        const resolved = await resolveFiles(supabase, sent);
         if ("error" in resolved) return bad(resolved.error);
         files.push(resolved.files);
     }
 
     const payment = paynowConfigured() ? "online" : "link";
-    const base: Omit<ShopOrder, "orderNo"> = {
+    const base: Omit<ShopOrder, "orderNo" | "link"> = {
         cart,
         files,
         name,
@@ -113,7 +115,18 @@ export async function POST(req: NextRequest) {
         payment,
     };
     const details = orderDetailsText(base).slice(0, DETAILS_MAX);
-    const order: ShopOrder = { ...base, orderNo: newOrderNo("SK") };
+    const order: ShopOrder = { ...base, orderNo: newOrderNo("SK"), link: null };
+    let token: string = randomUUID();
+
+    if (demo) {
+        // Podgląd na komputerze: zamówienie żyje tylko w pamięci serwera, bez bazy, maili i bramki.
+        // Od razu z przykładowym podglądem, żeby dało się przejść akceptację bez logowania do panelu.
+        const at = new Date().toISOString();
+        const proof = { id: randomUUID(), path: "podglady/przyklad.png", name: "przyklad.png", message: "Przykładowy podgląd. Tak zobaczy go klient.", sentAt: at, decision: null, decidedAt: null, note: "" };
+        await saveOrder(withStage({ ...recordFrom(order, token), proofs: [proof], paidAt: at }, "podglad", at));
+        return NextResponse.json({ success: true, demo: true, orderNo: order.orderNo, token, total, payment: "online" });
+    }
+
     let duplicate = false;
 
     if (supabase) {
@@ -148,6 +161,18 @@ export async function POST(req: NextRequest) {
         }
     }
 
+    if (supabase) {
+        try {
+            // Strona zamówienia dla klienta. Bez niej zamówienie i tak jest ważne, tylko mail nie ma linku.
+            const saved = duplicate ? await orderByNo(order.orderNo) : null;
+            if (saved) token = saved.data.token;
+            else await saveOrder(recordFrom(order, token));
+            order.link = `${siteOrigin(req)}${orderPath(token)}`;
+        } catch (error) {
+            console.error("Sklep: strona zamówienia nie powstała:", order.orderNo, error);
+        }
+    }
+
     if (!duplicate) {
         try {
             await sendEmail({
@@ -175,7 +200,6 @@ export async function POST(req: NextRequest) {
         }
     }
 
-    const token = randomUUID();
     if (payment === "online") {
         try {
             const redirectUrl = await startShopPayment(supabase, {
@@ -193,5 +217,5 @@ export async function POST(req: NextRequest) {
             console.error("Sklep: bramka nie założyła płatności:", order.orderNo, error);
         }
     }
-    return NextResponse.json({ success: true, orderNo: order.orderNo, token: null, total, payment: "link" });
+    return NextResponse.json({ success: true, orderNo: order.orderNo, token: order.link ? token : null, total, payment: "link" });
 }

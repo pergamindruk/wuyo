@@ -110,6 +110,8 @@ export default function PrivacyPolicyEnPage() {
                                     <li>enquiries that did not lead to cooperation (including chat conversations): up to 12 months from the last contact,</li>
                                     <li>client data: for the duration of cooperation, then until claims become time-barred,</li>
                                     <li>print files and previews: until the complaint period ends, i.e. 2 years from delivery; once the order is complete I will delete them earlier on request,</li>
+                                    <li>group size list in the shop (first name, size and text for the garment, visible to the person running the list and to me; legal basis: Art. 6(1)(f) GDPR, preparing a group order): 60 days from creation, or less if the person running it deletes it sooner,</li>
+                                    <li>order page with previews and the date of your approval: as long as client data; it opens only with the private link from the email, and its address is not sent to analytics,</li>
                                     <li>receipts, invoices and accounting records: 5 years from the end of the year in which the tax payment deadline passed,</li>
                                     <li>name and email on the tips and offers list: until you withdraw consent (reply “unsubscribe” or click the unsubscribe link in the email),</li>
                                     <li>cookie data: until you withdraw consent or the cookie expires.</li>

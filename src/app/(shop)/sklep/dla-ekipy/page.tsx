@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { Breadcrumbs } from "@/components/shop/Breadcrumbs";
 import { ShopFaq, type FaqItem } from "@/components/shop/ShopSections";
+import { CrewCreate } from "@/components/shop/Crew";
 import { TeamQuote } from "@/components/shop/TeamQuote";
 import { btnGhost, card, h1, h2, wrap } from "@/components/shop/styles";
 import { getProduct } from "@/data/shop/products";
@@ -66,8 +67,8 @@ const OPTIONS: Option[] = [
 ];
 
 const FAQ: FaqItem[] = [
-    { q: "Każdy ma mieć inny rozmiar i imię. Da się?", a: "Tak. Na stronie koszulki albo bluzy włącz zamawianie kilku rozmiarów naraz i wpisz listę imion. Przy większej grupie wyślij tabelę w formularzu, ułożę ją za Ciebie." },
-    { q: "Nadruk czy haft?", a: "Nadruk jest tańszy i pokazuje każdy kolor, także zdjęcie. Haft wygląda elegancko na polo i czapkach, a robię go od 5 sztuk, od 59 zł za sztukę." },
+    { q: "Każdy ma mieć inny rozmiar i imię. Da się?", a: "Tak. Załóż listę na tej stronie i wyślij link na grupę, każdy wpisze swój rozmiar i imię. Możesz też zrobić to samodzielnie na stronie koszulki albo bluzy." },
+    { q: "Nadruk czy haft?", a: "Nadruk jest tańszy i pokazuje każdy kolor, także zdjęcie. Haft wygląda elegancko na polo i czapkach, a robię go od 5 sztuk. Cenę podaję po obejrzeniu logo." },
     { q: "Dostanę fakturę?", a: "Tak, fakturę bez VAT, bo korzystam ze zwolnienia. Cena na stronie to cała kwota do zapłaty." },
     { q: "Zobaczę wzór przed drukiem?", a: "Tak. Wysyłam podgląd na wybranym kolorze i drukuję dopiero po akceptacji. Przy większej serii mogę najpierw zrobić jedną sztukę na próbę, w zwykłej cenie." },
 ];
@@ -97,6 +98,8 @@ export default function TeamPage() {
                     </li>
                 ))}
             </ul>
+
+            <CrewCreate />
 
             <TeamQuote />
 

@@ -46,12 +46,29 @@ Wyłączenie sklepu: usuń `NEXT_PUBLIC_SHOP_LAUNCHED` i wdróż ponownie.
 - Zmień dostawcę hostingu w polityce prywatności (PL i EN) i podpisz z nim umowę powierzenia danych.
 - Sprawdź zadania cykliczne i statystyki, bo dziś działają na Vercelu.
 
+## Zamówienia w panelu
+
+Wszystko jest w **/lab/zamowienia** (sekcja „Sklep”). Na ekranie „Dziś” widać te, które czekają na Ciebie.
+
+1. Wejdź w zamówienie i pobierz pliki klienta.
+2. Wgraj podgląd, wpisz termin i kliknij „Wyślij klientowi”. Klient dostaje mail z linkiem.
+3. Klient klika „Akceptuję, drukuj” albo pisze, co poprawić. Dostajesz maila i wiadomość na Telegramie, a data decyzji zostaje w zamówieniu.
+4. Zaakceptowane ubrania zbierają się w tabeli „Ubrania do zamówienia w hurtowni”.
+5. Przestaw etap na „W druku”, potem „Wysłane” z numerem paczki. Mail o wysyłce idzie sam.
+
+- **Konto klienta nie jest potrzebne.** Link z maila otwiera jego zamówienie: etap, podgląd, płatność, dosłanie plików i „Zamów ponownie”.
+- **Lista dla ekipy** (/sklep/dla-ekipy): ktoś zakłada listę, wysyła link, każdy wpisuje rozmiar, a całość trafia do koszyka. Lista znika po 60 dniach.
+- **Kreator napisów** (strona koszulki i bluzy): 6 układów, plik PNG z przezroczystym tłem trafia do zamówienia. Układy są w `src/lib/shop/text-design.ts`.
+- **Słaby plik klienta:** sklep go nie ocenia. Widzisz go w panelu i poprawiasz na prośbę klienta.
+
+W trybie podglądu każde zamówienie od razu ma przykładowy podgląd, żeby dało się kliknąć akceptację.
+
 ## Ustawienia sklepu
 
 | Sprawa | Teraz w sklepie | Gdzie zmienić |
 |---|---|---|
 | Darmowa dostawa | od 290 zł po rabatach: 3 koszulki (297 zł) tak, 1 bluza (249 zł) nie | `src/lib/shop/config.ts`, `FREE_DELIVERY_FROM_GROSZE` |
-| Kod rabatowy | brak, pole się nie pokazuje | zmienna `SHOP_PROMO_CODES` = `KOD:10` |
+| Kod rabatowy | pole widoczne w koszyku, na razie żaden kod nie działa | zmienna `SHOP_PROMO_CODES` = `KOD:10` |
 | Cena polo z haftem | „Cena do uzgodnienia”, wycena przez WhatsApp | `src/data/shop/products.ts` |
 | Drugie miejsce nadruku | +25 zł za sztukę | `src/lib/shop/config.ts`, `SECOND_PRINT_GROSZE` |
 | Kolory i rozmiary | czarny, grafit, granatowy, ecru, koszulka też biała; XS do 5XL | `src/data/shop/products.ts`, sprawdź w hurtowni |
@@ -59,15 +76,18 @@ Wyłączenie sklepu: usuń `NEXT_PUBLIC_SHOP_LAUNCHED` i wdróż ponownie.
 | Paczka | do 6 „punktów” 13,99 zł, większa 14,99 zł, ponad 24 tylko kurier (bluza 3, koszulka 1) | `src/lib/shop/delivery.ts` |
 | Minimum druku 129 zł z cennika | sklep go nie pilnuje, naklejki 50 szt. kosztują 119 zł | `src/lib/shop/pricing.ts` |
 
+## Obowiązki przy sprzedaży
+
+- **BDO:** rejestracja przed pierwszą wysyłką w opakowaniu, potem ewidencja i coroczne sprawozdanie.
+- **Kasa fiskalna:** sprzedaż wysyłkowa opłacona przez bank ma zwolnienie do 31.12.2027. Towar odebrany osobiście liczy się do limitu 20 000 zł, w grudniu 2026 proporcjonalnie około 931 zł. Potwierdź u księgowej.
+- **KSeF:** od 1.01.2027 obowiązkowy dla faktur dla firm. Załatwione: faktury z aplikacji mBanku trafiają tam same. Zamówienie z NIP-em ze sklepu wystaw właśnie tam.
+- **Pliki klientów** kasuj po 2 latach od dostawy, tak obiecuje polityka prywatności. Panel /lab/zamowienia sam pokaże, które.
+- **Znak Paynow** na stronie sklepu dodaj przy podpinaniu bramki, wymaga tego umowa.
+- **27.09.2027** wchodzi obowiązek urzędowej informacji o prawach przy reklamacji (Dz.U. 2026 poz. 1353).
+
 ## Do sprawdzenia przez Ciebie
 
 - **Regulamin, zwroty i polityka prywatności** są porównane z ustawami (stan 24.12.2026). To analiza, nie opinia radcy prawnego ani adwokata. Adres firmy (Nosówka 290) stoi w regulaminie, polityce prywatności, danych producenta i stopce maili, bo wymaga tego prawo.
-- **BDO:** rejestracja przed pierwszą wysyłką w opakowaniu, potem ewidencja i coroczne sprawozdanie.
-- **Kasa fiskalna:** sprzedaż wysyłkowa opłacona przez bank ma zwolnienie do 31.12.2027. Towar odebrany osobiście liczy się do limitu 20 000 zł, w grudniu 2026 proporcjonalnie około 931 zł. Potwierdź u księgowej.
-- **KSeF:** od 1.01.2027 faktury dla firm wystawiasz w KSeF.
-- **Pliki klientów** kasuj po 2 latach od dostawy, tak obiecuje polityka prywatności.
-- **Znak Paynow** na stronie sklepu dodaj przy podpinaniu bramki, wymaga tego umowa.
-- **27.09.2027** wchodzi obowiązek urzędowej informacji o prawach przy reklamacji (Dz.U. 2026 poz. 1353).
 - **Tabela rozmiarów** jest orientacyjna. Podmień ją na wymiary z hurtowni.
 - **Zdjęcie magnesów** pokazuje kwadrat, a opis mówi o formacie wizytówki.
 - **Koperty i vouchery** mają na razie jedno wspólne zdjęcie.

@@ -11,6 +11,7 @@ import { COMPANY } from "@/lib/company";
 import { formatGrosze } from "@/lib/print-order";
 import { useHydrated, useLastOrder } from "@/lib/shop/cart";
 import { SHOP_HOME } from "@/lib/shop/config";
+import { orderPath } from "@/lib/shop/order-model";
 import { whatsappLink } from "@/lib/whatsapp";
 
 type Phase = "paid" | "waiting" | "failed" | "link";
@@ -176,7 +177,9 @@ export function OrderConfirmation() {
             )}
 
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row print:hidden">
-                <Link href={SHOP_HOME} className={phase === "failed" ? btnGhost : btnPrimary}>Wróć do sklepu</Link>
+                {/* Zwykły odnośnik: adres strony zamówienia jest sekretem, a pełne wczytanie omija statystyki. */}
+                {mine?.token && <a href={orderPath(mine.token)} className={phase === "failed" ? btnGhost : btnPrimary}>Śledź zamówienie</a>}
+                <Link href={SHOP_HOME} className={mine?.token || phase === "failed" ? btnGhost : btnPrimary}>Wróć do sklepu</Link>
                 {mine && <button type="button" onClick={() => window.print()} className={btnGhost}><Printer size={18} aria-hidden="true" /> Drukuj albo zapisz PDF</button>}
             </div>
         </div>

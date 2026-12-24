@@ -103,6 +103,8 @@ export default function PrivacyPolicyPage() {
                                     <li>zapytania, po których nie doszło do współpracy (także rozmowy z czatu): do 12 miesięcy od ostatniego kontaktu,</li>
                                     <li>dane klientów: przez czas współpracy, a potem do upływu terminu przedawnienia roszczeń,</li>
                                     <li>pliki do druku i podglądy: do końca czasu na reklamację, czyli 2 lata od dostawy; po zakończeniu zamówienia usunę je wcześniej na Twoją prośbę,</li>
+                                    <li>lista rozmiarów ekipy w sklepie (imię, rozmiar i napis na ubraniu, widoczne dla osoby prowadzącej listę i dla mnie; podstawa: art. 6 ust. 1 lit. f RODO, czyli przygotowanie zamówienia dla grupy): 60 dni od założenia albo krócej, jeśli osoba prowadząca skasuje ją wcześniej,</li>
+                                    <li>strona zamówienia z podglądami i datą Twojej akceptacji: tak długo jak dane klientów; otwiera ją tylko prywatny link z maila, a jej adres nie trafia do statystyk,</li>
                                     <li>rachunki, faktury i dokumenty księgowe: 5 lat od końca roku, w którym minął termin zapłaty podatku,</li>
                                     <li>e-mail podany przy pobraniu pliku bez zgody na maile: do 12 miesięcy,</li>
                                     <li>imię i e-mail na liście maili z poradami (zgoda przy pobraniu pliku albo w formularzu kontaktowym): do wycofania zgody (wystarczy odpisać „wypisz” albo kliknąć link wypisu w mailu),</li>

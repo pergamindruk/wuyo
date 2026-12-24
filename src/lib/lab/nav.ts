@@ -3,7 +3,7 @@
 
 import {
     BarChart3, Bot, Calculator, Calendar, CreditCard, FileSignature, FileText, FolderOpen, Hourglass, Inbox, Kanban,
-    LayoutGrid, Mail, MapPinned, Phone, Radar, SearchCheck, Send, Shield, Sparkles, Sticker, Sun, TrendingUp, Users,
+    LayoutGrid, Mail, MapPinned, Phone, Radar, SearchCheck, Send, Shield, ShoppingBag, Sparkles, Sticker, Sun, TrendingUp, Users,
     Wallet, Wand2, type LucideIcon,
 } from 'lucide-react'
 
@@ -35,7 +35,13 @@ export const LAB_SECTIONS: LabSection[] = [
             { href: '/lab/doradca', label: 'Koszty i terminy', icon: Wallet },
         ],
     },
-    { href: '/lab/platnosci', label: 'Płatności', icon: CreditCard },
+    {
+        href: '/lab/zamowienia', label: 'Sklep', icon: ShoppingBag,
+        tabs: [
+            { href: '/lab/zamowienia', label: 'Zamówienia', icon: ShoppingBag },
+            { href: '/lab/platnosci', label: 'Płatności', icon: CreditCard },
+        ],
+    },
     {
         href: '/lab/analytics', label: 'Statystyki i SEO', icon: BarChart3,
         tabs: [

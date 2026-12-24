@@ -1,5 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { loadShopOrders } from '@/lib/lab/shop-orders'
+import { waitsFor } from '@/lib/shop/order-model'
 import { SearchPill } from '@/components/lab/fx/SearchPill'
 import { TZ, warsawIsoDate, warsawParts } from '@/lib/lab/today/format'
 import { getJobs, getMonthGoal, getNewLeads, getRenewalsDue, getSubscriptions, getUnpaid, pickOneThing } from '@/lib/lab/today/queries'
@@ -8,6 +10,7 @@ import { OneThingCard } from '@/components/lab/today/OneThingCard'
 import { NewLeadsCard } from '@/components/lab/today/NewLeadsCard'
 import { ActiveJobsCard } from '@/components/lab/today/ActiveJobsCard'
 import { FollowUpsCard } from '@/components/lab/today/FollowUpsCard'
+import { ShopOrdersCard } from '@/components/lab/today/ShopOrdersCard'
 import { UnpaidCard } from '@/components/lab/today/UnpaidCard'
 
 export const dynamic = 'force-dynamic'
@@ -19,14 +22,17 @@ export default async function TodayPage() {
     if (!user) return redirect('/lab/login')
 
     const now = new Date()
-    const [goal, leads, jobs, unpaid, renewals, subscriptions] = await Promise.all([
+    const [goal, leads, jobs, unpaid, renewals, subscriptions, shop] = await Promise.all([
         getMonthGoal(supabase),
         getNewLeads(supabase),
         getJobs(supabase),
         getUnpaid(supabase),
         getRenewalsDue(supabase),
         getSubscriptions(supabase),
+        // Awaria sklepu nie może zasłonić całego ekranu.
+        loadShopOrders().catch((error) => { console.error('Dziś: zamówienia ze sklepu nie wczytały się:', error); return [] }),
     ])
+    const shopTodo = shop.filter((x) => waitsFor(x.order.stage) === 'ja').reverse()
 
     const { hour } = warsawParts(now)
     const greeting = hour < 5 ? 'Dobranoc' : hour < 12 ? 'Dzień dobry' : hour < 18 ? 'Cześć' : 'Dobry wieczór'
@@ -47,6 +53,8 @@ export default async function TodayPage() {
                 <div className="min-w-0 lg:order-2 lg:col-span-2"><OneThingCard thing={pickOneThing({ leads, jobs })} /></div>
                 <div className="min-w-0 lg:col-span-3"><GoalBar goal={goal} /></div>
             </div>
+
+            {shopTodo.length > 0 && <ShopOrdersCard items={shopTodo} />}
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-5 lg:gap-6">
                 <div className="min-w-0 lg:order-2 lg:col-span-2"><NewLeadsCard leads={leads.items} total={leads.total} /></div>

@@ -243,6 +243,8 @@ export async function getGenerations(limit = 20): Promise<Generation[]> {
     const { data, error } = await supabase
         .from('ai_generations')
         .select('id, type, input_data, output, created_at')
+        // Zamówienia, płatności i listy ekip leżą w tej samej tabeli, ale to nie historia AI.
+        .or('input_data->>kind.is.null,input_data->>kind.not.in.(platnosc,zamowienie,ekipa,ekipa-wpis)')
         .order('created_at', { ascending: false })
         .limit(limit)
 

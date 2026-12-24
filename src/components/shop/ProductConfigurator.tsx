@@ -5,15 +5,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, MessageCircle, Ruler, ShoppingCart } from "lucide-react";
+import { Check, MessageCircle, Ruler, ShoppingCart, Type } from "lucide-react";
 import { OrderFileUpload, type UploadedFile } from "@/components/print/OrderFileUpload";
 import { CheckTile, ColorSwatch, OptionGroup, QuantityStepper, RadioTile } from "@/components/shop/fields";
 import { ProductGallery } from "@/components/shop/ProductGallery";
 import { ShopDialog } from "@/components/shop/ShopDialog";
+import { TextDesigner } from "@/components/shop/TextDesigner";
 import { btnGhost, btnPrimary, h1, input as inputClass, kicker, textLink } from "@/components/shop/styles";
 import { CANCEL_DESIGN_LINE, CANCEL_LINE } from "@/data/shop/legal-lines";
 import { GARMENT_COLORS, PLACEMENTS, SIZE_TABLES, garmentColor, type ShopProduct } from "@/data/shop/products";
-import { formatGrosze } from "@/lib/print-order";
+import { ORDER_FILE_MAX_COUNT, formatGrosze } from "@/lib/print-order";
 import { addLines } from "@/lib/shop/cart";
 import { buildLines, initialConfig, piecesPicked, type ConfigError, type ProductConfig } from "@/lib/shop/configurator";
 import { CART_PATH, NAME_PRINT_GROSZE, SECOND_PRINT_GROSZE, TEAM_PATH } from "@/lib/shop/config";
@@ -70,6 +71,9 @@ export function ProductConfigurator({ product }: { product: ShopProduct }) {
     const [sizesOpen, setSizesOpen] = useState(false);
     const [added, setAdded] = useState(false);
     const [stuck, setStuck] = useState(false);
+    const [designing, setDesigning] = useState(false);
+    /** Napis z kreatora: który plik i czy powstał na jasne ubranie. */
+    const [design, setDesign] = useState<{ path: string; light: boolean } | null>(null);
     const buyRef = useRef<HTMLDivElement>(null);
     const optionsRef = useRef<HTMLDivElement>(null);
 
@@ -131,6 +135,9 @@ export function ProductConfigurator({ product }: { product: ShopProduct }) {
     const total = price?.total ?? null;
     const buyLabel = busy ? "Wysyłam plik…" : total !== null ? `Dodaj do koszyka, ${formatGrosze(total)}` : "Dodaj do koszyka";
     const hint = art && product.kind === "apparel" ? qualityHint(art.width, c.placement) : null;
+    const light = garmentColor(c.color)?.light ?? false;
+    // Biały napis na białej koszulce byłby niewidoczny, więc po zmianie koloru prosimy o nowy.
+    const wrongInk = design !== null && design.light !== light && files.some((f) => f.path === design.path);
     const needsFile = !(c.design && (product.kind === "print" || product.kind === "unit"));
 
     const sizeGrid = (sizes: string[]) => (
@@ -340,6 +347,13 @@ export function ProductConfigurator({ product }: { product: ShopProduct }) {
                                 label={needsFile ? "Wgraj wzór albo logo" : "Logo albo przykład, który Ci się podoba"}
                                 note={needsFile ? "(możesz też dosłać go po zamówieniu)" : "(nieobowiązkowe)"}
                             />
+                            {product.kind === "apparel" && (
+                                <div className="mt-4 border-t border-shop-line pt-4">
+                                    <p className="text-sm">Nie masz wzoru? Wpisz tekst i wybierz układ, od razu zobaczysz go na ubraniu.</p>
+                                    <button type="button" onClick={() => setDesigning(true)} className={`${btnGhost} mt-3 w-full sm:w-auto`}><Type size={18} aria-hidden="true" /> {design ? "Zmień napis" : "Zrób napis"}</button>
+                                    {wrongInk && <p role="alert" className="mt-3 text-sm font-bold text-red-300">Ten napis powstał na {design?.light ? "jasne" : "ciemne"} ubranie i na tym kolorze będzie słabo widoczny. Kliknij „Zmień napis” i zapisz go jeszcze raz.</p>}
+                                </div>
+                            )}
                             {art && product.kind === "apparel" && (
                                 <p className="mt-3 text-sm leading-relaxed">
                                     {hint ?? "Podgląd na zdjęciu jest orientacyjny. Dokładny wyślę przed drukiem."}
@@ -412,6 +426,21 @@ export function ProductConfigurator({ product }: { product: ShopProduct }) {
                         <ShoppingCart size={18} aria-hidden="true" /> {buyLabel}
                     </button>
                 </div>
+            )}
+
+            {product.kind === "apparel" && (
+                <TextDesigner
+                    open={designing}
+                    onClose={() => setDesigning(false)}
+                    garmentHex={garmentColor(c.color)?.hex ?? "#1a1a19"}
+                    light={light}
+                    onReady={(file, uploaded) => {
+                        // Nowa wersja napisu zastępuje poprzednią, pliki wgrane ręcznie zostają.
+                        setFiles((old) => [uploaded, ...old.filter((f) => f.path !== design?.path)].slice(0, ORDER_FILE_MAX_COUNT));
+                        setDesign({ path: uploaded.path, light });
+                        void showOnGarment([file]);
+                    }}
+                />
             )}
 
             {product.kind === "apparel" && (

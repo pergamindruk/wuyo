@@ -2,6 +2,7 @@
 // i załącznik do maila z potwierdzeniem (trwały nośnik, art. 21 ustawy o prawach konsumenta).
 // Punkty zaczynające się od „• ” to lista wewnątrz poprzedniego punktu.
 
+import { CREW_DAYS } from "@/lib/shop/crew";
 import { COMPANY } from "@/lib/company";
 import { VAT_LINE } from "@/data/shop/legal-lines";
 import { FREE_DELIVERY_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT, SECOND_PRINT_GROSZE, WITHDRAWAL_PATH } from "@/lib/shop/config";
@@ -54,9 +55,9 @@ export const TERMS: TermsSection[] = [
         id: "pliki",
         title: "4. Projekt i Podgląd",
         items: [
-            "Projekt można wgrać w sklepie (PDF, PNG, JPG albo TIFF, do 25 MB) albo przesłać później w odpowiedzi na mail z potwierdzeniem.",
+            "Projekt można wgrać w sklepie (PDF, PNG, JPG albo TIFF, do 25 MB) albo przesłać później: na stronie zamówienia lub w odpowiedzi na mail z potwierdzeniem.",
             "Sprzedawca bezpłatnie sprawdza, czy plik nadaje się do druku, i wysyła Podgląd. Podgląd wzoru na zdjęciu produktu w sklepie jest tylko orientacyjny.",
-            "Druk zaczyna się po akceptacji Podglądu i po zaksięgowaniu płatności. Klient sprawdza na Podglądzie pisownię, dane i numery. Jeśli zaakceptuje błąd, który był w przesłanej przez niego treści, Produkt zgodny z tym Podglądem jest w tym zakresie zgodny z umową.",
+            "Podgląd Klient akceptuje przyciskiem na stronie zamówienia albo mailem. Może też poprosić o poprawki. Sprzedawca zapisuje, której wersji dotyczy decyzja i kiedy zapadła. Druk zaczyna się po akceptacji i po zaksięgowaniu płatności. Klient sprawdza na Podglądzie pisownię, dane i numery. Jeśli zaakceptuje błąd, który był w przesłanej przez niego treści, Produkt zgodny z tym Podglądem jest w tym zakresie zgodny z umową.",
             "Jeśli z pliku nie da się zrobić dobrego nadruku, Sprzedawca mówi o tym przed drukiem. Klient może wtedy przesłać lepszy plik, zamówić przygotowanie projektu albo zrezygnować i odzyskać całą wpłatę.",
             "Klient potwierdza, że ma prawo korzystać z przekazanego Projektu, w tym ze zdjęć i znaków towarowych. Sprzedawca może odmówić druku treści bezprawnych i wtedy zwraca wpłatę.",
             "Kolor na ekranie różni się nieco od koloru na materiale, a przy cięciu i nadruku zdarzają się drobne przesunięcia typowe dla tej technologii. Ta informacja nie ogranicza prawa do reklamacji.",
@@ -140,8 +141,9 @@ export const TERMS: TermsSection[] = [
         id: "uslugi-elektroniczne",
         title: "11. Usługi elektroniczne",
         items: [
-            "Sklep bezpłatnie udostępnia: przeglądanie oferty, koszyk, konfigurator z podglądem i wgrywaniem plików, formularz zamówienia, formularz zapytania dla ekipy i formularz rezygnacji z zamówienia. Koszyk zapisuje się w przeglądarce Klienta.",
+            "Sklep bezpłatnie udostępnia: przeglądanie oferty, koszyk, konfigurator z podglądem i wgrywaniem plików, formularz zamówienia, kreator napisów, stronę zamówienia, listę rozmiarów dla ekipy, formularz zapytania dla ekipy i formularz rezygnacji z zamówienia. Koszyk zapisuje się w przeglądarce Klienta.",
             "Umowa o te usługi zaczyna się, gdy Klient zaczyna z nich korzystać, a kończy po zamknięciu strony albo wysłaniu formularza. Klient może przerwać w każdej chwili, także przez usunięcie pozycji z koszyka.",
+            `Strona zamówienia i lista ekipy działają pod prywatnym linkiem. Kto ma link, ten widzi ich zawartość, więc nie należy go publikować. Listę może w każdej chwili skasować osoba, która ją założyła, a po ${CREW_DAYS} dniach znika sama. Osoba, która wpisuje dane kogoś innego, robi to za jego wiedzą.`,
             "Potrzebne są: urządzenie z internetem, aktualna przeglądarka z włączoną obsługą JavaScript oraz adres e-mail. Konto nie jest potrzebne.",
             "Nie wolno przesyłać treści bezprawnych, w szczególności naruszających prawa autorskie, znaki towarowe, dobra osobiste innych osób albo nawołujących do nienawiści. Takie treści Sprzedawca usuwa i nie realizuje zamówienia, a powód podaje Klientowi mailem.",
             `Problem z działaniem sklepu, reklamację usługi elektronicznej albo nielegalną treść można zgłosić na ${COMPANY.email}, po polsku. To także punkt kontaktowy dla organów. Odpowiedź przychodzi w ciągu 14 dni.`,

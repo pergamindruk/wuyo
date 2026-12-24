@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
                     subject: `Opłacone: ${d.title ?? n.externalId ?? n.paymentId} (${kwota})`,
                     html: `<p>Paynow potwierdził płatność.</p>
 <p><strong>${escapeHtml(d.title ?? "")}</strong><br/>Klient: ${escapeHtml(d.clientName ?? "")}<br/>Kwota: ${escapeHtml(kwota)}<br/>Płatność: ${escapeHtml(n.paymentId)}<br/>Numer: ${escapeHtml(n.externalId ?? "")}</p>
-<p>Możesz ruszać z realizacją. Wpłatę dopisz w /lab/lejek.</p>`,
+<p>${d.source === "sklep" && d.orderNo ? `Zamówienie: <a href="https://wuyo.pl/lab/zamowienia/${encodeURIComponent(d.orderNo)}">otwórz w panelu</a>.` : "Możesz ruszać z realizacją. Wpłatę dopisz w /lab/lejek."}</p>`,
                 },
                 "platnosc-paynow",
                 d.clientName

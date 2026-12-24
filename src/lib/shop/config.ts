@@ -3,7 +3,7 @@
  *
  * NEXT_PUBLIC_SHOP_LAUNCHED=1  sklep w menu, w mapie strony i widoczny dla Google; /druk dodaje do wspólnego koszyka
  * SHOP_DEMO=1                  tryb podglądu na komputerze: zamówienia nie idą do bazy, na maila ani do bramki
- * SHOP_PROMO_CODES=KOD:10      kody rabatowe (KOD:procent, po przecinku); bez tej zmiennej pole kodu się nie pokazuje
+ * SHOP_PROMO_CODES=KOD:10      kody rabatowe (KOD:procent, po przecinku); bez tej zmiennej pole jest widoczne, ale żaden kod nie działa
  */
 
 /** Bez tej zmiennej /sklep działa pod swoim adresem, ale nie ma go w menu, w mapie strony ani w Google. */
@@ -12,6 +12,11 @@ export const SHOP_LAUNCHED = process.env.NEXT_PUBLIC_SHOP_LAUNCHED === "1";
 /** Tryb podglądu nigdy nie włączy się na Vercelu, nawet gdy ktoś wpisze tam zmienną. */
 export function shopDemo(): boolean {
     return process.env.SHOP_DEMO === "1" && process.env.VERCEL !== "1";
+}
+
+/** Adres do linków, które klient wysyła dalej. W podglądzie lokalny, poza nim zawsze wuyo.pl. */
+export function siteUrl(): string {
+    return shopDemo() ? "http://localhost:3111" : "https://wuyo.pl";
 }
 
 /**

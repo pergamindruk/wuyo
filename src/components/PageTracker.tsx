@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
+import { isPrivatePath } from '@/lib/private-path'
 import { trackPhoneClick, trackWhatsAppClick } from '@/lib/tracking'
 
 // Licznik liczy tylko prawdziwą stronę. Localhost, podglądy Vercela i przeglądarki
@@ -35,7 +36,7 @@ export function PageTracker() {
     const pathname = usePathname()
 
     useEffect(() => {
-        if (pathname.startsWith('/lab') || !shouldCount()) return
+        if (pathname.startsWith('/lab') || isPrivatePath(pathname) || !shouldCount()) return
         const ref = document.referrer
         let fromOutside = true
         try { fromOutside = !ref || new URL(ref).hostname !== 'wuyo.pl' } catch { /* zły adres = z zewnątrz */ }
@@ -64,7 +65,7 @@ export function PageTracker() {
             if (!kind) return
             if (kind === 'telefon') trackPhoneClick()
             else trackWhatsAppClick()
-            if (!location.pathname.startsWith('/lab') && shouldCount()) {
+            if (!location.pathname.startsWith('/lab') && !isPrivatePath(location.pathname) && shouldCount()) {
                 send({ page: `/zdarzenie/${kind}`, referrer: location.pathname })
             }
         }

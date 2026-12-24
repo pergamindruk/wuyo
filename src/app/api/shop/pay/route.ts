@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { paynowConfigured } from "@/lib/paynow";
 import { LIMITS, getClientIp, rateLimit } from "@/lib/rate-limit";
+import { ORDER_NO_RE } from "@/lib/shop/order-model";
+import { orderByToken } from "@/lib/shop/orders";
 import { preferredMethod, sameToken, siteOrigin, startShopPayment, type ShopPaymentRow } from "@/lib/shop/payment";
 import { createAdminClient } from "@/lib/supabase/admin";
-
-const ORDER_NO_RE = /^SK-\d{4}-[A-Z2-9]{4}$/;
 
 /** Ponowna płatność za zamówienie, gdy pierwsza nie przeszła. Kwota zawsze z bazy, dostęp przez token zamówienia. */
 export async function POST(req: NextRequest) {
@@ -27,9 +27,13 @@ export async function POST(req: NextRequest) {
         .order("created_at", { ascending: false })
         .limit(10);
     const rows = (data ?? []).map((r) => r.input_data as ShopPaymentRow);
-    const mine = rows.find((r) => typeof r.token === "string" && sameToken(r.token, token));
+    // Zamówienie bez wcześniejszej próby płatności (np. złożone, gdy bramka nie działała) bierzemy z jego wpisu.
+    const order = (await orderByToken(token).catch(() => null))?.data;
+    const own = order?.orderNo === orderNo ? { clientName: order.name, clientEmail: order.email, amountGrosze: order.total } : null;
+    const mine = own ?? rows.find((r) => typeof r.token === "string" && sameToken(r.token, token));
     if (!mine) return NextResponse.json({ error: "Nie znam tego zamówienia." }, { status: 404 });
-    if (rows.some((r) => r.status === "CONFIRMED")) return NextResponse.json({ error: "To zamówienie jest już opłacone." }, { status: 409 });
+    if (own && order?.stage === "anulowane") return NextResponse.json({ error: "To zamówienie jest anulowane. Napisz, jeśli chcesz do niego wrócić." }, { status: 409 });
+    if ((own && order?.paidAt) || rows.some((r) => r.status === "CONFIRMED")) return NextResponse.json({ error: "To zamówienie jest już opłacone." }, { status: 409 });
 
     try {
         const redirectUrl = await startShopPayment(supabase, {

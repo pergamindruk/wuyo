@@ -141,7 +141,7 @@ function CartLine({ line, priced, pieces }: { line: ShopCartLine; priced: Priced
     );
 }
 
-export function CartView({ promoEnabled }: { promoEnabled: boolean }) {
+export function CartView() {
     const lines = useShopCart();
     const form = useCheckoutForm();
     const ready = useHydrated();
@@ -169,7 +169,7 @@ export function CartView({ promoEnabled }: { promoEnabled: boolean }) {
                     <ul className="space-y-4">
                         {lines.map((l, i) => <CartLine key={l.id} line={l} priced={cart.lines[i]} pieces={piecesOf(l.input.productId)} />)}
                     </ul>
-                    {promoEnabled && <PromoField />}
+                    <PromoField />
                     <Link href={SHOP_HOME} className={`${textLink} inline-block py-2`}>Dodaj coś jeszcze</Link>
                 </div>
                 <OrderSummary cart={cart} delivery={null} promo={form.promo}>

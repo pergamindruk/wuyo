@@ -12,7 +12,9 @@ for (const k of ["select", "eq", "gte", "order", "update"]) query[k] = vi.fn(() 
 query.limit = mockLimit;
 query.maybeSingle = mockMaybe;
 query.single = mockMaybe;
-const mockInsert = vi.fn().mockResolvedValue({ data: null, error: null });
+/** Insert bez select() zwraca obietnicę, z select().single() oddaje id nowego wiersza. */
+const inserted = () => Object.assign(Promise.resolve({ data: null, error: null }), { select: () => ({ single: async () => ({ data: { id: "1" }, error: null }) }) });
+const mockInsert = vi.fn((_row: any) => inserted()); // eslint-disable-line @typescript-eslint/no-explicit-any
 const mockFrom = vi.fn((_table: string) => ({ ...query, insert: mockInsert }));
 const mockSignedUrl = vi.fn().mockResolvedValue({ data: { signedUrl: "https://sb.test/podpisany" }, error: null });
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: vi.fn(() => ({ from: mockFrom, storage: { from: () => ({ createSignedUrl: mockSignedUrl }) } })) }));
@@ -50,7 +52,7 @@ beforeEach(() => {
     vi.stubEnv("SHOP_DEMO", "");
     vi.stubEnv("SHOP_PROMO_CODES", "");
     mockLimit.mockResolvedValue({ data: [], error: null });
-    mockInsert.mockResolvedValue({ data: null, error: null });
+    mockInsert.mockImplementation(() => inserted());
     mockSendMail.mockResolvedValue({ data: { id: "mock-id" }, error: null });
 });
 afterEach(() => {
@@ -70,7 +72,9 @@ describe("/api/shop/order bez bramki", () => {
         const res = await order(ok);
         const j = await res.json();
         expect(res.status).toBe(200);
-        expect(j).toMatchObject({ success: true, payment: "link", total: 40000, token: null });
+        expect(j).toMatchObject({ success: true, payment: "link", total: 40000 });
+        const record = mockInsert.mock.calls.map((c) => c[0]).find((r) => r.input_data?.kind === "zamowienie");
+        expect(record).toMatchObject({ type: "quote", input_data: { orderNo: j.orderNo, token: j.token, stage: "nowe", total: 40000, rev: 0 } });
         expect(j.orderNo).toMatch(/^SK-\d{4}-[A-Z2-9]{4}$/);
         const lead = mockInsert.mock.calls[0][0][0];
         expect(lead).toMatchObject({ type: "Zamówienie ze sklepu", email: "jan@test.pl", source: "google" });
@@ -162,7 +166,7 @@ describe("płatność Paynow", () => {
         const sent = paymentsBody();
         expect(sent).toMatchObject({ amount: 40000, paymentMethodId: 2007 });
         expect(sent.continueUrl).toBe(`http://localhost/sklep/zamowienie/potwierdzenie?nr=${j.orderNo}`);
-        const row = mockInsert.mock.calls.map((c) => c[0]).find((r) => r.output);
+        const row = mockInsert.mock.calls.map((c) => c[0]).find((r) => r.input_data?.kind === "platnosc");
         expect(row.type).toBe("quote"); // baza przyjmuje tylko content i quote
         expect(row.input_data).toMatchObject({ kind: "platnosc", source: "sklep", orderNo: j.orderNo, amountGrosze: 40000, token: j.token });
     });

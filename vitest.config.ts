@@ -4,6 +4,8 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
     plugins: [tsconfigPaths(), react()],
+    // Strażnik „server-only” podstawia dopiero Next, w testach wystarcza jego pusta wersja.
+    resolve: { alias: { "server-only": "next/dist/compiled/server-only/empty.js" } },
     test: {
         environment: "jsdom",
         globals: true,
