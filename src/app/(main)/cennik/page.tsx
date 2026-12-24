@@ -1,3 +1,4 @@
+import { SECOND_PRINT_GROSZE, SHOP_LAUNCHED } from "@/lib/shop/config";
 import { BackHomeButton } from "@/components/BackHomeButton";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, FileCheck2, QrCode, ShieldCheck, Tag } from "lucide-react";
@@ -137,7 +138,7 @@ export default function PricingPage() {
                     <SectionTitle
                         eyebrow="Odzież z nadrukiem"
                         title="Koszulki, bluzy i nadruk na Twojej odzieży"
-                        lead="Cena za sztukę z nadrukiem w pełnym kolorze. Drugi nadruk, np. logo na piersi i duży wzór na plecach, wyceniam przy zamówieniu. Podgląd na koszulce dostajesz przed wydrukiem, za darmo. Drukuję na grubszych koszulkach 200 g/m², nie na najtańszych, więc nie tracą kształtu po kilku praniach."
+                        lead={`Cena za sztukę z nadrukiem w pełnym kolorze. Drugi nadruk, np. logo na piersi i duży wzór na plecach, ${SHOP_LAUNCHED ? `kosztuje ${SECOND_PRINT_GROSZE / 100} zł za sztukę` : "wyceniam przy zamówieniu"}. Podgląd na koszulce dostajesz przed wydrukiem, za darmo. Drukuję na grubszych koszulkach 200 g/m², nie na najtańszych, więc nie tracą kształtu po kilku praniach.`}
                     />
                     <AnimatedSection className="mb-5">
                         <div className="rounded-2xl border border-white/10 bg-navy-dark/80 overflow-x-auto" tabIndex={0} role="region" aria-label="Ceny odzieży z nadrukiem">

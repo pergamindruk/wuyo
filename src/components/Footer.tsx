@@ -5,6 +5,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { ConsentSettingsLink } from "@/components/ConsentSettingsLink";
 import { route, type Locale, type RouteKey } from "@/lib/i18n";
 import { COMPANY } from "@/lib/company";
+import { SHOP_HOME, SHOP_LAUNCHED, TERMS_PATH } from "@/lib/shop/config";
 
 const T = {
     pl: {
@@ -28,6 +29,7 @@ export function Footer({ locale = "pl" }: { locale?: Locale }) {
     const r = (key: RouteKey) => route(key, locale);
     // Krótka stopka (22.12.2026): linki w poziomych rzędach zamiast długiej kolumny.
     const oferta: [string, string][] = [
+        ...(SHOP_LAUNCHED && locale === "pl" ? ([[SHOP_HOME, "Sklep"], [TERMS_PATH, "Regulamin sklepu"]] as [string, string][]) : []),
         [r("apparel"), t.odziez], [r("print"), t.druk], [r("logo"), t.logo], [r("websites"), t.www],
         [r("pricing"), t.cennik], [r("portfolio"), t.realizacje], [r("blog"), "Blog"], [r("about"), t.oMnie],
         ...(locale === "pl" ? ([["/kontakt", "Kontakt"], [r("calculator"), "Kalkulator wyceny"]] as [string, string][]) : []),

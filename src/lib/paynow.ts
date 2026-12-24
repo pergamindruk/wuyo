@@ -71,6 +71,8 @@ export type CreatePaymentInput = {
     continueUrl?: string;
     /** Ważność linku w sekundach (60–864000). Domyślnie 7 dni. */
     validitySeconds?: number;
+    /** Metoda wybrana już w sklepie (z findPaymentMethodId). Bez niej klient wybiera na stronie Paynow. */
+    paymentMethodId?: number;
 };
 
 export type CreatePaymentResult = { paymentId: string; redirectUrl: string; status: PaynowStatus };
@@ -92,6 +94,7 @@ export async function createPayment(input: CreatePaymentInput): Promise<CreatePa
             locale: "pl-PL",
         },
         ...(input.continueUrl ? { continueUrl: input.continueUrl } : {}),
+        ...(input.paymentMethodId ? { paymentMethodId: input.paymentMethodId } : {}),
         validityTime: Math.min(864000, Math.max(60, input.validitySeconds ?? 7 * 24 * 3600)),
     });
     const idem = randomUUID();
@@ -137,4 +140,48 @@ export async function getPaymentStatus(paymentId: string): Promise<PaynowStatus>
     const data = (await res.json().catch(() => null)) as { status?: PaynowStatus } | null;
     if (!res.ok || !data?.status) throw new Error(`Paynow: nie udało się pobrać statusu (HTTP ${res.status}).`);
     return data.status;
+}
+
+/** Metody, które klient może wskazać już w sklepie. „przelew” nie ma jednego id (każdy bank ma swoje), więc wybór banku jest u Paynow. */
+export type PreferredMethod = "blik" | "przelew" | "karta" | "portfel";
+
+const METHOD_TYPES: Record<PreferredMethod, string[]> = {
+    blik: ["BLIK"],
+    przelew: [],
+    karta: ["CARD"],
+    portfel: [],
+};
+
+type MethodGroup = { type?: string; paymentMethods?: { id?: number; status?: string; authorizationType?: string }[] };
+
+/**
+ * Id metody do wstępnego wyboru albo undefined (wtedy klient wybiera na stronie Paynow).
+ * Bierzemy tylko metody z autoryzacją przez przekierowanie: BLIK z kodem w sklepie wymaga osobnej umowy (White Label).
+ * Błąd listy metod nigdy nie blokuje płatności.
+ */
+export async function findPaymentMethodId(method: PreferredMethod): Promise<number | undefined> {
+    const types = METHOD_TYPES[method];
+    if (types.length === 0) return undefined;
+    try {
+        const { apiKey, signatureKey } = keys();
+        const idem = randomUUID();
+        const res = await fetch(`${BASE[paynowEnv()]}/v3/payments/paymentmethods`, {
+            headers: {
+                "Api-Key": apiKey,
+                "Idempotency-Key": idem,
+                Signature: requestSignature(signatureKey, apiKey, idem, ""),
+                Accept: "application/json",
+            },
+            signal: AbortSignal.timeout(4000),
+        });
+        if (!res.ok) return undefined;
+        const groups = (await res.json()) as MethodGroup[];
+        if (!Array.isArray(groups)) return undefined;
+        return groups
+            .filter((g) => g.type && types.includes(g.type))
+            .flatMap((g) => g.paymentMethods ?? [])
+            .find((m) => m.status === "ENABLED" && m.authorizationType === "REDIRECT")?.id;
+    } catch {
+        return undefined;
+    }
 }

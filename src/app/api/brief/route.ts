@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail, FROM_NOTIFICATION, FROM_CLIENT, TO_MATEUSZ } from "@/lib/email";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { shopDemo } from "@/lib/shop/config";
 import { rateLimit, getClientIp, LIMITS } from "@/lib/rate-limit";
 import { escapeHtml, isValidEmail, isHoneypotTripped, normalizeEmail } from "@/lib/sanitize";
 import { sourceForVisitor, visitorId } from "@/lib/visitor";
@@ -239,6 +240,7 @@ async function addToMailerLite(email: string, name: string, consent: Extract<Mar
 }
 
 export async function POST(req: NextRequest) {
+    if (shopDemo()) return NextResponse.json({ success: true, demo: true }); // podgląd na komputerze: nic nie wychodzi na zewnątrz
     const ip = getClientIp(req)
 
     // Baza jest dodatkiem do maila, nie warunkiem. Gdy nie da się z nią połączyć,

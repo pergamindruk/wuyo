@@ -59,7 +59,7 @@ export async function createPaymentLink(form: { title: string; amount: string; c
             continueUrl: 'https://wuyo.pl/platnosc',
         })
         const { data, error } = await supabase.from('ai_generations').insert({
-            type: 'payment',
+            type: 'quote', // tabela przyjmuje tylko 'content' i 'quote' (migracja 008), rodzaj wpisu mówi kind
             input_data: { kind: 'platnosc', paymentId: p.paymentId, title, clientName, clientEmail: email, amountGrosze, status: p.status },
             output: p.redirectUrl,
         }).select('id, created_at').single()

@@ -9,7 +9,7 @@
  * Podstawa (stan sprawdzony 21.11.2026, uzupełniony 17.12.2026):
  * - ustawa o prawie autorskim i prawach pokrewnych, t.j. Dz.U. 2025 poz. 24: art. 16, 41, 43, 45, 46, 49 ust. 2,
  *   50, 52, 53, 67 ust. 5, 68, 74 ust. 4;
- * - ustawa o prawach konsumenta, t.j. Dz.U. 2024 poz. 1796: art. 7a, 7aa (art. 38a uchylony), 12 ust. 1,
+ * - ustawa o prawach konsumenta, t.j. Dz.U. 2026 poz. 1244: art. 7a, 7aa (art. 38a uchylony), 12 ust. 1,
  *   15 ust. 3, 21, 27, 28, 32, 34, 35, 36, 38 ust. 1 pkt 1 i 3, 43a–43g (niezgodność towaru z umową), załączniki nr 1 i 2;
  * - ustawa o VAT: art. 113 ust. 1; Ordynacja podatkowa: art. 87 (rachunek).
  * To wzory robocze, nie opinia radcy prawnego ani adwokata.

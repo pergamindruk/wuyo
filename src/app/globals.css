@@ -1943,3 +1943,31 @@ body {
   .pricing-card:hover .product-icon img,
   .glass-card:hover .product-icon img { transform: none; }
 }
+
+/* ── Sklep: cyfry w nagłówkach krojem Play. Syne ma cyfry nautyczne i „320 g/m²” czytało się jak „32o”. ── */
+@font-face {
+  font-family: "Shop Digits";
+  src: url("/fonts/play-bold-subset.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+00B2, U+002B;
+}
+/* Miejsce na nagłówek, pasek działów i logo, które wystaje pod nimi (jak na stronie głównej). */
+.shop-ui { --shop-top: 8rem; }
+@media (min-width: 768px) { .shop-ui { --shop-top: 9rem; } }
+@media (min-width: 1280px) { .shop-ui { --shop-top: 10.5rem; } }
+@media (min-width: 1400px) { .shop-ui { --shop-top: 11.5rem; } }
+.shop-ui .font-heading { font-family: "Shop Digits", var(--font-syne), sans-serif; }
+
+/* ── Sklep: miękkie światło za produktem, żeby czarne ubranie nie ginęło na czarnym tle ── */
+.shop-stage::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 235 82 / 0.13), rgb(255 255 255 / 0.05) 55%, transparent);
+  pointer-events: none;
+}
+@media print {
+  .shop-print, .shop-print * { color: #000 !important; background: transparent !important; border-color: #bbb !important; box-shadow: none !important; }
+}

@@ -1,11 +1,14 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { Tag, ShoppingCart, CreditCard, BookOpen, Gift, Frame, Magnet, Mail } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { useMountTransition } from "@/lib/useMountTransition";
 import { addToCart, removeFromCart, useCart, CART_OPEN_EVENT, type CartItem } from "@/lib/cart-store";
+import { addLines, legacyToLine } from "@/lib/shop/cart";
+import { CART_PATH, SHOP_LAUNCHED, TEAM_PATH } from "@/lib/shop/config";
 import { CartDrawer, EMPTY_ORDER_FORM, type OrderForm } from "@/components/print/CartDrawer";
 import { PRINT_PRODUCTS, designFeeFor, type PrintProductData, type PrintVariant } from "@/data/print-products";
 
@@ -278,6 +281,15 @@ export function PackagesSection({ showButton = true, className = "py-28 px-6 md:
     const { wDrzewie: szufladaWDrzewie, aktywny: szufladaAktywna } = useMountTransition(drawerOpen, 300);
     const { wDrzewie: przyciskWDrzewie, aktywny: przyciskAktywny } = useMountTransition(cart.length > 0, 250);
     const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+    const router = useRouter();
+
+    /** Po starcie sklepu jest jeden koszyk. Pozycja bez ceny („10+ szt.”) idzie do formularza wyceny. */
+    const addToShopCart = useCallback((item: Omit<CartItem, "id">) => {
+        const lines = legacyToLine(item);
+        if (lines.length === 0) return router.push(`${TEAM_PATH}#zapytanie`);
+        addLines(lines);
+        router.push(CART_PATH);
+    }, [router]);
 
     // Ikona koszyka w menu prowadzi tu z #koszyk (z innej podstrony) albo wysyła zdarzenie (na /druk).
     useEffect(() => {
@@ -359,7 +371,7 @@ export function PackagesSection({ showButton = true, className = "py-28 px-6 md:
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 max-w-7xl mx-auto relative z-10">
                 {printProducts.map((product, i) => (
                     <AnimatedSection key={product.id} delay={0.05 * i}>
-                        <ProductCard product={product} onAddToCart={addToCart} />
+                        <ProductCard product={product} onAddToCart={SHOP_LAUNCHED ? addToShopCart : addToCart} />
                     </AnimatedSection>
                 ))}
             </div>

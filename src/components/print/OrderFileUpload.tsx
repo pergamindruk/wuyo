@@ -47,9 +47,26 @@ interface Props {
     onBusyChange: (busy: boolean) => void;
     required: boolean;
     error?: string;
+    /** Wywoływane od razu po wyborze, przed wysyłką: sklep pokazuje z tego podgląd na ubraniu. */
+    onPicked?: (files: File[]) => void;
+    label?: string;
+    /** Dopisek przy etykiecie pliku nieobowiązkowego. */
+    note?: string;
+    /** Przedrostek id, gdy na stronie jest więcej niż jedno pole. */
+    id?: string;
 }
 
-export function OrderFileUpload({ files, onChange, onBusyChange, required, error }: Props) {
+export function OrderFileUpload({
+    files,
+    onChange,
+    onBusyChange,
+    required,
+    error,
+    onPicked,
+    label = "Plik z projektem",
+    note = "(opcjonalnie, np. logo albo inspiracja)",
+    id = "order-files",
+}: Props) {
     const input = useRef<HTMLInputElement>(null);
     const [rows, setRows] = useState<Row[]>([]);
     const replaceKey = useRef<string | null>(null);
@@ -94,6 +111,7 @@ export function OrderFileUpload({ files, onChange, onBusyChange, required, error
         const free = ORDER_FILE_MAX_COUNT - filesRef.current.length - rows.filter((r) => r.state === "up").length;
         const picked = Array.from(list).slice(0, Math.max(0, free));
         if (picked.length === 0) return;
+        onPicked?.(picked);
         const added = picked.map((f) => ({
             key: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
             name: f.name,
@@ -126,15 +144,15 @@ export function OrderFileUpload({ files, onChange, onBusyChange, required, error
 
     return (
         <div>
-            <p className="text-white/60 text-xs mb-1.5" id="order-files-label">
-                Plik z projektem {required ? <span className="text-[#ffeb52]">*</span> : <span className="text-white/50">(opcjonalnie, np. logo albo inspiracja)</span>}
+            <p className="text-white/60 text-xs mb-1.5" id={`${id}-label`}>
+                {label} {required ? <span className="text-[#ffeb52]">*</span> : <span className="text-white/50">{note}</span>}
             </p>
             {canAdd && (
                 <button
                     type="button"
-                    id="order-files"
+                    id={id}
                     onClick={() => input.current?.click()}
-                    aria-describedby={`order-files-hint${error ? " order-files-error" : ""}`}
+                    aria-describedby={`${id}-hint${error ? ` ${id}-error` : ""}`}
                     aria-invalid={error ? true : undefined}
                     className={`w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-4 text-sm font-semibold text-white transition-colors ${
                         error ? "border-red-500/60" : "border-white/15 hover:border-[#ffeb52]/50"
@@ -150,13 +168,13 @@ export function OrderFileUpload({ files, onChange, onBusyChange, required, error
                 accept={ORDER_FILE_ACCEPT}
                 multiple
                 className="hidden"
-                aria-labelledby="order-files-label"
+                aria-labelledby={`${id}-label`}
                 onChange={(e) => {
                     pick(e.target.files);
                     e.target.value = "";
                 }}
             />
-            <p id="order-files-hint" className="text-white/50 text-xs mt-1.5">
+            <p id={`${id}-hint`} className="text-white/50 text-xs mt-1.5">
                 PDF, PNG, JPG albo TIFF, do 25 MB, najwyżej {ORDER_FILE_MAX_COUNT} plików. Większy plik albo kłopot z wysyłką?
                 Wyślij go na <a href="mailto:kontakt@wuyo.pl" className="underline">kontakt@wuyo.pl</a> albo przez{" "}
                 <a href="https://wa.me/48725182053" target="_blank" rel="noopener noreferrer" className="underline">WhatsApp</a>.
@@ -219,7 +237,7 @@ export function OrderFileUpload({ files, onChange, onBusyChange, required, error
                 </ul>
             )}
             {error && (
-                <p id="order-files-error" className="text-red-400 text-xs mt-1.5" role="alert">
+                <p id={`${id}-error`} className="text-red-400 text-xs mt-1.5" role="alert">
                     {error}
                 </p>
             )}

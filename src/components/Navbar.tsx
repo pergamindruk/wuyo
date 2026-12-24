@@ -9,6 +9,7 @@ import { useMountTransition } from "@/lib/useMountTransition";
 import { counterpartPath, localeFromPath, route, type Locale } from "@/lib/i18n";
 import { ServiceIcon, type ServiceIconName } from "@/components/offer/ServiceIcon";
 import { CartNavButton } from "@/components/print/CartNavButton";
+import { SHOP_HOME, SHOP_LAUNCHED } from "@/lib/shop/config";
 
 const SCROLL_DELAY_SAME_PAGE = 300; // czas na aktualizację DOM przed scrollem
 const SCROLL_DELAY_CROSS_PAGE = 600; // czas na załadowanie nowej strony przed scrollem
@@ -53,6 +54,8 @@ const MENU_PL_MOBILE_EXTRA: PozycjaPl[] = [
     { label: "Blog", href: "/blog" },
     { label: "O mnie", href: "/o-mnie" },
 ];
+// Sklep zawsze na końcu, także w menu na telefonie.
+const MENU_PL_SKLEP: PozycjaPl[] = SHOP_LAUNCHED ? [{ label: "Sklep", href: SHOP_HOME }] : [];
 
 /** Na stronie głównej przełącza zakładkę w sekcji „Oferta” bez przeładowania. */
 function wybierzWOfercie(e: React.MouseEvent<HTMLAnchorElement>, u: Usluga, pathname: string, locale: Locale) {
@@ -253,6 +256,7 @@ export function Navbar() {
     const locale = localeFromPath(pathname);
     const t = TEKSTY[locale];
     const home = route("home", locale);
+    const wSklepie = pathname.startsWith(SHOP_HOME);
 
     // Przejście PL ↔ EN bez przeładowania nie odpala ponownie skryptu z layoutu /en,
     // więc lang na <html> ustawiamy też tutaj (Navbar jest na każdej stronie publicznej).
@@ -351,7 +355,7 @@ export function Navbar() {
 
     return (
         <>
-            <header className="fixed top-0 left-0 right-0 z-50 h-20 md:h-24 px-6 md:px-12 lg:px-24 bg-navy/80 backdrop-blur-2xl border-b border-white/5 flex items-center justify-between">
+            <header className="fixed top-0 left-0 right-0 z-50 h-20 md:h-24 px-6 md:px-12 lg:px-10 xl:px-16 min-[1400px]:px-24 bg-navy/80 backdrop-blur-2xl border-b border-white/5 flex items-center justify-between">
 
                 {/* Lewa strona - Wielkie Logo (wystające za Header) */}
                 <div className="flex-1 md:flex-none md:w-44 lg:flex-1 lg:w-auto flex items-center justify-start">
@@ -362,9 +366,9 @@ export function Navbar() {
                         href={home}
                         onClick={handleHomeClick}
                         aria-label={t.logoLabel}
-                        className={`logo-in absolute left-6 md:left-12 lg:left-24 z-50 block cursor-pointer transition-[top,height,width] duration-300 ease-out origin-top-left ${scrolled
+                        className={`logo-in absolute left-6 md:left-12 lg:left-10 xl:left-16 min-[1400px]:left-24 z-50 block cursor-pointer transition-[top,height,width] duration-300 ease-out origin-top-left ${scrolled
                             ? "top-3 md:top-4 h-14 w-14 md:h-14 md:w-14"
-                            : "top-4 md:top-6 h-16 w-32 md:h-32 md:w-44 lg:h-40 lg:w-[22rem]"
+                            : "top-4 md:top-6 h-16 w-32 md:h-32 md:w-44 lg:h-24 lg:w-48 xl:h-36 xl:w-72 min-[1400px]:h-40 min-[1400px]:w-[22rem]"
                             }`}
                     >
                         {scrolled ? (
@@ -388,20 +392,21 @@ export function Navbar() {
                     </a>
                 </div>
 
-                {/* Środek - Nawigacja (tylko desktop) */}
-                <div className="hidden md:flex flex-1 items-center justify-center">
-                    <nav aria-label={t.nawigacja} className="flex items-center gap-4 lg:gap-8 text-sm font-medium text-white/70">
+                {/* Środek - nawigacja od 1024 px. Na tablecie sześć pozycji, język i przycisk
+                    nie mieszczą się obok logo, więc tam działa menu pod przyciskiem. */}
+                <div className="hidden lg:flex flex-1 items-center justify-center pr-5 min-[1400px]:pr-0">
+                    <nav aria-label={t.nawigacja} className="flex items-center gap-3 xl:gap-6 min-[1400px]:gap-8 text-sm font-medium text-white/70">
                         <a
                             href={home}
                             onClick={handleHomeClick}
                             aria-label={t.glowna}
-                            className="text-white/50 hover:text-gold transition-colors duration-200"
+                            className="hidden xl:block text-white/50 hover:text-gold transition-colors duration-200"
                         >
                             <House size={18} aria-hidden="true" />
                         </a>
                         {locale === "pl" ? (
-                            MENU_PL.map((m) => {
-                                const aktywny = pathname === m.href;
+                            [...MENU_PL, ...MENU_PL_SKLEP].map((m) => {
+                                const aktywny = pathname === m.href || (m.href === SHOP_HOME && wSklepie);
                                 const klasy = `relative group transition-colors hover:text-white whitespace-nowrap ${aktywny ? "text-white" : ""}`;
                                 const kreska = <span className={`absolute -bottom-1 left-0 h-0.5 bg-gold transition-all duration-300 ${aktywny ? "w-full" : "w-0 group-hover:w-full"}`} />;
                                 return m.sekcja ? (
@@ -436,18 +441,19 @@ export function Navbar() {
                 <div className="flex-1 md:flex-none lg:flex-1 flex justify-end items-center gap-3 md:gap-4">
                     {/* Koszyk druku działa tylko po polsku (/druk). */}
                     {locale === "pl" && <CartNavButton />}
-                    <LanguageSwitch locale={locale} />
+                    {/* W sklepie koszyk jest widoczny zawsze, więc na telefonie język zostaje tylko w rozwijanym menu. */}
+                    <LanguageSwitch locale={locale} className={wSklepie ? "max-sm:hidden" : ""} />
                     <a
                         href={`${home}#kontakt`}
                         onClick={(e) => handleAnchorClick(e, "kontakt")}
-                        className="hidden md:inline-flex btn-gold px-5 lg:px-6 py-2.5 rounded-full font-bold text-sm shadow-[0_0_15px_rgba(255,235,82,0.15)] hover:shadow-[0_0_25px_rgba(255,235,82,0.3)]"
+                        className="hidden md:inline-flex whitespace-nowrap btn-gold px-5 lg:px-4 xl:px-6 py-2.5 rounded-full font-bold text-sm shadow-[0_0_15px_rgba(255,235,82,0.15)] hover:shadow-[0_0_25px_rgba(255,235,82,0.3)]"
                     >
                         {t.napisz}
                     </a>
 
                     <button
                         ref={hamburgerRef}
-                        className="md:hidden text-white p-2 hover:text-gold transition-colors"
+                        className="lg:hidden text-white p-2 hover:text-gold transition-colors"
                         onClick={toggleMenu}
                         aria-label={isMobileMenuOpen ? t.zamknij : t.otworz}
                         aria-expanded={isMobileMenuOpen}
@@ -466,7 +472,7 @@ export function Navbar() {
                     aria-modal="true"
                     aria-label={t.menuMobilne}
                     data-widoczny={menuAktywne ? "tak" : undefined}
-                    className="menu-mobilne fixed inset-0 z-[45] overflow-y-auto overscroll-contain bg-navy backdrop-blur-3xl pt-32 px-6 pb-[max(2rem,env(safe-area-inset-bottom))] flex flex-col md:hidden border-b border-white/10"
+                    className="menu-mobilne fixed inset-0 z-[45] overflow-y-auto overscroll-contain bg-navy backdrop-blur-3xl pt-32 px-6 pb-[max(2rem,env(safe-area-inset-bottom))] flex flex-col lg:hidden border-b border-white/10"
                 >
                     {/* z-[45]: nad paskiem kontaktu (z-40), pod nagłówkiem (z-50). Wcześniej
                         pasek leżał na dole menu i zasłaniał Blog, a na niskim ekranie
@@ -477,7 +483,7 @@ export function Navbar() {
                             {t.glowna}
                         </a>
                         {locale === "pl" ? (
-                            [...MENU_PL, ...MENU_PL_MOBILE_EXTRA].map((m) =>
+                            [...MENU_PL, ...MENU_PL_MOBILE_EXTRA, ...MENU_PL_SKLEP].map((m) =>
                                 m.sekcja ? (
                                     <a key={m.href} href={m.href} onClick={(e) => handleAnchorClick(e, m.sekcja!)} className="menu-usluga hover:text-gold transition-colors border-b border-white/5 pb-4 flex items-center gap-3">
                                         {m.icon && <span className="menu-usluga-ikona" aria-hidden><ServiceIcon name={m.icon} /></span>}

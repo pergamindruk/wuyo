@@ -126,6 +126,7 @@ export function leadChannel(type: string | null): string {
     const t = (type ?? '').trim()
     if (t === 'Chatbot') return 'czat'
     if (t === 'Zamówienie druku') return 'zamówienie druku'
+    if (t === 'Zamówienie ze sklepu') return 'sklep'
     if (t === 'Audit') return 'audyt strony'
     if (['Branding', 'Strona WWW', 'Szybki Kontakt'].includes(t)) return 'formularz'
     return t ? t.toLowerCase() : 'formularz'

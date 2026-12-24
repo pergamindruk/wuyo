@@ -1,3 +1,5 @@
+import { SHOP_CATEGORIES, SHOP_PRODUCTS } from "@/data/shop/products";
+import { DELIVERY_INFO_PATH, RETURNS_PATH, SHOP_HOME, SHOP_LAUNCHED, TEAM_PATH, TERMS_PATH, WITHDRAWAL_PATH, categoryPath, productPath } from "@/lib/shop/config";
 import { MetadataRoute } from "next";
 import { getAllPosts, getBlogPairs } from "@/lib/blog";
 import { ROUTES, type RouteKey } from "@/lib/i18n";
@@ -37,6 +39,22 @@ const PL_ONLY: { path: string; priority: number }[] = [
 // także dla adresów, których jeszcze nie odwiedził.
 function languages(pl: string, en: string) {
     return { languages: { "pl-PL": abs(pl), en: abs(en), "x-default": abs(pl) } };
+}
+
+// Sklep trafia do mapy dopiero po starcie (NEXT_PUBLIC_SHOP_LAUNCHED). Koszyk i zamówienie mają noindex.
+function shopEntries(): MetadataRoute.Sitemap {
+    if (!SHOP_LAUNCHED) return [];
+    const paths: [string, number][] = [
+        [SHOP_HOME, 0.9],
+        [TEAM_PATH, 0.8],
+        ...SHOP_CATEGORIES.map((c): [string, number] => [categoryPath(c.id), 0.8]),
+        ...SHOP_PRODUCTS.map((p): [string, number] => [productPath(p.slug), 0.8]),
+        [DELIVERY_INFO_PATH, 0.3],
+        [RETURNS_PATH, 0.3],
+        [WITHDRAWAL_PATH, 0.2],
+        [TERMS_PATH, 0.2],
+    ];
+    return paths.map(([path, priority]) => ({ url: abs(path), changeFrequency: "monthly" as const, priority }));
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -98,5 +116,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
 
     // /audyt świadomie poza mapą (2 odsłony przez pół roku); strona działa pod swoim adresem.
-    return [...staticEntries, ...plOnly, ...blogPl, ...blogEn];
+    return [...staticEntries, ...shopEntries(), ...plOnly, ...blogPl, ...blogEn];
 }

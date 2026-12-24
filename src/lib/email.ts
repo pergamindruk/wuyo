@@ -60,6 +60,8 @@ const NA_TELEGRAM: Record<string, string> = {
     "audyt-powiadomienie": "🔍 Nowe zgłoszenie do audytu",
     "oferta-akceptacja": "✅ Klient zaakceptował ofertę",
     "zamowienie-powiadomienie": "🛒 Nowe zamówienie druku",
+    "sklep-powiadomienie": "🛒 Nowe zamówienie ze sklepu",
+    "sklep-rezygnacja": "↩️ Rezygnacja z zamówienia w sklepie",
     "strefa-pliki": "📎 Klient wrzucił pliki",
     "pobierz-powiadomienie": "⬇️ Ktoś pobrał plik",
     "platnosc-paynow": "💸 Opłacone przez Paynow",
@@ -67,7 +69,8 @@ const NA_TELEGRAM: Record<string, string> = {
 
 /** Treść powiadomienia na Telegram: etykieta + imię (jeśli jest), nic więcej. */
 export function telegramTekst(etykieta: string, imie?: string | null): string {
-    const czysteImie = (imie ?? "").replace(/\s+/g, " ").trim().slice(0, 60);
+    // Bez nazwiska: polityka prywatności obiecuje, że na Telegram trafia tylko imię.
+    const czysteImie = (imie ?? "").trim().split(/\s+/)[0].slice(0, 60);
     return `${etykieta}${czysteImie ? `: ${czysteImie}` : ""}\nSzczegóły w mailu i w panelu /lab.`;
 }
 

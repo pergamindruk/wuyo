@@ -1,0 +1,49 @@
+/**
+ * Przełączniki sklepu. Zmieniasz je tutaj albo w zmiennych środowiskowych (Vercel), bez ruszania reszty kodu.
+ *
+ * NEXT_PUBLIC_SHOP_LAUNCHED=1  sklep w menu, w mapie strony i widoczny dla Google; /druk dodaje do wspólnego koszyka
+ * SHOP_DEMO=1                  tryb podglądu na komputerze: zamówienia nie idą do bazy, na maila ani do bramki
+ * SHOP_PROMO_CODES=KOD:10      kody rabatowe (KOD:procent, po przecinku); bez tej zmiennej pole kodu się nie pokazuje
+ */
+
+/** Bez tej zmiennej /sklep działa pod swoim adresem, ale nie ma go w menu, w mapie strony ani w Google. */
+export const SHOP_LAUNCHED = process.env.NEXT_PUBLIC_SHOP_LAUNCHED === "1";
+
+/** Tryb podglądu nigdy nie włączy się na Vercelu, nawet gdy ktoś wpisze tam zmienną. */
+export function shopDemo(): boolean {
+    return process.env.SHOP_DEMO === "1" && process.env.VERCEL !== "1";
+}
+
+/**
+ * Próg darmowej dostawy w groszach, liczony po rabatach. null = brak.
+ * 290 zł: trzy koszulki (297 zł) już się łapią, a jedna bluza (249 zł) jeszcze nie.
+ */
+export const FREE_DELIVERY_FROM_GROSZE: number | null = 29000;
+
+/** Każdy kolejny produkt druku taniej o tyle procent (obietnica z /druk i /cennik). Nigdy od projektu. */
+export const NEXT_PRINT_DISCOUNT_PERCENT = 15;
+
+/** Imię, ksywka albo numer na sztuce odzieży, w groszach. */
+export const NAME_PRINT_GROSZE = 1900;
+
+/** Drugie miejsce nadruku na koszulce albo bluzie, w groszach za sztukę. */
+export const SECOND_PRINT_GROSZE = 2500;
+
+export const SHOP_HOME = "/sklep";
+export const CART_PATH = "/sklep/koszyk";
+export const DELIVERY_PATH = "/sklep/zamowienie/dostawa";
+export const PAYMENT_PATH = "/sklep/zamowienie/platnosc";
+export const CONFIRMATION_PATH = "/sklep/zamowienie/potwierdzenie";
+export const TERMS_PATH = "/sklep/regulamin";
+export const RETURNS_PATH = "/sklep/zwroty";
+export const WITHDRAWAL_PATH = "/sklep/odstapienie";
+export const DELIVERY_INFO_PATH = "/sklep/dostawa";
+export const TEAM_PATH = "/sklep/dla-ekipy";
+
+export function categoryPath(id: string): string {
+    return `${SHOP_HOME}/kategoria/${id}`;
+}
+
+export function productPath(slug: string): string {
+    return `${SHOP_HOME}/${slug}`;
+}

@@ -7,11 +7,13 @@ import { PageTracker } from "@/components/PageTracker";
 import { CookieConsent } from "@/components/CookieConsent";
 import { MetaPixel } from "@/components/MetaPixel";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
+import { shopDemo } from "@/lib/shop/config";
 import { BUSINESS_ID, BUSINESS_NAME, BUSINESS_SAME_AS, PERSON_ID, PERSON_NAME, SERVICE_IDS } from "@/lib/business-schema";
 import Script from "next/script";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
-const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+// Podgląd sklepu na komputerze (SHOP_DEMO) nie dosypuje testowych wejść do prawdziwych statystyk.
+const GA_ID = shopDemo() ? "" : (process.env.NEXT_PUBLIC_GA_ID ?? "");
+const META_PIXEL_ID = shopDemo() ? "" : (process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "");
 
 // Kształt zapisu musi zgadzać się z tym, co zapisuje `saveConsent` w src/lib/consent.ts.
 const consentDefaultScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}

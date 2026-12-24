@@ -20,6 +20,15 @@ const config: Config = {
 					dark: '#e5d34a',
 					light: '#fff07d'
 				},
+				// Sklep (/sklep): prawie czarne tło, karty i cienkie oliwkowe linie
+				shop: {
+					bg: '#0b0b09',
+					card: '#151512',
+					raised: '#1d1c17',
+					line: '#36331f',
+					text: '#c9c7bd',
+					mute: '#9c9a8e'
+				},
 				accent: {
 					blue: '#4361ee',
 					purple: '#7b2ff7',

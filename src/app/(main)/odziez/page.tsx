@@ -1,3 +1,4 @@
+import { SECOND_PRINT_GROSZE, SHOP_LAUNCHED } from "@/lib/shop/config";
 import type { Metadata } from "next";
 import { seoMeta } from "@/lib/seo-overrides";
 import { PageFaq, type FaqEntry } from "@/components/PageFaq";
@@ -539,7 +540,7 @@ export default function OdziezPage() {
                             <p>
                                 Przy dużych ilościach, powyżej 100 sztuk, czasem taniej wychodzi sitodruk. Kiedy wybrać który,
                                 rozpisałem we wpisie{" "}
-                                <Link href="/blog/nadruk-na-koszulki-dtf-czy-sitodruk" className="text-gold hover:underline">
+                                <Link href="/blog/nadruk-na-koszulki-dtf-czy-sitodruk" className="text-gold underline">
                                     nadruk na koszulki: DTF czy sitodruk
                                 </Link>
                                 .
@@ -601,7 +602,7 @@ export default function OdziezPage() {
                         Przy 15 sztukach zapłacisz tyle samo co przy 20, więc warto dobrać koszulki na zapas albo dla nowych osób.
                     </p>
                     <ul className="mt-6 space-y-2 text-white/65 text-sm max-w-3xl">
-                        <li>Logo na piersi, nazwa firmy i telefon na plecach. Drugie miejsce nadruku wyceniam przy zamówieniu.</li>
+                        <li>Logo na piersi, nazwa firmy i telefon na plecach. {SHOP_LAUNCHED ? `Drugie miejsce nadruku: +${SECOND_PRINT_GROSZE / 100} zł za sztukę.` : "Drugie miejsce nadruku wyceniam przy zamówieniu."}</li>
                         <li>Rozmiary zbieram w tabelce: imię i rozmiar dla każdej osoby, od XS do 5XL.</li>
                         <li>Przed realizacją dostajesz podgląd nadruku na koszulce. Termin potwierdzam po uzgodnieniu zakresu prac.</li>
                     </ul>

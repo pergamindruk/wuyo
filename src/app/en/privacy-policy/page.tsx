@@ -27,7 +27,7 @@ export default function PrivacyPolicyEnPage() {
                         The full, formal information on how I look after your data. No catches, just straightforward business.
                     </p>
                     <p className="text-white/60 text-sm max-w-2xl mb-16">
-                        This is a translation for convenience. The <Link href={route("privacy", "pl")} hrefLang="pl" className="text-gold hover:underline">Polish version</Link> is legally binding.
+                        This is a translation for convenience. The <Link href={route("privacy", "pl")} hrefLang="pl" className="text-gold underline">Polish version</Link> is legally binding.
                     </p>
                 </AnimatedSection>
 
@@ -36,13 +36,13 @@ export default function PrivacyPolicyEnPage() {
                         <h2 className="text-2xl font-bold text-white mb-4 border-b border-white/10 pb-4">§ 1 General information</h2>
                         <ol className="list-decimal pl-5 space-y-2">
                             <li>This policy applies to the website operating at the operator&apos;s web address.</li>
-                            <li>The operator of the website and the controller of personal data is <strong>{COMPANY.name}</strong>, Polish tax ID (NIP) {COMPANY.nip}, REGON {COMPANY.regon}, registered in the Polish business register (CEIDG).</li>
+                            <li>The operator of the website and the controller of personal data is <strong>{COMPANY.name}</strong>, Polish tax ID (NIP) {COMPANY.nip}, REGON {COMPANY.regon}, {COMPANY.street}, {COMPANY.postal}, Poland, registered in the Polish business register (CEIDG).</li>
                             <li>Contact: email <strong>{COMPANY.email}</strong>, phone <strong>+48 {COMPANY.phone}</strong>.</li>
                             <li>The operator is the controller of your personal data provided voluntarily on the website.</li>
                             <li>The website uses personal data for the following purposes:
                                 <ul className="list-disc pl-5 mt-2 space-y-1">
                                     <li>handling enquiries sent through the contact form, the chat or by email,</li>
-                                    <li>delivering ordered services,</li>
+                                    <li>delivering ordered services and shop purchases, including payment, delivery, complaints and returns,</li>
                                     <li>presenting the offer or information.</li>
                                 </ul>
                             </li>
@@ -70,12 +70,19 @@ export default function PrivacyPolicyEnPage() {
                             <li>To run the Website I use companies that process data on my behalf (Art. 28 GDPR). They process data only on my instructions and only as needed to provide their service:
                                 <ul className="list-disc pl-5 mt-2 space-y-1">
                                     <li><strong>Vercel Inc.</strong> (USA): website hosting. All data sent through the website passes through its servers, including form content. Vercel also collects anonymous visit and performance statistics (Vercel Analytics, Speed Insights) without cookies.</li>
-                                    <li><strong>Supabase Inc.</strong> (servers in Ireland, EU): the database where I store enquiries from forms, chat conversations in which you leave your contact details, and anonymous data on visited pages.</li>
+                                    <li><strong>Supabase Inc.</strong> (servers in Ireland, EU): the database where I store enquiries from forms, chat conversations in which you leave your contact details, orders with delivery and invoice data, uploaded print files (in a private directory with no public address) and anonymous data on visited pages.</li>
                                     <li><strong>Resend</strong> (Plus Five Five Inc., USA): sending emails from the Website, i.e. notifications about your enquiry and confirmations sent to your address.</li>
-                                    <li><strong>Telegram</strong> (Dubai, United Arab Emirates, outside the EEA): notifications about new enquiries on my phone. Only the type of event (e.g. “new enquiry”) and your first name go there. Your email address, phone number and message content do not.</li>
+                                    <li><strong>Telegram</strong> (Dubai, United Arab Emirates, outside the EEA): notifications about new enquiries and orders on my phone. Only the type of event (e.g. “new enquiry”) and your first name go there. Your email address, phone number and message content do not.</li>
                                     <li><strong>Google</strong> (Vertex AI on Google Cloud): the chat on the website. Messages you type in the chat are sent to Google, which generates the reply. When Vertex AI is available, I use the paid Google Cloud service: Google processes messages on my instructions under the Cloud Data Processing Addendum and does not use them to train models without my permission or instruction. If Vertex AI configuration is unavailable, the app may use the Gemini API (Google AI Studio); data use in that route depends on the API plan, and the free plan may use content to improve Google's services. In both routes, messages may be processed outside the European Economic Area. If you give your name and email in the chat, I store the whole conversation with them in the database (including messages you send later in the same chat window) and receive it by email. This way I know what you asked about and can reply to the point. I do not store conversations in which you leave no contact details. Do not enter sensitive data in the chat. If you prefer, email kontakt@wuyo.pl or use the contact form.</li>
                                     <li><strong>MailerLite</strong> (UAB MailerLite, Lithuania, EU): sending emails with tips and offers. Your name and email go there only if you tick the consent box for such emails in the contact form.</li>
                                     <li><strong>Google Ireland Limited</strong> and <strong>Meta Platforms Ireland Limited</strong>: statistics and ad measurement, only with your consent (see § 5).</li>
+                                </ul>
+                            </li>
+                            <li>When you order, I also pass data to companies that are controllers in their own right:
+                                <ul className="list-disc pl-5 mt-2 space-y-1">
+                                    <li><strong>mElements S.A.</strong> and <strong>mBank S.A.</strong> (ul. Prosta 18, 00-850 Warsaw): Paynow online payments. They receive your name, email, order number and amount. I never see your card or account details.</li>
+                                    <li><strong>InPost</strong> or another courier: name, phone, email and address or parcel locker code, only to deliver the parcel.</li>
+                                    <li><strong>WhatsApp</strong> (WhatsApp Ireland Limited): only if you choose to contact me this way.</li>
                                 </ul>
                             </li>
                             <li>Some of these companies are based or have servers in the USA. Data is transferred outside the European Economic Area under the European Commission decision on the EU-U.S. Data Privacy Framework (Art. 45 GDPR) or under standard contractual clauses approved by the European Commission (Art. 46 GDPR).</li>
@@ -91,6 +98,7 @@ export default function PrivacyPolicyEnPage() {
                                 <ul className="list-disc pl-5 mt-2 space-y-1">
                                     <li>answering your enquiry and preparing a quote: steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR),</li>
                                     <li>providing the ordered service: performance of a contract (Art. 6(1)(b) GDPR),</li>
+                                    <li>complaints, returns and withdrawal from a contract: legal obligation (Art. 6(1)(c) GDPR),</li>
                                     <li>emails with tips and offers: your consent ticked when downloading a file or in the contact form (Art. 6(1)(a) GDPR and Art. 398 of the Polish Electronic Communications Law); consent is voluntary, and without it I send you no offers,</li>
                                     <li>issuing receipts and invoices, keeping sales records and accounts: legal obligation (Art. 6(1)(c) GDPR),</li>
                                     <li>establishing or defending legal claims and anonymous website statistics: legitimate interest of the Controller (Art. 6(1)(f) GDPR),</li>
@@ -101,6 +109,7 @@ export default function PrivacyPolicyEnPage() {
                                 <ul className="list-disc pl-5 mt-2 space-y-1">
                                     <li>enquiries that did not lead to cooperation (including chat conversations): up to 12 months from the last contact,</li>
                                     <li>client data: for the duration of cooperation, then until claims become time-barred,</li>
+                                    <li>print files and previews: until the complaint period ends, i.e. 2 years from delivery; once the order is complete I will delete them earlier on request,</li>
                                     <li>receipts, invoices and accounting records: 5 years from the end of the year in which the tax payment deadline passed,</li>
                                     <li>name and email on the tips and offers list: until you withdraw consent (reply “unsubscribe” or click the unsubscribe link in the email),</li>
                                     <li>cookie data: until you withdraw consent or the cookie expires.</li>
@@ -138,6 +147,7 @@ export default function PrivacyPolicyEnPage() {
                                 </ul>
                                 Both tools may transfer data to the United States on the basis of the European Commission adequacy decision (EU–US Data Privacy Framework).
                             </li>
+                            <li>The cart, the data typed into an order and the summary of your last purchase are kept in your browser storage (localStorage and sessionStorage). They are needed to place an order, so they do not require consent.</li>
                             <li>Analytics and marketing cookies only run after you give consent in the banner shown on your first visit. Until then they are blocked; the website uses Google Consent Mode v2. Cookies necessary for the website to work do not require consent.</li>
                             <li>You can change or withdraw your consent at any time by clicking <strong>&quot;Cookie settings&quot;</strong> in the website footer. Withdrawing consent does not affect the lawfulness of processing carried out before it was withdrawn.</li>
                         </ol>
@@ -146,7 +156,7 @@ export default function PrivacyPolicyEnPage() {
                     <AnimatedSection delay={0.6}>
                         <h2 className="text-2xl font-bold text-white mb-4 border-b border-white/10 pb-4">§ 6 Final provisions</h2>
                         <p>You always know where to find me. Email <strong>kontakt@wuyo.pl</strong> if you have any doubts or questions about your data.</p>
-                        <p className="mt-4 text-sm text-white/50">Last updated: 17 December 2026.</p>
+                        <p className="mt-4 text-sm text-white/50">Last updated: 24 December 2026.</p>
                     </AnimatedSection>
                 </div>
             </div>

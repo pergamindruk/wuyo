@@ -1,15 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyNotificationSignature, isPaymentId, type PaynowStatus } from "@/lib/paynow";
-import { sendEmail, FROM_NOTIFICATION, TO_MATEUSZ } from "@/lib/email";
+import { sendEmail, FROM_CLIENT, FROM_NOTIFICATION, TO_MATEUSZ } from "@/lib/email";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { escapeHtml } from "@/lib/sanitize";
+import { paidEmailHtml } from "@/lib/shop/email";
 
 /**
  * Powiadomienia Paynow o zmianie statusu płatności.
  * Adres ustawiony w panelu Paynow: https://wuyo.pl/api/payments/paynow/notify
  * Podpis liczony z SUROWEGO ciała, więc czytamy text(), nie json().
  * Paynow oczekuje 200/202 z pustym ciałem, inaczej ponawia (do 15 razy).
- * Powiadomienia mogą się dublować i przychodzić nie po kolei: status końcowy się nie cofa.
+ * Powiadomienia mogą się dublować i przychodzić nie po kolei: status końcowy się nie cofa, a CONFIRMED jest ostateczny.
  */
 const FINAL: PaynowStatus[] = ["CONFIRMED", "REJECTED", "ERROR", "EXPIRED", "ABANDONED"];
 
@@ -36,7 +37,8 @@ export async function POST(req: NextRequest) {
         .maybeSingle();
 
     const prev = (row?.input_data as { status?: PaynowStatus } | null)?.status;
-    const changed = prev !== n.status && !(prev && FINAL.includes(prev));
+    // Wpłata zawsze wygrywa: po ERROR albo REJECTED bank może jeszcze przysłać CONFIRMED i nie wolno go zgubić.
+    const changed = prev !== n.status && prev !== "CONFIRMED" && (n.status === "CONFIRMED" || !(prev && FINAL.includes(prev)));
 
     if (row && changed) {
         await db
@@ -46,7 +48,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (n.status === "CONFIRMED" && changed) {
-        const d = (row?.input_data ?? {}) as { amountGrosze?: number; title?: string; clientName?: string };
+        const d = (row?.input_data ?? {}) as { amountGrosze?: number; title?: string; clientName?: string; clientEmail?: string; source?: string; orderNo?: string };
         const kwota = d.amountGrosze ? `${(d.amountGrosze / 100).toFixed(2).replace(".", ",")} zł` : "kwota w panelu Paynow";
         try {
             await sendEmail(
@@ -63,6 +65,21 @@ export async function POST(req: NextRequest) {
             );
         } catch {
             // Mail nie doszedł: i tak potwierdzamy Paynow odbiór, status jest zapisany w /lab/platnosci.
+        }
+        if (d.source === "sklep" && d.orderNo && d.clientEmail && d.amountGrosze) {
+            try {
+                await sendEmail(
+                    {
+                        from: FROM_CLIENT,
+                        to: d.clientEmail,
+                        subject: `Płatność za zamówienie ${d.orderNo} dotarła`,
+                        html: paidEmailHtml({ name: d.clientName ?? "", orderNo: d.orderNo, amount: d.amountGrosze }),
+                    },
+                    "sklep-oplacone"
+                );
+            } catch {
+                // Klient widzi status na ekranie zamówienia, a właściciel dostał swój mail.
+            }
         }
     }
 

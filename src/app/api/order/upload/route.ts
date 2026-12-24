@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { shopDemo } from "@/lib/shop/config";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import {
     ORDER_FILE_BUCKET,
@@ -16,7 +17,19 @@ import {
  * więc nie da się podrzucić ścieżki ani nadpisać cudzego pliku.
  * Właściciel dostaje link do pobrania ważny 7 dni w mailu z zamówienia (/api/order).
  */
+/** Tryb podglądu: plik trafia tutaj zamiast do bucketu i jest od razu zapominany. */
+export async function PUT() {
+    return new NextResponse(null, { status: shopDemo() ? 200 : 405 });
+}
+
 export async function POST(req: NextRequest) {
+    if (shopDemo()) {
+        const demo = (await req.json().catch(() => null)) as { fileName?: string; size?: number; type?: string } | null;
+        const problem = orderFileError(demo?.fileName ?? "", Number(demo?.size ?? 0), demo?.type ?? "");
+        if (problem) return NextResponse.json({ error: problem }, { status: 400 });
+        const path = `${ORDER_FILE_PREFIX}/${new Date().toISOString().slice(0, 7)}/${randomUUID()}.${fileExtension(demo?.fileName ?? "")}`;
+        return NextResponse.json({ path, signedUrl: "/api/order/upload" });
+    }
     let supabase: ReturnType<typeof createAdminClient>;
     try {
         supabase = createAdminClient();
