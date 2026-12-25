@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const faqs: FaqEntry[] = [
     {
         q: "How much does a logo cost?",
-        a: "A logo starts at 1,299 PLN, a logo with a mini brand book is 1,699 PLN, and refreshing an existing logo starts at 1,239 PLN. Business cards with your new logo are ordered separately in the print configurator, from 129 PLN for printing only. Every quote is fixed: you know the price before we start, not after. Prices are final, what you pay.",
+        a: "A logo starts at 1,299 PLN, a logo with a mini brand book is 1,699 PLN, and refreshing an existing logo starts at 1,239 PLN. Business cards with your new logo are ordered separately in the print configurator, from 99 PLN for printing only. Every quote is fixed: you know the price before we start, not after. Prices are final, what you pay.",
     },
     {
         q: "How long does a logo take?",

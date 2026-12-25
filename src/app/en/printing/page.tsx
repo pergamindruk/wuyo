@@ -16,11 +16,11 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "Business cards and flyers with design, Poland",
-    description: "Design and print of business cards, flyers and vouchers, shipped across Poland. 50 business cards with design from 369 PLN, print only from 129 PLN.",
+    description: "Design and print of business cards, flyers and vouchers, shipped across Poland. 100 laminated business cards with design 299 PLN, print only from 99 PLN.",
     alternates: alternatesFor("print", "en"),
     openGraph: {
         title: "Business card and flyer printing with design | WUYO",
-        description: "Design and print in one place. Business cards with design from 369 PLN, print only from 129 PLN.",
+        description: "Design and print in one place. 100 business cards with design 299 PLN, print only from 99 PLN.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/en/printing",
         type: "website",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 const faqs: FaqEntry[] = [
-    { q: "How much do business cards with design cost?", a: "50 business cards from 129 PLN if you already have a design. With design from 369 PLN, 100 cards with design from 439 PLN. Includes double-sided print on 300 g paper with gloss, matt or soft-touch lamination. Prices are final, what you pay." },
+    { q: "How much do business cards with design cost?", a: "50 business cards are 99 PLN and 100 are 139 PLN if you already have a design. 100 cards with design are 299 PLN. Includes double-sided print with matt or gloss lamination on both sides. Soft-touch lamination costs more. Prices are final, what you pay." },
     { q: "Are the business cards laminated?", a: "Yes. I laminate business cards and stationery, so they don't wear out in a wallet, don't soak up moisture from hands and the corners don't fray. They last for years. Many print shops sell cheaper cards without lamination, and after a few weeks of carrying them you can tell." },
     { q: "How quickly will I get my prints?", a: "I print business cards and stickers in-house. I confirm the deadline once we agree the scope. Courier delivery or pick-up in Rzeszów." },
     { q: "Can I order a small run, e.g. 50 business cards?", a: "Yes. I print business cards, flyers and stickers in-house from 50 pieces. No minimum runs like at industrial print shops, which usually start at 250." },
@@ -46,18 +46,18 @@ const printSchema = {
     "areaServed": [{ "@type": "City", "name": "Rzeszów" }, { "@type": "Country", "name": "Poland" }],
     "inLanguage": "en",
     "offers": [
-        { "@type": "Offer", "name": "Business cards: design + print", "price": "369", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "100 business cards: design + print", "price": "299", "priceCurrency": "PLN" },
         { "@type": "Offer", "name": "Flyers: design + print", "price": "519", "priceCurrency": "PLN" },
         { "@type": "Offer", "name": "Vouchers: design + print", "price": "359", "priceCurrency": "PLN" },
     ],
 };
 
 const products = [
-    { name: "Business cards", desc: "Standard 85×55 mm, 300 g paper with gloss, matt or soft-touch lamination that lasts for years. Designed from scratch, no templates from the internet.", price: "from 369 PLN", details: ["Design", "Double-sided print", "300 g/m² paper", "Gloss, matt or soft-touch", "From 50 pcs"] },
+    { name: "Business cards", desc: "85×55 mm, laminated on both sides in matt, gloss or soft-touch, so they last for years. Designed from scratch, no templates from the internet.", price: "100 pcs 299 PLN", details: ["Design", "Double-sided print", "Laminated on both sides", "Gloss, matt or soft-touch", "From 50 pcs"] },
     { name: "Flyers", desc: "A5, A6 or DL. Single or double-sided. A design that catches the eye and actually gets people to act.", price: "from 519 PLN", details: ["Design", "A5 / A6 / DL format", "Single or double-sided", "130 g coated paper", "From 50 pcs"] },
     { name: "Vouchers", desc: "A great gift for your customers: a voucher that looks elegant, not like a parking ticket.", price: "from 359 PLN", details: ["Design", "Any format", "With or without perforation", "Optional numbering", "Min. 50 pcs"] },
     { name: "Restaurant menus", desc: "Menus that sell. A layout that guides the eye to the dishes with the best margin.", price: "from 499 PLN", details: ["Design", "A4 / A5 or custom format", "Double-sided print", "Optional lamination", "From 1 pc"] },
-    { name: "Roll-up / banner", desc: "For events, fairs and exhibitions. A design that matches your brand, ready for large-format print.", price: "from 329 PLN", details: ["Design", "Print-ready file (300 dpi)", "Help with dimensions", "Print can be ordered", "Up to 5 days"] },
+    { name: "Roll-up / banner", desc: "For events, fairs and exhibitions. A design that matches your brand, with a file ready for any large-format print shop.", price: "from 409 PLN", details: ["Design", "Print-ready file (300 dpi)", "Help with dimensions", "Design and file only, no printing", "Up to 5 days"] },
     { name: "Stickers and labels", desc: "For products, packaging and mailing. Contour-cut or on sheets.", price: "from 279 PLN", details: ["Design", "Any shape and size", "Standard and premium vinyl", "Version for local print", "Min. 50 pcs"] },
 ];
 

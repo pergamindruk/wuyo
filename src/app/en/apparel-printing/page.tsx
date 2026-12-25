@@ -136,7 +136,7 @@ export default function ApparelPrintingPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Business cards too?</p>
                                 <Link href={route("print", "en")} className="font-bold text-white hover:text-gold transition-colors text-sm">Print & stationery →</Link>
-                                <p className="text-white/60 text-xs mt-1">business cards from 129 PLN</p>
+                                <p className="text-white/60 text-xs mt-1">business cards from 99 PLN</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">In Rzeszów?</p>

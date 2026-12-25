@@ -11,7 +11,8 @@ export const priceRangesEn: PriceRangeGroup[] = [
         items: [
             { name: "Logo and brand identity", price: "1,299 – 1,699 PLN" },
             { name: "Print materials (business card, flyer, poster, menu)", price: "199 – 599 PLN" },
-            { name: "Outdoor advertising (banner, roll-up, sign)", price: "329 – 809 PLN" },
+            { name: "Outdoor advertising design (banner, roll-up, sign)", price: "409 – 809 PLN" },
+            { name: "Banner layout from your complete materials", price: "from 329 PLN" },
             { name: "Packaging and labels", price: "from 229 PLN" },
             { name: "Social media graphics", price: "119 – 1,669 PLN" },
             { name: "Layout from your ready materials", price: "from 249 PLN" },
@@ -19,9 +20,9 @@ export const priceRangesEn: PriceRangeGroup[] = [
     },
     {
         title: "Print and stationery",
-        note: "Print only from a ready file. With design: business cards from 369 PLN, flyers from 519 PLN, stickers from 279 PLN. Order 2+ products and each additional one is 15% off.",
+        note: "Print only from a ready file. With design: business cards from 298 PLN (100 for 299 PLN), flyers from 519 PLN, stickers from 279 PLN. Order 2+ products and each additional one is 15% off.",
         items: [
-            { name: "Business cards, print only (50 – 300 pcs)", price: "129 – 369 PLN" },
+            { name: "Laminated business cards, print only (50 – 1000 pcs)", price: "99 – 569 PLN" },
             { name: "A5 flyers, print only (50 – 300 pcs)", price: "149 – 449 PLN" },
             { name: "Stickers and labels, print only (50 – 200 pcs)", price: "119 – 289 PLN" },
             { name: "Vouchers, magnets, envelopes", price: "89 – 469 PLN" },
