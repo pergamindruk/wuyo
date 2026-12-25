@@ -9,16 +9,15 @@ import { ProcessSection } from "@/components/ProcessSection";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { TrustedBySection } from "@/components/TrustedBySection";
 import { ContactBrief } from "@/components/ContactBrief";
-import { HeroText } from "@/components/HeroText";
+import { HomeHero } from "@/components/home/HomeHero";
 import { BlogTeaser } from "@/components/BlogTeaser";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { HeroClientEffects, ScrollIndicator, HeroAmbientOrbs } from "@/components/HeroClientEffects";
-import { HeroWebThreads } from "@/components/HeroWebThreads";
+import { ScrollIndicator } from "@/components/HeroClientEffects";
 import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { alternatesFor, route } from "@/lib/i18n";
 
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
-import { APPAREL_TIERS, formatPln } from "@/data/offer";
+import { APPAREL_TIERS, BUSINESS_CARDS, formatPln } from "@/data/offer";
 export const metadata: Metadata = {
     title: { absolute: "WUYO: logo design, websites & print | Rzeszów, Poland" },
     description:
@@ -113,38 +112,18 @@ export default function HomeEn() {
             />
 
             {/* ═══════════════════════ HERO ═══════════════════════ */}
-            <section className="relative md:min-h-[90vh] lg:min-h-screen overflow-hidden">
-                <div
-                    className="absolute inset-x-0 top-0 pointer-events-none z-0"
-                    style={{
-                        height: "65%",
-                        background: "radial-gradient(ellipse 85% 70% at 50% 0%, rgba(95, 115, 5, 0.72) 0%, transparent 70%)",
-                    }}
-                    aria-hidden
-                />
-                <HeroClientEffects />
-                <HeroAmbientOrbs />
-                <HeroWebThreads />
-
-                <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 md:min-h-[90vh] lg:min-h-screen flex items-center justify-center pt-32 md:pt-44 lg:pt-52 pb-28 md:pb-20">
-                    <AnimatedSection className="text-left md:text-center min-w-0 w-full max-w-4xl" animateOnMount={true} hero={true}>
-                        <HeroText locale="en" />
-                        <p className="text-base md:text-lg text-white/70 max-w-xl md:mx-auto mb-12 leading-relaxed font-medium">
-                            I design and print what people judge your business by{" "}
-                            <span className="text-[#FFEB52] font-semibold whitespace-nowrap">in the first three seconds.</span>
-                        </p>
-                        <div className="flex flex-col sm:flex-row md:justify-center gap-6">
-                            <Link href="#oferta" className="btn-gold px-10 py-4 inline-flex items-center justify-center relative overflow-hidden group shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)]">
-                                <span className="font-bold text-lg text-navy">See services</span>
-                            </Link>
-                            <Link href="#portfolio" className="relative px-10 py-4 rounded-full inline-flex items-center justify-center overflow-hidden transition-all group backdrop-blur-sm border border-gold/40 shadow-[0_0_15px_rgba(255,215,0,0.15)] hover:shadow-[0_0_25px_rgba(255,215,0,0.4)] hover:border-gold hover:bg-gold/10">
-                                <span className="font-bold text-lg text-white group-hover:text-gold transition-colors relative z-10">Portfolio</span>
-                            </Link>
-                        </div>
-                    </AnimatedSection>
-                </div>
-
-            </section>
+            <HomeHero
+                locale="en"
+                lines={["T-shirts, business cards,", "a logo and a website.", "One person, clear prices."]}
+                subtitle="I'm Mateusz. I design logos and websites, print business cards and flyers from 50 pieces, and make printed T-shirts from a single piece. You know the price and the deadline before I start, not after."
+                tiles={[
+                    { name: "Printed T-shirt", price: `from ${APPAREL_TIERS[0].prices[0] / 100} PLN`, href: route("apparel", "en") },
+                    { name: "Business cards", price: `from ${BUSINESS_CARDS.fileOnly / 100} PLN`, href: route("print", "en") },
+                    { name: "Logo", price: "from 1,299 PLN", href: route("logo", "en") },
+                    { name: "Website", price: "from 2,699 PLN", href: route("websites", "en") },
+                ]}
+                cta={{ href: "#kontakt", label: "Get a quote" }}
+            />
 
             <ScrollIndicator locale="en" />
 

@@ -12,11 +12,11 @@ import { GOOGLE_PROFILE_URL } from "@/data/google-reviews-static";
 import { alternatesFor, route } from "@/lib/i18n";
 
 // Angielska wersja /grafik-rzeszow, dla obcokrajowców mieszkających w Rzeszowie.
-// Ceny jak na stronach usług (brutto); wizytówki: sam druk od 129 zł, z projektem od 369 zł.
+// Ceny jak na stronach usług (brutto); wizytówki: sam druk od 99 zł, 100 szt. z projektem 299 zł.
 
 export const metadata: Metadata = {
     title: "Graphic designer in Rzeszów: logos, websites, print",
-    description: "English-speaking graphic designer in Rzeszów, Poland. Logos from 1,299 PLN, websites from 2,699 PLN, business cards from 99 PLN. Fixed prices, quote within 24h.",
+    description: "English-speaking graphic designer in Rzeszów, Poland. Logos from 1,299 PLN, websites from 2,699 PLN, business cards from 99 PLN. Quote within 24 h.",
     alternates: alternatesFor("designerRzeszow", "en"),
     openGraph: {
         title: "Graphic designer in Rzeszów | WUYO",

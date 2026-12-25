@@ -4,6 +4,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import ChatBotLoader from "@/components/ChatBotLoader";
 import { MobileContactBar } from "@/components/MobileContactBar";
 import { SkipLink } from "@/components/SkipLink";
+import { BusinessJsonLd } from "@/components/BusinessJsonLd";
 import { CardSpotlight } from "@/components/motion/CardSpotlight";
 
 export default function MainLayout({
@@ -13,6 +14,7 @@ export default function MainLayout({
 }>) {
     return (
         <div className="flex flex-col min-h-screen">
+            <BusinessJsonLd />
             <SkipLink label="Przejdź do treści" />
             <Navbar />
             <main id="main-content" className="flex-1">{children}</main>

@@ -57,7 +57,7 @@ const products = [
     { name: "Flyers", desc: "A5, A6 or DL. Single or double-sided. A design that catches the eye and actually gets people to act.", price: "from 519 PLN", details: ["Design", "A5 / A6 / DL format", "Single or double-sided", "130 g coated paper", "From 50 pcs"] },
     { name: "Vouchers", desc: "A great gift for your customers: a voucher that looks elegant, not like a parking ticket.", price: "from 359 PLN", details: ["Design", "Any format", "With or without perforation", "Optional numbering", "Min. 50 pcs"] },
     { name: "Restaurant menus", desc: "Menus that sell. A layout that guides the eye to the dishes with the best margin.", price: "from 499 PLN", details: ["Design", "A4 / A5 or custom format", "Double-sided print", "Optional lamination", "From 1 pc"] },
-    { name: "Roll-up / banner", desc: "For events, fairs and exhibitions. A design that matches your brand, with a file ready for any large-format print shop.", price: "from 409 PLN", details: ["Design", "Print-ready file (300 dpi)", "Help with dimensions", "Design and file only, no printing", "Up to 5 days"] },
+    { name: "Roll-up / banner", desc: "For events, fairs and exhibitions. A design that matches your brand, with a file ready for any large-format print shop.", price: "from 409 PLN", details: ["Design", "Print-ready file (300 dpi)", "Help with dimensions", "Design and file only, no printing", "Deadline confirmed with your order"] },
     { name: "Stickers and labels", desc: "For products, packaging and mailing. Contour-cut or on sheets.", price: "from 279 PLN", details: ["Design", "Any shape and size", "Standard and premium vinyl", "Version for local print", "Min. 50 pcs"] },
 ];
 

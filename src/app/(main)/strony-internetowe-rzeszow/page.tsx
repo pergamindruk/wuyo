@@ -9,7 +9,7 @@ import { faqPageSchema } from "@/lib/faq-schema";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactBrief } from "@/components/ContactBrief";
 import { Suspense } from "react";
-import { BUSINESS_REF } from "@/lib/business-schema";
+import { AREA_SERVED, BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
@@ -53,9 +53,6 @@ export async function generateMetadata(): Promise<Metadata> {
     return seoMeta("/strony-internetowe-rzeszow", metadata);
 }
 
-// Miejscowości wokół Rzeszowa: sekcja lokalna + areaServed w schemie.
-const NEARBY_TOWNS = ["Tyczyn", "Boguchwała", "Łańcut", "Głogów Małopolski", "Strzyżów", "Ropczyce", "Kolbuszowa", "Leżajsk"];
-
 const localSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -63,9 +60,7 @@ const localSchema = {
     "description": "Projektowanie i programowanie stron internetowych dla firm z Rzeszowa i Podkarpacia. Next.js i WordPress, sklepy WooCommerce, szybkie ładowanie, SEO techniczne, responsywne.",
     "provider": BUSINESS_REF,
     "areaServed": [
-        { "@type": "City", "name": "Rzeszów" },
-        ...NEARBY_TOWNS.map((name) => ({ "@type": "City", name })),
-        { "@type": "AdministrativeArea", "name": "Podkarpacie" },
+        ...AREA_SERVED,
         { "@type": "Country", "name": "Polska" },
     ],
     "hasOfferCatalog": {
@@ -474,11 +469,6 @@ export default function StronyInternetowerRzeszowPage() {
                             <p className="text-white/60 text-sm leading-relaxed mb-5">
                                 Robię strony dla firm z całego powiatu i okolic:
                             </p>
-                            <ul className="flex flex-wrap gap-2 mb-6">
-                                {["Rzeszów", ...NEARBY_TOWNS].map((town) => (
-                                    <li key={town} className="text-xs text-white/70 border border-white/10 rounded-full px-3 py-1">{town}</li>
-                                ))}
-                            </ul>
                             <p className="text-white/60 text-sm leading-relaxed mb-6">
                                 Masz firmę w Rzeszowie albo obok? Zadzwoń albo napisz. Powiesz mi, czym się zajmujesz, a ja w 24 godziny podam cenę i zakres.
                             </p>

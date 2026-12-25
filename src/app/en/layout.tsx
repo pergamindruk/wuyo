@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { MobileContactBar } from "@/components/MobileContactBar";
 import { SkipLink } from "@/components/SkipLink";
+import { BusinessJsonLd } from "@/components/BusinessJsonLd";
 import { CardSpotlight } from "@/components/motion/CardSpotlight";
 
 // Angielska wersja strony. Polska zostaje główna (x-default w hreflang), ta jest
@@ -31,6 +32,7 @@ export default function EnglishLayout({ children }: Readonly<{ children: React.R
     return (
         <div className="flex flex-col min-h-screen">
             <script dangerouslySetInnerHTML={{ __html: setLang }} />
+            <BusinessJsonLd locale="en" />
             <SkipLink label="Skip to content" />
             <Navbar />
             <main id="main-content" className="flex-1">{children}</main>

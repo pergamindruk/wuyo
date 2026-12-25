@@ -31,7 +31,7 @@ describe("opinie z Google", () => {
     });
 
     it("żadna strona nie podaje własnej oceny w danych strukturalnych (self-serving AggregateRating)", () => {
-        const layout = readFileSync(join(process.cwd(), "src/app/layout.tsx"), "utf-8");
+        const layout = readFileSync(join(process.cwd(), "src/components/BusinessJsonLd.tsx"), "utf-8");
         expect(layout).not.toMatch(/aggregateRating/i);
         for (const page of ["page.tsx", "grafik-rzeszow/page.tsx", "logo/page.tsx", "strony-internetowe-rzeszow/page.tsx"]) {
             const src = readFileSync(join(process.cwd(), "src/app/(main)", page), "utf-8");

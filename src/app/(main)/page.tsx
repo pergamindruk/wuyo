@@ -133,7 +133,6 @@ export default function Home() {
                     { name: "Strona WWW", price: WEBSITES[0].price, href: "/cennik#www" },
                 ]}
                 cta={{ href: "#kontakt", label: "Wyceń moje zamówienie" }}
-                secondary={{ href: "/cennik", label: "Zobacz cennik" }}
             />
 
             <ScrollIndicator />

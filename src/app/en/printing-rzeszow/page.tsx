@@ -16,7 +16,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "Business card printing in Rzeszów: pick-up in person",
-    description: "Business card and flyer printing in Rzeszów, Poland, with design. 100 laminated business cards with design 299 PLN, print only from 99 PLN. Pick up in person.",
+    description: "Business card and flyer printing in Rzeszów, Poland. 100 laminated cards with design 299 PLN, print only from 99 PLN. Pick up in person.",
     alternates: alternatesFor("printRzeszow", "en"),
     openGraph: {
         title: "Business card printing in Rzeszów | WUYO",

@@ -8,6 +8,9 @@ import { GOOGLE_PROFILE_URL } from "@/data/google-reviews-static";
 export const BUSINESS_ID = "https://wuyo.pl/#business";
 export const BUSINESS_NAME = "WUYO Dobra Grafa";
 
+/** Miejscowości, w których firma działa na miejscu. Reszta Polski dostaje wysyłkę. */
+export const AREA_SERVED = ["Rzeszów", "Boguchwała", "Łańcut"].map((name) => ({ "@type": "City", name }));
+
 export const BUSINESS_SAME_AS = [
     "https://www.facebook.com/wuyo.dobra.grafa",
     "https://www.instagram.com/wuyo.pl/",

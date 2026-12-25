@@ -8,7 +8,6 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { MetaPixel } from "@/components/MetaPixel";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 import { shopDemo } from "@/lib/shop/config";
-import { BUSINESS_ID, BUSINESS_NAME, BUSINESS_SAME_AS, PERSON_ID, PERSON_NAME, SERVICE_IDS } from "@/lib/business-schema";
 import Script from "next/script";
 
 // Podgląd sklepu na komputerze (SHOP_DEMO) nie dosypuje testowych wejść do prawdziwych statystyk.
@@ -134,79 +133,6 @@ export const metadata: Metadata = {
     },
 };
 
-// Jedyny pełny opis firmy w danych strukturalnych. Inne strony odwołują się do niego
-// przez BUSINESS_ID. Ocena z Google NIE tutaj (szła na każdą stronę, także blog),
-// tylko na stronach, które pokazują opinie.
-const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "ProfessionalService"],
-    "@id": BUSINESS_ID,
-    "name": BUSINESS_NAME,
-    "alternateName": "WUYO",
-    "description": "Studio z Rzeszowa: koszulki i bluzy z nadrukiem DTF od 1 sztuki, haft od 5 sztuk, projekt i druk wizytówek, ulotek, voucherów i naklejek od 50 sztuk, projektowanie logo, przerysowanie logo do wektora, strony internetowe dla małych firm. Pracownia za Rzeszowem, odbiór w Rzeszowie po umówieniu albo wysyłka.",
-    "url": "https://wuyo.pl",
-    "logo": "https://wuyo.pl/logo_wuya2.webp",
-    "image": ["https://wuyo.pl/logo_wuya2.webp"],
-    "email": "kontakt@wuyo.pl",
-    "telephone": "+48725182053",
-    "founder": {
-        "@type": "Person",
-        "@id": PERSON_ID,
-        "name": PERSON_NAME,
-        "jobTitle": "Projektant graficzny i twórca stron internetowych",
-        "url": "https://wuyo.pl/o-mnie",
-    },
-    "areaServed": [
-        // Firma bez lokalu dla klientów (spotkania i odbiór w Rzeszowie po umówieniu),
-        // więc obszar działania zamiast pinezki w centrum miasta.
-        { "@type": "City", "name": "Rzeszów" },
-        { "@type": "AdministrativeArea", "name": "Podkarpacie" },
-        { "@type": "Country", "name": "Polska" },
-    ],
-    "priceRange": "119–8489 PLN",
-    "currenciesAccepted": "PLN",
-    "paymentAccepted": "Przelew bankowy, płatność online Paynow (BLIK, karta, szybki przelew)",
-    "openingHoursSpecification": [{
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "08:00",
-        "closes": "18:00",
-    }],
-    "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Rzeszów",
-        "addressRegion": "Podkarpacie",
-        "addressCountry": "PL",
-    },
-    "knowsAbout": [
-        "Nadruk DTF na koszulkach i bluzach",
-        "Haft na odzieży",
-        "Koszulki firmowe z logo",
-        "Druk wizytówek i ulotek w małym nakładzie",
-        "Projektowanie logo",
-        "Przerysowanie logo do wektora",
-        "Strony internetowe dla małych firm",
-    ],
-    "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Usługi WUYO",
-        "itemListElement": [
-            SERVICE_IDS.odziez,
-            SERVICE_IDS.druk,
-            SERVICE_IDS.logo,
-            SERVICE_IDS.stronyWww,
-        ].map((id) => ({ "@type": "Offer", "itemOffered": { "@id": id } })),
-    },
-    "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer service",
-        "availableLanguage": "Polish",
-        "email": "kontakt@wuyo.pl",
-        "telephone": "+48725182053",
-    },
-    "sameAs": BUSINESS_SAME_AS,
-};
-
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -223,10 +149,6 @@ export default function RootLayout({
                     zgodzie i preconnect łączyłby się z Facebookiem u każdego, kto jej nie da. */}
                 <link rel="preconnect" href="https://region1.google-analytics.com" />
                 <link rel="preconnect" href="https://www.googletagmanager.com" />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-                />
                 {/* Consent Mode v2. Zwykły <script>, a nie next/script, bo musi wykonać się
                     przed tagiem Google — inaczej pierwsze zdarzenia poszłyby bez zgody.
                     Domyślnie wszystko zablokowane; zapisany wybór wracającego odwiedzającego

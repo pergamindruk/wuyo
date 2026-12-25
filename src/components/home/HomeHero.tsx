@@ -6,6 +6,7 @@ import { HeroProducts } from "@/components/HeroProducts";
 import { HeroWebThreads } from "@/components/HeroWebThreads";
 import { staticGoogleReviews } from "@/data/google-reviews-static";
 import { whatsappLink } from "@/lib/whatsapp";
+import type { Locale } from "@/lib/i18n";
 
 interface Props {
     /** Trzy linie nagłówka: złota, biała, przygaszona. */
@@ -18,10 +19,18 @@ interface Props {
     secondary?: { href: string; label: string };
     /** Sklep: bez pełnej wysokości ekranu, żeby produkty były bliżej. */
     shop?: boolean;
+    locale?: Locale;
 }
 
+const T: Record<Locale, { prices: string; whatsapp: string; google: string; message?: string }> = {
+    pl: { prices: "Ceny startowe", whatsapp: "Napisz na WhatsApp", google: "w Google" },
+    en: { prices: "Starting prices", whatsapp: "Message on WhatsApp", google: "on Google", message: "Hi! I'm writing from wuyo.pl. I need: " },
+};
+
 /** Hero strony głównej. Ten sam widok otwiera sklep, różni się tylko nagłówkiem, kafelkami i przyciskiem. */
-export function HomeHero({ lines, tiles, cta, subtitle, secondary, shop = false }: Props) {
+export function HomeHero({ lines, tiles, cta, subtitle, secondary, shop = false, locale = "pl" }: Props) {
+    const t = T[locale];
+    const rating = staticGoogleReviews.rating.toFixed(1);
     return (
     <section className={`relative overflow-hidden ${shop ? "-mt-[var(--shop-top)]" : "md:min-h-[90vh] lg:min-h-screen"}`}>
         {/* Oliwkowa poświata u góry (Figma) */}
@@ -52,7 +61,7 @@ export function HomeHero({ lines, tiles, cta, subtitle, secondary, shop = false 
                     {subtitle ?? "Koszulki 200 g/m² i bluzy 320 g/m² z Twoim nadrukiem. Wizytówki z laminatem błysk, mat albo soft-touch, do tego ulotki, vouchery i naklejki w stylu Twojej firmy."}
                 </p>
                 {/* Ceny startowe z @/data/offer, jak w cenniku. Kafelki 2×2 na telefonie, 4 w rzędzie na komputerze. */}
-                <ul className="hero-word grid grid-cols-2 md:grid-cols-4 gap-2.5 max-w-3xl md:mx-auto xl:mx-0 xl:max-w-2xl mb-7 md:text-left" style={{ animationDelay: "0.2s" }} aria-label="Ceny startowe">
+                <ul className="hero-word grid grid-cols-2 md:grid-cols-4 gap-2.5 max-w-3xl md:mx-auto xl:mx-0 xl:max-w-2xl mb-7 md:text-left" style={{ animationDelay: "0.2s" }} aria-label={t.prices}>
                     {tiles.map((c) => (
                         <li key={c.href}>
                             <Link href={c.href} className="flex h-full min-h-[64px] flex-col justify-center rounded-2xl border border-gold/25 bg-gold/[0.07] px-4 py-2.5 transition-colors hover:border-gold hover:bg-gold/10">
@@ -72,8 +81,8 @@ export function HomeHero({ lines, tiles, cta, subtitle, secondary, shop = false 
                             {secondary.label}
                         </Link>
                     ) : (
-                        <a href={whatsappLink("order")} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap px-8 py-4 rounded-full inline-flex items-center justify-center gap-2 border border-gold/40 font-bold text-lg text-white hover:border-gold hover:text-gold transition-colors">
-                            <MessageCircle size={20} className="text-gold" aria-hidden /> Napisz na WhatsApp
+                        <a href={whatsappLink("order", t.message)} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap px-8 py-4 rounded-full inline-flex items-center justify-center gap-2 border border-gold/40 font-bold text-lg text-white hover:border-gold hover:text-gold transition-colors">
+                            <MessageCircle size={20} className="text-gold" aria-hidden /> {t.whatsapp}
                         </a>
                     )}
                 </div>
@@ -83,7 +92,7 @@ export function HomeHero({ lines, tiles, cta, subtitle, secondary, shop = false 
                     </a>
                     <a href={staticGoogleReviews.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-white/80 underline underline-offset-4 hover:text-gold">
                         <Star size={15} className="text-gold fill-gold" aria-hidden />
-                        {staticGoogleReviews.rating.toFixed(1).replace(".", ",")} w Google
+                        {locale === "pl" ? rating.replace(".", ",") : rating} {t.google}
                     </a>
                 </div>
             </AnimatedSection>
