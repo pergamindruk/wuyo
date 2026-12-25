@@ -144,8 +144,9 @@ describe("dostawa", () => {
         expect(shopDeliveryPrice("odbior", [hoodie(9)], 0)).toBe(0);
         expect(shopDeliveryPrice("golab", [hoodie(1)], 0)).toBeNull();
     });
-    it("darmowa dostawa od 290 zł: trzy koszulki tak, jedna bluza nie", () => {
-        expect(shopDeliveryPrice("kurier", [tee(3)], priceCart([tee(3)]).total)).toBe(0);
+    it("dostawa jest płatna przy każdej wartości zamówienia", () => {
+        expect(shopDeliveryPrice("kurier", [tee(3)], priceCart([tee(3)]).total)).toBe(2099);
+        expect(shopDeliveryPrice("paczkomat", [tee(3)], 500000)).toBe(1699);
         expect(shopDeliveryPrice("kurier", [hoodie(1)], priceCart([hoodie(1)]).total)).toBe(2099);
         expect(shopDeliveryPrice("paczkomat", [tee(1)], 28999)).toBe(1699);
     });

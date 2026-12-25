@@ -36,7 +36,7 @@ const ok = {
     invoice: { kind: "osoba" },
     terms: true,
     method: "blik",
-    expectedTotal: 5 * 8000,
+    expectedTotal: 5 * 8000 + 1699,
 };
 const METHODS = [
     { type: "BLIK", paymentMethods: [{ id: 2007, status: "ENABLED", authorizationType: "REDIRECT" }] },
@@ -72,13 +72,13 @@ describe("/api/shop/order bez bramki", () => {
         const res = await order(ok);
         const j = await res.json();
         expect(res.status).toBe(200);
-        expect(j).toMatchObject({ success: true, payment: "link", total: 40000 });
+        expect(j).toMatchObject({ success: true, payment: "link", total: 41699 });
         const record = mockInsert.mock.calls.map((c) => c[0]).find((r) => r.input_data?.kind === "zamowienie");
-        expect(record).toMatchObject({ type: "quote", input_data: { orderNo: j.orderNo, token: j.token, stage: "nowe", total: 40000, rev: 0 } });
+        expect(record).toMatchObject({ type: "quote", input_data: { orderNo: j.orderNo, token: j.token, stage: "nowe", total: 41699, rev: 0 } });
         expect(j.orderNo).toMatch(/^SK-\d{4}-[A-Z2-9]{4}$/);
         const lead = mockInsert.mock.calls[0][0][0];
         expect(lead).toMatchObject({ type: "Zamówienie ze sklepu", email: "jan@test.pl", source: "google" });
-        expect(lead.details).toContain("Do zapłaty: 400 zł");
+        expect(lead.details).toContain("Do zapłaty: 416,99 zł");
         expect(lead.details).toContain("paczkomat RZE01M");
         expect(mockSendMail).toHaveBeenCalledTimes(2);
         const [owner, client] = mockSendMail.mock.calls.map((c) => c[0]);
@@ -116,7 +116,7 @@ describe("/api/shop/order bez bramki", () => {
     it("nie przyjmuje po cichu innej kwoty niż ta na ekranie", async () => {
         const res = await order({ ...ok, expectedTotal: 100 });
         expect(res.status).toBe(409);
-        expect((await res.json()).error).toContain("400 zł");
+        expect((await res.json()).error).toContain("416,99 zł");
         expect(mockSendMail).not.toHaveBeenCalled();
     });
 
@@ -146,7 +146,7 @@ describe("/api/shop/order bez bramki", () => {
         vi.stubEnv("SHOP_DEMO", "1");
         withKeys();
         const j = await (await order(ok)).json();
-        expect(j).toMatchObject({ demo: true, total: 40000 });
+        expect(j).toMatchObject({ demo: true, total: 41699 });
         expect(mockFrom).not.toHaveBeenCalled();
         expect(mockSendMail).not.toHaveBeenCalled();
         expect(mockFetch).not.toHaveBeenCalled();
@@ -164,11 +164,11 @@ describe("płatność Paynow", () => {
         const j = await (await order(ok)).json();
         expect(j).toMatchObject({ payment: "online", redirectUrl: "https://paynow.test/x" });
         const sent = paymentsBody();
-        expect(sent).toMatchObject({ amount: 40000, paymentMethodId: 2007 });
+        expect(sent).toMatchObject({ amount: 41699, paymentMethodId: 2007 });
         expect(sent.continueUrl).toBe(`http://localhost/sklep/zamowienie/potwierdzenie?nr=${j.orderNo}`);
         const row = mockInsert.mock.calls.map((c) => c[0]).find((r) => r.input_data?.kind === "platnosc");
         expect(row.type).toBe("quote"); // baza przyjmuje tylko content i quote
-        expect(row.input_data).toMatchObject({ kind: "platnosc", source: "sklep", orderNo: j.orderNo, amountGrosze: 40000, token: j.token });
+        expect(row.input_data).toMatchObject({ kind: "platnosc", source: "sklep", orderNo: j.orderNo, amountGrosze: 41699, token: j.token });
     });
 
     it("wyłączona metoda nie jest narzucana, klient wybiera u Paynow", async () => {
@@ -234,8 +234,8 @@ describe("kody rabatowe", () => {
         expect((await promo("ZIMA")).status).toBe(404);
         vi.stubEnv("SHOP_PROMO_CODES", "ZIMA:10");
         expect(await (await promo(" zima ")).json()).toEqual({ code: "ZIMA", percent: 10 });
-        const res = await order({ ...ok, promo: "zima", expectedTotal: 36000 });
-        expect((await res.json()).total).toBe(36000);
+        const res = await order({ ...ok, promo: "zima", expectedTotal: 36000 + 1699 });
+        expect((await res.json()).total).toBe(36000 + 1699);
     });
 });
 

@@ -21,9 +21,9 @@ export function siteUrl(): string {
 
 /**
  * Próg darmowej dostawy w groszach, liczony po rabatach. null = brak.
- * 290 zł: trzy koszulki (297 zł) już się łapią, a jedna bluza (249 zł) jeszcze nie.
+ * Decyzja właściciela 25.12.2026: brak, żeby nie dokładać do wysyłki (wcześniej 290 zł).
  */
-export const FREE_DELIVERY_FROM_GROSZE: number | null = 29000;
+export const FREE_DELIVERY_FROM_GROSZE: number | null = null;
 
 /** Każdy kolejny produkt druku taniej o tyle procent (obietnica z /druk i /cennik). Nigdy od projektu. */
 export const NEXT_PRINT_DISCOUNT_PERCENT = 15;
