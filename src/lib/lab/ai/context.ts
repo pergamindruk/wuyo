@@ -49,11 +49,11 @@ WIZUALIZACJE: mockup 149 zł; na zdjęciu klienta 249 zł.
 SOCIAL MEDIA: grafika 189 zł; karuzela do 6 slajdów od 279 zł; miniaturka YT 119 zł; zestaw startowy od 679 zł; pakiet 4/8/12 grafik 649/1 169/1 669 zł.
 WESELA: plan stołów 279 zł, menu weselne 229 zł, winietki 149 zł, zaproszenie 279 zł, tabliczka 119 zł, komplet 729 zł (z drukiem 849 zł).
 SKŁAD z materiałów klienta: 50% ceny projektu, min. 249 zł.
-PRACA GODZINOWA: 169 zł/h, minimum 2 h; minimum całego zlecenia 369 zł, minimum druku 129 zł.
-ZESTAWY PROJEKT + DRUK: wizytówki laminowane mat/błysk 50/100/200/500/1000 szt. 298/299/388/488/628 zł (pakiet 100 szt. 299 zł); ulotki A5 50/100/150/300 szt. 519/559/669/729 zł;
+PRACA GODZINOWA: 169 zł/h, minimum 2 h; minimum zlecenia z projektem 369 zł, sam druk od 99 zł.
+ZESTAWY PROJEKT + DRUK: wizytówki laminowane mat/błysk 50/100/200 szt. 298/299/388 zł (pakiet 100 szt. 299 zł), od 500 szt. wycena indywidualna; ulotki A5 50/100/150/300 szt. 519/559/669/729 zł;
   vouchery 50/100 szt. 359/449 zł; naklejki 50/100/200 szt. 279/349/479 zł; magnesy 50/100 szt. 449/629 zł; koperty 25/50 szt. 229/289 zł;
   menu projekt + druk od 499 zł.
-SAM DRUK (tylko z gotowego pliku): wizytówki laminowane dwustronnie 50/100/200/500/1000 szt. mat/błysk 99/139/189/289/429 zł, soft-touch 129/179/249/379/569 zł; ulotki A5 50/100/150/300 szt. 149/239/299/449 zł;
+SAM DRUK (tylko z gotowego pliku): wizytówki laminowane dwustronnie 50/100/200 szt. mat/błysk 99/139/189 zł, soft-touch 129/179/249 zł, od 500 szt. wycena indywidualna; ulotki A5 50/100/150/300 szt. 149/239/299/449 zł;
   naklejki 50/100/200 szt. 119/189/289 zł; vouchery 50/100 szt. 139/229 zł; magnesy 50/100 szt. 289/469 zł; koperty 25/50 szt. 89/149 zł;
   plakat A4 od 39 zł/szt., A3 od 49 zł/szt.
 ODZIEŻ (nadruk DTF, pełny kolor, od 1 szt.): koszulka 1 szt. 99 zł, od 5 szt. 80 zł, od 20 szt. 60 zł; bluza z kapturem 249/210/170 zł;

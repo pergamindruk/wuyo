@@ -42,7 +42,7 @@ export type PrintExtraId = "rogi" | "zlocenie";
 
 export const PRINT_EXTRAS: { id: PrintExtraId; label: string; priceLabel: string }[] = [
     { id: "rogi", label: "Zaokrąglone rogi", priceLabel: "+29 zł do zamówienia" },
-    { id: "zlocenie", label: "Złocenie albo srebrzenie jednej strony", priceLabel: "+149 zł przy 50–100 szt., +199 zł przy 200–500 szt." },
+    { id: "zlocenie", label: "Złocenie albo srebrzenie jednej strony", priceLabel: "+149 zł przy 50–100 szt., +199 zł przy 200 szt." },
 ];
 
 /** Dopłata w złotych przy danym nakładzie. null = tego wykończenia przy tym nakładzie nie ma w cenniku. */
@@ -72,9 +72,9 @@ export const PRINT_PRODUCTS: PrintProductData[] = [
         variants: [
             { qty: "50 szt.", price: "99 zł", priceNum: 99, byFinish: softTouch(129) },
             { qty: "100 szt.", price: "139 zł", priceNum: 139, designFee: 160, byFinish: softTouch(179) },
+            // Materiał to ok. 0,90 zł/szt. i nie tanieje z nakładem, więc od 500 szt. jest wycena zamiast stałej ceny.
             { qty: "200 szt.", price: "189 zł", priceNum: 189, byFinish: softTouch(249) },
-            { qty: "500 szt.", price: "289 zł", priceNum: 289, byFinish: softTouch(379) },
-            { qty: "1000 szt.", price: "429 zł", priceNum: 429, byFinish: softTouch(569) },
+            { qty: "500+ szt.", price: "wycena indywidualna", priceNum: 0 },
         ],
     },
     {

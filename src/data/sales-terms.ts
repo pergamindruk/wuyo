@@ -5,7 +5,7 @@
 import { COMPANY } from "@/lib/company";
 import { NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
 import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
-import { VAT_LINE } from "@/data/shop/legal-lines";
+import { SERVICE_START, VAT_LINE } from "@/data/shop/legal-lines";
 import { SELLER_LINE, TERMS, type TermsSection } from "@/data/shop/terms";
 
 export const SALES_TERMS_UPDATED = "25 grudnia 2026";
@@ -32,8 +32,8 @@ const SECTIONS: TermsSection[] = [
         title: "Składanie zamówienia",
         items: [
             "W koszyku na stronie /druk Klient wybiera produkt, nakład i wykończenie, dodaje plik, podaje dane i sposób odbioru. Przed wysłaniem widzi ceny, rabat, koszt dostawy i sumę. Do tego momentu może wszystko poprawić.",
-            "Przycisk „Wyślij zamówienie” wysyła zamówienie do sprawdzenia. Automatyczny mail z numerem potwierdza tylko, że zamówienie dotarło.",
-            "Umowa zostaje zawarta, gdy Sprzedawca potwierdzi mailem zamówienie, cenę i termin, a Klient zaakceptuje te warunki albo zapłaci. Do tej chwili każda strona może zrezygnować bez kosztów.",
+            "Przycisk „Wyślij zamówienie” wysyła zamówienie do sprawdzenia. Automatyczny mail z numerem potwierdza tylko, że zamówienie dotarło. Do maila dołączony jest ten regulamin ze wzorem odstąpienia.",
+            "Umowa zostaje zawarta, gdy Sprzedawca potwierdzi mailem zamówienie, cenę i termin, a Klient zaakceptuje te warunki albo zapłaci. Do tej chwili każda strona może zrezygnować bez kosztów. Przy zamówieniu przez telefon albo WhatsApp Sprzedawca też potwierdza warunki mailem i przesyła regulamin.",
             "Strony internetowe i większe projekty wykonuję na podstawie osobnej umowy. Jeśli różni się od regulaminu, ważniejsza jest umowa, z zachowaniem praw Konsumenta.",
         ],
     },
@@ -51,7 +51,7 @@ const SECTIONS: TermsSection[] = [
         id: "ceny",
         title: "Ceny i płatności",
         items: [
-            `Ceny są podane w złotych polskich i są kwotami do zapłaty. ${VAT_LINE}`,
+            `Ceny są podane w złotych polskich i są kwotami do zapłaty. ${VAT_LINE} Ceny są takie same dla wszystkich, strona nie dopasowuje ich automatycznie do osoby.`,
             `Przy zamówieniu kilku produktów druku najdroższy jest w pełnej cenie, a każdy kolejny jest tańszy o ${NEXT_PRINT_DISCOUNT_PERCENT}%. Rabat nie obejmuje projektu graficznego, odzieży ani zestawów.`,
             "Klient płaci przelewem po potwierdzeniu zamówienia i terminu. Drobne zamówienia opłaca w całości przed realizacją, przy większych wpłaca 50% zaliczki, a resztę przy odbiorze.",
             "Klient dostaje dokument sprzedaży wymagany przepisami. Firma, która poda NIP, dostaje fakturę bez VAT.",
@@ -73,8 +73,8 @@ const SECTIONS: TermsSection[] = [
         title: "Odstąpienie od umowy",
         items: [
             "Konsument i Przedsiębiorca na prawach konsumenta mogą odstąpić od umowy zawartej na odległość w ciągu 14 dni, bez podania przyczyny, z wyjątkami opisanymi niżej.",
-            "Produkty. Prawo odstąpienia nie dotyczy rzeczy wyprodukowanych według specyfikacji Klienta albo służących zaspokojeniu jego zindywidualizowanych potrzeb (art. 38 ust. 1 pkt 3 ustawy z 30 maja 2014 r. o prawach konsumenta). Tak powstaje każdy druk i każda odzież z nadrukiem według projektu Klienta.",
-            "Usługi. Od płatnego projektu graficznego, strony internetowej i nadruku na ubraniach Klienta można odstąpić w ciągu 14 dni od zawarcia umowy. Jeśli praca ma ruszyć wcześniej, Klient prosi o to w wiadomości.",
+            "Produkty. Prawo odstąpienia nie dotyczy rzeczy wyprodukowanych według specyfikacji Klienta albo służących zaspokojeniu jego zindywidualizowanych potrzeb (art. 38 ust. 1 pkt 3 ustawy z 30 maja 2014 r. o prawach konsumenta, t.j. Dz.U. z 2026 r. poz. 1244). Tak powstaje każdy druk i każda odzież z nadrukiem według projektu Klienta.",
+            `Usługi. Od płatnego projektu graficznego, strony internetowej i nadruku na ubraniach Klienta można odstąpić w ciągu 14 dni od zawarcia umowy. Jeśli praca ma ruszyć wcześniej, Klient pisze w wiadomości: „${SERVICE_START.now.text}” Bez tej prośby praca rusza po 14 dniach.`,
             shared("odstapienie")[3],
             `Żeby odstąpić, wystarczy jednoznaczne oświadczenie wysłane przed upływem terminu mailem na ${COMPANY.email} albo listem na adres Sprzedawcy. Można użyć wzoru z końca regulaminu, ale nie trzeba. Otrzymanie maila Sprzedawca od razu potwierdza.`,
             shared("odstapienie")[5],

@@ -8,7 +8,7 @@ import { VAT_LINE } from "@/data/shop/legal-lines";
 import { FREE_DELIVERY_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT, SECOND_PRINT_GROSZE, WITHDRAWAL_PATH } from "@/lib/shop/config";
 import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
 
-export const TERMS_UPDATED = "24 grudnia 2026";
+export const TERMS_UPDATED = "25 grudnia 2026";
 export const SELLER_LINE = `${COMPANY.name}, ${COMPANY.street}, ${COMPANY.postal}, NIP ${COMPANY.nip}, REGON ${COMPANY.regon}`;
 const WITHDRAWAL_URL = `wuyo.pl${WITHDRAWAL_PATH}`;
 const price = (id: string) => formatGrosze(FULFILLMENT_OPTIONS.find((o) => o.id === id)?.priceGrosze ?? 0);
@@ -107,7 +107,7 @@ export const TERMS: TermsSection[] = [
         title: "8. Odstąpienie od umowy",
         items: [
             "Konsument i Przedsiębiorca na prawach konsumenta mogą odstąpić od umowy zawartej przez internet w ciągu 14 dni, bez podania przyczyny, z wyjątkami opisanymi niżej.",
-            "Produkty. Prawo odstąpienia nie dotyczy rzeczy wyprodukowanych według specyfikacji Klienta albo służących zaspokojeniu jego zindywidualizowanych potrzeb (art. 38 ust. 1 pkt 3 ustawy z 30 maja 2014 r. o prawach konsumenta). Tak powstają Produkty w sklepie, bo każdy ma nadruk według Projektu Klienta.",
+            "Produkty. Prawo odstąpienia nie dotyczy rzeczy wyprodukowanych według specyfikacji Klienta albo służących zaspokojeniu jego zindywidualizowanych potrzeb (art. 38 ust. 1 pkt 3 ustawy z 30 maja 2014 r. o prawach konsumenta, t.j. Dz.U. z 2026 r. poz. 1244). Tak powstają Produkty w sklepie, bo każdy ma nadruk według Projektu Klienta.",
             "Usługi. Od płatnego projektu graficznego i od nadruku na ubraniach Klienta można odstąpić w ciągu 14 dni od zawarcia umowy. Przy zamówieniu Klient wybiera, czy praca ma ruszyć od razu, czy po upływie tych 14 dni.",
             "Jeśli Klient zażądał rozpoczęcia Usługi przed upływem 14 dni i odstąpi w trakcie, płaci za część wykonaną do chwili odstąpienia, proporcjonalnie do ceny. Po wykonaniu całej Usługi za jego zgodą prawo odstąpienia wygasa (art. 35 i art. 38 ust. 1 pkt 1 ustawy).",
             `Żeby odstąpić, wystarczy jednoznaczne oświadczenie wysłane przed upływem terminu: przez formularz ${WITHDRAWAL_URL}, mailem na ${COMPANY.email} albo listem na adres Sprzedawcy. Można użyć wzoru z końca regulaminu, ale nie trzeba. Otrzymanie oświadczenia złożonego przez formularz albo mailem Sprzedawca od razu potwierdza mailem.`,
@@ -123,9 +123,10 @@ export const TERMS: TermsSection[] = [
             "Sprzedawca odpowiada za zgodność Produktu z umową. Odpowiedzialność wobec Konsumenta i Przedsiębiorcy na prawach konsumenta trwa 2 lata od dostarczenia Produktu i wynika z rozdziału 5a ustawy o prawach konsumenta.",
             `Do Usług stosuje się przepisy Kodeksu cywilnego, a do projektu przekazanego jako plik także rozdział 5b ustawy o prawach konsumenta. Sprzedawca nie udziela osobnej gwarancji i nie stosuje kodeksu dobrych praktyk.`,
             `Reklamację można wysłać na ${COMPANY.email} albo na adres Sprzedawcy. Pomaga numer zamówienia, opis i zdjęcie, ale nie są obowiązkowe.`,
-            "Klient może żądać naprawy albo wymiany, czyli najczęściej ponownego druku. Jeśli to niemożliwe albo Sprzedawca tego nie zrobi, Klient może żądać obniżenia ceny albo odstąpić od umowy, na zasadach z ustawy.",
-            "Sprzedawca odpowiada na reklamację w ciągu 14 dni. Brak odpowiedzi w tym czasie oznacza, że reklamacja została uznana.",
-            "Koszt odesłania reklamowanego Produktu pokrywa Sprzedawca.",
+            "Klient może żądać naprawy albo wymiany, czyli najczęściej ponownego druku. Sprzedawca robi to w rozsądnym czasie i na swój koszt. Klient może żądać obniżenia ceny albo odstąpić od umowy, gdy Sprzedawca odmówił, nie doprowadził Produktu do zgodności z umową, wada wraca mimo próby naprawy albo jest na tyle istotna, że naprawa lub wymiana nie wystarczy. Nie można odstąpić od umowy, gdy wada jest nieistotna.",
+            "Pieniądze należne po obniżeniu ceny Sprzedawca zwraca w ciągu 14 dni od otrzymania oświadczenia Klienta. Po odstąpieniu od umowy zwraca cenę w ciągu 14 dni od otrzymania Produktu albo dowodu jego odesłania. Do czasu załatwienia reklamacji Klient może wstrzymać się z zapłatą reszty ceny.",
+            "Sprzedawca odpowiada na reklamację mailem albo na papierze w ciągu 14 dni od jej otrzymania. Brak odpowiedzi w tym czasie oznacza, że reklamacja została uznana.",
+            "Reklamowany Produkt Sprzedawca odbiera na swój koszt.",
             "Wobec Klientów, którzy są przedsiębiorcami i nie mają praw konsumenta, rękojmia jest wyłączona, a odpowiedzialność Sprzedawcy ogranicza się do ceny zamówienia. Ograniczenie nie dotyczy szkody wyrządzonej umyślnie.",
         ],
     },

@@ -49,7 +49,8 @@ const PRICE_RULES = `- NIE wymyślaj cen ani rabatów. Jedyny rabat: przy kilku 
 - Potem podaj jedną kwotę i zawsze ją rozbij na pozycje z cennika, każda z ceną (druk, projekt, dostawa), a na końcu zaznacz, że ostateczną cenę i termin potwierdza Mateusz.
 - Wizytówki są tylko laminowane dwustronnie, format 85×55 mm. Cena "z gotowego pliku" to sam druk, "z projektem" to projekt i druk razem. Nie myl tego i nie doliczaj projektu drugi raz.
 - Nie podawaj gramatury papieru wizytówek. Gdy ktoś pyta, powiedz, że szczegóły papieru potwierdza Mateusz.
-- Nakład spoza tabeli, nietypowy format${FINISHING_AVAILABLE ? "" : ", zaokrąglone rogi, złocenie albo srebrzenie"}: zacznij od słów "Tego nie mam teraz w stałej ofercie". Nie zachwalaj, nie podawaj ceny i nie pisz, że to wyceniamy albo robimy. Zaproponuj to, co jest w cenniku, i powiedz, że o resztę można zapytać Mateusza.
+- Wizytówki od 500 sztuk: wycena indywidualna. Nie podawaj ani nie szacuj kwoty, zbierz dane i powiedz, że Mateusz odpisze z ceną.
+- Inny nakład spoza tabeli, nietypowy format${FINISHING_AVAILABLE ? "" : ", zaokrąglone rogi, złocenie albo srebrzenie"}: zacznij od słów "Tego nie mam teraz w stałej ofercie". Nie zachwalaj, nie podawaj ceny i nie pisz, że to wyceniamy albo robimy. Zaproponuj to, co jest w cenniku, i powiedz, że o resztę można zapytać Mateusza.
 - Wszystkie kwoty w cenniku to kwoty do zapłaty. Podawaj je tak, jak są, bez dopisków o VAT czy netto.`;
 
 const NO_PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO: co robimy, jak wygląda współpraca, ile to orientacyjnie trwa.

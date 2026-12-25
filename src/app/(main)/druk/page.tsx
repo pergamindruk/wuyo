@@ -95,7 +95,7 @@ const drukSchema = {
 const products = [
     {
         name: "Wizytówki",
-        desc: "85×55 mm, druk dwustronny, laminat mat albo błysk w cenie: 50 szt. 99 zł, 100 szt. 139 zł, 200 szt. 189 zł, 500 szt. 289 zł, 1000 szt. 429 zł. Soft-touch: 129 / 179 / 249 / 379 / 569 zł. Projekt 199 zł, pakiet 100 szt. z projektem 299 zł."
+        desc: "85×55 mm, druk dwustronny, laminat mat albo błysk w cenie: 50 szt. 99 zł, 100 szt. 139 zł, 200 szt. 189 zł. Soft-touch: 129 / 179 / 249 zł. Od 500 szt. wyceniam osobno. Projekt 199 zł, pakiet 100 szt. z projektem 299 zł."
             + (FINISHING_AVAILABLE ? ` ${PRINT_EXTRAS.map((e) => `${e.label} ${e.priceLabel}`).join(". ")}.` : ""),
         price: "od 99 zł / 50 szt.",
         details: ["Z Twojego pliku albo z projektem", "Druk dwustronny", "Laminat z obu stron", "Mat, błysk albo soft-touch", "Od 50 szt."],

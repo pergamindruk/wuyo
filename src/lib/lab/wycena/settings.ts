@@ -9,9 +9,9 @@ export const STAWKA_H_NETTO = 130
 /** Próg ostrzeżenia: tyle musi zostać na rękę za godzinę pracy. */
 export const PROG_NA_REKE_H = 100
 
-/** Minimum całego zlecenia i minimum druku w cenie końcowej (CENNIK.md 3C: 369 / 129 zł brutto). */
+/** Minimum całego zlecenia i minimum druku w cenie końcowej (CENNIK.md 3C: 369 / 99 zł brutto; 99 zł to 50 wizytówek z pliku). */
 export const MIN_ZLECENIE_GROSZE = 36_900
-export const MIN_DRUK_GROSZE = 12_900
+export const MIN_DRUK_GROSZE = 9_900
 
 /** Skala podatkowa, pierwszy próg. Kwoty wolnej nie liczymy (wycena pokazuje zysk krańcowy). */
 export const PIT = 0.12

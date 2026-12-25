@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Wszystkie kwoty z konfiguratora (print-products.ts), więc strona nie rozjedzie się z koszykiem.
 const CARDS = PRINT_PRODUCTS.find((p) => p.id === "wizytowki")!;
-const ROWS = CARDS.variants.map((v) => ({
+const ROWS = CARDS.variants.filter((v) => v.priceNum > 0).map((v) => ({
     qty: v.qty,
     standard: priceFor(CARDS, v, false, "mat"),
     standardDesign: priceFor(CARDS, v, true, "mat"),
@@ -159,7 +159,7 @@ export default function LaminatedCardsPage() {
                         </dl>
                     )}
                     <p className="text-sm text-white/65">
-                        Ceny brutto, do zapłaty. Projekt kosztuje {zl(CARD_DESIGN_FEE)}, w pakiecie {PACK.qty} {zl(PACK.standardDesign - PACK.standard)}. W cenie projektu są dwie rundy poprawek.
+                        Ceny brutto, do zapłaty. Projekt kosztuje {zl(CARD_DESIGN_FEE)}, w pakiecie {PACK.qty} {zl(PACK.standardDesign - PACK.standard)}. W cenie projektu są dwie rundy poprawek. Od 500 sztuk wyceniam osobno i mówię wprost, jeśli taniej wyjdzie w dużej drukarni.
                     </p>
                 </div>
             </section>

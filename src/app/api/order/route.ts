@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail, FROM_NOTIFICATION, FROM_CLIENT, TO_MATEUSZ } from "@/lib/email";
 import { shopDemo } from "@/lib/shop/config";
+import { salesTermsAttachmentHtml } from "@/lib/shop/email";
+import { SERVICE_START } from "@/data/shop/legal-lines";
 import { rateLimit, getClientIp, LIMITS } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { escapeHtml, isValidEmail, isHoneypotTripped, normalizeEmail } from "@/lib/sanitize";
@@ -256,6 +258,9 @@ function buildAutoReplyHtml(d: OrderData): string {
                 <p style="color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin: 0 0 8px 0;">Co dalej:</p>
                 <ol style="list-style:none; margin:0 0 24px 0; padding:0;">${steps}</ol>
 
+                ${d.items.some((i) => i.withDesign) ? `<p style="color:#94a3b8; font-size:13px; line-height:1.7; margin:0 0 16px 0;">Projekt graficzny to usługa. Jeśli kupujesz prywatnie, możesz od niej odstąpić w ciągu 14 dni od zawarcia umowy. Chcesz, żebym zaczął wcześniej? Odpisz na tego maila: „${escapeHtml(SERVICE_START.now.text)}”</p>` : ""}
+                <p style="color:#94a3b8; font-size:13px; line-height:1.7; margin:0 0 24px 0;">W załączniku masz regulamin ze wzorem odstąpienia od umowy. Zachowaj go razem z tym mailem.</p>
+
                 <!-- CTA box -->
                 <div style="background:#1e293b; border:1px solid #d99e28; border-radius:12px; padding:20px 24px; margin-bottom:28px;">
                     <p style="color:#d99e28; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin:0 0 6px 0;">Masz pytanie na już?</p>
@@ -423,6 +428,7 @@ export async function POST(req: NextRequest) {
                 to: data.email,
                 subject: `${firstName}, dostałem Twoje zamówienie ${data.orderNo}`,
                 html: buildAutoReplyHtml(data),
+                attachments: [{ filename: "regulamin-wuyo.html", content: Buffer.from(salesTermsAttachmentHtml(), "utf8") }],
             }, "zamowienie-autoodpowiedz");
         } catch (error) {
             console.error("Zamówienie: autoodpowiedź nie wyszła, powiadomienie doszło:", error);

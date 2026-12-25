@@ -241,7 +241,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                         }`}
                     >
                         Zamawiam z projektem
-                        {withDesign !== true && (
+                        {withDesign !== true && selectedVariant?.priceNum !== 0 && (
                             <span className="block text-xs text-white/50 font-normal">+{designFee} zł</span>
                         )}
                     </button>
@@ -280,7 +280,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                             </div>
                         )}
                         {selectedVariant!.priceNum === 0 && (
-                            <p className="text-white/50 text-xs text-center">wycena indywidualna po kontakcie</p>
+                            <p className="text-white/50 text-xs text-center">Wycena indywidualna po kontakcie. Dokładną liczbę sztuk wpisz w uwagach do zamówienia.</p>
                         )}
 
                         <button

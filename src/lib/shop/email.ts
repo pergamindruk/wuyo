@@ -5,7 +5,8 @@ import { formatFileSize, formatGrosze } from "@/lib/print-order";
 import type { PricedCart, PricedLine } from "@/lib/shop/pricing";
 import { orderPath, trackingUrl, type OrderRecord, type Stage } from "@/lib/shop/order-model";
 import { NO_RETURN_LINE, SERVICE_LINE, SERVICE_START, VAT_LINE, type ServiceStart } from "@/data/shop/legal-lines";
-import { SELLER_LINE, TERMS, TERMS_UPDATED, WITHDRAWAL_FORM, WITHDRAWAL_FORM_NOTE } from "@/data/shop/terms";
+import { SELLER_LINE, TERMS, TERMS_UPDATED, WITHDRAWAL_FORM, WITHDRAWAL_FORM_NOTE, type TermsSection } from "@/data/shop/terms";
+import { SALES_TERMS, SALES_TERMS_UPDATED } from "@/data/sales-terms";
 
 export type ShopOrder = {
     orderNo: string;
@@ -228,11 +229,20 @@ export function withdrawalClientHtml(w: Withdrawal): string {
 <p style="margin:22px 0 0;">Mateusz, WUYO</p>`);
 }
 
-/** Regulamin jako plik HTML do załącznika. */
-export function termsAttachmentHtml(): string {
-    const sections = TERMS.map((s) => `<h2>${escapeHtml(s.title)}</h2>${s.items.map((i) => `<p>${escapeHtml(i)}</p>`).join("")}`).join("");
-    return `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Regulamin sklepu WUYO</title>
+/** Regulamin jako plik HTML do załącznika (trwały nośnik, art. 21 ustawy o prawach konsumenta). */
+function termsHtml(title: string, updated: string, terms: TermsSection[], formNote?: string): string {
+    const sections = terms.map((s) => `<h2>${escapeHtml(s.title)}</h2>${s.items.map((i) => `<p>${escapeHtml(i)}</p>`).join("")}`).join("");
+    return `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>${title}</title>
 <style>body{font-family:Arial,sans-serif;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.6;color:#1c1b17}h2{margin-top:28px;font-size:18px}</style></head>
-<body><h1>Regulamin sklepu WUYO</h1><p>Obowiązuje od: ${TERMS_UPDATED}</p>${sections}
-<h2>Wzór odstąpienia od umowy</h2><p>${escapeHtml(WITHDRAWAL_FORM_NOTE)}</p>${WITHDRAWAL_FORM.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</body></html>`;
+<body><h1>${title}</h1><p>Obowiązuje od: ${updated}</p>${sections}
+<h2>Wzór odstąpienia od umowy</h2>${formNote ? `<p>${escapeHtml(formNote)}</p>` : ""}${WITHDRAWAL_FORM.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</body></html>`;
+}
+
+export function termsAttachmentHtml(): string {
+    return termsHtml("Regulamin sklepu WUYO", TERMS_UPDATED, TERMS, WITHDRAWAL_FORM_NOTE);
+}
+
+/** Regulamin zamówień z koszyka na /druk, do maila z /api/order. */
+export function salesTermsAttachmentHtml(): string {
+    return termsHtml("Regulamin sprzedaży i reklamacji WUYO", SALES_TERMS_UPDATED, SALES_TERMS);
 }
