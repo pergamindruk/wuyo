@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Tag, X, Loader2, CheckCircle, AlertCircle, Phone, MessageCircle } from "lucide-react";
 import { trackOrderSubmit } from "@/lib/tracking";
 import { COMPANY } from "@/lib/company";
+import { SALES_TERMS_PATH } from "@/lib/shop/config";
 import { clearCart, type CartItem } from "@/lib/cart-store";
 import { PRINT_EXTRAS, nextPrintDiscountGrosze } from "@/data/print-products";
 import {
@@ -690,7 +691,8 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                         <Link href="/polityka-prywatnosci" className="underline hover:text-white">Polityka prywatności</Link>
                                     </p>
                                     <p>
-                                        Drukuję na indywidualne zamówienie, więc nie ma tu 14 dni na odstąpienie od umowy (art. 38 ustawy o prawach konsumenta). Gdy coś jest źle wydrukowane, zgłoś reklamację na kontakt@wuyo.pl.
+                                        Druk powstaje na indywidualne zamówienie, więc nie ma przy nim 14 dni na odstąpienie od umowy (art. 38 ustawy o prawach konsumenta). Gdy coś jest źle wydrukowane, zgłoś reklamację na kontakt@wuyo.pl. Zasady, także dla projektu graficznego, są w{" "}
+                                        <Link href={SALES_TERMS_PATH} className="underline hover:text-white">regulaminie</Link>.
                                     </p>
                                 </div>
                             </form>

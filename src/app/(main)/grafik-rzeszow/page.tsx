@@ -227,7 +227,7 @@ export default function GrafikRzeszowPage() {
                         <span className="text-gold">w&nbsp;Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projektuję logo od 1 299 zł, ulotki i menu od 239 zł, wizytówki i grafiki do internetu dla firm z Rzeszowa, Boguchwały, Łańcuta i okolic. Małe nakłady druku i nadruki na odzież robię u siebie. Cenę podaję przed startem, a rozmawiasz ze mną, nie z działem obsługi.
+                        Projektuję logo od 1 299 zł, ulotki od 239 zł, menu A4 za 349 zł, wizytówki i grafiki do internetu dla firm z Rzeszowa, Boguchwały, Łańcuta i okolic. Małe nakłady druku i nadruki na odzież robię u siebie. Cenę podaję przed startem, a rozmawiasz ze mną, nie z działem obsługi.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">

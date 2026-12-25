@@ -26,6 +26,8 @@ import {
 import { Spotlight } from "@/components/ui/spotlight";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { DeliveryPayment } from "@/components/DeliveryPayment";
+import { TurnaroundNote } from "@/components/TurnaroundNote";
 import { ContactBrief } from "@/components/ContactBrief";
 import { Suspense } from "react";
 import { BUSINESS_REF } from "@/lib/business-schema";
@@ -638,6 +640,9 @@ export default function OdziezPage() {
                     </AnimatedSection>
                 </div>
             </section>
+
+            <DeliveryPayment />
+            <TurnaroundNote ids={["odziez"]} className="max-w-5xl mx-auto px-6 md:px-12 pb-16" />
 
             {/* Opinie */}
             <TestimonialsSection />

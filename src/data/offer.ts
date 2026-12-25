@@ -143,10 +143,13 @@ export const COMBO_PACKAGES: ComboPackage[] = [
 
 // ─── Grafika ───────────────────────────────────────────────────────────────
 
+/** Menu restauracyjne (decyzja właściciela 25.12.2026). Jedno źródło dla /druk, /cennik i czatu, kwoty w groszach. */
+export const MENU_PRICES = { design: 34900, withPrint: 49900 };
+
 export const DESIGN_ROWS = [
     { name: "Logo i podstawowa identyfikacja", note: "3 kierunki do wyboru, pliki do druku i internetu", price: "od 1 299 zł" },
     { name: "Projekt ulotki", price: "od 239 zł" },
-    { name: "Projekt menu A4", price: "349 zł" },
+    { name: "Projekt menu A4", note: `sam projekt; projekt z drukiem od ${formatPln(MENU_PRICES.withPrint)}`, price: formatPln(MENU_PRICES.design) },
     { name: "Projekt plakatu", price: "439 zł" },
     { name: "Projekt baneru do 3 m²", note: "sam projekt i plik do dowolnej drukarni, większe formaty 489–809 zł", price: "od 439 zł" },
     { name: "Projekt roll-upu", note: "sam projekt i plik do druku", price: "409 zł" },

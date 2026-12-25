@@ -8,6 +8,7 @@ import { CheckCircle2, ArrowRight, Layers, FileText, Palette, Type } from "lucid
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { Spotlight } from "@/components/ui/spotlight";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { TurnaroundNote } from "@/components/TurnaroundNote";
 import { ContactBrief } from "@/components/ContactBrief";
 import { Suspense } from "react";
 import { alternatesFor } from "@/lib/i18n";
@@ -529,6 +530,8 @@ export default function LogoPage() {
                     </div>
                 </div>
             </section>
+
+            <TurnaroundNote ids={["logo"]} className="max-w-4xl mx-auto px-6 md:px-12 pb-16 text-center" />
 
             {/* Opinie */}
             <TestimonialsSection />

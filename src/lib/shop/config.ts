@@ -40,6 +40,8 @@ export const DELIVERY_PATH = "/sklep/zamowienie/dostawa";
 export const PAYMENT_PATH = "/sklep/zamowienie/platnosc";
 export const CONFIRMATION_PATH = "/sklep/zamowienie/potwierdzenie";
 export const TERMS_PATH = "/sklep/regulamin";
+/** Regulamin zamówień spoza sklepu (koszyk na /druk, mail, WhatsApp). */
+export const SALES_TERMS_PATH = "/regulamin";
 export const RETURNS_PATH = "/sklep/zwroty";
 export const WITHDRAWAL_PATH = "/sklep/odstapienie";
 export const DELIVERY_INFO_PATH = "/sklep/dostawa";

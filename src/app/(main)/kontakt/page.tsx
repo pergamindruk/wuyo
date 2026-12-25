@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Mail, MessageCircle, Phone, Clock, MapPin } from "lucide-react";
 import { seoMeta } from "@/lib/seo-overrides";
+import { DeliveryPayment } from "@/components/DeliveryPayment";
 import { ContactBrief } from "@/components/ContactBrief";
 import { BUSINESS_REF } from "@/lib/business-schema";
 import { COMPANY } from "@/lib/company";
@@ -143,6 +144,7 @@ export default function KontaktPage() {
                     </p>
                 </div>
             </section>
+            <DeliveryPayment className="px-6 md:px-12 pb-12" />
             <Suspense fallback={null}>
                 <ContactBrief />
             </Suspense>

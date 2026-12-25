@@ -5,7 +5,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { ConsentSettingsLink } from "@/components/ConsentSettingsLink";
 import { route, type Locale, type RouteKey } from "@/lib/i18n";
 import { COMPANY } from "@/lib/company";
-import { SHOP_HOME, SHOP_LAUNCHED, TERMS_PATH } from "@/lib/shop/config";
+import { SALES_TERMS_PATH, SHOP_HOME, SHOP_LAUNCHED, TERMS_PATH } from "@/lib/shop/config";
 
 const T = {
     pl: {
@@ -92,6 +92,9 @@ export function Footer({ locale = "pl" }: { locale?: Locale }) {
                         sięgały prawego rogu, gdzie leżą dymek czatu i „na górę". */}
                     <div className="flex flex-col items-center sm:flex-row sm:gap-6">
                         <Link href={r("privacy")} className="py-2 hover:text-white/60 transition-colors">{t.prywatnosc}</Link>
+                        {locale === "pl" && (
+                            <Link href={SALES_TERMS_PATH} className="py-2 hover:text-white transition-colors">Regulamin sprzedaży i reklamacji</Link>
+                        )}
                         <ConsentSettingsLink className="cursor-pointer py-2 hover:text-white/60 transition-colors" label={locale === "en" ? "Cookie settings" : "Ustawienia ciasteczek"} />
                     </div>
                 </div>

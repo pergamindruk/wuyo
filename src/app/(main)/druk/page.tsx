@@ -12,6 +12,10 @@ import { ContactBrief } from "@/components/ContactBrief";
 import { Suspense } from "react";
 import { BUSINESS_REF } from "@/lib/business-schema";
 import { alternatesFor } from "@/lib/i18n";
+import { MENU_PRICES, formatPln } from "@/data/offer";
+import { FINISHING_AVAILABLE, PRINT_EXTRAS } from "@/data/print-products";
+import { DeliveryPayment } from "@/components/DeliveryPayment";
+import { TurnaroundNote } from "@/components/TurnaroundNote";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
@@ -91,7 +95,8 @@ const drukSchema = {
 const products = [
     {
         name: "Wizytówki",
-        desc: "85×55 mm, druk dwustronny, laminat mat albo błysk w cenie: 50 szt. 99 zł, 100 szt. 139 zł, 200 szt. 189 zł, 500 szt. 289 zł, 1000 szt. 429 zł. Soft-touch: 129 / 179 / 249 / 379 / 569 zł. Projekt 199 zł, pakiet 100 szt. z projektem 299 zł.",
+        desc: "85×55 mm, druk dwustronny, laminat mat albo błysk w cenie: 50 szt. 99 zł, 100 szt. 139 zł, 200 szt. 189 zł, 500 szt. 289 zł, 1000 szt. 429 zł. Soft-touch: 129 / 179 / 249 / 379 / 569 zł. Projekt 199 zł, pakiet 100 szt. z projektem 299 zł."
+            + (FINISHING_AVAILABLE ? ` ${PRINT_EXTRAS.map((e) => `${e.label} ${e.priceLabel}`).join(". ")}.` : ""),
         price: "od 99 zł / 50 szt.",
         details: ["Z Twojego pliku albo z projektem", "Druk dwustronny", "Laminat z obu stron", "Mat, błysk albo soft-touch", "Od 50 szt."],
     },
@@ -109,8 +114,9 @@ const products = [
     },
     {
         name: "Menu restauracyjne",
-        desc: "Karta dań z czytelnymi cenami i układem, który prowadzi wzrok gościa do dań, na których Ci zależy.",
-        price: "od 499 zł",
+        desc: "Karta dań z czytelnymi cenami i układem, który prowadzi wzrok gościa do dań, na których Ci zależy. " +
+            `Sam projekt menu A4 kosztuje ${formatPln(MENU_PRICES.design)}, projekt z drukiem od ${formatPln(MENU_PRICES.withPrint)}.`,
+        price: `od ${formatPln(MENU_PRICES.withPrint)}`,
         details: ["Projekt graficzny", "Format A4 / A5 lub niestandardowy", "Druk dwustronny", "Laminowanie opcjonalne", "Od 1 szt."],
     },
     {
@@ -281,6 +287,9 @@ export default function DrukPage() {
             {/* Zamawianie druku — przeniesione ze strony głównej, bo tutaj
                 trafia klient, który już wie, że chce druk. */}
             <PackagesSection />
+
+            <DeliveryPayment />
+            <TurnaroundNote ids={["wizytowki", "ulotki", "vouchery", "naklejki"]} className="max-w-5xl mx-auto px-6 md:px-12 pb-16" />
 
             {/* Opinie */}
             <TestimonialsSection />

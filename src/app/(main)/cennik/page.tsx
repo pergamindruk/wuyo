@@ -7,6 +7,8 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import { PageFaq } from "@/components/PageFaq";
 import { PrintModeSwitch } from "@/components/home/PrintModeSwitch";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
+import { FINISHING_AVAILABLE, PRINT_EXTRAS } from "@/data/print-products";
+import { DeliveryPayment } from "@/components/DeliveryPayment";
 import { faqPageSchema } from "@/lib/faq-schema";
 import { whatsappLink } from "@/lib/whatsapp";
 import {
@@ -217,6 +219,11 @@ export default function PricingPage() {
                         <PrintModeSwitch rows={rows} />
                         <p className="text-white/60 text-xs mt-3">Plakaty A4 od 39 zł/szt., A3 od 49 zł/szt. Większe nakłady wyceniam po jednej wiadomości.</p>
                     </AnimatedSection>
+                    {FINISHING_AVAILABLE && (
+                        <AnimatedSection className="mb-6">
+                            <PriceList title="Dodatki do wizytówek" items={PRINT_EXTRAS.map((e) => ({ name: e.label, price: e.priceLabel }))} />
+                        </AnimatedSection>
+                    )}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
                         <AnimatedSection delay={0.05} className="h-full">
                             <div className="glass-card h-full p-6">
@@ -341,6 +348,7 @@ export default function PricingPage() {
                 </AnimatedSection>
             </div>
 
+            <DeliveryPayment className="px-2 md:px-4 pb-12 relative z-10" />
             <PageFaq items={PRICING_FAQ} title="Najczęstsze pytania o zamówienie" />
 
             <script
