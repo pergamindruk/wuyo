@@ -16,6 +16,8 @@ export type CartItem = {
     withDesign: boolean;
     /** Laminat, tylko tam, gdzie jest wybór. */
     finish?: string;
+    /** Id dodatków (rogi, złocenie), gdy są w ofercie. */
+    extras?: string[];
     designFee: number;
 };
 
@@ -41,7 +43,8 @@ function isCartItem(v: unknown): v is CartItem {
         typeof r.priceNum === "number" &&
         typeof r.withDesign === "boolean" &&
         typeof r.designFee === "number" &&
-        (r.finish === undefined || typeof r.finish === "string")
+        (r.finish === undefined || typeof r.finish === "string") &&
+        (r.extras === undefined || (Array.isArray(r.extras) && r.extras.every((e) => typeof e === "string")))
     );
 }
 

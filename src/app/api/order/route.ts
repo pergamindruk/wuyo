@@ -5,12 +5,13 @@ import { rateLimit, getClientIp, LIMITS } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { escapeHtml, isValidEmail, isHoneypotTripped, normalizeEmail } from "@/lib/sanitize";
 import { sourceForVisitor, visitorId } from "@/lib/visitor";
-import { pricedLine, type PricedLine } from "@/data/print-products";
+import { nextPrintDiscountGrosze, pricedLine, type PricedLine } from "@/data/print-products";
 import {
     ORDER_FILE_BUCKET,
     ORDER_FILE_PREFIX,
     ORDER_STEPS,
     PACZKOMAT_B_GROSZE,
+    PAYMENT_NOTE,
     formatFileSize,
     formatGrosze,
 } from "@/lib/print-order";
@@ -60,20 +61,23 @@ function priceLabel(item: PricedLine): string {
 
 function variantLabel(item: PricedLine): string {
     const finish = item.finish ? `, laminat ${item.finish}` : "";
-    return `${item.qty}${finish}, ${item.withDesign ? "z projektem" : "bez projektu"}`;
+    const extras = item.extras?.length ? `, ${item.extras.join(", ").toLowerCase()}` : "";
+    return `${item.qty}${finish}${extras}, ${item.withDesign ? "z projektem" : "bez projektu"}`;
 }
 
 /** Kwoty w groszach: druk i projekt są w pełnych złotych, dostawa z groszami. */
-type Totals = { products: number; design: number; delivery: number; total: number; hasCustom: boolean };
+type Totals = { products: number; design: number; discount: number; delivery: number; total: number; hasCustom: boolean };
 
 function totalsOf(items: PricedLine[], deliveryGrosze: number): Totals {
     const items100 = items.reduce((s, i) => s + i.priceNum, 0) * 100;
     const design = items.reduce((s, i) => s + i.designNum, 0) * 100;
+    const discount = nextPrintDiscountGrosze(items);
     return {
         products: items100 - design,
         design,
+        discount,
         delivery: deliveryGrosze,
-        total: items100 + deliveryGrosze,
+        total: items100 - discount + deliveryGrosze,
         hasCustom: items.some((i) => i.priceNum === 0),
     };
 }
@@ -84,7 +88,7 @@ function buildDetailsBase(d: Omit<OrderData, "orderNo">): string {
     const lines = d.items.map((i) => `${i.productName} (${variantLabel(i)}): ${priceLabel(i)}`).join("; ");
     const t = totalsOf(d.items, d.deliveryGrosze);
     const sum = t.total > 0 ? `${formatGrosze(t.total)}${t.hasCustom ? " + pozycje z wyceną indywidualną" : ""}` : "do wyceny";
-    const rabat = d.items.length >= 2 ? " | Rabat -15% na każdy kolejny produkt do ustalenia" : "";
+    const rabat = t.discount > 0 ? ` | Rabat 15% na kolejny druk (policzony w sumie): -${formatGrosze(t.discount)}` : "";
     const pliki = d.files.length ? d.files.map((f) => f.path).join(", ") : "brak";
     return (
         `Pozycje: ${lines} | Suma orientacyjna: ${sum}${rabat} | Telefon: ${d.phone} | ` +
@@ -104,13 +108,13 @@ function sumRowsHtml(t: Totals, color: string, muted: string): string {
     return `<table style="width:100%; border-collapse:collapse; margin: 0 0 8px 0;">
         ${row("Druk", t.products > 0 ? formatGrosze(t.products) : "do wyceny")}
         ${row("Projekt", formatGrosze(t.design))}
+        ${t.discount > 0 ? row("Rabat 15% na kolejny druk", `-${formatGrosze(t.discount)}`) : ""}
         ${row("Dostawa", formatGrosze(t.delivery))}
         ${row("Razem", t.total > 0 ? `${formatGrosze(t.total)}${t.hasCustom ? " + wycena" : ""}` : "do wyceny", true)}
     </table>`;
 }
 
 function buildOrderHtml(d: OrderData): string {
-    const hasMultiple = d.items.length >= 2;
     const t = totalsOf(d.items, d.deliveryGrosze);
 
     const itemRows = d.items
@@ -125,13 +129,6 @@ function buildOrderHtml(d: OrderData): string {
             </tr>`
         )
         .join("");
-
-    const discountRow = hasMultiple
-        ? `<tr>
-                <td colspan="2" style="padding: 10px 14px; color: #FFD700; font-size: 13px; font-style: italic; border-bottom: 1px solid #2a2a3e;">Rabat -15% na każdy kolejny produkt</td>
-                <td style="padding: 10px 14px; color: #FFD700; font-size: 13px; text-align: right; border-bottom: 1px solid #2a2a3e;">do ustalenia</td>
-            </tr>`
-        : "";
 
     const info = (label: string, value: string) =>
         `<p style="color:#aaa; font-size:13px; margin:0 0 6px 0;">${label}: <strong style="color:#eee;">${value}</strong></p>`;
@@ -186,7 +183,6 @@ function buildOrderHtml(d: OrderData): string {
                     </thead>
                     <tbody>
                         ${itemRows}
-                        ${discountRow}
                     </tbody>
                 </table>
 
@@ -204,7 +200,6 @@ function buildOrderHtml(d: OrderData): string {
 
 function buildAutoReplyHtml(d: OrderData): string {
     const firstName = escapeHtml(d.name.split(" ")[0] ?? "Hej");
-    const hasMultiple = d.items.length >= 2;
     const t = totalsOf(d.items, d.deliveryGrosze);
 
     const itemList = d.items
@@ -244,7 +239,7 @@ function buildAutoReplyHtml(d: OrderData): string {
                     Hej <strong style="color:#d99e28;">${firstName}</strong>!
                 </p>
                 <p style="color: #94a3b8; font-size: 15px; line-height: 1.8; margin: 0 0 20px 0;">
-                    Dostałem Twoje zamówienie druku. Nic jeszcze nie płacisz. Najpierw sprawdzę plik i zamówienie, potem odezwę się w ciągu <strong style="color:#d99e28;">24 godzin</strong> z ceną i terminem.
+                    Dostałem Twoje zamówienie druku. Najpierw sprawdzę plik i zamówienie, potem odezwę się z potwierdzeniem i terminem, zwykle w ciągu <strong style="color:#d99e28;">24 godzin</strong> w dni robocze. ${PAYMENT_NOTE}
                 </p>
 
                 <!-- Items -->
@@ -257,16 +252,6 @@ function buildAutoReplyHtml(d: OrderData): string {
                     d.fulfillment === "paczkomat" ? `<br/><span style="font-size:12px; color:#64748b;">${escapeHtml(formatGrosze(PACZKOMAT_B_GROSZE))}, gdy paczka nie zmieści się w gabaryt A. Potwierdzę przed wysyłką.</span>` : ""
                 }</p>
                 ${filesLine}
-
-                ${
-                    hasMultiple
-                        ? `<div style="background: #1e293b; border: 1px solid #d99e28; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px;">
-                            <p style="color: #d99e28; font-size: 13px; font-weight: 700; margin: 0;">
-                                Rabat -15% na każdy kolejny produkt zostanie uwzględniony w wycenie finalnej.
-                            </p>
-                           </div>`
-                        : ""
-                }
 
                 <p style="color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin: 0 0 8px 0;">Co dalej:</p>
                 <ol style="list-style:none; margin:0 0 24px 0; padding:0;">${steps}</ol>

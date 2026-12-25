@@ -153,11 +153,14 @@ export default function DrukPage() {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link
-                            href="/#kontakt"
+                            href="#pakiety"
                             className="btn-gold px-10 py-4 inline-flex items-center justify-center gap-3 group shadow-[0_0_20px_rgba(255,235,82,0.4)] hover:shadow-[0_0_40px_rgba(255,235,82,0.6)]"
                         >
-                            <span className="font-bold text-lg text-navy">Zamów wycenę</span>
+                            <span className="font-bold text-lg text-navy">Zamów druk</span>
                             <ArrowRight size={20} className="text-navy group-hover:translate-x-1 transition-transform" />
+                        </Link>
+                        <Link href="#kontakt" className="px-10 py-4 inline-flex items-center justify-center rounded-full border border-gold/40 font-bold text-white hover:border-gold hover:text-gold transition-colors">
+                            Zapytaj o wycenę
                         </Link>
                     </div>
                 </AnimatedSection>

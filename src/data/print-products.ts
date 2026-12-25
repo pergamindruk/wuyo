@@ -6,6 +6,8 @@
 // żeby suma równała się kwocie „z projektem” z CZĘŚCI 3B. Domyślna wartość
 // produktu: cena projektu z CZĘŚCI 1.2 w brutto (3C).
 
+import { NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
+
 /** Cena druku i projektu przy wykończeniu droższym niż standardowe. */
 export type FinishPrice = { priceNum: number; designFee: number };
 
@@ -26,7 +28,30 @@ export type PrintProductData = {
     variants: PrintVariant[];
     /** Wykończenia do wyboru. Pierwsze jest domyślne, droższe mają cenę w `byFinish`. */
     finishes?: readonly string[];
+    /** Płatne wykończenia do zamówienia (rogi, złocenie). Widoczne dopiero przy FINISHING_AVAILABLE. */
+    extras?: readonly PrintExtraId[];
 };
+
+// ─── Zaokrąglone rogi i złocenie ───
+// Ceny ustalone 25.12.2026, ale sprzęt z dotacji nie jest jeszcze kupiony, a usług bez sprzętu nie pokazujemy
+// jako dostępnych. Po uruchomieniu sprzętu wystarczy zmienić na true: opcje pojawią się naraz
+// w konfiguratorze na /druk, w koszyku, na /cennik, na /wizytowki-laminowane, w kalkulatorze i w czacie.
+export const FINISHING_AVAILABLE: boolean = false;
+
+export type PrintExtraId = "rogi" | "zlocenie";
+
+export const PRINT_EXTRAS: { id: PrintExtraId; label: string; priceLabel: string }[] = [
+    { id: "rogi", label: "Zaokrąglone rogi", priceLabel: "+29 zł do zamówienia" },
+    { id: "zlocenie", label: "Złocenie albo srebrzenie jednej strony", priceLabel: "+149 zł przy 50–100 szt., +199 zł przy 200–500 szt." },
+];
+
+/** Dopłata w złotych przy danym nakładzie. null = tego wykończenia przy tym nakładzie nie ma w cenniku. */
+export function extraPrice(id: PrintExtraId, qty: string): number | null {
+    if (id === "rogi") return 29;
+    const pieces = parseInt(qty, 10);
+    if (pieces <= 100) return 149;
+    return pieces <= 500 ? 199 : null;
+}
 
 export const LAMINATE_FINISHES = ["błysk", "mat", "soft-touch"] as const;
 
@@ -43,6 +68,7 @@ export const PRINT_PRODUCTS: PrintProductData[] = [
         // 100 szt. mat/błysk z projektem to pakiet 299 zł (139 + 160).
         id: "wizytowki", name: "Wizytówki", note: "85×55 mm, laminowane dwustronnie", designFee: CARD_DESIGN_FEE,
         finishes: LAMINATE_FINISHES,
+        extras: ["rogi", "zlocenie"],
         variants: [
             { qty: "50 szt.", price: "99 zł", priceNum: 99, byFinish: softTouch(129) },
             { qty: "100 szt.", price: "139 zł", priceNum: 139, designFee: 160, byFinish: softTouch(179) },
@@ -116,6 +142,28 @@ export function priceFor(product: PrintProductData, variant: PrintVariant, withD
     return printPriceFor(variant, finish) + (withDesign ? designFeeFor(product, variant, finish) : 0);
 }
 
+/** Wykończenia, które da się teraz zamówić przy tym nakładzie. */
+export function availableExtras(product: PrintProductData, variant: PrintVariant | null): { id: PrintExtraId; label: string; price: number }[] {
+    if (!FINISHING_AVAILABLE || !variant || variant.priceNum === 0) return [];
+    return PRINT_EXTRAS.flatMap((e) => {
+        const price = product.extras?.includes(e.id) ? extraPrice(e.id, variant.qty) : null;
+        return price === null ? [] : [{ id: e.id, label: e.label, price }];
+    });
+}
+
+/**
+ * Rabat w groszach: najdroższy druk w pełnej cenie, każdy kolejny o 15% taniej, projekt bez rabatu.
+ * Ta sama zasada co w sklepie (lib/shop/pricing.ts) i w regulaminie. Używa jej podgląd w koszyku i /api/order.
+ */
+export function nextPrintDiscountGrosze(lines: { priceNum: number; designNum: number }[]): number {
+    return lines
+        .filter((l) => l.priceNum > 0)
+        .map((l) => (l.priceNum - l.designNum) * 100)
+        .sort((a, b) => b - a)
+        .slice(1)
+        .reduce((sum, goods) => sum + Math.round((goods * NEXT_PRINT_DISCOUNT_PERCENT) / 100), 0);
+}
+
 export type PricedLine = {
     productId: string;
     productName: string;
@@ -123,6 +171,8 @@ export type PricedLine = {
     withDesign: boolean;
     /** Wybrany laminat, tylko dla produktów z `finishes`. */
     finish?: string;
+    /** Nazwy wybranych dodatków, gdy są w ofercie. */
+    extras?: string[];
     priceNum: number;
     /** Część ceny za projekt (0 bez projektu albo przy wycenie indywidualnej). */
     designNum: number;
@@ -142,13 +192,16 @@ export function pricedLine(raw: unknown): PricedLine | null {
     const withDesign = r.withDesign === true;
     // Koszyk zapisany przed wprowadzeniem wyboru nie ma wykończenia: wtedy domyślne.
     const finish = product.finishes?.find((f) => f === r.finish) ?? product.finishes?.[0];
+    const wanted = Array.isArray(r.extras) ? r.extras : [];
+    const extras = availableExtras(product, variant).filter((e) => wanted.includes(e.id));
     return {
         productId: product.id,
         productName: product.name,
         qty: variant.qty,
         withDesign,
         ...(finish ? { finish } : {}),
-        priceNum: priceFor(product, variant, withDesign, finish),
+        ...(extras.length ? { extras: extras.map((e) => e.label) } : {}),
+        priceNum: priceFor(product, variant, withDesign, finish) + extras.reduce((s, e) => s + e.price, 0),
         designNum: withDesign && variant.priceNum > 0 ? designFeeFor(product, variant, finish) : 0,
     };
 }

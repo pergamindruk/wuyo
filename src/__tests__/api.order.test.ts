@@ -106,6 +106,14 @@ describe("/api/order", () => {
         }
     });
 
+    it("TC-1c rabat 15% na kolejny druk jest policzony w sumie", async () => {
+        const items = [{ productId: "wizytowki", qty: "100 szt.", withDesign: true }, { productId: "vouchery", qty: "100 szt.", withDesign: true }];
+        await POST(makeReq({ ...ok, items }));
+        // 299 + 449 - 15% ze 139 zł
+        expect(mockInsert.mock.calls[0][0][0].details).toContain("Suma orientacyjna: 727,15 zł");
+        expect(mockSendMail.mock.calls[1][0].html).toContain("-20,85 zł");
+    });
+
     it("TC-2 odrzuca pozycję spoza oferty i niczego nie zapisuje", async () => {
         const res = await POST(makeReq({ ...ok, items: [{ productId: "wizytowki", qty: "1 szt.", priceNum: 1 }] }));
         expect(res.status).toBe(400);

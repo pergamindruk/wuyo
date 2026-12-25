@@ -10,7 +10,7 @@ import { addToCart, removeFromCart, useCart, CART_OPEN_EVENT, type CartItem } fr
 import { addLines, legacyToLine } from "@/lib/shop/cart";
 import { CART_PATH, SHOP_LAUNCHED, TEAM_PATH } from "@/lib/shop/config";
 import { CartDrawer, EMPTY_ORDER_FORM, type OrderForm } from "@/components/print/CartDrawer";
-import { PRINT_PRODUCTS, designFeeFor, priceFor, printPriceFor, type PrintProductData, type PrintVariant } from "@/data/print-products";
+import { PRINT_PRODUCTS, availableExtras, designFeeFor, priceFor, printPriceFor, type PrintProductData, type PrintVariant } from "@/data/print-products";
 
 // Pakiety biznesowe przeniesione do osobnej sekcji cennika (PricingSection / src/data/pricing.ts).
 
@@ -100,9 +100,14 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
     const [selectedVariant, setSelectedVariant] = useState<Variant | null>(null);
     const [withDesign, setWithDesign] = useState<boolean | null>(null);
     const [finish, setFinish] = useState(product.finishes?.[0]);
+    const [extras, setExtras] = useState<string[]>([]);
     const [justAdded, setJustAdded] = useState(false);
 
-    const totalPrice = selectedVariant ? priceFor(product, selectedVariant, withDesign === true, finish) : 0;
+    const extraOptions = availableExtras(product, selectedVariant);
+    const chosenExtras = extraOptions.filter((e) => extras.includes(e.id));
+    const totalPrice = selectedVariant
+        ? priceFor(product, selectedVariant, withDesign === true, finish) + chosenExtras.reduce((s, e) => s + e.price, 0)
+        : 0;
     const designFee = designFeeFor(product, selectedVariant, finish);
     // Dopłata za droższy laminat przy wybranym nakładzie (0, gdy cena jest ta sama).
     const finishExtra = (f: string) => (selectedVariant ? printPriceFor(selectedVariant, f) - selectedVariant.priceNum : 0);
@@ -125,6 +130,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
             priceNum: totalPrice,
             withDesign,
             finish,
+            ...(chosenExtras.length ? { extras: chosenExtras.map((e) => e.id) } : {}),
             designFee: withDesign ? designFee : 0,
         });
         setJustAdded(true);
@@ -132,6 +138,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
             setJustAdded(false);
             setSelectedVariant(null);
             setWithDesign(null);
+            setExtras([]);
         }, 1500);
     }
 
@@ -194,6 +201,23 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                 </div>
             )}
 
+            {extraOptions.length > 0 && (
+                <fieldset>
+                    <legend className="text-white/60 text-xs uppercase tracking-widest mb-2">Dodatki</legend>
+                    {extraOptions.map((e) => (
+                        <label key={e.id} className="flex min-h-[44px] items-center gap-3 text-sm text-white/80">
+                            <input
+                                type="checkbox"
+                                checked={extras.includes(e.id)}
+                                onChange={() => setExtras((prev) => (prev.includes(e.id) ? prev.filter((x) => x !== e.id) : [...prev, e.id]))}
+                                className="accent-[#ffeb52]"
+                            />
+                            {e.label} <span className="ml-auto whitespace-nowrap text-white/60">+{e.price} zł</span>
+                        </label>
+                    ))}
+                </fieldset>
+            )}
+
             {/* Projekt toggle */}
             <div>
                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Projekt</p>
@@ -237,6 +261,12 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                                     <span>Druk ({selectedVariant!.qty})</span>
                                     <span>{finishExtra(finish ?? "") > 0 ? `${printPriceFor(selectedVariant!, finish)} zł` : selectedVariant!.price}</span>
                                 </div>
+                                {chosenExtras.map((e) => (
+                                    <div key={e.id} className="flex justify-between gap-3 text-white/50">
+                                        <span>{e.label}</span>
+                                        <span>+{e.price} zł</span>
+                                    </div>
+                                ))}
                                 {withDesign && (
                                     <div className="flex justify-between text-white/50">
                                         <span>Projekt graficzny</span>
@@ -360,7 +390,7 @@ export function PackagesSection({ showButton = true, className = "py-28 px-6 md:
                             Zamów 2 lub więcej produktów, a każdy kolejny będzie 15% taniej.
                         </p>
                         <p className="font-medium text-sm mt-1 opacity-80">
-                            Projekty spójne wizualnie, druk w jednej partii, jeden kontakt.
+                            Najdroższy druk w pełnej cenie, każdy kolejny o 15% taniej. Koszyk liczy to sam. Projekt graficzny bez rabatu.
                         </p>
                     </div>
                 </div>

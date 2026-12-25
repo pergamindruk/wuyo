@@ -8,9 +8,11 @@ import { Tag, X, Loader2, CheckCircle, AlertCircle, Phone, MessageCircle } from 
 import { trackOrderSubmit } from "@/lib/tracking";
 import { COMPANY } from "@/lib/company";
 import { clearCart, type CartItem } from "@/lib/cart-store";
+import { PRINT_EXTRAS, nextPrintDiscountGrosze } from "@/data/print-products";
 import {
     FULFILLMENT_OPTIONS,
     ORDER_STEPS,
+    PAYMENT_NOTE,
     PACZKOMAT_FINDER_URL,
     deliveryPriceGrosze,
     formatGrosze,
@@ -103,6 +105,12 @@ function FieldError({ id, msg }: { id: string; msg?: string }) {
     );
 }
 
+/** „laminat mat, zaokrąglone rogi”, puste bez wyboru. */
+function optionsLabel(i: CartItem): string {
+    const extras = PRINT_EXTRAS.filter((e) => i.extras?.includes(e.id)).map((e) => e.label.toLowerCase());
+    return [...(i.finish ? [`laminat ${i.finish}`] : []), ...extras].join(", ");
+}
+
 interface CartDrawerProps {
     /** Czy szuflada jest w stanie „otwarta" — steruje animacją CSS. */
     widoczna: boolean;
@@ -135,13 +143,13 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
         if (submitted) setErrors(validate(next, needsFile));
     };
 
-    const hasMultiple = items.length >= 2;
     // Podgląd w groszach. Druk i projekt to pełne złote, dostawa z groszami. Wiążącą kwotę liczy serwer.
     const itemsTotal = items.reduce((s, i) => s + i.priceNum, 0) * 100;
     const design = items.reduce((s, i) => s + (i.priceNum > 0 ? i.designFee : 0), 0) * 100;
     const products = itemsTotal - design;
+    const discount = nextPrintDiscountGrosze(items.map((i) => ({ priceNum: i.priceNum, designNum: i.designFee })));
     const delivery = form.fulfillment ? deliveryPriceGrosze(form.fulfillment) ?? 0 : null;
-    const total = itemsTotal + (delivery ?? 0);
+    const total = itemsTotal - discount + (delivery ?? 0);
     const hasCustom = items.some((i) => i.priceNum === 0);
 
     // Fokus na zamknięciu po otwarciu, Esc zamyka. Atrybut overlayOpen chowa pasek kontaktu i czat.
@@ -178,7 +186,7 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    items: items.map(({ productId, productName, qty, withDesign, finish }) => ({ productId, productName, qty, withDesign, finish })),
+                    items: items.map(({ productId, productName, qty, withDesign, finish, extras }) => ({ productId, productName, qty, withDesign, finish, extras })),
                     name: form.name.trim(),
                     email: form.email.trim(),
                     phone: form.phone.trim(),
@@ -268,13 +276,13 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                         Numer: <strong className="text-[#ffeb52]">{done.orderNo}</strong>
                                     </p>
                                 )}
-                                <p className="text-white/60 text-sm">Potwierdzenie poszło na Twój e-mail. Nic jeszcze nie płacisz.</p>
+                                <p className="text-white/60 text-sm">Potwierdzenie poszło na Twój e-mail. {PAYMENT_NOTE}</p>
                             </div>
                             <ul className="bg-white/5 rounded-xl px-4 py-3 space-y-1 text-sm">
                                 {done.items.map((i) => (
                                     <li key={i.id} className="flex justify-between gap-3 text-white/70">
                                         <span>
-                                            {i.productName}, {i.qty}{i.finish ? `, ${i.finish}` : ""}
+                                            {i.productName}, {i.qty}{optionsLabel(i) && `, ${optionsLabel(i)}`}
                                         </span>
                                         <span className="whitespace-nowrap">{i.priceNum === 0 ? "wycena" : i.price}</span>
                                     </li>
@@ -292,7 +300,7 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                         <li key={s}>{s}</li>
                                     ))}
                                 </ol>
-                                <p className="text-white/50 text-xs mt-2">Odezwę się w ciągu 24 godzin z ceną i terminem.</p>
+                                <p className="text-white/50 text-xs mt-2">Potwierdzenie z terminem wysyłam zwykle w ciągu 24 godzin w dni robocze.</p>
                             </div>
                             <div className="flex gap-2">
                                 <a href="tel:+48725182053" className="flex-1 min-h-[44px] flex items-center justify-center gap-2 rounded-full bg-white/5 text-white text-sm font-bold">
@@ -318,7 +326,7 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                         <div className="flex-1 min-w-0">
                                             <p className="text-white font-semibold text-sm truncate">{item.productName}</p>
                                             <p className="text-white/50 text-xs mt-0.5">
-                                                {item.qty}{item.finish ? ` · ${item.finish}` : ""} · {item.withDesign ? "z projektem" : "własny projekt"}
+                                                {item.qty}{optionsLabel(item) && ` · ${optionsLabel(item)}`} · {item.withDesign ? "z projektem" : "własny projekt"}
                                             </p>
                                         </div>
                                         <span className={`font-bold text-sm whitespace-nowrap ${item.priceNum === 0 ? "text-white/50 text-xs" : "text-[#ffeb52]"}`}>
@@ -336,15 +344,6 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                 ))}
                             </ul>
 
-                            {hasMultiple && (
-                                <div className="bg-[#ffeb52]/10 border border-[#ffeb52]/30 rounded-xl px-4 py-3 flex items-center gap-3">
-                                    <Tag size={16} className="text-[#ffeb52] shrink-0" aria-hidden="true" />
-                                    <p className="text-[#ffeb52] text-xs font-semibold">
-                                        Rabat -15% na każdy kolejny produkt uwzględnię w potwierdzeniu.
-                                    </p>
-                                </div>
-                            )}
-
                             {/* Rozbicie sumy. Podgląd: wiążącą kwotę liczy serwer i potwierdzam ją po sprawdzeniu pliku. */}
                             <dl className="bg-white/5 rounded-xl px-4 py-3 text-sm space-y-1">
                                 <div className="flex justify-between text-white/60">
@@ -355,6 +354,12 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                     <dt>Projekt</dt>
                                     <dd>{formatGrosze(design)}</dd>
                                 </div>
+                                {discount > 0 && (
+                                    <div className="flex justify-between text-[#ffeb52]">
+                                        <dt className="flex items-center gap-1.5"><Tag size={14} aria-hidden="true" /> Rabat 15% na kolejny druk</dt>
+                                        <dd>-{formatGrosze(discount)}</dd>
+                                    </div>
+                                )}
                                 <div className="flex justify-between text-white/60">
                                     <dt>Dostawa</dt>
                                     <dd>{delivery === null ? "wybierz odbiór" : formatGrosze(delivery)}</dd>
@@ -668,8 +673,6 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                         </>
                                     ) : uploading ? (
                                         "Czekam na plik..."
-                                    ) : form.files.length > 0 || needsFile ? (
-                                        "Wyślij zamówienie do weryfikacji pliku"
                                     ) : (
                                         "Wyślij zamówienie"
                                     )}
@@ -680,7 +683,7 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                         <li key={s}>{s}</li>
                                     ))}
                                 </ol>
-                                <p className="text-white/50 text-xs -mt-2">Płacisz dopiero po potwierdzeniu ceny i terminu.</p>
+                                <p className="text-white/50 text-xs -mt-2">{PAYMENT_NOTE}</p>
                                 <div className="text-white/60 text-xs space-y-2 border-t border-white/10 pt-4">
                                     <p>
                                         Administratorem danych jest {COMPANY.name} (NIP {COMPANY.nip}). Używam ich do wyceny i realizacji zamówienia.{" "}

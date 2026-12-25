@@ -93,10 +93,13 @@ export const PAYMENT_MODE: "link-po-weryfikacji" | "online" = "link-po-weryfikac
 
 export const ORDER_STEPS = [
     "Sprawdzam plik i zamówienie",
-    "Potwierdzam cenę i termin",
-    "Wysyłam link do płatności",
+    "Potwierdzam zamówienie i termin",
+    "Wysyłam dane do przelewu",
     "Drukuję i przekazuję",
 ] as const;
+
+/** Jedno zdanie o płatności: formularz na /druk, potwierdzenie, mail i sekcja dostawy. */
+export const PAYMENT_NOTE = "Płacisz przelewem, dopiero po potwierdzeniu zamówienia i terminu.";
 
 // --- Pliki ---
 export const ORDER_FILE_MAX_BYTES = 25 * 1024 * 1024;
