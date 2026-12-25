@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage, InfoSection } from "@/components/shop/InfoPage";
 import { textLink } from "@/components/shop/styles";
+import { fillPrices } from "@/data/price-tokens";
 import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
 import { DELIVERY_INFO_PATH, FREE_DELIVERY_FROM_GROSZE, TERMS_PATH } from "@/lib/shop/config";
 
 export const metadata: Metadata = {
     title: "Dostawa i płatność",
-    description: "Paczkomat od 13,99 zł, kurier 17,99 zł, odbiór w Rzeszowie za darmo po umówieniu. BLIK, szybki przelew i karta.",
+    description: fillPrices("Paczkomat od {{cena:paczkomat}} zł, kurier od {{cena:kurier}} zł, odbiór w Rzeszowie za darmo po umówieniu. BLIK, szybki przelew i karta."),
     alternates: { canonical: `https://wuyo.pl${DELIVERY_INFO_PATH}` },
 };
 

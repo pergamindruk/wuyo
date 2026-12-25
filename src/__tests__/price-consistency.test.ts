@@ -122,7 +122,7 @@ describe("teksty bez własnej kopii cen", () => {
 
     it("zestawy i dostawa w znacznikach mają kwoty z cennika", () => {
         expect(fillPrices("{{cena:zestaw-start}}/{{cena:zestaw-ekipa}}")).toBe(COMBO_PACKAGES.slice(0, 2).map((c) => c.price / 100).join("/"));
-        expect(fillPrices("{{cena:paczkomat}} {{cena:kurier}}")).toBe("13,99 17,99");
+        expect(fillPrices("{{cena:paczkomat}} {{cena:kurier}}")).toBe("16,99 20,99");
         expect(fillPrices("{{cena:d50+1699+229}}", "en")).toBe("2,226");
         expect(() => fillPrices("{{cena:nie-ma}}")).toThrow(/Nieznana cena/);
     });

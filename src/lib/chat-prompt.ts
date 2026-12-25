@@ -6,7 +6,7 @@ import { APPAREL_EXTRAS, APPAREL_TIERS, APPAREL_TIER_LABELS, COMBO_PACKAGES, DES
 import { priceRanges } from "@/data/pricing";
 import { FINISHING_AVAILABLE, PRINT_EXTRAS } from "@/data/print-products";
 import { NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
-import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
+import { FULFILLMENT_OPTIONS, LARGEST_PARCEL_NOTE, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
 
 // Cennik jest na stronie (/cennik), więc czat podaje te same ceny.
 // false = czat bez żadnych kwot, tylko zbiera kontakt do wyceny.
@@ -24,7 +24,7 @@ function exactPricesText(): string {
     const combos = COMBO_PACKAGES.map((c) => `- ${c.name}: ${formatPln(c.price)} (${c.items.join("; ")})`);
     return [
         "### Druk, dokładne ceny za nakład", ...print, ...finishing,
-        "", "### Dostawa", ...delivery,
+        "", "### Dostawa", ...delivery, `- ${LARGEST_PARCEL_NOTE}`,
         "", "### Odzież", ...apparel, ...extras, own,
         "", "### Projekty graficzne", ...design,
         "", "### Zestawy", ...combos,

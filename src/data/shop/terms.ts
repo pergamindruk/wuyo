@@ -6,7 +6,7 @@ import { CREW_DAYS } from "@/lib/shop/crew";
 import { COMPANY } from "@/lib/company";
 import { VAT_LINE } from "@/data/shop/legal-lines";
 import { FREE_DELIVERY_FROM_GROSZE, NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT, SECOND_PRINT_GROSZE, WITHDRAWAL_PATH } from "@/lib/shop/config";
-import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
+import { FULFILLMENT_OPTIONS, KURIER_C_GROSZE, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
 
 export const TERMS_UPDATED = "25 grudnia 2026";
 export const SELLER_LINE = `${COMPANY.name}, ${COMPANY.street}, ${COMPANY.postal}, NIP ${COMPANY.nip}, REGON ${COMPANY.regon}`;
@@ -84,7 +84,7 @@ export const TERMS: TermsSection[] = [
             "Termin realizacji Sprzedawca potwierdza mailem po sprawdzeniu pliku i uzgodnieniu zakresu prac. Jeśli strony nie umówią się inaczej, Klient dostaje zamówienie najpóźniej 30 dni od zawarcia umowy.",
             "Sprzedawca wysyła zamówienia tylko na terenie Polski. Sposoby dostawy:",
             `• Paczkomat InPost: ${price("paczkomat")}, a przy większej paczce ${formatGrosze(PACZKOMAT_B_GROSZE)},`,
-            `• kurier: ${price("kurier")},`,
+            `• kurier: ${price("kurier")}, a przy największej paczce, za dużej na Paczkomat, ${formatGrosze(KURIER_C_GROSZE)},`,
             "• odbiór osobisty w Rzeszowie, w miejscu i o godzinie ustalonej w wiadomości: 0 zł.",
             ...(FREE_DELIVERY_FROM_GROSZE === null ? [] : [`Dostawa jest bezpłatna, gdy wartość zamówienia po rabatach, bez kosztu dostawy, wynosi co najmniej ${formatGrosze(FREE_DELIVERY_FROM_GROSZE)}.`]),
             "Koszt dostawy Klient widzi przed złożeniem zamówienia.",

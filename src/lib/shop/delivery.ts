@@ -1,7 +1,7 @@
 import { getProduct } from "@/data/shop/products";
 import { FREE_DELIVERY_FROM_GROSZE } from "@/lib/shop/config";
 import type { LineInput } from "@/lib/shop/pricing";
-import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, type FulfillmentId } from "@/lib/print-order";
+import { FULFILLMENT_OPTIONS, KURIER_C_GROSZE, PACZKOMAT_B_GROSZE, type FulfillmentId } from "@/lib/print-order";
 
 /**
  * Dostawa liczona z góry, bo klient płaci od razu i nie ma już kiedy poprawić kwoty.
@@ -46,8 +46,10 @@ export function deliveryOptions(lines: LineInput[], itemsTotal: number): Deliver
                         ? "Większa paczka, odbierasz o dowolnej porze."
                         : "Odbierasz o dowolnej porze."
                     : "Ta paczka jest za duża na Paczkomat."
-                : o.hint,
-            price: free ? 0 : big ? PACZKOMAT_B_GROSZE : o.priceGrosze,
+                : o.id === "kurier"
+                  ? "Dostawa pod wskazany adres."
+                  : o.hint,
+            price: free ? 0 : big ? PACZKOMAT_B_GROSZE : o.id === "kurier" && points > LOCKER_MAX ? KURIER_C_GROSZE : o.priceGrosze,
             available,
         };
     });

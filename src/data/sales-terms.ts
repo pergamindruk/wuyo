@@ -4,7 +4,7 @@
 
 import { COMPANY } from "@/lib/company";
 import { NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
-import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
+import { FULFILLMENT_OPTIONS, KURIER_C_GROSZE, PACZKOMAT_C_GROSZE, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
 import { SERVICE_START, VAT_LINE } from "@/data/shop/legal-lines";
 import { SELLER_LINE, TERMS, type TermsSection } from "@/data/shop/terms";
 
@@ -64,6 +64,7 @@ const SECTIONS: TermsSection[] = [
             "Termin Sprzedawca potwierdza mailem po sprawdzeniu pliku i uzgodnieniu zakresu prac. Jeśli strony nie umówią się inaczej, Klient dostaje Produkt najpóźniej 30 dni od zawarcia umowy.",
             "Sprzedawca wysyła zamówienia tylko na terenie Polski. Sposoby dostawy:",
             ...FULFILLMENT_OPTIONS.map((o) => `• ${o.label}: ${formatGrosze(o.priceGrosze)}${o.id === "paczkomat" ? `, a przy większej paczce ${formatGrosze(PACZKOMAT_B_GROSZE)}` : ""}`),
+            `Największa paczka (gabaryt C InPost) kosztuje ${formatGrosze(PACZKOMAT_C_GROSZE)} do Paczkomatu i ${formatGrosze(KURIER_C_GROSZE)} kurierem. Ostateczny koszt dostawy Sprzedawca podaje w potwierdzeniu zamówienia, przed zapłatą.`,
             ...shared("dostawa").slice(-2),
         ],
     },

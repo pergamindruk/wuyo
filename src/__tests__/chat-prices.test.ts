@@ -29,7 +29,7 @@ describe("ceny w czacie zgodne z cennikiem", () => {
     });
 
     it("dostawa, menu z drukiem i jedyny rabat z cennika", () => {
-        for (const s of ["Paczkomat InPost: 13,99 zł", "Kurier: 17,99 zł", "15% taniej"]) expect(CHAT_SYSTEM_PROMPT).toContain(s);
+        for (const s of ["Paczkomat InPost: 16,99 zł", "Kurier: 20,99 zł", "Paczkomat 20,99 zł, kurier 25,99 zł", "15% taniej"]) expect(CHAT_SYSTEM_PROMPT).toContain(s);
         expect(CHAT_SYSTEM_PROMPT).toContain(`Menu restauracyjne, projekt z drukiem: od ${formatPln(49900)}`);
         expect(CHAT_SYSTEM_PROMPT).toMatch(/„na jutro”/);
     });

@@ -2,6 +2,7 @@
 // Cennik przepisany z CENNIK.md część 3B/3C, kwoty BRUTTO jak na wuyo.pl (aktualizacja 21.12.2026). Zmiana w CENNIK.md = zmiana tutaj. Wizytówki czytamy z kodu.
 
 import { CARD } from "@/data/price-tokens"
+import { FULFILLMENT_OPTIONS, LARGEST_PARCEL_NOTE, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order"
 
 export const VOICE = `GŁOS (piszesz jako Mateusz, grafik i twórca stron z Rzeszowa, WUYO):
 - Luźno i bezpośrednio, jak w rozmowie. Krótkie zdania. Pierwsza osoba ("zrobię", "podeślę").
@@ -61,7 +62,7 @@ SAM DRUK (tylko z gotowego pliku): wizytówki laminowane dwustronnie 50/100/200/
 ODZIEŻ (nadruk DTF, pełny kolor, od 1 szt.): koszulka 1 szt. 99 zł, od 5 szt. 80 zł, od 20 szt. 60 zł; bluza z kapturem 249/210/170 zł;
   ARGUMENT JAKOŚCI: grubsze koszulki 200 g/m² (100% bawełna) i bluzy 320 g/m², nie najtańsze (bez nazw marek); wizytówki i vouchery zawsze z laminatem (wersji bez laminatu nie ma), wytrzymają lata. Gdy klient porównuje z tańszą drukarnią: tam zwykle cienki materiał i papier bez laminatu.
   nadruk na odzieży klienta od 59 zł (mały, do A5) / od 89 zł (duży, cały przód); imię albo numer +19 zł/szt.; napisy flex/flock od 49 zł; haft (od 5 szt.) od 59 zł.
-DOSTAWA: odbiór w Rzeszowie po umówieniu 0 zł; Paczkomat 13,99 zł (gabaryt B 14,99 zł); kurier 17,99 zł.
+DOSTAWA: odbiór w Rzeszowie po umówieniu 0 zł; ${FULFILLMENT_OPTIONS.filter((o) => o.priceGrosze > 0).map((o) => `${o.label} ${formatGrosze(o.priceGrosze)}`).join("; ")}; Paczkomat gabaryt B ${formatGrosze(PACZKOMAT_B_GROSZE)}. ${LARGEST_PARCEL_NOTE}
 DOPŁATY: ekspres 24-48 h +30%; stali klienci do 20% rabatu tylko na druk, nigdy na projekt.`
 
 export const STUDIO_CONTEXT = [VOICE, RULES, PRICING].join('\n\n')

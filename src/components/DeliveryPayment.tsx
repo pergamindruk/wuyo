@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
+import { FULFILLMENT_OPTIONS, LARGEST_PARCEL_NOTE, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
 import { SALES_TERMS_PATH } from "@/lib/shop/config";
 
 /** Koszt dostawy i zasady płatności. Kwoty z print-order.ts, czyli te same, które liczy koszyk i serwer. */
@@ -23,6 +23,7 @@ export function DeliveryPayment({ className = "py-16 px-6 md:px-12" }: { classNa
                         ))}
                     </dl>
                     <div className="rounded-2xl border border-white/10 p-6 space-y-3 text-white/75">
+                        <p>{LARGEST_PARCEL_NOTE}</p>
                         <p>Płacisz przelewem, dopiero gdy potwierdzę zamówienie i termin. Drobne zamówienia opłacasz w całości przed realizacją, przy większych wpłacasz 50% zaliczki, a resztę przy odbiorze.</p>
                         <p>Osoba prywatna dostaje potwierdzenie sprzedaży, firma fakturę bez VAT.</p>
                         <p>

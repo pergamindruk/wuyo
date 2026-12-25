@@ -223,26 +223,26 @@ describe("/api/order", () => {
         expect(mockInsert).not.toHaveBeenCalled();
     });
 
-    it("TC-14 paczkomat: wymagany kod, 13,99 zł liczone na serwerze", async () => {
+    it("TC-14 paczkomat: wymagany kod, 16,99 zł liczone na serwerze", async () => {
         expect((await POST(makeReq({ ...ok, fulfillment: "paczkomat" }))).status).toBe(400);
         expect((await POST(makeReq({ ...ok, fulfillment: "paczkomat", delivery: { paczkomat: "12" } }))).status).toBe(400);
         const res = await POST(makeReq({ ...ok, fulfillment: "paczkomat", delivery: { paczkomat: " rze01m " }, deliveryPrice: 0 }));
         expect(res.status).toBe(200);
         const details = mockInsert.mock.calls[0][0][0].details as string;
-        expect(details).toContain("Paczkomat InPost (13,99 zł), paczkomat RZE01M");
-        // 139 + 160 + 13,99
-        expect(details).toContain("Suma orientacyjna: 312,99 zł");
-        expect(mockSendMail.mock.calls[1][0].html).toContain("14,99 zł");
+        expect(details).toContain("Paczkomat InPost (16,99 zł), paczkomat RZE01M");
+        // 139 + 160 + 16,99
+        expect(details).toContain("Suma orientacyjna: 315,99 zł");
+        expect(mockSendMail.mock.calls[1][0].html).toContain("18,99 zł");
     });
 
-    it("TC-15 kurier: wymagany adres z kodem NN-NNN, 17,99 zł", async () => {
+    it("TC-15 kurier: wymagany adres z kodem NN-NNN, 20,99 zł", async () => {
         const bad = await POST(makeReq({ ...ok, fulfillment: "kurier", delivery: { street: "Długa 1", postCode: "35001", city: "Rzeszów" } }));
         expect(bad.status).toBe(400);
         expect((await bad.json()).error).toMatch(/Kod pocztowy/);
         const good = await POST(makeReq({ ...ok, fulfillment: "kurier", delivery: { street: "Długa 1", postCode: "35-001", city: "Rzeszów" } }));
         expect(good.status).toBe(200);
         const details = mockInsert.mock.calls[0][0][0].details as string;
-        expect(details).toContain("Kurier (17,99 zł), Długa 1, 35-001 Rzeszów");
-        expect(details).toContain("Suma orientacyjna: 316,99 zł");
+        expect(details).toContain("Kurier (20,99 zł), Długa 1, 35-001 Rzeszów");
+        expect(details).toContain("Suma orientacyjna: 319,99 zł");
     });
 });

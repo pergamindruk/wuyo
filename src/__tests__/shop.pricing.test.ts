@@ -135,19 +135,19 @@ describe("katalog", () => {
 
 describe("dostawa", () => {
     const price = (l: LineInput[]) => shopDeliveryPrice("paczkomat", l, 0);
-    it("mała paczka 13,99, większa 14,99, bardzo duża bez Paczkomatu", () => {
-        expect(price([hoodie(2)])).toBe(1399);
-        expect(price([hoodie(3)])).toBe(1499);
-        expect(price([hoodie(8)])).toBe(1499);
+    it("mała paczka 16,99, większa 18,99, bardzo duża bez Paczkomatu", () => {
+        expect(price([hoodie(2)])).toBe(1699);
+        expect(price([hoodie(3)])).toBe(1899);
+        expect(price([hoodie(8)])).toBe(1899);
         expect(price([hoodie(9)])).toBeNull();
-        expect(shopDeliveryPrice("kurier", [hoodie(9)], 0)).toBe(1799);
+        expect(shopDeliveryPrice("kurier", [hoodie(9)], 0)).toBe(2599);
         expect(shopDeliveryPrice("odbior", [hoodie(9)], 0)).toBe(0);
         expect(shopDeliveryPrice("golab", [hoodie(1)], 0)).toBeNull();
     });
     it("darmowa dostawa od 290 zł: trzy koszulki tak, jedna bluza nie", () => {
         expect(shopDeliveryPrice("kurier", [tee(3)], priceCart([tee(3)]).total)).toBe(0);
-        expect(shopDeliveryPrice("kurier", [hoodie(1)], priceCart([hoodie(1)]).total)).toBe(1799);
-        expect(shopDeliveryPrice("paczkomat", [tee(1)], 28999)).toBe(1399);
+        expect(shopDeliveryPrice("kurier", [hoodie(1)], priceCart([hoodie(1)]).total)).toBe(2099);
+        expect(shopDeliveryPrice("paczkomat", [tee(1)], 28999)).toBe(1699);
     });
     it("pokazuje trzy sposoby", () => expect(deliveryOptions([tee(1)], 0)).toHaveLength(3));
 });

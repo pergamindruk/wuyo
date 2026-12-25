@@ -97,8 +97,8 @@ describe("/api/shop/order bez bramki", () => {
         ["zły Paczkomat", { delivery: { paczkomat: "?" } }],
         ["nieznany produkt", { lines: [{ ...shirt, productId: "auto" }] }],
         ["kod, którego nie ma", { promo: "NIC" }],
-        ["własna odzież bez zgody", { lines: [{ productId: "wlasna-odziez", quantity: 1, options: { area: "a5" } }], serviceStart: "now", expectedTotal: 5900 + 1399 }],
-        ["usługa bez wyboru, kiedy zacząć", { lines: [{ productId: "wlasna-odziez", quantity: 1, options: { area: "a5" } }], ownGarment: true, expectedTotal: 5900 + 1399 }],
+        ["własna odzież bez zgody", { lines: [{ productId: "wlasna-odziez", quantity: 1, options: { area: "a5" } }], serviceStart: "now", expectedTotal: 5900 + 1699 }],
+        ["usługa bez wyboru, kiedy zacząć", { lines: [{ productId: "wlasna-odziez", quantity: 1, options: { area: "a5" } }], ownGarment: true, expectedTotal: 5900 + 1699 }],
     ])("odrzuca: %s", async (_, change) => {
         const res = await order({ ...ok, ...change });
         expect(res.status).toBe(400);
@@ -107,7 +107,7 @@ describe("/api/shop/order bez bramki", () => {
     });
 
     it("wybór startu usługi trafia do leada i do maila klienta", async () => {
-        const service = { lines: [{ productId: "wlasna-odziez", quantity: 1, options: { area: "a5" } }], ownGarment: true, serviceStart: "now", expectedTotal: 5900 + 1399 };
+        const service = { lines: [{ productId: "wlasna-odziez", quantity: 1, options: { area: "a5" } }], ownGarment: true, serviceStart: "now", expectedTotal: 5900 + 1699 };
         expect((await order({ ...ok, ...service })).status).toBe(200);
         expect(mockInsert.mock.calls[0][0][0].details).toContain("Usługa: zacznij od razu");
         expect(mockSendMail.mock.calls[1][0].html).toContain("Żądam rozpoczęcia usługi przed upływem 14 dni");

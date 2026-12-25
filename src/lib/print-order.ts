@@ -2,8 +2,15 @@
 // i serwer (/api/order, /api/order/upload) sprawdzają to samo, z jednego miejsca.
 
 // --- Realizacja ---
-// Ceny dostawy w groszach (decyzja właściciela 21.12.2026). Serwer liczy koszt sam z `id`,
+// Ceny dostawy w groszach. Decyzja właściciela 25.12.2026: bez dokładania do wysyłki. Stawki detaliczne InPost
+// od 1.03.2026: Paczkomat A 16,49 / B 18,49 / C 20,49 zł, kurier A 19,49 / B 20,49 / C 25,49 zł, u nas po 50 gr więcej. Serwer liczy koszt sam z `id`,
 // kwota z przeglądarki nie ma znaczenia.
+/** Paczkomat gabaryt B (większa paczka). Doliczany dopiero po potwierdzeniu, w koszyku liczymy gabaryt A. */
+export const PACZKOMAT_B_GROSZE = 1899;
+/** Największa paczka, gabaryt C. */
+export const PACZKOMAT_C_GROSZE = 2099;
+export const KURIER_C_GROSZE = 2599;
+
 export const FULFILLMENT_OPTIONS = [
     {
         id: "odbior",
@@ -14,19 +21,19 @@ export const FULFILLMENT_OPTIONS = [
     {
         id: "paczkomat",
         label: "Paczkomat InPost",
-        hint: "14,99 zł, gdy paczka nie zmieści się w gabaryt A. Potwierdzę przed wysyłką.",
-        priceGrosze: 1399,
+        hint: `Większa paczka ${formatGrosze(PACZKOMAT_B_GROSZE)}, największa ${formatGrosze(PACZKOMAT_C_GROSZE)}. Potwierdzę przed wysyłką.`,
+        priceGrosze: 1699,
     },
     {
         id: "kurier",
         label: "Kurier",
-        hint: "Dostawa pod wskazany adres.",
-        priceGrosze: 1799,
+        hint: `Dostawa pod wskazany adres. Największa paczka ${formatGrosze(KURIER_C_GROSZE)}, potwierdzę przed wysyłką.`,
+        priceGrosze: 2099,
     },
 ] as const;
 
-/** Paczkomat gabaryt B (większa paczka). Doliczany dopiero po potwierdzeniu, w koszyku liczymy gabaryt A. */
-export const PACZKOMAT_B_GROSZE = 1499;
+/** Jedno zdanie o największej paczce: regulamin, czat, sekcja dostawy. */
+export const LARGEST_PARCEL_NOTE = `Największa paczka (gabaryt C): Paczkomat ${formatGrosze(PACZKOMAT_C_GROSZE)}, kurier ${formatGrosze(KURIER_C_GROSZE)}. Koszt potwierdzam przed wysyłką.`;
 export const PACZKOMAT_FINDER_URL = "https://inpost.pl/znajdz-paczkomat";
 
 export type FulfillmentId = (typeof FULFILLMENT_OPTIONS)[number]["id"];
@@ -45,7 +52,7 @@ export function deliveryPriceGrosze(id: string): number | null {
     return o ? o.priceGrosze : null;
 }
 
-/** 1399 → „13,99 zł”, 0 → „0 zł”, 43900 → „439 zł”. */
+/** 1699 → „16,99 zł”, 0 → „0 zł”, 43900 → „439 zł”. */
 export function formatGrosze(g: number): string {
     const zl = Math.floor(g / 100);
     const gr = g % 100;

@@ -15,65 +15,51 @@ import { SHOP_HOME, SHOP_LAUNCHED } from "@/lib/shop/config";
 const SCROLL_DELAY_SAME_PAGE = 300; // czas na aktualizację DOM przed scrollem
 const SCROLL_DELAY_CROSS_PAGE = 600; // czas na załadowanie nowej strony przed scrollem
 
-// Usługi w menu — te same i w tej samej kolejności co w sekcji „Oferta” na stronie
-// głównej (OfferTabs). Usługi bez własnej podstrony otwierają tę sekcję z wybraną
-// zakładką (adres /#oferta-<ikona>, obsługa w OfferTabs).
-type Usluga = { href: string; label: string; icon: ServiceIconName; sekcja?: boolean };
-const USLUGI: Record<Locale, Usluga[]> = {
+// Usługi pod „Oferta”: odzież i druk na przodzie, według priorytetu oferty (decyzja właściciela 25.12.2026).
+type PozycjaMenu = { href: string; label: string; icon?: ServiceIconName };
+const USLUGI: Record<Locale, Required<PozycjaMenu>[]> = {
     pl: [
-        { href: route("logo", "pl"), label: "Logo", icon: "logo" },
-        { href: route("websites", "pl"), label: "Strona internetowa", icon: "www" },
+        { href: route("apparel", "pl"), label: "Odzież", icon: "apparel" },
         { href: route("print", "pl"), label: "Druk", icon: "print" },
-        { href: route("apparel", "pl"), label: "Odzież z nadrukiem", icon: "apparel" },
-        { href: "/#oferta-social", label: "Posty i grafiki", icon: "social", sekcja: true },
-        { href: "/#oferta-design", label: "Etykiety i banery", icon: "design", sekcja: true },
+        { href: route("logo", "pl"), label: "Logo", icon: "logo" },
+        { href: route("websites", "pl"), label: "Strony WWW", icon: "www" },
     ],
     en: [
-        { href: route("logo", "en"), label: "Logo", icon: "logo" },
-        { href: route("websites", "en"), label: "Website", icon: "www" },
+        { href: route("apparel", "en"), label: "Apparel", icon: "apparel" },
         { href: route("print", "en"), label: "Print", icon: "print" },
-        { href: route("apparel", "en"), label: "Printed apparel", icon: "apparel" },
-        { href: "/en#oferta-social", label: "Social posts", icon: "social", sekcja: true },
-        { href: "/en#oferta-design", label: "Labels and banners", icon: "design", sekcja: true },
+        { href: route("logo", "en"), label: "Logo", icon: "logo" },
+        { href: route("websites", "en"), label: "Websites", icon: "www" },
     ],
 };
 
-// Polski pasek według priorytetu oferty (odzież i druk na przodzie).
-// Kontakt to osobny przycisk po prawej, „O mnie” jest w menu na telefonie i w stopce.
-type PozycjaPl = { label: string; href: string; icon?: ServiceIconName; sekcja?: string };
-const MENU_PL: PozycjaPl[] = [
-    { label: "Odzież", href: "/odziez", icon: "apparel" },
-    { label: "Druk", href: "/druk", icon: "print" },
-    { label: "Logo", href: "/logo", icon: "design" },
-    { label: "Strony WWW", href: "/strony-www", icon: "www" },
-    { label: "Realizacje", href: "/realizacje" },
-    // Cennik na górze od 20.12.2026: audyt pokazał, że /cennik był nie do znalezienia.
-    { label: "Cennik", href: "/cennik" },
-    { label: "Blog", href: "/blog" },
-];
-const MENU_PL_MOBILE_EXTRA: PozycjaPl[] = [
-    { label: "O mnie", href: "/o-mnie" },
-];
-// Sklep zawsze na końcu, także w menu na telefonie.
-const MENU_PL_SKLEP: PozycjaPl[] = SHOP_LAUNCHED ? [{ label: "Sklep", href: SHOP_HOME }] : [];
+// Reszta paska. Kontakt to osobny przycisk po prawej, „O mnie” jest w menu na telefonie i w stopce.
+// Cennik na górze od 20.12.2026: audyt pokazał, że /cennik był nie do znalezienia. Sklep zawsze na końcu.
+const MENU: Record<Locale, PozycjaMenu[]> = {
+    pl: [
+        { label: "Realizacje", href: route("portfolio", "pl") },
+        { label: "Cennik", href: route("pricing", "pl") },
+        { label: "Blog", href: route("blog", "pl") },
+        ...(SHOP_LAUNCHED ? [{ label: "Sklep", href: SHOP_HOME }] : []),
+    ],
+    en: [
+        { label: "Portfolio", href: route("portfolio", "en") },
+        { label: "Pricing", href: route("pricing", "en") },
+        { label: "Blog", href: route("blog", "en") },
+    ],
+};
 
-/** Na stronie głównej przełącza zakładkę w sekcji „Oferta” bez przeładowania. */
-function wybierzWOfercie(e: React.MouseEvent<HTMLAnchorElement>, u: Usluga, pathname: string, locale: Locale) {
-    if (!u.sekcja || pathname !== route("home", locale)) return;
-    e.preventDefault();
-    window.history.replaceState(null, "", `#oferta-${u.icon}`);
-    window.dispatchEvent(new CustomEvent("oferta:wybierz", { detail: u.icon }));
-}
+/** Strona albo jej podstrona, np. /odziez/koszulki podświetla „Odzież”. */
+const naStronie = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 const TEKSTY = {
     pl: {
-        oferta: "Oferta", realizacje: "Realizacje", blog: "Blog", oMnie: "O mnie", kontakt: "Kontakt",
+        oferta: "Oferta", oMnie: "O mnie", kontakt: "Kontakt",
         napisz: "Kontakt / Wyceń", glowna: "Strona główna", logoLabel: "WUYO Dobra Grafa, strona główna",
         nawigacja: "Nawigacja główna", menuMobilne: "Menu mobilne", otworz: "Otwórz menu", zamknij: "Zamknij menu",
         jezyk: "English version",
     },
     en: {
-        oferta: "Services", realizacje: "Portfolio", blog: "Blog", oMnie: "About", kontakt: "Contact",
+        oferta: "Services", oMnie: "About", kontakt: "Contact",
         napisz: "Get in touch", glowna: "Home", logoLabel: "WUYO Dobra Grafa, home page",
         nawigacja: "Main navigation", menuMobilne: "Mobile menu", otworz: "Open menu", zamknij: "Close menu",
         jezyk: "Wersja polska",
@@ -153,12 +139,12 @@ function LanguageSwitch({ locale, onNavigate, className = "" }: { locale: Locale
     );
 }
 
-/** Rozwijana „Oferta" w pasku na desktopie. Na telefonie usługi idą płaską listą. */
+/** Rozwijana „Oferta" w pasku na desktopie. Na telefonie to samo robi <details> w szufladzie. */
 function OfertaMenu({ locale }: { locale: Locale }) {
     const [otwarte, setOtwarte] = useState(false);
     const { wDrzewie: listaWDrzewie, aktywny: listaAktywna } = useMountTransition(otwarte, 180);
     const obszarRef = useRef<HTMLDivElement>(null);
-    const pathname = usePathname();
+    const pathname = usePathname() ?? "/";
 
     // Wejście na podstronę zamyka listę — inaczej zostaje rozwinięta po kliknięciu.
     useEffect(() => {
@@ -186,7 +172,7 @@ function OfertaMenu({ locale }: { locale: Locale }) {
     }, [otwarte]);
 
     const uslugi = USLUGI[locale];
-    const naUsludze = uslugi.some((u) => pathname === u.href);
+    const naUsludze = uslugi.some((u) => naStronie(pathname, u.href));
 
     return (
         <div
@@ -227,11 +213,8 @@ function OfertaMenu({ locale }: { locale: Locale }) {
                             <li key={u.href}>
                                 <Link
                                     href={u.href}
-                                    onClick={(e) => {
-                                        setOtwarte(false);
-                                        wybierzWOfercie(e, u, pathname, locale);
-                                    }}
-                                    className={`menu-usluga flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors hover:bg-white/5 hover:text-white ${pathname === u.href ? "text-gold" : "text-white/70"}`}
+                                    onClick={() => setOtwarte(false)}
+                                    className={`menu-usluga flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors hover:bg-white/5 hover:text-white ${naStronie(pathname, u.href) ? "text-gold" : "text-white/70"}`}
                                 >
                                     <span className="menu-usluga-ikona" aria-hidden>
                                         <ServiceIcon name={u.icon} />
@@ -257,6 +240,7 @@ export function Navbar() {
     const t = TEKSTY[locale];
     const home = route("home", locale);
     const wSklepie = pathname.startsWith(SHOP_HOME);
+    const naUsludze = USLUGI[locale].some((u) => naStronie(pathname, u.href));
     const maKoszyk = useCart().length > 0;
 
     // Przejście PL ↔ EN bez przeładowania nie odpala ponownie skryptu z layoutu /en,
@@ -328,7 +312,7 @@ export function Navbar() {
         if (!isMobileMenuOpen) return;
         const menu = document.getElementById("mobile-menu");
         const focusable = menu?.querySelectorAll<HTMLElement>(
-            'a, button, [tabindex]:not([tabindex="-1"])'
+            'a, button, summary, [tabindex]:not([tabindex="-1"])'
         );
         focusable?.[0]?.focus();
 
@@ -393,49 +377,28 @@ export function Navbar() {
                     </a>
                 </div>
 
-                {/* Środek - nawigacja od 1024 px. Na tablecie sześć pozycji, język i przycisk
+                {/* Środek - nawigacja od 1024 px. Na tablecie pozycje, język i przycisk
                     nie mieszczą się obok logo, więc tam działa menu pod przyciskiem. */}
                 <div className="hidden lg:flex flex-1 items-center justify-center pr-5 min-[1400px]:pr-0">
-                    <nav aria-label={t.nawigacja} className="flex items-center gap-3 xl:gap-6 min-[1700px]:gap-8 text-sm font-medium text-white/70">
+                    <nav aria-label={t.nawigacja} className="flex items-center gap-5 xl:gap-7 min-[1700px]:gap-8 text-sm font-medium text-white/70">
                         <a
                             href={home}
                             onClick={handleHomeClick}
                             aria-label={t.glowna}
-                            className={`hidden ${locale === "pl" ? "min-[1700px]:block" : "xl:block"} text-white/50 hover:text-gold transition-colors duration-200`}
+                            className="hidden xl:block text-white/50 hover:text-gold transition-colors duration-200"
                         >
                             <House size={18} aria-hidden="true" />
                         </a>
-                        {locale === "pl" ? (
-                            [...MENU_PL, ...MENU_PL_SKLEP].map((m) => {
-                                const aktywny = pathname === m.href || (m.href === SHOP_HOME && wSklepie);
-                                // Przy 1024–1279 px siedem pozycji nachodzi na logo, więc Blog zostaje wtedy w stopce.
-                                const klasy = `${m.href === "/blog" ? "hidden xl:block " : ""}relative group transition-colors hover:text-white whitespace-nowrap ${aktywny ? "text-white" : ""}`;
-                                const kreska = <span className={`absolute -bottom-1 left-0 h-0.5 bg-gold transition-all duration-300 ${aktywny ? "w-full" : "w-0 group-hover:w-full"}`} />;
-                                return m.sekcja ? (
-                                    <a key={m.href} href={m.href} onClick={(e) => handleAnchorClick(e, m.sekcja!)} className={klasy}>
-                                        {m.label}
-                                        {kreska}
-                                    </a>
-                                ) : (
-                                    <Link key={m.href} href={m.href} className={klasy}>
-                                        {m.label}
-                                        {kreska}
-                                    </Link>
-                                );
-                            })
-                        ) : (
-                            <>
-                                <OfertaMenu locale={locale} />
-                                <Link href={route("portfolio", locale)} className="relative group transition-colors hover:text-white whitespace-nowrap">
-                                    {t.realizacje}
-                                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full"></span>
+                        <OfertaMenu locale={locale} />
+                        {MENU[locale].map((m) => {
+                            const aktywny = naStronie(pathname, m.href);
+                            return (
+                                <Link key={m.href} href={m.href} className={`relative group transition-colors hover:text-white whitespace-nowrap ${aktywny ? "text-white" : ""}`}>
+                                    {m.label}
+                                    <span className={`absolute -bottom-1 left-0 h-0.5 bg-gold transition-all duration-300 ${aktywny ? "w-full" : "w-0 group-hover:w-full"}`} />
                                 </Link>
-                                <Link href={route("blog", locale)} className="relative group transition-colors hover:text-white whitespace-nowrap">
-                                    {t.blog}
-                                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full"></span>
-                                </Link>
-                            </>
-                        )}
+                            );
+                        })}
                     </nav>
                 </div>
 
@@ -484,41 +447,27 @@ export function Navbar() {
                             <House size={20} aria-hidden="true" />
                             {t.glowna}
                         </a>
-                        {locale === "pl" ? (
-                            [...MENU_PL, ...MENU_PL_MOBILE_EXTRA, ...MENU_PL_SKLEP].map((m) =>
-                                m.sekcja ? (
-                                    <a key={m.href} href={m.href} onClick={(e) => handleAnchorClick(e, m.sekcja!)} className="menu-usluga hover:text-gold transition-colors border-b border-white/5 pb-4 flex items-center gap-3">
-                                        {m.icon && <span className="menu-usluga-ikona" aria-hidden><ServiceIcon name={m.icon} /></span>}
-                                        {m.label}
-                                    </a>
-                                ) : (
-                                    <Link key={m.href} href={m.href} onClick={closeMenu} className="menu-usluga hover:text-gold transition-colors border-b border-white/5 pb-4 flex items-center gap-3">
-                                        {m.icon && <span className="menu-usluga-ikona" aria-hidden><ServiceIcon name={m.icon} /></span>}
-                                        {m.label}
-                                    </Link>
-                                ),
-                            )
-                        ) : (<>
-                        {/* Na telefonie usługi idą płaską listą pod nagłówkiem —
-                            rozwijane menu w szufladzie to jedno kliknięcie za dużo. */}
-                        <p className="text-xs font-bold uppercase tracking-widest text-white/50 -mb-2">{t.oferta}</p>
-                        {USLUGI[locale].map((u) => (
-                            <Link
-                                key={u.href}
-                                href={u.href}
-                                onClick={(e) => {
-                                    closeMenu();
-                                    wybierzWOfercie(e, u, pathname, locale);
-                                }}
-                                className="hover:text-gold transition-colors border-b border-white/5 pb-4 pl-4"
-                            >
-                                {u.label}
+                        <details open={naUsludze} className="group/oferta border-b border-white/5 pb-4">
+                            <summary className="flex cursor-pointer list-none items-center justify-between hover:text-gold transition-colors [&::-webkit-details-marker]:hidden">
+                                {t.oferta}
+                                <ChevronDown size={22} aria-hidden="true" className="transition-transform duration-200 group-open/oferta:rotate-180" />
+                            </summary>
+                            <ul className="mt-3 flex flex-col">
+                                {USLUGI[locale].map((u) => (
+                                    <li key={u.href}>
+                                        <Link href={u.href} onClick={closeMenu} className={`menu-usluga flex min-h-11 items-center gap-3 pl-2 text-lg hover:text-gold transition-colors ${naStronie(pathname, u.href) ? "text-gold" : "text-white/80"}`}>
+                                            <span className="menu-usluga-ikona" aria-hidden><ServiceIcon name={u.icon} /></span>
+                                            {u.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                        {[...MENU[locale], { label: t.oMnie, href: route("about", locale) }].map((m) => (
+                            <Link key={m.href} href={m.href} onClick={closeMenu} className="hover:text-gold transition-colors border-b border-white/5 pb-4">
+                                {m.label}
                             </Link>
                         ))}
-                        <Link href={route("portfolio", locale)} onClick={closeMenu} className="hover:text-gold transition-colors border-b border-white/5 pb-4">{t.realizacje}</Link>
-                        <Link href={route("blog", locale)} onClick={closeMenu} className="hover:text-gold transition-colors border-b border-white/5 pb-4">{t.blog}</Link>
-                        <Link href={route("about", locale)} onClick={closeMenu} className="hover:text-gold transition-colors border-b border-white/5 pb-4">{t.oMnie}</Link>
-                        </>)}
                         <a href={`${home}#kontakt`} onClick={(e) => handleAnchorClick(e, "kontakt")} className="hover:text-gold transition-colors border-b border-white/5 pb-4">{t.kontakt}</a>
                     </nav>
                     <div className="mt-10 mx-auto flex items-center gap-4">

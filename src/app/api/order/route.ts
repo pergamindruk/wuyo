@@ -12,6 +12,7 @@ import {
     ORDER_FILE_BUCKET,
     ORDER_FILE_PREFIX,
     ORDER_STEPS,
+    LARGEST_PARCEL_NOTE,
     PACZKOMAT_B_GROSZE,
     PAYMENT_NOTE,
     formatFileSize,
@@ -251,7 +252,7 @@ function buildAutoReplyHtml(d: OrderData): string {
                 </ul>
                 ${sumRowsHtml(t, "#d99e28", "#94a3b8")}
                 <p style="color:#94a3b8; font-size:14px; margin:0 0 12px 0;">Dostawa: ${escapeHtml(deliveryLabel(d.fulfillment, d.delivery, d.deliveryGrosze))}${
-                    d.fulfillment === "paczkomat" ? `<br/><span style="font-size:12px; color:#64748b;">${escapeHtml(formatGrosze(PACZKOMAT_B_GROSZE))}, gdy paczka nie zmieści się w gabaryt A. Potwierdzę przed wysyłką.</span>` : ""
+                    d.fulfillment === "odbior" ? "" : `<br/><span style="font-size:12px; color:#64748b;">${d.fulfillment === "paczkomat" ? `${escapeHtml(formatGrosze(PACZKOMAT_B_GROSZE))}, gdy paczka nie zmieści się w gabaryt A. ` : ""}${escapeHtml(LARGEST_PARCEL_NOTE)}</span>`
                 }</p>
                 ${filesLine}
 

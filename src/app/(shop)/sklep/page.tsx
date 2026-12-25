@@ -9,6 +9,7 @@ import { btnGhost, card, wrap } from "@/components/shop/styles";
 import { APPAREL_TIERS, BUSINESS_CARDS, STICKERS, formatPln } from "@/data/offer";
 import { SHOP_CATEGORIES, SHOP_PRODUCTS } from "@/data/shop/products";
 import { NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT, FREE_DELIVERY_FROM_GROSZE, SECOND_PRINT_GROSZE, SHOP_HOME, productPath } from "@/lib/shop/config";
+import { fillPrices } from "@/data/price-tokens";
 import { formatGrosze } from "@/lib/print-order";
 import { seoMeta } from "@/lib/seo-overrides";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -29,7 +30,7 @@ const FAQ: FaqItem[] = [
     { q: "Czy mogę zamówić jedną sztukę?", a: "Tak. Bluzę, koszulkę, plakat i arkusz naklejek zamówisz od 1 sztuki. Wizytówki, ulotki, vouchery i naklejki w nakładzie zaczynają się od 50 sztuk, koperty od 25." },
     { q: "Kiedy będzie gotowe?", a: "Termin potwierdzam po sprawdzeniu pliku i uzgodnieniu zakresu prac. Dostaniesz go razem z podglądem, zanim cokolwiek wydrukuję." },
     { q: "Nie mam gotowego projektu. Co wtedy?", a: "Przy druku zaznacz opcję z projektem, a cena doliczy się od razu. Przy odzieży wyślij pomysł albo zdjęcie na WhatsApp, podam cenę przygotowania wzoru." },
-    { q: "Ile kosztuje dostawa?", a: `Paczkomat od 13,99 zł, kurier 17,99 zł.${FREE_DELIVERY_FROM_GROSZE === null ? "" : ` Od ${formatGrosze(FREE_DELIVERY_FROM_GROSZE)} dostawa jest za darmo.`} Odbiór w Rzeszowie po umówieniu nic nie kosztuje.` },
+    { q: "Ile kosztuje dostawa?", a: `${fillPrices("Paczkomat od {{cena:paczkomat}} zł, kurier od {{cena:kurier}} zł.")}${FREE_DELIVERY_FROM_GROSZE === null ? "" : ` Od ${formatGrosze(FREE_DELIVERY_FROM_GROSZE)} dostawa jest za darmo.`} Odbiór w Rzeszowie po umówieniu nic nie kosztuje.` },
     { q: "Czy mogę mieć nadruk z przodu i z tyłu?", a: `Tak. Drugie miejsce nadruku na koszulce albo bluzie kosztuje ${SECOND_PRINT_GROSZE / 100} zł za sztukę. Zaznaczasz je na stronie produktu, a cena dolicza się od razu.` },
     { q: "Czy jest rabat przy większym zamówieniu?", a: `Tak. Cena koszulki i bluzy spada od 5 i od 20 sztuk, rozmiary i kolory liczą się razem. Przy zamówieniu od ${NEXT_PRINT_DISCOUNT_FROM_GROSZE / 100} zł każdy kolejny produkt druku jest ${NEXT_PRINT_DISCOUNT_PERCENT}% taniej (bez pakietów), koszyk liczy to sam.` },
     { q: "Czy mogę zwrócić koszulkę z moim nadrukiem?", a: "Rzeczy robionych według Twojego projektu nie da się zwrócić bez powodu. Dlatego najpierw wysyłam podgląd, a do jego akceptacji możesz zrezygnować bez kosztów (przy płatnym projekcie: zanim zacznę go robić). Reklamację wadliwego produktu możesz złożyć zawsze." },
