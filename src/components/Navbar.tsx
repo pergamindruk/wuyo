@@ -37,21 +37,20 @@ const USLUGI: Record<Locale, Usluga[]> = {
     ],
 };
 
-// Polski pasek: 5 pozycji według priorytetu oferty (odzież i druk na przodzie).
-// Grafika to sekcja na stronie głównej, reszta (cennik, strony WWW, blog) w stopce
-// i w menu na telefonie, żeby górny pasek nie był przeładowany.
+// Polski pasek według priorytetu oferty (odzież i druk na przodzie).
+// Kontakt to osobny przycisk po prawej, „O mnie” jest w menu na telefonie i w stopce.
 type PozycjaPl = { label: string; href: string; icon?: ServiceIconName; sekcja?: string };
 const MENU_PL: PozycjaPl[] = [
     { label: "Odzież", href: "/odziez", icon: "apparel" },
     { label: "Druk", href: "/druk", icon: "print" },
-    { label: "Grafika", href: "/#grafika", icon: "design", sekcja: "grafika" },
+    { label: "Logo", href: "/logo", icon: "design" },
+    { label: "Strony WWW", href: "/strony-www", icon: "www" },
     { label: "Realizacje", href: "/realizacje" },
     // Cennik na górze od 20.12.2026: audyt pokazał, że /cennik był nie do znalezienia.
     { label: "Cennik", href: "/cennik" },
+    { label: "Blog", href: "/blog" },
 ];
 const MENU_PL_MOBILE_EXTRA: PozycjaPl[] = [
-    { label: "Strony WWW", href: "/strony-internetowe-rzeszow", icon: "www" },
-    { label: "Blog", href: "/blog" },
     { label: "O mnie", href: "/o-mnie" },
 ];
 // Sklep zawsze na końcu, także w menu na telefonie.
@@ -395,19 +394,20 @@ export function Navbar() {
                 {/* Środek - nawigacja od 1024 px. Na tablecie sześć pozycji, język i przycisk
                     nie mieszczą się obok logo, więc tam działa menu pod przyciskiem. */}
                 <div className="hidden lg:flex flex-1 items-center justify-center pr-5 min-[1400px]:pr-0">
-                    <nav aria-label={t.nawigacja} className="flex items-center gap-3 xl:gap-6 min-[1400px]:gap-8 text-sm font-medium text-white/70">
+                    <nav aria-label={t.nawigacja} className="flex items-center gap-3 xl:gap-6 min-[1700px]:gap-8 text-sm font-medium text-white/70">
                         <a
                             href={home}
                             onClick={handleHomeClick}
                             aria-label={t.glowna}
-                            className="hidden xl:block text-white/50 hover:text-gold transition-colors duration-200"
+                            className={`hidden ${locale === "pl" ? "min-[1700px]:block" : "xl:block"} text-white/50 hover:text-gold transition-colors duration-200`}
                         >
                             <House size={18} aria-hidden="true" />
                         </a>
                         {locale === "pl" ? (
                             [...MENU_PL, ...MENU_PL_SKLEP].map((m) => {
                                 const aktywny = pathname === m.href || (m.href === SHOP_HOME && wSklepie);
-                                const klasy = `relative group transition-colors hover:text-white whitespace-nowrap ${aktywny ? "text-white" : ""}`;
+                                // Przy 1024–1279 px siedem pozycji nachodzi na logo, więc Blog zostaje wtedy w stopce.
+                                const klasy = `${m.href === "/blog" ? "hidden xl:block " : ""}relative group transition-colors hover:text-white whitespace-nowrap ${aktywny ? "text-white" : ""}`;
                                 const kreska = <span className={`absolute -bottom-1 left-0 h-0.5 bg-gold transition-all duration-300 ${aktywny ? "w-full" : "w-0 group-hover:w-full"}`} />;
                                 return m.sekcja ? (
                                     <a key={m.href} href={m.href} onClick={(e) => handleAnchorClick(e, m.sekcja!)} className={klasy}>

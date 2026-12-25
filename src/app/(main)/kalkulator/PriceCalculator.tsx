@@ -20,36 +20,36 @@ const INIT: Selection = {
 };
 
 const SERVICES = [
-    { key: "logo" as ServiceKey, label: "Logo & Identyfikacja", emoji: "✦", desc: "Logotyp, brand book, system wizualny" },
-    { key: "www" as ServiceKey, label: "Strona internetowa", emoji: "⬡", desc: "One-Page, multi-page lub sklep e-com" },
-    { key: "druk" as ServiceKey, label: "Materiały drukowane", emoji: "◈", desc: "Wizytówki, ulotki, plakaty, banery" },
-    { key: "social" as ServiceKey, label: "Posty i grafiki", emoji: "◉", desc: "Grafiki i karuzele na Facebooka i Instagram" },
+    { key: "logo" as ServiceKey, label: "Logo i identyfikacja", emoji: "✦", desc: "Logo, księga znaku, spójny wygląd firmy" },
+    { key: "www" as ServiceKey, label: "Strona internetowa", emoji: "⬡", desc: "Jedna strona, kilka podstron albo sklep" },
+    { key: "druk" as ServiceKey, label: "Wizytówki, ulotki i druk", emoji: "◈", desc: "Także plakaty i projekty banerów" },
+    { key: "social" as ServiceKey, label: "Grafiki do internetu", emoji: "◉", desc: "Posty i karuzele na Facebooka i Instagram" },
 ];
 
 // Teksty w dwóch językach. Kwoty i liczenie: calc-price.ts.
 const T = {
     pl: {
         services: [
-            ["Logo & Identyfikacja", "Logotyp, brand book, system wizualny"],
-            ["Strona internetowa", "One-Page, multi-page lub sklep e-com"],
-            ["Materiały drukowane", "Wizytówki, ulotki, plakaty, banery"],
-            ["Posty i grafiki", "Grafiki i karuzele na Facebooka i Instagram"],
+            ["Logo i identyfikacja", "Logo, księga znaku, spójny wygląd firmy"],
+            ["Strona internetowa", "Jedna strona, kilka podstron albo sklep"],
+            ["Wizytówki, ulotki i druk", "Także plakaty i projekty banerów"],
+            ["Grafiki do internetu", "Posty i karuzele na Facebooka i Instagram"],
         ],
         krok: (n: number) => `Krok ${n} z 3`, czego: "Czego potrzebujesz?", wroc: "Wróć", doprecyzuj: "Doprecyzuj szczegóły",
         typLogo: "Rodzaj logo", logoTypes: [["Napis", "Sama nazwa firmy"], ["Monogram", "Inicjały albo znak"], ["Znak i napis", "Znak razem z nazwą"]],
         brandbook: "Dodaj księgę znaku", brandbookDesc: "Zasady marki: kolory, fonty, jak używać logo",
         zobacz: "Zobacz wycenę", typStrony: "Typ strony",
-        wwwTypes: [["One-Page", "Jedna strona podzielona na sekcje. Dobra na start"], ["Multi-Page", "Strona z kilkoma podstronami"], ["Sklep internetowy", "Sklep z koszykiem i płatnościami"]],
+        wwwTypes: [["Jedna strona", "Podzielona na sekcje. Dobra na start"], ["Kilka podstron", "Osobna podstrona dla każdej usługi"], ["Sklep internetowy", "Sklep z koszykiem i płatnościami"]],
         podstrony: "Liczba podstron", pages: ["Do 5 podstron", "Powyżej 5"],
         rodzaj: "Rodzaj materiału", druk: ["Wizytówka", "Ulotka / folder", "Plakat / billboard", "Baner / roll-up (projekt)"],
-        drukU: "Druk u mnie (do A3+)", drukUDesc: "Drukuję sam, bez podwykonawców. Cena za najmniejszy i największy nakład z cennika",
+        drukU: "Druk u mnie (do A3+)", drukUDesc: "Małe nakłady robię u siebie. Cena za najmniejszy i największy nakład z cennika",
         ilePostow: "Ile grafik potrzebujesz?",
         posts: [["4 grafiki", "np. 1 post w tygodniu przez miesiąc"], ["8 grafik", "np. 2 posty w tygodniu przez miesiąc"], ["12 i więcej grafik", "np. 3 posty w tygodniu przez miesiąc"]],
         zmien: "Zmień szczegóły", termin: "Termin realizacji",
         timelines: [["Zwykły", "termin potwierdzam po uzgodnieniu zakresu prac", "Bez dopłat"], ["Ekspres", "szybszy termin, ustalany przy wycenie", "+30% do ceny"]],
         orient: "Orientacyjna wycena", waluta: "zł", od: "od", liczby: "pl-PL",
-        finalna: "Dokładną wycenę podam po krótkiej rozmowie o projekcie. Jest stała, bez niespodzianek.",
-        wyslij: "Wyślij zapytanie", odNowa: "Zacznij od nowa", stopka: "Kalkulator pokazuje cenę orientacyjnie. Dokładną wycenę wysyłam mailem",
+        finalna: "To cena orientacyjna na podstawie Twoich odpowiedzi. Dokładną kwotę podaję po zobaczeniu zakresu: pliku, nakładu albo liczby podstron. Jeśli zakres się nie zmieni, cena z wyceny jest ceną końcową.",
+        wyslij: "Wyślij zapytanie", odNowa: "Zacznij od nowa", stopka: "Kwotę i termin potwierdzam zwykle w ciągu 24 godzin w dni robocze",
     },
     en: {
         services: [

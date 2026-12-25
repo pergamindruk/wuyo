@@ -22,6 +22,7 @@ import {
     APPAREL_TIERS,
     AFTER_FIRST_YEAR,
     BUSINESS_CARDS,
+    BUSINESS_CARDS_100,
     COMBO_PACKAGES,
     OWN_GARMENT,
     STICKERS,
@@ -35,7 +36,15 @@ import { seoMeta } from "@/lib/seo-overrides";
 import { alternatesFor } from "@/lib/i18n";
 
 // Canonical + hreflang do wersji angielskiej (/en). x-default zostaje na polskiej.
-const metadata: Metadata = { alternates: alternatesFor("home", "pl") };
+const TITLE = "WUYO Rzeszów: koszulki z nadrukiem, wizytówki, logo i strony WWW";
+const DESCRIPTION = "Koszulki z nadrukiem od 1 sztuki, wizytówki od 50 sztuk, logo od 1 299 zł i strony WWW od 2 699 zł. Rzeszów, odbiór po umówieniu albo wysyłka.";
+const metadata: Metadata = {
+    title: { absolute: TITLE },
+    description: DESCRIPTION,
+    openGraph: { type: "website", locale: "pl_PL", siteName: "WUYO", url: "https://wuyo.pl", title: TITLE, description: DESCRIPTION },
+    twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+    alternates: alternatesFor("home", "pl"),
+};
 
 // Tytuł i opis może podmienić SEO-radca (/lab/seo) bez wdrożenia.
 export async function generateMetadata(): Promise<Metadata> {
@@ -115,14 +124,16 @@ export default function Home() {
 
             {/* ═══════════════════════ HERO ═══════════════════════ */}
             <HomeHero
-                lines={["Projekty graficzne", "Odzież z nadrukiem", "Wizytówki, ulotki, vouchery"]}
+                lines={["Koszulki, wizytówki,", "logo i strona.", "Jeden człowiek, konkretne ceny."]}
+                subtitle="Jestem Mateusz. Projektuję logo i strony, drukuję wizytówki i ulotki od 50 sztuk, a koszulki z nadrukiem robię od 1 sztuki. Cenę i termin znasz przed startem, nie po fakcie."
                 tiles={[
                     { name: "Koszulka z nadrukiem", price: `od ${formatPln(APPAREL_TIERS[0].prices[0])}`, href: "/cennik#odziez" },
                     { name: "Wizytówki", price: `od ${formatPln(BUSINESS_CARDS.fileOnly)}`, href: "/cennik#druk" },
                     { name: "Logo", price: "od 1\u00a0299\u00a0zł", href: "/cennik#grafika" },
                     { name: "Strona WWW", price: WEBSITES[0].price, href: "/cennik#www" },
                 ]}
-                cta={{ href: "#odziez", label: "Zamów odzież lub druk" }}
+                cta={{ href: "#kontakt", label: "Wyceń moje zamówienie" }}
+                secondary={{ href: "/cennik", label: "Zobacz cennik" }}
             />
 
             <ScrollIndicator />
@@ -134,9 +145,9 @@ export default function Home() {
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
                         eyebrow="Odzież z nadrukiem"
-                        title="Koszulki i bluzy na prezent, imprezę albo dla całej ekipy"
-                        gold="dla całej ekipy"
-                        lead="Robię nadruki DTF, folią flex/flock, a przy małych seriach firmowych także haft. Przed wgrzaniem dostajesz podgląd: najpierw widzisz, jak wzór siądzie na materiale, dopiero potem odpalam prasę."
+                        title="Koszulki i bluzy z nadrukiem, od 1 sztuki"
+                        gold="od 1 sztuki"
+                        lead="Koszulka 200 g/m² z nadrukiem w pełnym kolorze: 99 zł za sztukę, 80 zł od 5 sztuk, 60 zł od 20 sztuk. Bluza 320 g/m²: 249 / 210 / 170 zł. Przed prasowaniem dostajesz podgląd wzoru na ubraniu i akceptujesz go, zanim cokolwiek wgrzeję."
                     />
 
                     {/* 3 scenariusze */}
@@ -210,10 +221,10 @@ export default function Home() {
                     {/* Jakość odzieży (decyzja 21.12.2026): solidne koszulki zamiast najtańszych. */}
                     <AnimatedSection className="mb-5">
                         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:p-6">
-                            <p className="text-white font-bold mb-1.5">Wysokiej jakości koszulki</p>
+                            <p className="text-white font-bold mb-1.5">Bawełna 200 g/m², nie najcieńsza</p>
                             <p className="text-white/70 text-sm leading-relaxed">
-                                W wielu drukarniach koszulkę z nadrukiem kupisz taniej, ale na cienkim materiale, który po kilku praniach traci kształt.
-                                Ja drukuję na grubszych koszulkach 200 g/m² ze 100% bawełny i bluzach 320 g/m². Płacisz trochę więcej, a ubranie nosi się długo.
+                                Drukuję na koszulkach 200 g/m² ze 100% bawełny i bluzach 320 g/m². Cienka koszulka jest tańsza, ale po kilku praniach traci kształt.
+                                Tu płacisz za materiał, który da się nosić dłużej niż jeden sezon.
                             </p>
                         </div>
                     </AnimatedSection>
@@ -244,10 +255,10 @@ export default function Home() {
             <section id="druk" className="relative py-24 md:py-28 px-6 md:px-12 scroll-mt-24 bg-white/[0.015] border-y border-white/5">
                 <div className="max-w-6xl mx-auto relative z-10">
                     <SectionHead
-                        eyebrow="Wizytówki, vouchery i naklejki"
-                        title="Wizytówki, vouchery i naklejki bez czekania na wielką drukarnię"
-                        gold="bez czekania"
-                        lead="Projektuję i drukuję u siebie, od małych nakładów na start. Wizytówki i papeterię laminuję, więc wytrzymają lata w portfelu i na ladzie. Płacisz za sam druk z gotowego pliku albo robimy projekt od zera, który zostaje u Ciebie pod tańsze dodruki."
+                        eyebrow="Druk dla firmy"
+                        title="Wizytówki, vouchery i naklejki od 50 sztuk"
+                        gold="od 50 sztuk"
+                        lead="50 wizytówek laminowanych z Twojego pliku kosztuje 99 zł, 100 sztuk 139 zł. Z projektem pakiet 100 sztuk kosztuje 299 zł. Każdą wizytówkę laminuję dwustronnie, bo bez laminatu rogi i nadruk wycierają się w portfelu. Plik sprawdzam przed drukiem za darmo."
                     />
 
                     {/* Gotowy plik vs projekt */}
@@ -262,8 +273,8 @@ export default function Home() {
                         <AnimatedSection delay={0.08} className="h-full">
                             <div className="pricing-card pricing-card-featured h-full p-6 md:p-8">
                                 <p className="text-xs font-bold uppercase tracking-widest text-gold mb-3">Potrzebujesz projektu?</p>
-                                <p className="text-3xl md:text-4xl font-bold text-white mb-2">od <CountUp grosze={BUSINESS_CARDS.withDesign} /></p>
-                                <p className="text-white/60 text-sm">Wizytówki z projektem, {BUSINESS_CARDS.qty} <strong className="text-white">Plik produkcyjny zostaje u Ciebie.</strong></p>
+                                <p className="text-3xl md:text-4xl font-bold text-white mb-2"><CountUp grosze={BUSINESS_CARDS_100.withDesign} /></p>
+                                <p className="text-white/60 text-sm">Pakiet: projekt i druk wizytówek, {BUSINESS_CARDS_100.qty} <strong className="text-white">Plik produkcyjny zostaje u Ciebie.</strong></p>
                             </div>
                         </AnimatedSection>
                     </div>
@@ -271,7 +282,7 @@ export default function Home() {
                     {/* 3 produkty */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
                         {[
-                            { title: "Wizytówki", icon: "/ikony/wizytowki.webp", price: `sam druk od ${formatPln(BUSINESS_CARDS.fileOnly)}, z projektem od ${formatPln(BUSINESS_CARDS.withDesign)} / ${BUSINESS_CARDS.qty}`, note: "Zawsze z laminatem. Opcjonalnie kod QR do strony albo wizytówki Google." },
+                            { title: "Wizytówki", icon: "/ikony/wizytowki.webp", price: `sam druk od ${formatPln(BUSINESS_CARDS.fileOnly)}, ${BUSINESS_CARDS_100.qty} z projektem ${formatPln(BUSINESS_CARDS_100.withDesign)}`, note: "Sztywne, laminowane dwustronnie: brzegi się nie strzępią, a kolory nie ścierają się w portfelu. Opcjonalnie kod QR do strony albo wizytówki Google." },
                             { title: "Vouchery podarunkowe", icon: "/ikony/vouchery.webp", price: `z projektem od ${formatPln(VOUCHERS.withDesign)} / ${VOUCHERS.qty}`, note: `Zawsze z laminatem. Sam druk z Twojego pliku od ${formatPln(VOUCHERS.fileOnly)}.` },
                             { title: "Naklejki", icon: "/ikony/naklejki-w.webp", price: `z projektem od ${formatPln(STICKERS.withDesign)}`, note: `Cięte po obrysie. Sam druk ${STICKERS.qty} od ${formatPln(STICKERS.fileOnly)}.` },
                         ].map((c, i) => (
@@ -464,8 +475,7 @@ export default function Home() {
                         <p className="eyebrow mb-4">Kto to robi</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">Cześć, jestem Mateusz</h2>
                         <p className="text-white/60 leading-relaxed mb-4">
-                            WUYO to studio z Rzeszowa: projektuję logo i strony, sam drukuję wizytówki, ulotki i naklejki, a koszulki i bluzy z nadrukiem DTF robię od 1 sztuki. Pracuję sam, bez działu obsługi i pośredników. Rozmawiasz z osobą, która projektuje Twoją grafikę i robi Twoje koszulki, a cenę i termin znasz, zanim zaczniemy.
-                            Robię dla firm z Rzeszowa i okolic, ale też dla osób prywatnych: koszulka na prezent, na wieczór kawalerski czy dla całej rodziny.
+                            WUYO to moje jednoosobowe studio pod Rzeszowem. Projektuję logo i strony, drukuję wizytówki, ulotki i naklejki, a nadruki na koszulki i bluzy prasuję u siebie od 1 sztuki. Nie ma działu obsługi ani pośredników: piszesz do mnie i ja robię Twoje zamówienie.
                         </p>
                         <Link href="/o-mnie" className="group inline-flex items-center gap-1.5 text-gold font-bold hover:underline">
                             Więcej o mnie
@@ -482,7 +492,7 @@ export default function Home() {
                         <div className="section-glow" />
                         <h2 className="relative text-3xl md:text-4xl font-bold text-white mb-4">Masz plik, pomysł albo szybkie pytanie?</h2>
                         <p className="relative text-white/65 max-w-2xl mx-auto mb-8 leading-relaxed">
-                            Napisz krótko, czego potrzebujesz i na kiedy. Odbiór w Rzeszowie umawiamy w wiadomości (pracownia jest za miastem, ale zabieram gotowe zamówienia do Rzeszowa na koniec dnia) albo wysyłam paczką.
+                            Napisz krótko, czego potrzebujesz i na kiedy. Wycenę dostajesz zwykle w ciągu 24 godzin w dni robocze. Odbiór w Rzeszowie umawiamy w wiadomości, pracownia jest za miastem. Mogę też wysłać paczką.
                         </p>
                         <div className="relative flex flex-col sm:flex-row items-center justify-center gap-4">
                             <WhatsappButton href={WA_ORDER}>Napisz na WhatsApp</WhatsappButton>

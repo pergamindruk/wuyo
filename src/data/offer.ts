@@ -2,7 +2,7 @@
 // zgodne z CENNIK.md część 3C. Druk (wizytówki, vouchery, naklejki…) czytamy z print-products.ts,
 // żeby ceny nie rozjechały się z konfiguratorem na /druk.
 
-import { PRINT_PRODUCTS, priceFor, type PrintProductData } from "@/data/print-products";
+import { PRINT_PRODUCTS, SOFT_TOUCH, priceFor, type PrintProductData } from "@/data/print-products";
 
 const NBSP = "\u00a0";
 
@@ -73,26 +73,32 @@ export function printRows(): PrintRow[] {
     const ids = ["wizytowki", "vouchery", "naklejki", "ulotki", "magnesy", "koperty"];
     return ids.flatMap((id) => {
         const p = product(id);
-        return p.variants
-            .filter((v) => v.priceNum > 0)
-            .map((v) => ({
-                name: p.name,
-                qty: v.qty,
-                fileOnly: priceFor(p, v, false) * 100,
-                withDesign: priceFor(p, v, true) * 100,
-            }));
+        const row = (name: string, finish?: string) =>
+            p.variants
+                .filter((v) => v.priceNum > 0)
+                .map((v) => ({
+                    name,
+                    qty: v.qty,
+                    fileOnly: priceFor(p, v, false, finish) * 100,
+                    withDesign: priceFor(p, v, true, finish) * 100,
+                }));
+        // Soft-touch ma własne ceny, więc dostaje osobne wiersze.
+        if (!p.finishes) return row(p.name);
+        return [...row(`${p.name}, laminat mat albo błysk`), ...row(`${p.name}, laminat ${SOFT_TOUCH}`, SOFT_TOUCH)];
     });
 }
 
-function firstVariant(id: string) {
+function variantPrices(id: string, index = 0) {
     const p = product(id);
-    const v = p.variants[0];
+    const v = p.variants[index];
     return { qty: v.qty, fileOnly: priceFor(p, v, false) * 100, withDesign: priceFor(p, v, true) * 100 };
 }
 
-export const BUSINESS_CARDS = firstVariant("wizytowki"); // 50 szt.: 129 / 369
-export const VOUCHERS = firstVariant("vouchery"); // 50 szt.: 139 / 359
-export const STICKERS = firstVariant("naklejki"); // 50 szt.: 119 / 279
+export const BUSINESS_CARDS = variantPrices("wizytowki"); // 50 szt.: 99 / 298
+/** Pakiet: 100 szt. mat albo błysk z projektem, 299 zł. */
+export const BUSINESS_CARDS_100 = variantPrices("wizytowki", 1);
+export const VOUCHERS = variantPrices("vouchery"); // 50 szt.: 139 / 359
+export const STICKERS = variantPrices("naklejki"); // 50 szt.: 119 / 279
 
 // ─── Pakiety łączone ──────────────────────────────────────────────────────
 
@@ -113,16 +119,16 @@ export const COMBO_PACKAGES: ComboPackage[] = [
         name: "Start Punktu / Salonu",
         forWho: "Otwierasz salon, gabinet albo punkt usługowy.",
         items: ["100 wizytówek z projektem i drukiem", "50 voucherów podarunkowych w tym samym stylu", "Pliki produkcyjne zostają u Ciebie"],
-        price: 69900,
-        separately: 79800, // 439 + 359
+        price: 57900,
+        separately: BUSINESS_CARDS_100.withDesign + VOUCHERS.withDesign, // 299 + 359
     },
     {
         id: "ekipa-w-terenie",
         name: "Ekipa w Terenie",
         forWho: "Ekipa jeździ do klientów i ma wyglądać jak jedna firma.",
         items: ["5 koszulek 200 g/m² z Twoim logo", "100 wizytówek z projektem i drukiem", "Podgląd nadruku przed realizacją"],
-        price: 74900,
-        separately: 83900, // 5 × 80 + 439
+        price: 62900,
+        separately: 5 * APPAREL_TIERS[0].prices[1] + BUSINESS_CARDS_100.withDesign, // 5 × 80 + 299
     },
     {
         id: "firma-w-sieci",
@@ -130,7 +136,7 @@ export const COMBO_PACKAGES: ComboPackage[] = [
         forWho: "Chcesz, żeby klient znalazł Cię w Google i miał wizytówkę w ręku.",
         items: ["Strona One-Page (domena i serwer na pierwszy rok w cenie)", "100 wizytówek z projektem i drukiem", "Kod QR na wizytówce prowadzący do strony"],
         price: 289900,
-        separately: 313800, // 2 699 + 439
+        separately: 269900 + BUSINESS_CARDS_100.withDesign, // strona 2 699 + 299
         bridge: true,
     },
 ];
@@ -139,8 +145,12 @@ export const COMBO_PACKAGES: ComboPackage[] = [
 
 export const DESIGN_ROWS = [
     { name: "Logo i podstawowa identyfikacja", note: "3 kierunki do wyboru, pliki do druku i internetu", price: "od 1 299 zł" },
-    { name: "Ulotki, plakaty, menu, katalogi", note: "ulotka od 239 zł, menu A4 349 zł, plakat 439 zł", price: "od 239 zł" },
-    { name: "Banery i wielki format", note: "sam projekt i plik pod dowolną drukarnię", price: "od 409 zł" },
+    { name: "Projekt ulotki", price: "od 239 zł" },
+    { name: "Projekt menu A4", price: "349 zł" },
+    { name: "Projekt plakatu", price: "439 zł" },
+    { name: "Projekt baneru do 3 m²", note: "sam projekt i plik do dowolnej drukarni, większe formaty 489–809 zł", price: "od 439 zł" },
+    { name: "Projekt roll-upu", note: "sam projekt i plik do druku", price: "409 zł" },
+    { name: "Skład baneru z Twoich materiałów", note: "gdy masz logo, zdjęcia i gotowe teksty", price: "od 329 zł" },
     { name: "Grafiki do sieci i mediów społecznościowych", note: "pojedyncza grafika 189 zł, 4 grafiki 649 zł", price: "od 189 zł" },
     { name: "Wektoryzacja / poprawka pliku", note: "przerysowanie starego logo do wektora, przygotowanie pliku do druku", price: "od 149 zł" },
 ];
@@ -181,7 +191,7 @@ export const PRICING_FAQ = [
     },
     {
         q: "Gdzie odebrać zamówienie?",
-        a: "Pracownia jest za Rzeszowem, ale codziennie jestem w mieście i zabieram gotowe zamówienia na koniec dnia. Odbiór w Rzeszowie umawiamy w wiadomości. Mogę też wysłać kurierem albo do paczkomatu.",
+        a: "Pracownia jest za Rzeszowem, a gotowe zamówienia przywożę do Rzeszowa, odbiór umawiamy w wiadomości. Mogę też wysłać kurierem albo do paczkomatu.",
     },
     {
         q: "Jak wygląda płatność i dokument sprzedaży?",

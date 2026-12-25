@@ -12,8 +12,8 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
-    title: "Druk wizytówek Rzeszów: odbiór osobisty, od 369 zł",
-    description: "Druk wizytówek, ulotek i naklejek w Rzeszowie. Drukuję u siebie. 50 szt. z projektem od 369 zł, sam druk od 129 zł →",
+    title: "Wizytówki laminowane Rzeszów: odbiór osobisty, od 99 zł",
+    description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Odbiór w Rzeszowie po umówieniu albo kurier.",
     keywords: [
         "druk wizytówek Rzeszów",
         "druk ulotek Rzeszów",
@@ -27,15 +27,15 @@ const metadata: Metadata = {
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Druk Wizytówek i Ulotek Rzeszów | WUYO",
-        description: "Projekt i druk wizytówek, ulotek i naklejek w Rzeszowie. Małe nakłady, szybka realizacja. Z projektem od 369 zł, sam druk od 129 zł.",
+        title: "Wizytówki laminowane Rzeszów: odbiór osobisty, od 99 zł | WUYO",
+        description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Odbiór w Rzeszowie po umówieniu albo kurier.",
         url: "https://wuyo.pl/druk-rzeszow",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Druk Wizytówek i Ulotek Rzeszów | WUYO",
-        description: "Projekt + druk wizytówek i ulotek w Rzeszowie. Małe nakłady. Z projektem od 369 zł, sam druk od 129 zł.",
+        title: "Wizytówki laminowane Rzeszów: odbiór osobisty, od 99 zł | WUYO",
+        description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Odbiór w Rzeszowie po umówieniu albo kurier.",
     },
     alternates: alternatesFor("printRzeszow", "pl"),
 };
@@ -49,15 +49,15 @@ const localSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "Druk wizytówek i ulotek – Rzeszów",
-    "description": "Projekt graficzny i druk małej papeterii w Rzeszowie — wizytówki, ulotki, vouchery, naklejki. Małe nakłady od 50 sztuk, szybka realizacja.",
+    "description": "Projekt graficzny i druk małej papeterii w Rzeszowie — wizytówki, ulotki, vouchery, naklejki. Małe nakłady od 50 sztuk, odbiór w Rzeszowie po umówieniu.",
     "provider": BUSINESS_REF,
     "areaServed": [
         { "@type": "City", "name": "Rzeszów" },
         { "@type": "AdministrativeArea", "name": "Podkarpacie" },
     ],
     "offers": [
-        { "@type": "Offer", "name": "Wizytówki 50 szt. z projektem", "price": "369", "priceCurrency": "PLN" },
-        { "@type": "Offer", "name": "Wizytówki 100 szt. z projektem", "price": "439", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Wizytówki 50 szt. z gotowego pliku", "price": "99", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Wizytówki 100 szt. z projektem", "price": "299", "priceCurrency": "PLN" },
         { "@type": "Offer", "name": "Ulotki A5 100 szt. z projektem", "price": "559", "priceCurrency": "PLN" },
     ],
 };
@@ -65,19 +65,19 @@ const localSchema = {
 const faqs = [
     {
         q: "Ile kosztują wizytówki w Rzeszowie?",
-        a: "50 szt. z projektem od 369 zł, 100 szt. z projektem od 439 zł. Masz gotowy plik? Sam druk to od 129 zł za 50 szt. W cenie projekt od zera (nie szablon), druk dwustronny na papierze 300 g z laminatem błysk, mat albo soft-touch.",
+        a: "Z gotowego pliku 50 sztuk kosztuje 99 zł, 100 sztuk 139 zł. Pakiet 100 sztuk z projektem od zera to 299 zł. W cenie druk dwustronny i laminat mat albo błysk z obu stron. Soft-touch: 129 zł za 50 sztuk, 179 zł za 100.",
     },
     {
         q: "Czy wizytówki są laminowane?",
-        a: "Tak. Wizytówki i papeterię laminuję, więc nie wycierają się w portfelu, nie łapią wilgoci od rąk i nie strzępią się na rogach. Wytrzymają lata. W wielu drukarniach dostaniesz wizytówki taniej, ale bez laminatu, i po kilku tygodniach noszenia to widać.",
+        a: "Tak, każda i z obu stron. Dzięki temu są sztywne, brzegi się nie strzępią, a kolory nie ścierają się w portfelu. Wersji bez laminatu nie robię.",
     },
     {
         q: "Ile czekam na wydruk z odbiorem w Rzeszowie?",
-        a: "Termin potwierdzam po uzgodnieniu zakresu prac. Pilne zlecenie? Napisz, sprawdzę, co się da zrobić. Odbierzesz osobiście w Rzeszowie, w umówionym miejscu, bez czekania na kuriera. Drukuję u siebie, więc nic nie jeździ do zewnętrznej drukarni i z powrotem.",
+        a: "Termin potwierdzam po uzgodnieniu zakresu prac. Pilne zlecenie? Napisz, sprawdzę, co się da zrobić. Odbierzesz osobiście w Rzeszowie, w umówionym miejscu, bez czekania na kuriera. Obsługuję Rzeszów, Boguchwałę, Łańcut i okolice. Pracownia jest za Rzeszowem, więc odbiór umawiamy w wiadomości.",
     },
     {
         q: "Czy zrobisz 50 wizytówek na ostatnią chwilę?",
-        a: "Tak. Drukuję u siebie na sprzęcie A3+, więc nie czekam na zapełnienie arkusza zbiorczego i nie obowiązują mnie minimalne nakłady dużych drukarni. Potrzebujesz 50 sztuk na jutrzejsze spotkanie w Rzeszowie? Zrobię je.",
+        a: "Często tak, bo małe nakłady robię u siebie i nie czekam na arkusz zbiorczy dużej drukarni. Napisz, na kiedy potrzebujesz wizytówek i czy masz gotowy plik. Sprawdzę kolejkę i powiem wprost, czy termin jest realny.",
     },
     {
         q: "Co jeśli mój plik nie nadaje się do druku?",
@@ -100,10 +100,10 @@ const faqSchema = {
 };
 
 const products = [
-    { name: "Wizytówki", price: "od 369 zł / 50 szt.", desc: "Projekt od zera i druk dwustronny na papierze 300 g z laminatem błysk, mat albo soft-touch. Możesz zamówić już od 50 sztuk.", items: ["Projekt graficzny", "Druk dwustronny 300 g", "Laminat błysk, mat lub soft-touch", "Od 50 szt."] },
-    { name: "Ulotki", price: "od 559 zł / 100 szt.", desc: "A5, A6 lub DL. Projekt, który zachęca do działania, a nie tylko ładnie wygląda.", items: ["Projekt graficzny", "Format A5 / A6 / DL", "Kreda 130 g", "Od 50 szt."] },
-    { name: "Vouchery", price: "od 359 zł / 50 szt.", desc: "Voucher, który wygląda elegancko. Perforacja i numeracja na życzenie.", items: ["Projekt graficzny", "Format dowolny", "Perforacja opcjonalna", "Od 50 szt."] },
-    { name: "Naklejki i etykiety", price: "od 279 zł", desc: "Na produkty, opakowania, kopertowanie. Wycinane konturowo w dowolnym kształcie.", items: ["Projekt graficzny", "Dowolny kształt", "Folie standardowe i premium", "Od 50 szt."] },
+    { name: "Wizytówki", price: "od 99 zł / 50 szt.", desc: "Laminowane dwustronnie, mat albo błysk w cenie. 100 sztuk z Twojego pliku kosztuje 139 zł, pakiet 100 sztuk z projektem 299 zł.", items: ["Z Twojego pliku albo z projektem", "Druk dwustronny", "Laminat mat, błysk albo soft-touch", "Od 50 szt."] },
+    { name: "Ulotki", price: "od 519 zł / 50 szt.", desc: "A5, od 519 zł / 50 szt. z projektem, 559 zł / 100 szt. Sam druk z Twojego pliku od 149 zł. A6 i DL wyceniam po wiadomości.", items: ["Projekt graficzny", "Format A5 / A6 / DL", "Kreda 130 g", "Od 50 szt."] },
+    { name: "Vouchery", price: "od 359 zł / 50 szt.", desc: "Bon podarunkowy z laminatem dla salonu, gabinetu albo pracowni. Sam druk z Twojego pliku 139 zł za 50 sztuk.", items: ["Projekt graficzny", "Format dowolny", "Perforacja opcjonalna", "Od 50 szt."] },
+    { name: "Naklejki i etykiety", price: "od 279 zł / 50 szt.", desc: "Na produkty, opakowania i koperty, cięte po obrysie. Sam druk z Twojego pliku 119 zł za 50 sztuk.", items: ["Projekt graficzny", "Dowolny kształt", "Folie standardowe i premium", "Od 50 szt."] },
 ];
 
 export default function DrukRzeszowPage() {
@@ -122,11 +122,11 @@ export default function DrukRzeszowPage() {
                         Rzeszów · odbiór po umówieniu
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Druk wizytówek<br className="hidden md:block" />
+                        Druk wizytówek{" "}<br className="hidden md:block" />
                         <span className="text-gold">i ulotek w Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Wizytówki, ulotki, vouchery i naklejki projektuję i drukuję sam, od 50 sztuk. 50 wizytówek z Twojego pliku kosztuje 129 zł, z projektem 369 zł. Papier 300 g z laminatem do wyboru (błysk, mat, soft-touch), więc wytrzymają lata. Odbiór w Rzeszowie po umówieniu albo wysyłka kurierem.
+                        Wizytówki, ulotki, vouchery i naklejki projektuję i drukuję od 50 sztuk. Wizytówki laminuję dwustronnie: 50 sztuk z Twojego pliku 99 zł, 100 sztuk 139 zł, pakiet 100 sztuk z projektem 299 zł. Odbiór w Rzeszowie po umówieniu albo wysyłka kurierem.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">
@@ -147,9 +147,9 @@ export default function DrukRzeszowPage() {
                 <div className="py-8 px-6 border-y border-white/5">
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
-                            { stat: "od 369 zł", label: "wizytówki 50 szt. z projektem" },
+                            { stat: "299 zł", label: "100 wizytówek z projektem" },
                             { stat: "0 zł", label: "odbiór w Rzeszowie po umówieniu" },
-                            { stat: "bez min.", label: "małe nakłady bez problemu" },
+                            { stat: "50 szt.", label: "najmniejszy nakład wizytówek" },
                         ].map((item, i) => (
                             <div key={i}>
                                 <p className="text-2xl md:text-3xl font-bold text-gold">{item.stat}</p>
@@ -166,7 +166,7 @@ export default function DrukRzeszowPage() {
                     <AnimatedSection className="text-center mb-14">
                         <p className="eyebrow mb-4">Co drukuję w Rzeszowie</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white">Projekt i druk w jednym miejscu</h2>
-                        <p className="text-white/50 max-w-xl mx-auto mt-4">Każdy projekt robię od zera, bez szablonów z internetu. Dostajesz grafikę zrobioną pod Twoją firmę.</p>
+                        <p className="text-white/50 max-w-xl mx-auto mt-4">Obsługuję Rzeszów, Boguchwałę, Łańcut i okolice. Pracownia jest za Rzeszowem, więc odbiór umawiamy w wiadomości.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-2 gap-6">
                         {products.map((p, i) => (

@@ -31,9 +31,9 @@ export const priceRanges: PriceRangeGroup[] = [
     },
     {
         title: "Druk i papeteria",
-        note: "Sam druk z gotowego pliku. Z projektem: wizytówki od 369 zł, ulotki od 519 zł, naklejki od 279 zł. Zamawiasz 2 lub więcej produktów? Każdy kolejny jest 15% taniej.",
+        note: "Sam druk z gotowego pliku. Z projektem: wizytówki od 298 zł (100 szt. 299 zł), ulotki od 519 zł, naklejki od 279 zł. Zamawiasz 2 lub więcej produktów? Każdy kolejny jest 15% taniej.",
         items: [
-            { name: "Wizytówki, sam druk (50–300 szt.)", price: "129 – 369 zł" },
+            { name: "Wizytówki laminowane, sam druk (50–1000 szt.)", price: "99 – 569 zł" },
             { name: "Ulotki A5, sam druk (50–300 szt.)", price: "149 – 449 zł" },
             { name: "Naklejki i etykiety, sam druk (50–200 szt.)", price: "119 – 289 zł" },
             { name: "Vouchery, magnesy, koperty", price: "89 – 469 zł" },

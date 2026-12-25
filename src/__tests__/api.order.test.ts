@@ -85,24 +85,24 @@ describe("/api/order", () => {
             visitor: "v1",
             source: "google",
         }));
-        // 199 zł druk + 240 zł projekt (designFee wariantu), a nie 1 zł z żądania
-        expect(lead.details).toContain("Wizytówki (100 szt., laminat błysk, z projektem): 439 zł");
-        expect(lead.details).toContain("Suma orientacyjna: 439 zł");
+        // 139 zł druk + 160 zł projekt (designFee wariantu), a nie 1 zł z żądania
+        expect(lead.details).toContain("Wizytówki (100 szt., laminat błysk, z projektem): 299 zł");
+        expect(lead.details).toContain("Suma orientacyjna: 299 zł");
         expect(lead.details).toContain("Notatka: Na piątek");
         expect(lead.details).toMatch(/^Nr zamówienia: WD-/);
         expect(lead.details).toContain("Telefon: +48600100200");
         expect(lead.details).toContain("Realizacja: Odbiór w Rzeszowie po umówieniu (0 zł)");
         expect(mockSendMail).toHaveBeenCalledTimes(2);
-        expect(mockSendMail.mock.calls[0][0].html).toContain("439 zł");
+        expect(mockSendMail.mock.calls[0][0].html).toContain("299 zł");
         expect(mockSendMail.mock.calls[0][0].html).not.toContain(">1 zł<");
     });
 
     it("TC-1b zapisuje wybrany laminat, a nieznany zamienia na domyślny", async () => {
-        for (const [finish, zapis] of [["soft-touch", "soft-touch"], ["złocenie", "błysk"]]) {
+        for (const [finish, zapis, kwota] of [["soft-touch", "soft-touch", 378], ["złocenie", "błysk", 299]]) {
             vi.clearAllMocks();
             mockLimit.mockResolvedValue({ data: [], error: null });
             await POST(makeReq({ ...ok, items: [{ productId: "wizytowki", qty: "100 szt.", withDesign: true, finish }] }));
-            expect(mockInsert.mock.calls[0][0][0].details).toContain(`laminat ${zapis}, z projektem): 439`);
+            expect(mockInsert.mock.calls[0][0][0].details).toContain(`laminat ${zapis}, z projektem): ${kwota}`);
         }
     });
 
@@ -215,8 +215,8 @@ describe("/api/order", () => {
         expect(res.status).toBe(200);
         const details = mockInsert.mock.calls[0][0][0].details as string;
         expect(details).toContain("Paczkomat InPost (13,99 zł), paczkomat RZE01M");
-        // 199 + 240 + 13,99
-        expect(details).toContain("Suma orientacyjna: 452,99 zł");
+        // 139 + 160 + 13,99
+        expect(details).toContain("Suma orientacyjna: 312,99 zł");
         expect(mockSendMail.mock.calls[1][0].html).toContain("14,99 zł");
     });
 
@@ -228,6 +228,6 @@ describe("/api/order", () => {
         expect(good.status).toBe(200);
         const details = mockInsert.mock.calls[0][0][0].details as string;
         expect(details).toContain("Kurier (17,99 zł), Długa 1, 35-001 Rzeszów");
-        expect(details).toContain("Suma orientacyjna: 456,99 zł");
+        expect(details).toContain("Suma orientacyjna: 316,99 zł");
     });
 });

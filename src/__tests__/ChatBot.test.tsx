@@ -26,7 +26,7 @@ describe("ChatBot", () => {
 
         expect(await screen.findByRole("log")).toBeInTheDocument();
         expect(
-            screen.getByText(/Jestem asystentem AI WUYO/i)
+            screen.getByText(/Odpowiadam od ręki na proste pytania o ceny i zakres/i)
         ).toBeInTheDocument();
         expect(
             screen.getByRole("button", { name: /Zamknij okno czatu/i })

@@ -5,5 +5,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-    return ogCard({ eyebrow: "Druk", title: "Wizytówki, ulotki, vouchery i naklejki", price: "wizytówki od 129 zł" });
+    return ogCard({ eyebrow: "Druk", title: "Wizytówki, ulotki, vouchery i naklejki", price: "wizytówki od 99 zł" });
 }

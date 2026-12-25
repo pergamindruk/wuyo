@@ -34,21 +34,21 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 const metadata: Metadata = {
-    title: "Koszulki z nadrukiem Rzeszów: nadruk DTF od 1 sztuki",
-    description: "Wysokiej jakości koszulki z nadrukiem DTF w Rzeszowie, bez minimum: 1 koszulka 99 zł, od 20 szt. 60 zł/szt. Nadruk na Twojej odzieży od 59 zł. Wycena w 24 h.",
+    title: "Koszulki z nadrukiem Rzeszów: DTF od 1 sztuki",
+    description: "Koszulka z nadrukiem 99 zł, od 5 sztuk 80 zł, od 20 sztuk 60 zł. Podgląd przed prasowaniem, odbiór w Rzeszowie albo kurier.",
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Koszulki z własnym nadrukiem Rzeszów | WUYO",
-        description: "Nadruk DTF na koszulkach i bluzach, personalizacja imienna, haft. Bez minimum ilościowego. Rzeszów i cała Polska.",
+        title: "Koszulki z nadrukiem Rzeszów: DTF od 1 sztuki | WUYO",
+        description: "Koszulka z nadrukiem 99 zł, od 5 sztuk 80 zł, od 20 sztuk 60 zł. Podgląd przed prasowaniem, odbiór w Rzeszowie albo kurier.",
         images: ["/realizacje/blog-nadruk-na-koszulki-dtf-czy-sitodruk.webp"],
         url: "https://wuyo.pl/odziez",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Koszulki z własnym nadrukiem Rzeszów | WUYO",
-        description: "Nadruk DTF od 99 zł/szt, przy 20+ szt. 60 zł/szt. Bez minimum. Projekt + nadruk w jednym miejscu.",
+        title: "Koszulki z nadrukiem Rzeszów: DTF od 1 sztuki | WUYO",
+        description: "Koszulka z nadrukiem 99 zł, od 5 sztuk 80 zł, od 20 sztuk 60 zł. Podgląd przed prasowaniem, odbiór w Rzeszowie albo kurier.",
         images: ["/realizacje/blog-nadruk-na-koszulki-dtf-czy-sitodruk.webp"],
     },
     alternates: alternatesFor("apparel", "pl"),
@@ -76,11 +76,11 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Ile kosztują koszulki z własnym nadrukiem w Rzeszowie?",
-        a: "Jedna koszulka z Twoim wzorem kosztuje 99 zł, od 5 sztuk 80 zł za sztukę, od 20 sztuk 60 zł. Wzór może być Twój: logo, zdjęcie, napis albo grafika z telefonu. Sprawdzam, czy plik nadaje się do druku, i pokazuję podgląd na koszulce, zanim cokolwiek wydrukuję.",
+        a: "Jedna koszulka z Twoim wzorem kosztuje 99 zł, od 5 sztuk 80 zł za sztukę, od 20 sztuk 60 zł. Wzór może być Twój: logo, zdjęcie, napis albo grafika z telefonu. Sprawdzam, czy plik nadaje się do druku, i pokazuję podgląd na koszulce, zanim cokolwiek wgrzeję.",
     },
     {
         q: "Gdzie zrobić nadruk na koszulce w Rzeszowie?",
-        a: "Pracownia jest za Rzeszowem, odbiór w Rzeszowie po umówieniu: tak przekażesz odzież i odbierzesz gotowe koszulki. Do innych miast wysyłam kurierem albo do Paczkomatu. Wzór możesz wysłać na WhatsApp, a podgląd na koszulce dostajesz przed drukiem.",
+        a: "Pracownia jest za Rzeszowem, odbiór w Rzeszowie po umówieniu: tak przekażesz odzież i odbierzesz gotowe koszulki. Do innych miast wysyłam kurierem albo do Paczkomatu. Wzór możesz wysłać na WhatsApp, a podgląd na koszulce dostajesz przed prasowaniem.",
     },
     {
         q: "Czy robisz nadruki na bluzach i torbach?",
@@ -96,7 +96,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Ile czasu zajmuje realizacja?",
-        a: "Termin potwierdzam po uzgodnieniu zakresu prac. Zależy od ilości, od tego, czy potrzebujesz projektu od zera, i od bieżących zleceń. Podaję konkretną datę, zanim zapłacisz zaliczkę.",
+        a: "Termin potwierdzam po uzgodnieniu zakresu prac. Zależy od ilości, od tego, czy potrzebujesz projektu od zera, i od bieżących zleceń. Konkretną datę podaję przy wycenie, zanim potwierdzisz zamówienie.",
     },
     {
         q: "Czemu koszulka u Ciebie kosztuje więcej niż w niektórych drukarniach?",
@@ -193,14 +193,14 @@ const products = [
     {
         icon: Sparkles,
         name: "Napisy flex i flock",
-        desc: "Jednokolorowy napis albo numer wycinany z folii. Dobre do prostych logo i numerów.",
+        desc: "Napisy flex i flock od 49 zł za sztukę: jeden kolor, prosty kształt, dobre do numerów, imion i prostych logo.",
         price: `od ${pln(4900)}/szt`,
         details: ["Flex gładki albo flock aksamitny", "Jeden kolor, prosty kształt", "Termin po uzgodnieniu zakresu"],
     },
     {
         icon: Shirt,
         name: "Haft",
-        desc: "Czapki, polówki, odzież robocza. Haft trzyma się latami, ale trzeba na niego dłużej poczekać.",
+        desc: "Haft od 59 zł, minimum 5 sztuk, sprawdza się na czapkach, polówkach i odzieży roboczej.",
         price: `od ${pln(5900)}/szt`,
         details: ["Czapki, polo, kurtki robocze", "Minimum 5 szt.", "Termin po uzgodnieniu zakresu"],
     },
@@ -226,7 +226,7 @@ const guides = [
 
 const promises = [
     { icon: Shirt, title: "Od 1 sztuki", desc: "Bez minimum i bez dopłat za kolory" },
-    { icon: Eye, title: "Podgląd przed drukiem", desc: "Widzisz wzór na koszulce, zanim go wgrzeję" },
+    { icon: Eye, title: "Podgląd przed prasowaniem", desc: "Widzisz wzór na koszulce, zanim go wgrzeję" },
     { icon: Clock, title: "Termin po uzgodnieniu zakresu", desc: "Konkretną datę dostajesz przy wycenie" },
     { icon: Truck, title: "Odbiór lub kurier", desc: "W Rzeszowie po umówieniu albo kurierem w całej Polsce" },
 ];
@@ -247,15 +247,15 @@ export default function OdziezPage() {
                     <AnimatedSection animateOnMount={true} hero>
                         <p className="eyebrow mb-4">Nadruk DTF · Rzeszów</p>
                         <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.05]">
-                            Koszulki z nadrukiem w Rzeszowie{" "}
+                            Koszulki z nadrukiem w Rzeszowie,{" "}
                             <span className="bg-gradient-to-r from-[#FFEB52] to-[#e5d34a] bg-clip-text text-transparent">
                                 od 1 sztuki
                             </span>
                         </h1>
                         <p className="text-lg text-white/70 max-w-xl mb-8 leading-relaxed">
                             Koszulki i bluzy z nadrukiem DTF robię od 1 sztuki, bez minimum. Koszulka 200 g/m² z nadrukiem
-                            w pełnym kolorze kosztuje 99 zł, od 5 sztuk 80 zł, od 20 sztuk 60 zł. Haft od 5 sztuk, od 59 zł.
-                            Przed drukiem dostajesz podgląd na koszulce. Nie masz wzoru? Jestem grafikiem, przygotuję go od zera.
+                            w pełnym kolorze kosztuje 99 zł, od 5 sztuk 80 zł, od 20 sztuk 60 zł. Przed prasowaniem dostajesz
+                            podgląd wzoru na ubraniu. Nie masz wzoru? Przygotuję go jako grafik, wycena osobno.
                         </p>
 
                         {/* Ceny na wierzchu: klient pyta najpierw „ile” */}
@@ -349,8 +349,8 @@ export default function OdziezPage() {
                         <h2 className="text-3xl md:text-5xl font-bold text-white">Cennik koszulek z nadrukiem: im więcej sztuk, tym taniej</h2>
                         <p className="text-white/60 mt-4 max-w-xl mx-auto">
                             Cena za sztukę z nadrukiem w pełnym kolorze. Liczba kolorów we wzorze nie zmienia ceny.
-                            Tyle płacisz, bez dopisków drobnym drukiem. Drukuję na grubszych koszulkach 200 g/m², nie na najtańszych:
-                            w wielu drukarniach znajdziesz taniej, ale na cienkim materiale, który po kilku praniach traci kształt.
+                            Tyle płacisz, bez dopisków drobnym drukiem. Drukuję na koszulkach 200 g/m² ze 100% bawełny.
+                            Cienka koszulka jest tańsza, ale po kilku praniach traci kształt.
                         </p>
                     </AnimatedSection>
 
@@ -502,7 +502,7 @@ export default function OdziezPage() {
                         <div className="hidden md:block absolute top-7 left-[calc(16.5%+1rem)] right-[calc(16.5%+1rem)] h-px bg-gradient-to-r from-gold/30 via-white/10 to-gold/30" />
                         {[
                             { num: "1", title: "Wysyłasz wzór", desc: "Zdjęcie, logo albo sam pomysł. Do tego ilość i rozmiary. Wystarczy wiadomość na WhatsApp." },
-                            { num: "2", title: "Akceptujesz podgląd", desc: "Pokazuję wzór na koszulce i cenę. Nic nie drukuję bez Twojego „tak”." },
+                            { num: "2", title: "Akceptujesz podgląd", desc: "Pokazuję wzór na koszulce i cenę. Nic nie wgrzewam bez Twojego „tak”." },
                             { num: "3", title: "Odbierasz gotowe", desc: "Przekazuję osobiście w Rzeszowie po umówieniu albo wysyłam kurierem." },
                         ].map((step, i) => (
                             <AnimatedSection key={step.num} delay={i * 0.15} className="text-center">
@@ -522,16 +522,13 @@ export default function OdziezPage() {
             <section className="py-16 px-6 md:px-12">
                 <div className="max-w-3xl mx-auto">
                     <AnimatedSection>
-                        <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Druk DTF w Rzeszowie: jak to działa</h2>
+                        <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Nadruk DTF w Rzeszowie: jak to działa</h2>
                         <div className="space-y-4 text-white/70 leading-relaxed">
                             <p>
-                                DTF to nadruk z folii. Wzór w pełnym kolorze drukuje się na specjalnej folii, a potem wgrzewa
-                                w koszulkę, bluzę albo torbę. Nie płacisz za przygotowanie sit jak przy sitodruku, więc nawet jedna
-                                koszulka z nadrukiem ma sens. Liczba kolorów we wzorze nie zmienia ceny.
-                            </p>
-                            <p>
-                                Nadruk jest elastyczny i dobrze znosi pranie. Pierz koszulkę na lewej stronie w 30–40°C i nie prasuj
-                                po wzorze, a posłuży długo. Sprawdza się na bawełnie, mieszankach i na ciemnych kolorach.
+                                DTF to nadruk z folii w pełnym kolorze, wgrzewany w koszulkę, bluzę albo torbę. Nie płacisz za
+                                przygotowanie sit jak przy sitodruku, więc jedna sztuka ma sens, a liczba kolorów we wzorze nie zmienia
+                                ceny. Wzór przygotowuję i prasuję u siebie; najpierw akceptujesz podgląd, dopiero potem odpalam prasę.
+                                Pierz koszulkę na lewej stronie w 30–40°C i nie prasuj po wzorze.
                             </p>
                             <p>
                                 Gotowe koszulki przekażę Ci osobiście w Rzeszowie, w umówionym miejscu, albo wyślę kurierem. Termin potwierdzam po uzgodnieniu zakresu prac
@@ -615,7 +612,7 @@ export default function OdziezPage() {
                     <AnimatedSection>
                         <div className="glass-card border border-gold/30 p-8 h-full flex flex-col">
                             <p className="eyebrow mb-3">Dla firm usługowych</p>
-                            <h2 className="text-2xl font-bold text-white mb-2">Ekipa w Terenie: {pln(74900)}</h2>
+                            <h2 className="text-2xl font-bold text-white mb-2">Ekipa w Terenie: {pln(62900)}</h2>
                             <p className="text-white/60 text-sm mb-5">
                                 5 koszulek 200 g/m² z Twoim logo i 100 wizytówek z projektem i drukiem. Przed realizacją
                                 dostajesz podgląd nadruku.
@@ -635,7 +632,7 @@ export default function OdziezPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-1">Potrzebujesz wizytówek?</p>
                                 <Link href="/druk" className="font-bold text-white hover:text-gold transition-colors">Druk i papeteria →</Link>
-                                <p className="text-white/60 text-xs mt-1">wizytówki od {pln(12900)}</p>
+                                <p className="text-white/60 text-xs mt-1">wizytówki od {pln(9900)}</p>
                             </div>
                         </div>
                     </AnimatedSection>

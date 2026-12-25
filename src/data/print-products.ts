@@ -6,7 +6,17 @@
 // żeby suma równała się kwocie „z projektem” z CZĘŚCI 3B. Domyślna wartość
 // produktu: cena projektu z CZĘŚCI 1.2 w brutto (3C).
 
-export type PrintVariant = { qty: string; price: string; priceNum: number; designFee?: number };
+/** Cena druku i projektu przy wykończeniu droższym niż standardowe. */
+export type FinishPrice = { priceNum: number; designFee: number };
+
+export type PrintVariant = {
+    qty: string;
+    price: string;
+    priceNum: number;
+    designFee?: number;
+    /** Wykończenia z inną ceną niż `priceNum`. Reszta kosztuje tyle, co standard. */
+    byFinish?: Partial<Record<string, FinishPrice>>;
+};
 
 export type PrintProductData = {
     id: string;
@@ -14,21 +24,31 @@ export type PrintProductData = {
     note: string;
     designFee: number;
     variants: PrintVariant[];
-    /** Wykończenia do wyboru w tej samej cenie. Pierwsze jest domyślne. */
+    /** Wykończenia do wyboru. Pierwsze jest domyślne, droższe mają cenę w `byFinish`. */
     finishes?: readonly string[];
 };
 
 export const LAMINATE_FINISHES = ["błysk", "mat", "soft-touch"] as const;
 
+export const SOFT_TOUCH = "soft-touch";
+
+/** Projekt wizytówki: jeden projekt, dwie rundy poprawek. */
+export const CARD_DESIGN_FEE = 199;
+
+const softTouch = (priceNum: number) => ({ [SOFT_TOUCH]: { priceNum, designFee: CARD_DESIGN_FEE } });
+
 export const PRINT_PRODUCTS: PrintProductData[] = [
     {
-        id: "wizytowki", name: "Wizytówki", note: "dwustronne, 300 g, z laminatem", designFee: 239,
+        // Decyzja właściciela 25.12.2026: tylko laminowane dwustronnie, bez obietnicy gramatury.
+        // 100 szt. mat/błysk z projektem to pakiet 299 zł (139 + 160).
+        id: "wizytowki", name: "Wizytówki", note: "85×55 mm, laminowane dwustronnie", designFee: CARD_DESIGN_FEE,
         finishes: LAMINATE_FINISHES,
         variants: [
-            { qty: "50 szt.", price: "129 zł", priceNum: 129, designFee: 240 },
-            { qty: "100 szt.", price: "199 zł", priceNum: 199, designFee: 240 },
-            { qty: "150 szt.", price: "249 zł", priceNum: 249, designFee: 230 },
-            { qty: "300 szt.", price: "369 zł", priceNum: 369, designFee: 230 },
+            { qty: "50 szt.", price: "99 zł", priceNum: 99, byFinish: softTouch(129) },
+            { qty: "100 szt.", price: "139 zł", priceNum: 139, designFee: 160, byFinish: softTouch(179) },
+            { qty: "200 szt.", price: "189 zł", priceNum: 189, byFinish: softTouch(249) },
+            { qty: "500 szt.", price: "289 zł", priceNum: 289, byFinish: softTouch(379) },
+            { qty: "1000 szt.", price: "429 zł", priceNum: 429, byFinish: softTouch(569) },
         ],
     },
     {
@@ -79,14 +99,21 @@ export const PRINT_PRODUCTS: PrintProductData[] = [
     },
 ];
 
-export function designFeeFor(product: PrintProductData, variant: PrintVariant | null): number {
-    return variant?.designFee ?? product.designFee;
+const finishPrice = (variant: PrintVariant | null, finish?: string) => (finish ? variant?.byFinish?.[finish] : undefined);
+
+/** Sam druk przy wybranym wykończeniu. */
+export function printPriceFor(variant: PrintVariant, finish?: string): number {
+    return finishPrice(variant, finish)?.priceNum ?? variant.priceNum;
+}
+
+export function designFeeFor(product: PrintProductData, variant: PrintVariant | null, finish?: string): number {
+    return finishPrice(variant, finish)?.designFee ?? variant?.designFee ?? product.designFee;
 }
 
 /** Cena pozycji: wariant + ewentualnie projekt. 0 = wycena indywidualna. */
-export function priceFor(product: PrintProductData, variant: PrintVariant, withDesign: boolean): number {
+export function priceFor(product: PrintProductData, variant: PrintVariant, withDesign: boolean, finish?: string): number {
     if (variant.priceNum === 0) return 0;
-    return variant.priceNum + (withDesign ? designFeeFor(product, variant) : 0);
+    return printPriceFor(variant, finish) + (withDesign ? designFeeFor(product, variant, finish) : 0);
 }
 
 export type PricedLine = {
@@ -121,7 +148,7 @@ export function pricedLine(raw: unknown): PricedLine | null {
         qty: variant.qty,
         withDesign,
         ...(finish ? { finish } : {}),
-        priceNum: priceFor(product, variant, withDesign),
-        designNum: withDesign && variant.priceNum > 0 ? designFeeFor(product, variant) : 0,
+        priceNum: priceFor(product, variant, withDesign, finish),
+        designNum: withDesign && variant.priceNum > 0 ? designFeeFor(product, variant, finish) : 0,
     };
 }

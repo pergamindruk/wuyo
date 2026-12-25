@@ -5,6 +5,7 @@ import {
     PLACEMENTS,
     garmentColor,
     getProduct,
+    variantAt,
     type PrintVariantOption,
     type ShopProduct,
 } from "@/data/shop/products";
@@ -120,11 +121,12 @@ export function tierFor(tiers: { from: number; unit: number }[], pieces: number)
     return { current, next };
 }
 
-function printGoods(product: Extract<ShopProduct, { kind: "print" }>, variant: PrintVariantOption, extras: string[] = []): number {
+function printGoods(product: Extract<ShopProduct, { kind: "print" }>, variant: PrintVariantOption, extras: string[] = [], finish?: string): number {
+    const { price } = variantAt(variant, finish);
     const surcharge = (product.extras ?? [])
         .filter((e) => extras.includes(e.id))
-        .reduce((sum, e) => sum + percentUp(variant.price, e.percent), 0);
-    return variant.price + surcharge;
+        .reduce((sum, e) => sum + percentUp(price, e.percent), 0);
+    return price + surcharge;
 }
 
 export type PricedLine = {
@@ -193,7 +195,7 @@ function baseLine(input: LineInput, product: ShopProduct, piecesOf: (productId: 
         case "print": {
             const v = product.variants.find((x) => x.id === o.variant);
             if (!v) throw new Error(`Nieznany nakład: ${o.variant}`);
-            return { ...common, unit: null, goods: printGoods(product, v, o.extras), design: o.design ? v.designFee : 0, needsFile: !o.design };
+            return { ...common, unit: null, goods: printGoods(product, v, o.extras, o.finish), design: o.design ? variantAt(v, o.finish).designFee : 0, needsFile: !o.design };
         }
         case "unit": {
             const unit = product.formats.find((f) => f.id === o.format)?.unit ?? 0;
@@ -268,7 +270,7 @@ export function priceRange(product: ShopProduct): { low: number; high: number } 
             return { low: Math.min(...units), high: Math.max(...units) };
         }
         case "print": {
-            const prices = product.variants.map((v) => v.price);
+            const prices = product.variants.flatMap((v) => [v.price, ...(product.finishes ?? []).map((f) => variantAt(v, f).price)]);
             return { low: Math.min(...prices), high: Math.max(...prices) };
         }
         case "unit": {

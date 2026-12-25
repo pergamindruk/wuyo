@@ -69,9 +69,9 @@ describe('calcQuote', () => {
 
     it('rabat tylko na druk i odzież, maks. 20%', () => {
         const r = calcQuote([line('logo', 1, LOGO_1099), line('d-wiz-100')], {}, { ...DEFAULT_OPTIONS, rabatDruk: 0.5 })
-        expect(r.sumaDrukGrosze).toBe(19_900)
-        expect(r.rabatGrosze).toBe(3_900) // 20% z 199 = 39,80 → 39
-        expect(r.klientGrosze).toBe(109_900 + 19_900 - 3_900)
+        expect(r.sumaDrukGrosze).toBe(13_900)
+        expect(r.rabatGrosze).toBe(2_700) // 20% z 139 = 27,80 → 27
+        expect(r.klientGrosze).toBe(109_900 + 13_900 - 2_700)
     })
 
     it('bez zdrowotnej, gdy wyłączona', () => {

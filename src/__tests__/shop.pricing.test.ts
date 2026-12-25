@@ -53,7 +53,7 @@ describe("ceny w sklepie", () => {
         const [stickers, cards] = c.lines;
         expect(cards.discount).toBe(0);
         expect(stickers.discount).toBe(Math.round(11900 * 0.15));
-        expect(c.total).toBe(19900 + cards.design + 11900 - 1785);
+        expect(c.total).toBe(13900 + cards.design + 11900 - 1785);
         expect(cards.design).toBeGreaterThan(0);
     });
     it("odzież i zestaw nie dostają rabatu na druk i go nie uruchamiają", () => {
@@ -62,7 +62,7 @@ describe("ceny w sklepie", () => {
     });
     it("kod rabatowy nie obejmuje projektu", () => {
         const c = priceCart([print("wizytowki", "100 szt.", { design: true })], 10);
-        expect(c.promoDiscount).toBe(1990);
+        expect(c.promoDiscount).toBe(1390);
     });
     it("wszystkie kwoty są całkowite", () => {
         const c = priceCart([print("naklejki", "50 szt.", { extras: ["laminat"] }), print("koperty", "25 szt."), print("magnesy", "50 szt.")], 7);
@@ -160,7 +160,7 @@ describe("dane klienta, kody, stary koszyk", () => {
     });
     it("przenosi pozycję ze starego koszyka, a wycenę indywidualną pomija", () => {
         const [cards] = legacyToLine({ productId: "wizytowki", qty: "100 szt.", withDesign: true, finish: "mat", priceNum: 1 });
-        expect(priceCart([cards.input]).total).toBe(43900);
+        expect(priceCart([cards.input]).total).toBe(29900);
         expect(legacyToLine({ productId: "plakaty", qty: "A4", withDesign: false })).toHaveLength(1);
         expect(legacyToLine({ productId: "plakaty", qty: "10+ szt.", withDesign: false })).toEqual([]);
     });

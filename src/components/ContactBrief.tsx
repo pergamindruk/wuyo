@@ -40,7 +40,7 @@ const T = {
         audience: ["Kobiety 25–45", "Mężczyźni 25–45", "Firmy (B2B)", "Lokalne (gastronomia, usługi)", "Klienci premium", "Młodzi / Gen Z"],
         errName: "Podaj swoje imię", errEmail: "Podaj adres e-mail", errEmailBad: "Nieprawidłowy adres e-mail", errMsg: "Zostaw krótką wiadomość",
         errNetwork: "Coś się posypało podczas wysyłania. Spróbuj napisać bezpośrednio na maila 😅",
-        sentTitle: "Wiadomość poszła w świat! 🎉", sentA: "Odezwę się na", sentB: "zazwyczaj w ciągu kilku godzin.",
+        sentTitle: "Wiadomość poszła w świat! 🎉", sentA: "Odezwę się na", sentB: "zwykle w ciągu 24 godzin w dni robocze.",
         eyebrow: "Wyślij brief", h2: "Napisz, czego potrzebujesz",
         lead: "Zaznacz, co Cię interesuje, i wyślij. Odpiszę z pytaniami albo z wyceną.",
         szybko: "Wolisz na szybko?", typBriefu: "Typ briefu",

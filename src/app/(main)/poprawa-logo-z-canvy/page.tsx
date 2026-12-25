@@ -15,8 +15,8 @@ import { breadcrumbSchema } from "@/lib/breadcrumbs";
 // Ceny z offer.ts (DESIGN_ROWS: wektoryzacja od 149 zł) i /logo (lifting od 1 239 zł, logo od 1 299 zł).
 
 const metadata: Metadata = {
-    title: "Poprawa logo z Canvy do druku: przerysowanie do wektora od 149 zł",
-    description: "Logo z Canvy rozmywa się na szyldzie albo koszulce? Przerysuję je do wektora i przygotuję plik do druku. Od 149 zł. Rzeszów i cała Polska.",
+    title: "Logo z Canvy do druku: przerysowanie do wektora od 149 zł",
+    description: "Przerysuję logo z Canvy do wektora od 149 zł: PDF i SVG do drukarni, PNG do internetu, kolory do druku i na ekran. Rzeszów i cała Polska.",
     keywords: [
         "poprawa logo z Canvy",
         "logo z Canvy do druku",
@@ -28,15 +28,15 @@ const metadata: Metadata = {
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Poprawa logo z Canvy do druku | WUYO",
-        description: "Przerysowanie logo z Canvy do wektora i plik gotowy do druku. Od 149 zł.",
+        title: "Logo z Canvy do druku: przerysowanie do wektora od 149 zł | WUYO",
+        description: "Przerysuję logo z Canvy do wektora od 149 zł: PDF i SVG do drukarni, PNG do internetu, kolory do druku i na ekran. Rzeszów i cała Polska.",
         url: "https://wuyo.pl/poprawa-logo-z-canvy",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Poprawa logo z Canvy do druku | WUYO",
-        description: "Przerysowanie logo z Canvy do wektora i plik gotowy do druku. Od 149 zł.",
+        title: "Logo z Canvy do druku: przerysowanie do wektora od 149 zł | WUYO",
+        description: "Przerysuję logo z Canvy do wektora od 149 zł: PDF i SVG do drukarni, PNG do internetu, kolory do druku i na ekran. Rzeszów i cała Polska.",
     },
     alternates: alternatesForPaths({ pl: "/poprawa-logo-z-canvy" }, "pl"),
 };
@@ -79,7 +79,7 @@ const faqs = [
     },
     {
         q: "Ile to trwa?",
-        a: "Termin potwierdzam po uzgodnieniu zakresu prac. Konkretną datę podaję razem z wyceną.",
+        a: "Termin potwierdzam po zobaczeniu pliku. Konkretną datę podaję razem z wyceną.",
     },
     {
         q: "Czy mogę zarejestrować logo z Canvy jako znak towarowy?",
@@ -130,13 +130,13 @@ export default function PoprawaLogoZCanvyPage() {
                         Rzeszów i cała Polska
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Poprawa logo z Canvy<br className="hidden md:block" />
-                        <span className="text-gold"> do druku</span>
+                        Poprawa logo z Canvy{" "}<br className="hidden md:block" />
+                        <span className="text-gold">do druku</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
                         Logo z Canvy przerysuję do wektora, żeby dało się je wydrukować na szyldzie, koszulce i wizytówce bez rozmycia.
-                        Przerysowanie logo do wektora i przygotowanie pliku do druku kosztuje od 149 zł. Dostajesz plik wektorowy
-                        do drukarni i PNG do internetu. Termin potwierdzam po uzgodnieniu zakresu prac.
+                        Przerysowanie i przygotowanie pliku do druku kosztuje od 149 zł. Dostajesz plik wektorowy do drukarni
+                        i PNG do internetu. Termin potwierdzam po zobaczeniu pliku.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">
@@ -189,6 +189,19 @@ export default function PoprawaLogoZCanvyPage() {
                         ))}
                     </div>
                     <p className="text-center text-white/60 text-xs mt-6">Ceny brutto, aktualne na: grudzień 2026.</p>
+                    <AnimatedSection className="max-w-3xl mx-auto mt-14">
+                        <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Kiedy przerysowanie nie wystarczy</h2>
+                        <p className="text-white/60 leading-relaxed">
+                            Przerysowanie zmienia plik, nie zmienia logo. Jeśli znak jest z szablonu Canvy, inne firmy mogą używać
+                            podobnego, a rejestracja jako znak towarowy może nie przejść. Jeśli logo ma być tylko czyste i czytelne
+                            w druku, przerysowanie wystarczy. Jeśli chcesz znak, który jest tylko Twój, potrzebujesz projektu od zera
+                            od 1 299 zł albo liftingu od 1 239 zł.
+                        </p>
+                        <p className="text-white/80 leading-relaxed mt-4">
+                            <a href="/#kontakt" className="text-gold underline underline-offset-4">Wyślij plik albo zrzut ekranu z logo.</a>{" "}
+                            Powiem, czy wystarczy przerysowanie, i podam dokładną cenę przed pracą.
+                        </p>
+                    </AnimatedSection>
                 </div>
             </section>
 

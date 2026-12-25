@@ -11,7 +11,7 @@ import { route, type Locale } from "@/lib/i18n";
 const TEXT = {
     pl: {
         eyebrow: "Wiedza bez ściemy",
-        intro: "Piszę o grafice, stronach i druku tak, żebyś wiedział, za co płacisz i jak rozpoznać dobrego wykonawcę.",
+        intro: "Piszę o tym, o co klienci pytają przed zamówieniem: ceny, pliki, papier, nadruki i strony. Bez teorii z podręcznika. Jeśli wpis dotyczy usługi, na końcu znajdziesz link do cennika i wyceny.",
         featured: "Najnowszy wpis",
         readCta: "Czytaj artykuł",
         read: "czytania",

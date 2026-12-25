@@ -10,15 +10,15 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
-    title: "Realizacje: logo, strony WWW i druk",
-    description: "Portfolio WUYO: strony internetowe, logotypy, identyfikacja wizualna, materiały do druku i nadruki. Dowody zamiast obietnic — zobacz zrealizowane projekty.",
+    title: "Realizacje: logo, strony WWW, druk i odzież",
+    description: "Prawdziwe zlecenia z Rzeszowa i okolic: logo, wizytówki, strony WWW, banery i koszulki z nadrukiem. Zobacz, co powstało dla firm podobnych do Twojej.",
     alternates: alternatesFor("portfolio", "pl"),
     openGraph: {
         type: "website",
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Realizacje WUYO: projekty graficzne i strony",
-        description: "Sprawdź projekty zrealizowane dla prawdziwych firm. Logotypy, strony WWW, druk i grafiki social media.",
+        title: "Realizacje: logo, strony WWW, druk i odzież | WUYO",
+        description: "Prawdziwe zlecenia z Rzeszowa i okolic: logo, wizytówki, strony WWW, banery i koszulki z nadrukiem. Zobacz, co powstało dla firm podobnych do Twojej.",
         url: "https://wuyo.pl/realizacje",
     },
 };
@@ -63,10 +63,10 @@ export default function RealizacjePage() {
 
                         <p className="eyebrow mb-4">Dowody, nie obietnice</p>
                         <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                            Projekty, które<br />już zarabiają
+                            Realizacje
                         </h1>
                         <p className="text-white/60 text-lg max-w-2xl leading-relaxed mb-12">
-                            Każdy projekt to prawdziwa firma i jej konkretny problem. Wybierz kategorię i kliknij, żeby zobaczyć szczegóły.
+                            Każda karta to prawdziwe zlecenie: co klient zamówił i co dostał. Wybierz kategorię i kliknij, żeby zobaczyć szczegóły.
                         </p>
 
                         {/* Statystyki */}
@@ -99,20 +99,20 @@ export default function RealizacjePage() {
                             Chcesz mieć tu swój projekt?
                         </h2>
                         <p className="text-white/60 mb-10 leading-relaxed">
-                            Każdy projekt zaczynamy od konkretnego briefu. Bez lania wody: wiesz dokładnie, co dostajesz i za ile, zanim cokolwiek zaakceptujesz.
+                            Opisz, czego potrzebujesz i na kiedy. Dostaniesz wycenę z zakresem i terminem, zanim cokolwiek zaakceptujesz.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <Link
                                 href="/#kontakt"
                                 className="btn-gold px-10 py-4 inline-flex items-center justify-center font-bold text-navy shadow-[0_0_20px_rgba(255,235,82,0.3)]"
                             >
-                                Zacznijmy projekt →
+                                Wyceń projekt
                             </Link>
                             <Link
-                                href="/kalkulator"
+                                href="/cennik"
                                 className="px-10 py-4 rounded-full border border-white/20 text-white/70 hover:text-white hover:border-white/40 transition-all font-bold"
                             >
-                                Sprawdź kalkulator cen
+                                Zobacz cennik
                             </Link>
                         </div>
                     </div>

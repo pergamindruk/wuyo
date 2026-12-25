@@ -38,7 +38,7 @@ const WWW = {
     shop: [8489, 14769],
 } satisfies Record<string, Range>;
 const DESIGN: Record<DrukType, Range> = {
-    wizytowka: [199, 299],
+    wizytowka: [199, 199],
     ulotka: [239, 409],
     plakat: [439, 439],
     banner: [409, 809],
@@ -57,7 +57,7 @@ const doKoncowki9 = (kwota: number) => Math.ceil((kwota + 1) / 10 - 1e-9) * 10 -
 /** Projekt z drukiem: od najmniejszego do największego nakładu z konfiguratora na /druk. */
 function withPrint(type: DrukType): Range {
     const product = PRINT_PRODUCTS.find((p) => p.id === PRINT_ID[type]);
-    const prices = product?.variants.map((v) => priceFor(product, v, true)).filter((p) => p > 0) ?? [];
+    const prices = product?.variants.flatMap((v) => (product.finishes ?? [undefined]).map((f) => priceFor(product, v, true, f))).filter((p) => p > 0) ?? [];
     // Plakat ma cenę za sztukę, więc górnej granicy nie da się podać: samo „od”.
     if (prices.length === 0) return DESIGN[type];
     return type === "plakat" ? [Math.min(...prices), Math.min(...prices)] : [Math.min(...prices), Math.max(...prices)];

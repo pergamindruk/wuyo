@@ -11,15 +11,15 @@ import { COMPANY } from "@/lib/company";
 // Adresu nie podajemy: firma nie ma lokalu dla klientów (spotkania i odbiór po umówieniu).
 const metadata: Metadata = {
     title: "Kontakt: telefon, WhatsApp i mail, Rzeszów",
-    description: "Zadzwoń: 725 182 053, napisz na WhatsAppie albo na kontakt@wuyo.pl. Pn–pt 8–18. Spotkania i odbiór zamówień w Rzeszowie po umówieniu.",
+    description: "Zadzwoń albo napisz na WhatsApp: 725 182 053. Mail: kontakt@wuyo.pl. Wycena zwykle w ciągu 24 godzin w dni robocze, pon.–pt. 8:00–18:00.",
     alternates: { canonical: "https://wuyo.pl/kontakt" },
     openGraph: {
         type: "website",
         locale: "pl_PL",
         siteName: "WUYO",
         url: "https://wuyo.pl/kontakt",
-        title: "Kontakt z WUYO",
-        description: "Telefon 725 182 053, WhatsApp, kontakt@wuyo.pl. Spotkania i odbiór w Rzeszowie po umówieniu.",
+        title: "Kontakt: telefon, WhatsApp i mail, Rzeszów | WUYO",
+        description: "Zadzwoń albo napisz na WhatsApp: 725 182 053. Mail: kontakt@wuyo.pl. Wycena zwykle w ciągu 24 godzin w dni robocze, pon.–pt. 8:00–18:00.",
     },
 };
 
@@ -52,6 +52,13 @@ const KANALY = [
     { href: "tel:+48725182053", icon: Phone, label: "Zadzwoń", value: "725 182 053", opis: "Najszybciej, gdy trzeba dopytać o plik albo termin." },
     { href: "https://wa.me/48725182053?text=Dzie%C5%84%20dobry%2C%20pisz%C4%99%20ze%20strony%20wuyo.pl", icon: MessageCircle, label: "WhatsApp", value: "725 182 053", opis: "Możesz od razu wysłać zdjęcie albo plik." },
     { href: "mailto:kontakt@wuyo.pl", icon: Mail, label: "Mail", value: "kontakt@wuyo.pl", opis: "Dobre do większych plików i dłuższych opisów." },
+];
+
+const CO_NAPISAC = [
+    "Co zamawiasz: koszulki, wizytówki, logo, stronę albo coś innego.",
+    "Ile sztuk albo jaki zakres: nakład, rozmiary, liczba podstron.",
+    "Na kiedy potrzebujesz gotowej rzeczy.",
+    "Czy masz plik, logo albo zdjęcie wzoru. Możesz wysłać je od razu na WhatsApp.",
 ];
 
 const USLUGI = [
@@ -97,6 +104,15 @@ export default function KontaktPage() {
                         ))}
                     </ul>
 
+                    <div className="rounded-2xl border border-gold/25 bg-gold/[0.04] p-6 mb-4">
+                        <h2 className="font-bold text-white text-lg mb-3">Co napisać, żeby wycena poszła szybko</h2>
+                        <ul className="list-disc pl-5 space-y-1.5 text-white/75 marker:text-gold">
+                            {CO_NAPISAC.map((c) => (
+                                <li key={c}>{c}</li>
+                            ))}
+                        </ul>
+                    </div>
+
                     <div className="grid gap-4 md:grid-cols-2 mb-10">
                         <div className="rounded-2xl border border-white/10 p-6">
                             <p className="flex items-center gap-2 font-bold text-white mb-2"><Clock size={18} className="text-gold" aria-hidden="true" /> Godziny</p>
@@ -105,7 +121,7 @@ export default function KontaktPage() {
                         <div className="rounded-2xl border border-white/10 p-6">
                             <p className="flex items-center gap-2 font-bold text-white mb-2"><MapPin size={18} className="text-gold" aria-hidden="true" /> Gdzie działam</p>
                             <p className="text-white/75">
-                                Pracownia jest za Rzeszowem, nie ma lokalu z ladą. Gotowe zamówienia przywożę do Rzeszowa, odbiór po umówieniu w wiadomości. Na terenie całej Polski wysyłam kurierem.
+                                Pracownia jest za Rzeszowem, nie ma lokalu z ladą. Gotowe zamówienia przywożę do Rzeszowa, odbiór po umówieniu w wiadomości. Obsługuję Rzeszów, Boguchwałę, Łańcut i okolice, a na terenie całej Polski wysyłam kurierem.
                             </p>
                         </div>
                     </div>

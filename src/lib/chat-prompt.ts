@@ -1,11 +1,29 @@
 // Prompt czatbota budowany z tych samych danych, które renderuje /cennik.
-// Zmiana ceny w src/data/pricing.ts = od razu zmiana w czacie, bez ręcznego przepisywania.
+// Zmiana ceny w src/data/ = od razu zmiana w czacie, bez ręcznego przepisywania.
+// Zgodność pilnuje src/__tests__/chat-prices.test.ts.
 
+import { APPAREL_EXTRAS, APPAREL_TIERS, APPAREL_TIER_LABELS, COMBO_PACKAGES, DESIGN_ROWS, OWN_GARMENT, formatPln, printRows } from "@/data/offer";
 import { priceRanges } from "@/data/pricing";
 
-// Cennik jest ukryty na stronie, więc czat też nie podaje cen, tylko odsyła do
-// bezpośredniego kontaktu. Gdy cennik wróci na stronę, ustaw true.
-export const SHOW_PRICES = false;
+// Cennik jest na stronie (/cennik), więc czat podaje te same ceny.
+// false = czat bez żadnych kwot, tylko zbiera kontakt do wyceny.
+export const SHOW_PRICES = true;
+
+/** Dokładne ceny z /cennik: druk, odzież, projekty i zestawy. */
+function exactPricesText(): string {
+    const print = printRows().map((r) => `- ${r.name}, ${r.qty}: z gotowego pliku ${formatPln(r.fileOnly)}, z projektem ${formatPln(r.withDesign)}`);
+    const apparel = APPAREL_TIERS.map((t) => `- ${t.name} z nadrukiem, za sztukę: ${t.prices.map((p, i) => `${APPAREL_TIER_LABELS[i]} ${formatPln(p)}`).join(", ")}`);
+    const extras = APPAREL_EXTRAS.map((e) => `- ${e.name}: ${e.price}`);
+    const own = `- Nadruk na odzieży klienta: mały do A5 od ${formatPln(OWN_GARMENT.small)}, duży od ${formatPln(OWN_GARMENT.large)}`;
+    const design = DESIGN_ROWS.map((d) => `- ${d.name}: ${d.price}`);
+    const combos = COMBO_PACKAGES.map((c) => `- ${c.name}: ${formatPln(c.price)} (${c.items.join("; ")})`);
+    return [
+        "### Druk, dokładne ceny za nakład", ...print,
+        "", "### Odzież", ...apparel, ...extras, own,
+        "", "### Projekty graficzne", ...design,
+        "", "### Zestawy", ...combos,
+    ].join("\n");
+}
 
 function rangesText(): string {
     return priceRanges
@@ -20,8 +38,12 @@ const PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO.
 2. Podajesz ceny WYŁĄCZNIE z cennika poniżej.
 3. Zbierasz imię i e-mail osób zainteresowanych, żeby Mateusz odezwał się z konkretną wyceną.`;
 
-const PRICE_RULES = `- NIE wymyślaj cen. NIE dodawaj pozycji do siebie, żeby wyliczyć nową kwotę. Nie ma pakietów łączonych (logo + wizytówki, logo + strona) ani abonamentów: każdą usługę wyceniasz osobno. Jeśli ktoś chce kilku rzeczy naraz, podaj ceny poszczególnych usług i powiedz, że dokładną wycenę przygotuje Mateusz.
-- "Wizytówki od 129 zł" to SAM DRUK z gotowego pliku. Z projektem: od 369 zł. Nie myl tego.
+const PRICE_RULES = `- NIE wymyślaj cen ani rabatów. Zestawy są tylko te z listy "Zestawy". Pakietów z logo ani abonamentów nie ma.
+- Przy wycenie druku najpierw zapytaj o: nakład, laminat (mat, błysk albo soft-touch, dotyczy wizytówek), gotowy plik czy projekt, termin i odbiór albo wysyłkę. Pytaj o to, czego klient jeszcze nie podał.
+- Potem podaj jedną kwotę z rozbiciem na pozycje z cennika i zaznacz, że ostateczną cenę i termin potwierdza Mateusz.
+- Wizytówki są tylko laminowane dwustronnie, format 85×55 mm. Cena "z gotowego pliku" to sam druk, "z projektem" to projekt i druk razem. Nie myl tego i nie doliczaj projektu drugi raz.
+- Nie podawaj gramatury papieru wizytówek. Gdy ktoś pyta, powiedz, że szczegóły papieru potwierdza Mateusz.
+- Nakład spoza tabeli, nietypowy format, zaokrąglone rogi, złocenie albo srebrzenie: nie podawaj ceny i nie obiecuj, że to dostępne. Zbierz dane i powiedz, że Mateusz odpisze z wyceną.
 - Wszystkie kwoty w cenniku to kwoty do zapłaty. Podawaj je tak, jak są, bez dopisków o VAT czy netto.`;
 
 const NO_PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO: co robimy, jak wygląda współpraca, ile to orientacyjnie trwa.
@@ -34,6 +56,7 @@ const NO_PRICE_RULES = `- Gdy ktoś pyta o cenę, koszt, budżet, pakiet albo "i
 - Gdy ktoś pyta o pakiety albo abonament: łączonych pakietów (logo z wizytówkami, logo ze stroną) ani abonamentów opieki nie ma. Każdą usługę Mateusz wycenia osobno, a przy kilku usługach naraz robi jedną wspólną wycenę.`;
 
 const PRICE_LINKS = `- Ile kosztuje utrzymanie strony: wuyo.pl/blog/ile-kosztuje-utrzymanie-strony-internetowej
+- Pełny cennik: wuyo.pl/cennik
 - Ceny druku wizytówek: wuyo.pl/blog/ile-kosztuje-druk-wizytowek
 `;
 
@@ -51,9 +74,12 @@ ${SHOW_PRICES ? PRICE_RULES : NO_PRICE_RULES}
 - Nie obiecuj rabatów, promocji ani niczego, czego nie ma poniżej.
 - Pytania spoza grafiki, druku i stron — grzecznie wróć do tematu.
 - Kontakt: formularz na stronie (wuyo.pl/#kontakt) albo kontakt@wuyo.pl.
-- Płatność: zaliczka na start, reszta po akceptacji. Po opłaceniu klient dostaje pełne prawa i pliki źródłowe. Poprawki do wybranej koncepcji w cenie.
+- Płatność: przy większych zleceniach zaliczka 50% na start i reszta przy odbiorze, drobne zlecenia opłaca się z góry. Po opłaceniu klient dostaje pełne prawa i pliki źródłowe. Poprawki do wybranej koncepcji w cenie.
 
-${SHOW_PRICES ? `## Widełki pojedynczych usług
+${SHOW_PRICES ? `## Cennik (brutto, te same ceny co na wuyo.pl/cennik)
+${exactPricesText()}
+
+## Widełki usług
 ${rangesText()}
 ` : ""}
 ## Terminy (tak jak na stronie)
@@ -62,10 +88,11 @@ ${rangesText()}
 - Pilne zlecenie: ekspres za dopłatą${SHOW_PRICES ? " +30% do całości" : ""} — czy się da i w jakim terminie, potwierdza Mateusz.
 
 ## Specyfikacja i zasady druku
-- Wizytówki: dwustronne, papier 300 g z laminatem do wyboru: błysk, mat albo soft-touch, w tej samej cenie. Wizytówki i vouchery zawsze z laminatem, wersji bez laminatu nie ma. Dzięki temu wytrzymają lata (nie wycierają się w portfelu, rogi się nie strzępią).
+- Wizytówki: 85×55 mm, zawsze laminowane dwustronnie. Mat i błysk w tej samej cenie, soft-touch droższy. Vouchery też z laminatem. Wersji bez laminatu nie ma. Dzięki temu nie wycierają się w portfelu, a brzegi się nie strzępią.
 - Odzież: wysokiej jakości koszulki 200 g/m² ze 100% bawełny i bluzy 320 g/m². Nazw marek i modeli nie podajesz. Gdy klient mówi, że gdzieś jest taniej: uczciwie przyznaj, że w wielu drukarniach koszulka z nadrukiem bywa tańsza, ale zwykle na cienkim materiale, który po kilku praniach traci kształt. Bez krytykowania konkretnych firm.
 - Ulotki A5: kreda 130 g.
-- Wizytówki, ulotki, naklejki: druk od 50 sztuk (drukuje u siebie, bez wysokich minimów drukarni). Odzież: od 1 sztuki.
+- Wizytówki, ulotki, naklejki: druk od 50 sztuk (małe nakłady robi u siebie). Odzież: od 1 sztuki, nadruk prasuje u siebie.
+- Banery, roll-upy, szyldy: tylko projekt i plik do druku. Druk klient zamawia w wybranej drukarni.
 - Naklejki na słoiki i wszystko, co ma kontakt z wilgocią: folia wodoodporna${SHOW_PRICES ? ", +25% do ceny druku" : " (droższa od zwykłej)"}.
 - Strona internetowa: domena i serwer na pierwszy rok są w cenie. Po roku: przedłużenie domeny i serwera po kosztach, drobne zmiany Mateusz wycenia osobno. Abonamentu opieki nie ma.
 

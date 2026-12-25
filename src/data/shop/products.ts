@@ -3,7 +3,7 @@
 // Bez marek i modeli odzieży (decyzja właściciela): podajemy tylko skład i gramaturę.
 
 import { APPAREL_TIERS, COMBO_PACKAGES, OWN_GARMENT } from "@/data/offer";
-import { PRINT_PRODUCTS, designFeeFor } from "@/data/print-products";
+import { PRINT_PRODUCTS, designFeeFor, printPriceFor } from "@/data/print-products";
 
 export type ShopCategoryId = "bluzy" | "koszulki" | "druk" | "vouchery";
 
@@ -37,9 +37,9 @@ export const SHOP_CATEGORIES: ShopCategory[] = [
         id: "druk",
         label: "Druk",
         heading: "Druk dla firmy",
-        intro: "Wizytówki, ulotki, naklejki i plakaty w małych nakładach. Drukuję sam, więc plik oglądam ja, a nie automat.",
+        intro: "Wizytówki, ulotki, naklejki i plakaty w małych nakładach. Każdy plik oglądam przed drukiem ja, a nie automat.",
         seoTitle: "Druk dla firm: wizytówki, ulotki, naklejki",
-        seoDescription: "Wizytówki z laminatem od 129 zł, naklejki od 119 zł, ulotki A5 od 149 zł. Małe nakłady od 50 sztuk, z projektem albo z Twojego pliku.",
+        seoDescription: "Wizytówki z laminatem od 99 zł, naklejki od 119 zł, ulotki A5 od 149 zł. Małe nakłady od 50 sztuk, z projektem albo z Twojego pliku.",
     },
     {
         id: "vouchery",
@@ -105,7 +105,18 @@ export type GalleryImage = {
 };
 
 export type PriceTier = { from: number; unit: number };
-export type PrintVariantOption = { id: string; price: number; designFee: number };
+export type PrintVariantOption = {
+    id: string;
+    price: number;
+    designFee: number;
+    /** Wykończenia droższe niż standard (grosze). */
+    byFinish?: Partial<Record<string, { price: number; designFee: number }>>;
+};
+
+/** Cena druku i projektu przy wybranym wykończeniu. */
+export function variantAt(v: PrintVariantOption, finish?: string): { price: number; designFee: number } {
+    return (finish ? v.byFinish?.[finish] : undefined) ?? v;
+}
 export type PrintExtra = { id: string; label: string; hint: string; percent: number };
 export type UnitFormat = { id: string; label: string; unit: number };
 
@@ -172,7 +183,18 @@ function printVariants(id: string): PrintVariantOption[] {
     if (!p) throw new Error(`Brak produktu druku: ${id}`);
     return p.variants
         .filter((v) => v.priceNum > 0)
-        .map((v) => ({ id: v.qty, price: v.priceNum * 100, designFee: designFeeFor(p, v) * 100 }));
+        .map((v) => ({
+            id: v.qty,
+            price: v.priceNum * 100,
+            designFee: designFeeFor(p, v) * 100,
+            ...(v.byFinish
+                ? {
+                      byFinish: Object.fromEntries(
+                          Object.keys(v.byFinish).map((f) => [f, { price: printPriceFor(v, f) * 100, designFee: designFeeFor(p, v, f) * 100 }])
+                      ),
+                  }
+                : {}),
+        }));
 }
 
 const finishesOf = (id: string) => PRINT_PRODUCTS.find((p) => p.id === id)?.finishes;
@@ -314,7 +336,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
         categories: ["druk"],
         kicker: "Druk firmowy",
         badge: "Od 50 sztuk",
-        short: "Dwustronne, na papierze 300 g, z laminatem: błysk, mat albo aksamitny soft-touch.",
+        short: "Laminowane dwustronnie: błysk, mat albo aksamitny soft-touch.",
         image: "/sklep/wizytowki.webp",
         imageAlt: "Czarno-żółte wizytówki z logo i kodem QR",
         variants: printVariants("wizytowki"),
@@ -326,18 +348,17 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
         ],
         ticks: ["Laminat w cenie", "Druk dwustronny", "Od 50 sztuk"],
         description: [
-            "Wizytówka, która nie zagina się w portfelu po dwóch dniach. Laminat jest w cenie, a za jego rodzaj nic nie dopłacasz.",
+            "Wizytówka, która nie zagina się w portfelu po dwóch dniach. Laminat mat albo błysk jest w cenie, za soft-touch dopłacasz.",
             "Masz gotowy plik? Sprawdzę go przed drukiem. Nie masz? Zaznacz projekt, a zaprojektuję wizytówkę od zera.",
         ],
         specs: [
             ["Format", "85 × 55 mm"],
-            ["Papier", "300 g/m²"],
-            ["Laminat", "błysk, mat albo soft-touch, w tej samej cenie"],
+            ["Laminat", "dwustronny: błysk albo mat w cenie, soft-touch za dopłatą"],
             ["Druk", "dwustronny, pełny kolor"],
             FILE_SPEC,
         ],
         seoTitle: "Wizytówki z laminatem od 50 sztuk",
-        seoDescription: "Wizytówki dwustronne z laminatem błysk, mat albo soft-touch. 50 sztuk 129 zł, 100 sztuk 199 zł. Z Twojego pliku albo z projektem.",
+        seoDescription: "Wizytówki dwustronne z laminatem błysk, mat albo soft-touch. 50 sztuk 99 zł, 100 sztuk 139 zł. Z Twojego pliku albo z projektem.",
         related: ["ulotki", "naklejki", "vouchery"],
     },
     {
@@ -464,11 +485,11 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
             ["Koszulki", "5 sztuk, 100% bawełna, 200 g/m², jedno miejsce nadruku"],
             ["Wizytówki", "100 sztuk, dwustronne, z laminatem"],
             ["Projekt", "projekt wizytówki w cenie"],
-            ["Osobno", "839 zł, w zestawie 749 zł"],
+            ["Osobno", "699 zł, w zestawie 629 zł"],
         ],
         care: CARE,
         seoTitle: "Zestaw dla ekipy: 5 koszulek i 100 wizytówek",
-        seoDescription: "Zestaw Ekipa w Terenie: 5 koszulek z logo i 100 wizytówek z projektem za 749 zł. Osobno 839 zł.",
+        seoDescription: "Zestaw Ekipa w Terenie: 5 koszulek z logo i 100 wizytówek z projektem za 629 zł. Osobno 699 zł.",
         related: ["koszulka", "bluza", "wizytowki"],
     },
     {

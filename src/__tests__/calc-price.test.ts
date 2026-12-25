@@ -14,7 +14,7 @@ describe("kalkulator = cennik (CENNIK.md, 3C)", () => {
         ["one-page", { service: "www", wwwType: "onepage" }, 2699],
         ["do 5 podstron", { service: "www", wwwType: "multipage", wwwPages: "1-5" }, 3999],
         ["sklep", { service: "www", wwwType: "shop" }, 8489],
-        ["wizytówki z drukiem", { service: "druk", drukType: "wizytowka", drukPrint: true }, 369],
+        ["wizytówki z drukiem", { service: "druk", drukType: "wizytowka", drukPrint: true }, 298],
         ["ulotki z drukiem", { service: "druk", drukType: "ulotka", drukPrint: true }, 519],
         ["4 grafiki", { service: "social", socialPosts: "4" }, 649],
     ] as [string, Partial<Selection>, number][])("%s od właściwej kwoty", (_n, s, price) => {

@@ -5,11 +5,11 @@ import { getAllPosts } from "@/lib/blog";
 import { alternatesFor } from "@/lib/i18n";
 
 const metadata: Metadata = {
-    title: "Blog: porady o grafice i stronach WWW",
-    description: "Praktyczne porady o projektowaniu logo, tworzeniu stron internetowych i identyfikacji wizualnej. Bez lania wody — konkretna wiedza od projektanta z Rzeszowa.",
+    title: { absolute: "Blog WUYO: ceny, pliki do druku i strony dla małych firm" },
+    description: "Konkretne poradniki Mateusza z WUYO: ile kosztuje logo, strona i nadruk, jak przygotować plik do druku i czego unikać przy zamówieniu.",
     openGraph: {
-        title: "Blog WUYO: grafika i strony WWW bez ściemy",
-        description: "Ile kosztuje logo? Kiedy strona one-page wystarczy? Odpowiadam konkretnie.",
+        title: "Blog WUYO: ceny, pliki do druku i strony dla małych firm",
+        description: "Konkretne poradniki Mateusza z WUYO: ile kosztuje logo, strona i nadruk, jak przygotować plik do druku i czego unikać przy zamówieniu.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/blog",
     },

@@ -15,7 +15,7 @@ const guarantees = [
         icon: <ShieldCheck size={28} />,
         ruch: "tarcza",
         title: "Wycena = cena końcowa",
-        desc: "Kwota, którą Ci podam przed startem, to kwota na fakturze. Zero niespodzianek, zero \"dopłat za poprawki\".",
+        desc: "Kwota z wyceny to kwota na fakturze. Jeśli w trakcie zmienisz zakres, nową kwotę podaję przed dalszą pracą, nie na końcu.",
     },
     {
         icon: <Eye size={28} />,

@@ -5,12 +5,12 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
-    title: "Kalkulator: ile kosztuje projekt graficzny",
-    description: "Sprawdź orientacyjną wycenę projektu w 60 sekund. Logo, strona WWW, druk, social media — wybierz usługę i zobacz, czego się spodziewać.",
+    title: "Kalkulator cen: logo, strona, druk i grafiki",
+    description: "Odpowiedz na kilka pytań i zobacz orientacyjną cenę projektu. Dokładną wycenę z terminem dostajesz zwykle w ciągu 24 godzin w dni robocze.",
     alternates: alternatesFor("calculator", "pl"),
     openGraph: {
-        title: "Kalkulator wyceny WUYO: logo, strona, druk, social",
-        description: "Interaktywny kalkulator cen. Dowiedz się ile może kosztować Twój projekt przed pierwszym kontaktem.",
+        title: "Kalkulator cen: logo, strona, druk i grafiki | WUYO",
+        description: "Odpowiedz na kilka pytań i zobacz orientacyjną cenę projektu. Dokładną wycenę z terminem dostajesz zwykle w ciągu 24 godzin w dni robocze.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/kalkulator",
     },
@@ -32,7 +32,7 @@ export default function KalkulatorPage() {
                         Kalkulator cen
                     </h1>
                     <p className="text-white/60 text-lg leading-relaxed max-w-xl mx-auto">
-                        Wybierz usługę i odpowiedz na kilka pytań. Od razu zobaczysz orientacyjną cenę. Dokładną wycenę wysyłam mailem.
+                        Wybierz usługę i odpowiedz na kilka pytań. Od razu zobaczysz orientacyjną cenę. Dokładną kwotę i termin potwierdzam po krótkiej rozmowie, zwykle w ciągu 24 godzin w dni robocze.
                     </p>
                 </div>
                 <PriceCalculator />

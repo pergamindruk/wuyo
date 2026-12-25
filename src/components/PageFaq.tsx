@@ -1,8 +1,11 @@
+import Link from "next/link";
 import { AnimatedSection } from "./AnimatedSection";
 
 export interface FaqEntry {
     q: string;
     a: string;
+    /** Odnośnik po odpowiedzi. Nie trafia do schematu FAQPage. */
+    link?: { href: string; label: string };
 }
 
 /**
@@ -34,7 +37,15 @@ export function PageFaq({
                         <AnimatedSection key={item.q} delay={i * 0.06}>
                             <div className="glass-card p-5">
                                 <h3 className="font-bold text-white mb-2 text-sm">{item.q}</h3>
-                                <p className="text-white/55 text-sm leading-relaxed">{item.a}</p>
+                                <p className="text-white/55 text-sm leading-relaxed">
+                                    {item.a}
+                                    {item.link && (
+                                        <>
+                                            {" "}
+                                            <Link href={item.link.href} className="text-gold underline underline-offset-4">{item.link.label}</Link>
+                                        </>
+                                    )}
+                                </p>
                             </div>
                         </AnimatedSection>
                     ))}

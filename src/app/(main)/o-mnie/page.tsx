@@ -10,8 +10,8 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
-    title: "Mateusz Machoś: grafik i twórca stron",
-    description: "Cześć, jestem Mateusz. Projektant graficzny i web developer z Rzeszowa. Działam sam, co znaczy, że rozmawiasz bezpośrednio ze mną — bez agencyjnego ping-ponga.",
+    title: { absolute: "Mateusz Machoś: grafik, strony WWW i druk | WUYO Rzeszów" },
+    description: "Jestem Mateusz, prowadzę jednoosobowe studio WUYO pod Rzeszowem. Logo, strony WWW, druk od 50 sztuk i koszulki z nadrukiem od 1 sztuki.",
     alternates: alternatesFor("about", "pl"),
     keywords: [
         "grafik Rzeszów",
@@ -26,8 +26,8 @@ const metadata: Metadata = {
         type: "website",
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "O mnie: Mateusz Machoś | WUYO Dobra Grafa",
-        description: "Kim jestem i jak pracuję. Mateusz Machoś — projektant graficzny, web developer, właściciel sprzętu poligraficznego.",
+        title: "Mateusz Machoś: grafik, strony WWW i druk | WUYO Rzeszów",
+        description: "Jestem Mateusz, prowadzę jednoosobowe studio WUYO pod Rzeszowem. Logo, strony WWW, druk od 50 sztuk i koszulki z nadrukiem od 1 sztuki.",
         url: "https://wuyo.pl/o-mnie",
     },
 };
@@ -91,13 +91,13 @@ const equipment = [
     {
         icon: <Printer size={22} />,
         name: "Druk do formatu A3+",
-        desc: "Papiery zwykłe i specjalne, jakość fotograficzna. Wizytówki, ulotki, plakaty, naklejki.",
+        desc: "Wizytówki, ulotki, plakaty i naklejki w małych nakładach.",
         tag: "Druk",
     },
     {
         icon: <Scissors size={22} />,
         name: "Cięcie w dowolnym kształcie",
-        desc: "Naklejki i wykrojniki cięte po konturze, nie tylko prostokąty.",
+        desc: "Naklejki cięte po obrysie, nie tylko prostokąty.",
         tag: "Wykrawanie",
     },
     {
@@ -109,16 +109,16 @@ const equipment = [
     {
         icon: <Zap size={22} />,
         name: "Nadruk na odzieży",
-        desc: "Koszulki, bluzy i torby. Personalizacja bez minimum nakładu, choćby jedna sztuka.",
+        desc: "Koszulki, bluzy i torby. Nadruki prasuję u siebie, od jednej sztuki.",
         tag: "Odzież",
     },
 ];
 
 const values = [
-    { title: "Prosto z mostu", desc: "Nie owijam w bawełnę. Mówię, co jest możliwe, ile kosztuje i kiedy będzie gotowe. Przed startem, nie po." },
-    { title: "Jeden człowiek", desc: "Bez asystentów i pośredników. Projektuję i drukuję sam, na własnym sprzęcie, a z klientem rozmawiam osobiście od briefu po odbiór." },
-    { title: "Druk na miejscu", desc: "Własny sprzęt poligraficzny skraca czas i eliminuje pośredników. Wizytówki i naklejki możesz mieć nawet jutro." },
-    { title: "Konkretna cena", desc: "Zawsze stała wycena przed startem. Zero godzinowego billowania i niespodzianek na fakturze." },
+    { title: "Prosto z mostu", desc: "Mówię, co jest możliwe, ile kosztuje i kiedy będzie gotowe. Przed startem, nie po." },
+    { title: "Jeden człowiek", desc: "Projektuję sam, a małe nakłady druku i nadruki na odzież robię u siebie. Odpowiadam za efekt od projektu po gotową sztukę." },
+    { title: "Małe nakłady na miejscu", desc: "Wizytówki, ulotki i naklejki robię od 50 sztuk, bez minimalnych nakładów dużych drukarni. Termin potwierdzam przy zamówieniu, nie obiecuję „na jutro” bez sprawdzenia kolejki." },
+    { title: "Konkretna cena", desc: "Stała wycena przed startem. Zero godzinowego rozliczania bez ustalonej kwoty i zero niespodzianek na fakturze." },
 ];
 
 export default function OmniePage() {
@@ -168,20 +168,16 @@ export default function OmniePage() {
 
                             {/* Tekst */}
                             <div>
-                                <p className="eyebrow mb-4">Cześć, jestem</p>
+                                <p className="eyebrow mb-4">Mateusz Machoś, WUYO</p>
                                 <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                                    Mateusz Machoś<br />
-                                    <span className="text-gold">— Wuyo</span>
+                                    Cześć, jestem <span className="text-gold">Mateusz</span>
                                 </h1>
                                 <div className="space-y-4 text-white/65 leading-relaxed text-base md:text-lg">
                                     <p>
-                                        Grafik i programista w jednym. Robię logo, strony internetowe i materiały drukowane dla firm, które chcą wyglądać poważnie i sprzedawać więcej. Robię też koszulki z nadrukiem dla osób prywatnych, na prezent albo na imprezę.
+                                        Grafik i twórca stron w jednym. Robię logo, strony internetowe i materiały drukowane dla małych firm, a koszulki z nadrukiem także dla osób prywatnych: na prezent, imprezę albo dla ekipy.
                                     </p>
                                     <p>
-                                        Cenię sobie wolność i niezależność, dlatego działam sam, bez agencji, asystentów i ping-ponga. Rozmawiasz bezpośrednio ze mną i to ja siedzę przy komputerze, kiedy tworzę Twój projekt.
-                                    </p>
-                                    <p>
-                                        Mam własny sprzęt do druku, więc od projektu do gotowego wydruku wystarczy jeden telefon. Nie czekasz na zewnętrzną drukarnię.
+                                        Pracuję sam, bez agencji i pośredników. Rozmawiasz ze mną i ja robię Twoje zamówienie.
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap gap-4 mt-8">
@@ -226,10 +222,10 @@ export default function OmniePage() {
             <section className="py-20 px-6 md:px-12">
                 <div className="max-w-6xl mx-auto">
                     <AnimatedSection className="mb-14">
-                        <p className="eyebrow mb-3">Pod ręką, nie na zewnątrz</p>
+                        <p className="eyebrow mb-3">Małe nakłady u mnie</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white">Własny sprzęt poligraficzny</h2>
                         <p className="text-white/55 mt-4 max-w-2xl leading-relaxed">
-                            Większość grafików zleca druk na zewnątrz, a ja drukuję sam. Dzięki temu jest szybciej, taniej i sam pilnuję jakości. Już od 50 sztuk, bez tygodnia czekania.
+                            Małe nakłady robię na własnym sprzęcie: druk, cięcie naklejek po obrysie, laminowanie i prasowanie nadruków na odzież. Dzięki temu nie czekasz, aż duża drukarnia zbierze arkusz zbiorczy, i możesz zamówić 50 wizytówek zamiast 500. Wielki format projektuję i przygotowuję jako plik, a druk zamawiasz w drukarni wielkoformatowej.
                         </p>
                     </AnimatedSection>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -249,7 +245,7 @@ export default function OmniePage() {
                     <AnimatedSection className="mt-6">
                         <div className="rounded-2xl border border-gold/20 bg-gold/5 px-8 py-6 flex flex-col sm:flex-row items-center gap-4">
                             <p className="text-white/70 text-sm flex-1 text-center sm:text-left">
-                                <strong className="text-white">Oszczędzasz 40–60%</strong> w porównaniu do zamawiania druku w zewnętrznej drukarni przy małych nakładach.
+                                <strong className="text-white">100 wizytówek laminowanych z projektem: 299 zł.</strong> Sam druk z Twojego pliku: 139 zł.
                             </p>
                             <Link href="/druk" className="btn-gold px-6 py-2.5 text-sm font-bold shrink-0 whitespace-nowrap">
                                 Oferta druku →
@@ -303,7 +299,7 @@ export default function OmniePage() {
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Druk i wykończenie</p>
-                                <Link href="/druk" className="font-bold text-white hover:text-gold transition-colors text-sm">Druk własny →</Link>
+                                <Link href="/druk" className="font-bold text-white hover:text-gold transition-colors text-sm">Druk od 50 sztuk →</Link>
                                 <p className="text-white/60 text-xs mt-1">wizytówki, naklejki, ulotki</p>
                             </div>
                         </div>
@@ -317,10 +313,10 @@ export default function OmniePage() {
                     <div className="max-w-2xl mx-auto text-center">
                         <p className="eyebrow mb-4">Gotowy do rozmowy?</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                            Daj mi 15 minut.<br />Dam Ci konkretny plan.
+                            Daj mi 15 minut rozmowy.
                         </h2>
                         <p className="text-white/55 mb-10 leading-relaxed">
-                            Opisz, czego potrzebujesz, a w 24 godziny dostaniesz wycenę. Bez zobowiązań i bez pitu-pitu.
+                            Dostaniesz konkretny plan i wycenę, bez zobowiązań.
                         </p>
                         <Link href="/#kontakt" className="btn-gold px-12 py-4 inline-flex items-center gap-3 font-bold text-lg shadow-[0_0_25px_rgba(255,235,82,0.35)]">
                             Zaczynamy <ArrowRight size={20} />

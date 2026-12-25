@@ -15,20 +15,20 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 const metadata: Metadata = {
-    title: "Strony internetowe od 2 699 zł: Next.js i WordPress, SEO",
-    description: "Strony na Next.js albo WordPressie — szybkie, z SEO od pierwszego dnia. Sklepy WooCommerce. One-page od 2 699 zł, multi-page 3 999 zł. Wycena w 24h →",
+    title: "Strony internetowe od 2 699 zł: Next.js i WordPress",
+    description: "Strona one-page od 2 699 zł, firmowa do 5 podstron 3 999 zł. Domena i serwer na pierwszy rok w cenie, bez abonamentu. Rzeszów i cała Polska.",
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Strony Internetowe od 2 699 zł | Next.js, WordPress, SEO | WUYO",
-        description: "Strony na Next.js albo WordPressie — szybkie, z SEO od startu. Od 2 699 zł. Rzeszów i cała Polska.",
+        title: "Strony internetowe od 2 699 zł: Next.js i WordPress | WUYO",
+        description: "Strona one-page od 2 699 zł, firmowa do 5 podstron 3 999 zł. Domena i serwer na pierwszy rok w cenie, bez abonamentu. Rzeszów i cała Polska.",
         url: "https://wuyo.pl/strony-www",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Tworzenie Stron Internetowych dla Firm | WUYO",
-        description: "Strony firmowe od 2 699 zł — Next.js albo WordPress, szybkie, SEO, responsywne. Rzeszów i cała Polska.",
+        title: "Strony internetowe od 2 699 zł: Next.js i WordPress | WUYO",
+        description: "Strona one-page od 2 699 zł, firmowa do 5 podstron 3 999 zł. Domena i serwer na pierwszy rok w cenie, bez abonamentu. Rzeszów i cała Polska.",
     },
     alternates: alternatesFor("websites", "pl"),
 };
@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztuje strona internetowa?",
-        a: "Strona jednostronicowa (One-Page) kosztuje od 2 699 zł, strona firmowa z podstronami (Multi-Page) 3 999 zł. Kwotę podaję przed startem prac i ona się nie zmienia.",
+        a: "Strona jednostronicowa (One-Page) kosztuje od 2 699 zł, strona firmowa z podstronami (Multi-Page) 3 999 zł. Kwotę podaję przed startem prac. Zmienia się tylko wtedy, gdy zmienisz zakres, i mówię o tym przed dalszą pracą.",
     },
     {
         q: "Ile trwa zbudowanie strony internetowej?",
@@ -55,7 +55,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Next.js czy WordPress: co wybrać?",
-        a: "Next.js, jeśli strona ma być szybką wizytówką, a zmiany robię ja. WordPress, jeśli chcesz sam zmieniać treść w panelu. Robię obie. WordPress potrzebuje regularnych aktualizacji, dlatego taką stronę oddaję razem z opieką.",
+        a: "Next.js, jeśli strona ma być szybką wizytówką, a zmiany robię ja. WordPress, jeśli chcesz sam zmieniać treść w panelu. Robię obie. WordPress potrzebuje regularnych aktualizacji: robisz je sam w panelu albo zlecasz mi.",
     },
     {
         q: "Robisz sklepy na WooCommerce?",
@@ -154,7 +154,7 @@ const process = [
     {
         n: "01",
         title: "Rozmowa i analiza",
-        desc: "Rozmawiamy o celu strony, Twoich klientach, konkurencji i hasłach, które ludzie wpisują w Google. Bez tego strona nie ma ruchu.",
+        desc: "Rozmawiamy o celu strony, Twoich klientach, konkurencji i hasłach, które ludzie wpisują w Google. Bez tego nie wiadomo, o czym ma być strona.",
     },
     {
         n: "02",
@@ -169,7 +169,7 @@ const process = [
     {
         n: "04",
         title: "SEO i testy",
-        desc: "Ustawiam opisy dla Google i Facebooka, dane strukturalne i mapę strony. Sprawdzam szybkość w PageSpeed. Strona ma być wysoko w Google, a nie tylko ładnie wyglądać.",
+        desc: "Ustawiam opisy dla Google i Facebooka, dane strukturalne i mapę strony. Szybkość sprawdzam przed oddaniem i pokazuję Ci wynik. Pozycji w Google nie obiecuję, bo o niej decyduje Google.",
     },
     {
         n: "05",
@@ -192,17 +192,20 @@ export default function StronyWwwPage() {
                 <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>
                     <p className="eyebrow mb-4">Strony WWW · Rzeszów i cała Polska</p>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Strony internetowe, które<br className="hidden md:block" />
-                        <span className="text-gold">pracują na Ciebie</span> 24/7
+                        Strony internetowe{" "}<br className="hidden md:block" />
+                        <span className="text-gold">dla małych firm</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Strona jednostronicowa kosztuje od 2 699 zł, a strona firmowa do 5 podstron 3 999 zł. Domena i serwer na pierwszy rok są w cenie. Piszę je na Next.js albo WordPressie: szybkie, wygodne na telefonie i od pierwszego dnia przygotowane pod Google.
+                        Strona jednostronicowa kosztuje od 2 699 zł, a strona firmowa do 5 podstron 3 999 zł. Domena i serwer na pierwszy rok są w cenie. Robię strony na Next.js albo WordPressie: szybkie na telefonie i przygotowane pod Google od pierwszego dnia. Bez abonamentu.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block">
-                            Zamów wycenę. Odpiszę w 24 godziny
+                            Zamów wycenę strony
                         </a>
                     </div>
+                    <p className="mt-5 text-sm text-white/60">
+                        Opisz firmę w dwóch zdaniach. Wycenę i termin dostajesz zwykle w ciągu 24 godzin w dni robocze.
+                    </p>
                 </AnimatedSection>
             </section>
 
@@ -212,7 +215,7 @@ export default function StronyWwwPage() {
                     <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6 text-center">
                         {[
                             { stat: "< 2,5 s", label: "ładowanie treści (próg Google), sprawdzam przed oddaniem" },
-                            { stat: "99–100", label: "PageSpeed podstron wuyo.pl na telefonie (XII 2026)" },
+                            { stat: "1 rok", label: "domeny i serwera w cenie strony" },
                             { stat: "Next.js / WP", label: "technologia dobrana do Ciebie" },
                         ].map((item, i) => (
                             <div key={i}>
@@ -236,13 +239,13 @@ export default function StronyWwwPage() {
                         {[
                             {
                                 icon: <Zap size={22} className="text-gold" />,
-                                title: "Next.js: szybkość, która sprzedaje",
-                                desc: "Strona ładuje się szybko, a Google widzi całą treść od razu. Wynik w PageSpeed sprawdzam przed oddaniem.",
+                                title: "Next.js: szybka na telefonie",
+                                desc: "Klient na telefonie nie czeka na wolną stronę. Szybkość sprawdzam przed oddaniem strony i pokazuję Ci wynik. Nie obiecuję 100/100 na każdej podstronie, bo zależy to też od zdjęć i dodatków, które wybierzesz.",
                             },
                             {
                                 icon: <Shield size={22} className="text-gold" />,
-                                title: "Next.js: nic do zhakowania",
-                                desc: "Strona bez bazy danych i bez wtyczek. Nie ma czego aktualizować co tydzień. Zmiany w treści robię ja, gdy napiszesz.",
+                                title: "Next.js: mniej do aktualizowania",
+                                desc: "Strona bez panelu i bez wtyczek. Nie ma bazy danych, którą trzeba łatać co tydzień. Zmiany w treści robię ja, gdy napiszesz, i wyceniam je przed pracą.",
                             },
                             {
                                 icon: <PenLine size={22} className="text-gold" />,
@@ -252,7 +255,7 @@ export default function StronyWwwPage() {
                             {
                                 icon: <ShoppingCart size={22} className="text-gold" />,
                                 title: "WooCommerce: sklep, który prowadzisz sam",
-                                desc: "Sam dodajesz produkty i obsługujesz zamówienia. Płatności PayU, Przelewy24, Tpay albo Stripe, wysyłka InPost. Aktualizacje i kopie zapasowe robię ja.",
+                                desc: "Sam dodajesz produkty i obsługujesz zamówienia. Płatności PayU, Przelewy24, Tpay albo Stripe, wysyłka InPost. Aktualizacje robisz w panelu albo zlecasz mi.",
                             },
                         ].map((item, i) => (
                             <AnimatedSection key={i} delay={i * 0.1}>
@@ -287,7 +290,7 @@ export default function StronyWwwPage() {
                                             { c: "Kto zmienia treść", a: "Ja, gdy napiszesz", b: "Ty, sam w panelu" },
                                             { c: "Czas ładowania", a: "Ok. 1,2 s na telefonie (wuyo.pl)", b: "Szybki przy lekkim motywie, który stosuję" },
                                             { c: "SEO", a: "Wbudowane w kod", b: "Wtyczka Rank Math, ustawiona przeze mnie" },
-                                            { c: "Bezpieczeństwo", a: "Brak bazy danych do ataku", b: "Regularne aktualizacje, robię je ja" },
+                                            { c: "Bezpieczeństwo", a: "Brak bazy danych do ataku", b: "Wymaga regularnych aktualizacji" },
                                             { c: "Sklep", a: "Na zamówienie, pod wycenę", b: "WooCommerce: produkty i zamówienia w panelu" },
                                             { c: "Aktualizacje", a: "Prawie żadnych", b: "Regularne, sam albo zlecasz mi" },
                                         ].map((row, i) => (
@@ -311,7 +314,7 @@ export default function StronyWwwPage() {
                     <AnimatedSection className="text-center mb-14">
                         <p className="eyebrow mb-4">Cennik</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Pakiety i ceny</h2>
-                        <p className="text-white/50 max-w-xl mx-auto">Wycena = cena końcowa. Bez ukrytych kosztów, bez niespodzianek po fakturze.</p>
+                        <p className="text-white/50 max-w-xl mx-auto">Kwota z wyceny to kwota na fakturze. Jeśli zmienisz zakres, nową kwotę podaję przed dalszą pracą.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-3 gap-6">
                         {packages.map((pkg, i) => (
@@ -414,7 +417,7 @@ export default function StronyWwwPage() {
                             <div className="flex-1">
                                 <p className="text-white/60 text-xs mb-1">Z bloga</p>
                                 <p className="font-bold text-white mb-1">Przeczytaj, zanim zdecydujesz</p>
-                                <p className="text-white/50 text-sm">Ile kosztuje strona i kiedy one-page wystarczy, a kiedy multi-page to konieczność.</p>
+                                <p className="text-white/50 text-sm">Ile kosztuje strona i kiedy wystarczy jedna strona, a kiedy potrzebujesz podstron.</p>
                             </div>
                             <div className="flex flex-col gap-2 shrink-0">
                                 <Link href="/blog/ile-kosztuje-strona-internetowa" className="inline-flex items-center gap-2 text-gold text-sm font-bold hover:gap-3 transition-all">

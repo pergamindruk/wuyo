@@ -10,7 +10,7 @@ import { addToCart, removeFromCart, useCart, CART_OPEN_EVENT, type CartItem } fr
 import { addLines, legacyToLine } from "@/lib/shop/cart";
 import { CART_PATH, SHOP_LAUNCHED, TEAM_PATH } from "@/lib/shop/config";
 import { CartDrawer, EMPTY_ORDER_FORM, type OrderForm } from "@/components/print/CartDrawer";
-import { PRINT_PRODUCTS, designFeeFor, type PrintProductData, type PrintVariant } from "@/data/print-products";
+import { PRINT_PRODUCTS, designFeeFor, priceFor, printPriceFor, type PrintProductData, type PrintVariant } from "@/data/print-products";
 
 // Pakiety biznesowe przeniesione do osobnej sekcji cennika (PricingSection / src/data/pricing.ts).
 
@@ -102,12 +102,10 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
     const [finish, setFinish] = useState(product.finishes?.[0]);
     const [justAdded, setJustAdded] = useState(false);
 
-    const totalPrice = selectedVariant
-        ? selectedVariant.priceNum === 0
-            ? 0
-            : selectedVariant.priceNum + (withDesign ? designFeeFor(product, selectedVariant) : 0)
-        : 0;
-    const designFee = designFeeFor(product, selectedVariant);
+    const totalPrice = selectedVariant ? priceFor(product, selectedVariant, withDesign === true, finish) : 0;
+    const designFee = designFeeFor(product, selectedVariant, finish);
+    // Dopłata za droższy laminat przy wybranym nakładzie (0, gdy cena jest ta sama).
+    const finishExtra = (f: string) => (selectedVariant ? printPriceFor(selectedVariant, f) - selectedVariant.priceNum : 0);
 
     const priceLabel = selectedVariant
         ? selectedVariant.priceNum === 0
@@ -174,7 +172,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
 
             {product.finishes && (
                 <div role="group" aria-label="Laminat">
-                    <p className="text-white/60 text-xs uppercase tracking-widest mb-2">Laminat (ta sama cena)</p>
+                    <p className="text-white/60 text-xs uppercase tracking-widest mb-2">Laminat</p>
                     <div className="flex flex-wrap gap-2">
                         {product.finishes.map((f) => (
                             <button
@@ -189,6 +187,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                                 }`}
                             >
                                 {f}
+                                {finishExtra(f) > 0 && <span className="font-normal text-white/60"> +{finishExtra(f)} zł</span>}
                             </button>
                         ))}
                     </div>
@@ -236,7 +235,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
                             <div className="bg-white/5 rounded-xl px-3 py-2.5 text-xs space-y-1">
                                 <div className="flex justify-between text-white/50">
                                     <span>Druk ({selectedVariant!.qty})</span>
-                                    <span>{selectedVariant!.price}</span>
+                                    <span>{finishExtra(finish ?? "") > 0 ? `${printPriceFor(selectedVariant!, finish)} zł` : selectedVariant!.price}</span>
                                 </div>
                                 {withDesign && (
                                     <div className="flex justify-between text-white/50">

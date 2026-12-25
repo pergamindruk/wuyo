@@ -29,14 +29,15 @@ export const RULES = `ZASADY STUDIA:
   prosto, bez korporacyjnych zwrotów. Kwoty jako "1,299 PLN" (to cała kwota do zapłaty, bez VAT na górze).
   Notatki dla Mateusza (wycena, pytania) zawsze po polsku.`
 
-export const PRICING = `CENNIK WUYO (BRUTTO, kwoty do zapłaty, sprzedawca zwolniony z VAT; stan 21.12.2026):
+export const PRICING = `CENNIK WUYO (BRUTTO, kwoty do zapłaty, sprzedawca zwolniony z VAT; stan 25.12.2026):
 STRONY (domena i serwer na 1. rok w cenie): strona jednostronicowa od 2 699 zł; strona firmowa do 5 podstron (Next.js albo WordPress) 3 999 zł;
   dodatkowa sekcja od 129 zł; sklep internetowy od 8 489 zł; większe strony: wycena indywidualna.
 ABONAMENTY: wycofane 21.12.2026 (Opieka Strony, Widoczność i Opieka, Stały Opiekun). Nie proponujesz ich.
   Od 2. roku: przedłużenie domeny i serwera według stawek wybranego operatora, bez marży, drobne zmiany wycena osobno (169 zł/h).
 PAKIETY: wszystkie pakiety łączone (Marka Mini, Marka Start, Firma w Internecie, Pełny Start) wycofane 21.12.2026.
   Logo, strona i wizytówki wyceniasz osobno (wizytówki z konfiguratora /druk); przy kilku usługach jedna wspólna wycena.
-  Zestaw Firma w Sieci (strona jednostronicowa + 100 wizytówek z projektem): 2 899 zł (osobno 3 138 zł).
+  Zestaw Firma w Sieci (strona jednostronicowa + 100 wizytówek z projektem): 2 899 zł (osobno 2 998 zł).
+  Zestaw Start Punktu / Salonu (100 wizytówek + 50 voucherów z projektem): 579 zł (osobno 658 zł). Zestaw Ekipa w Terenie (5 koszulek + 100 wizytówek z projektem): 629 zł (osobno 699 zł).
 LOGO: od 1 299 zł (pierwsza koncepcja + 2 alternatywne kierunki, dopracowanie do akceptacji, wersja pozioma, pionowa, mono);
   logo + mini księga 1 699 zł; lifting logo od 1 239 zł; mini księga osobno 729 zł; stopka mailowa 309 zł; papier firmowy 179 zł; teczka A4 279 zł.
 PROJEKT DRUKU: wizytówka 199 zł (1-str.) / 299 zł (2-str.); ulotka A6/DL 239/299 zł; A5 329/369 zł; A4 lub składana DL 409 zł;
@@ -49,10 +50,10 @@ SOCIAL MEDIA: grafika 189 zł; karuzela do 6 slajdów od 279 zł; miniaturka YT 
 WESELA: plan stołów 279 zł, menu weselne 229 zł, winietki 149 zł, zaproszenie 279 zł, tabliczka 119 zł, komplet 729 zł (z drukiem 849 zł).
 SKŁAD z materiałów klienta: 50% ceny projektu, min. 249 zł.
 PRACA GODZINOWA: 169 zł/h, minimum 2 h; minimum całego zlecenia 369 zł, minimum druku 129 zł.
-ZESTAWY PROJEKT + DRUK: wizytówki 50/100/150/300 szt. 369/439/479/599 zł; ulotki A5 50/100/150/300 szt. 519/559/669/729 zł;
+ZESTAWY PROJEKT + DRUK: wizytówki laminowane mat/błysk 50/100/200/500/1000 szt. 298/299/388/488/628 zł (pakiet 100 szt. 299 zł); ulotki A5 50/100/150/300 szt. 519/559/669/729 zł;
   vouchery 50/100 szt. 359/449 zł; naklejki 50/100/200 szt. 279/349/479 zł; magnesy 50/100 szt. 449/629 zł; koperty 25/50 szt. 229/289 zł;
   menu projekt + druk od 499 zł.
-SAM DRUK (tylko z gotowego pliku): wizytówki 50/100/150/300 szt. 129/199/249/369 zł; ulotki A5 50/100/150/300 szt. 149/239/299/449 zł;
+SAM DRUK (tylko z gotowego pliku): wizytówki laminowane dwustronnie 50/100/200/500/1000 szt. mat/błysk 99/139/189/289/429 zł, soft-touch 129/179/249/379/569 zł; ulotki A5 50/100/150/300 szt. 149/239/299/449 zł;
   naklejki 50/100/200 szt. 119/189/289 zł; vouchery 50/100 szt. 139/229 zł; magnesy 50/100 szt. 289/469 zł; koperty 25/50 szt. 89/149 zł;
   plakat A4 od 39 zł/szt., A3 od 49 zł/szt.
 ODZIEŻ (nadruk DTF, pełny kolor, od 1 szt.): koszulka 1 szt. 99 zł, od 5 szt. 80 zł, od 20 szt. 60 zł; bluza z kapturem 249/210/170 zł;

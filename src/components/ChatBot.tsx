@@ -14,7 +14,7 @@ interface Message {
 const WELCOME_MESSAGE: Message = {
     role: "assistant",
     content:
-        "Cześć! Jestem asystentem AI WUYO, nie człowiekiem. Napisz, czego potrzebujesz: odzież z nadrukiem, druk, logo albo strona. Podam ceny z cennika. Jeśli zostawisz kontakt, Mateusz odpisze osobiście.",
+        "Odpowiadam od ręki na proste pytania o ceny i zakres. Mateusz odpisuje osobiście w godzinach pracy.",
 };
 
 // Losowy identyfikator jednej rozmowy. Serwer po nim dopisuje dalsze wiadomości
@@ -214,7 +214,7 @@ export default function ChatBot() {
                                             Asystent AI WUYO
                                         </p>
                                         <p className="text-xs text-gray-300">
-                                            Odpowiada od ręki. Mateusz odpisuje osobiście w godzinach pracy.
+                                            Odpowiada sztuczna inteligencja, nie człowiek.
                                         </p>
                                     </div>
                                 </div>

@@ -13,8 +13,8 @@ import { faqPageSchema } from "@/lib/faq-schema";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
-    title: "Grafika Rzeszów: studio graficzne dla małych firm",
-    description: "Grafik w Rzeszowie dla małych firm: logo od 1 299 zł, strony od 2 699 zł, wizytówki od 129 zł, nadruki na odzieży. Stała cena przed startem.",
+    title: "Grafik Rzeszów: logo, strony, druk i koszulki",
+    description: "Grafik z Rzeszowa dla małych firm: logo od 1 299 zł, strona od 2 699 zł, wizytówki laminowane od 99 zł, koszulki z nadrukiem od 99 zł. Wycena w 24 h.",
     keywords: [
         "grafika Rzeszów",
         "grafik Rzeszów",
@@ -31,15 +31,15 @@ const metadata: Metadata = {
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Grafika Rzeszów: studio graficzne WUYO",
-        description: "Studio graficzne w Rzeszowie. Logo od 1 299 zł, strony od 2 699 zł, druk wizytówek i nadruki na odzieży. Wycena bez opłat w 24 h.",
+        title: "Grafik Rzeszów: logo, strony, druk i koszulki | WUYO",
+        description: "Grafik z Rzeszowa dla małych firm: logo od 1 299 zł, strona od 2 699 zł, wizytówki laminowane od 99 zł, koszulki z nadrukiem od 99 zł. Wycena w 24 h.",
         url: "https://wuyo.pl/grafik-rzeszow",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Grafika Rzeszów: studio graficzne WUYO",
-        description: "Grafik i studio graficzne w Rzeszowie. Logo, strony, druk i odzież dla firm. Wycena w 24 h.",
+        title: "Grafik Rzeszów: logo, strony, druk i koszulki | WUYO",
+        description: "Grafik z Rzeszowa dla małych firm: logo od 1 299 zł, strona od 2 699 zł, wizytówki laminowane od 99 zł, koszulki z nadrukiem od 99 zł. Wycena w 24 h.",
     },
     alternates: alternatesFor("designerRzeszow", "pl"),
 };
@@ -61,11 +61,11 @@ const localSchema = {
 const faqs = [
     {
         q: "Ile kosztuje grafik w Rzeszowie?",
-        a: "Logo: od 1 299 zł. Logo z mini księgą znaku: 1 699 zł. Strona internetowa: od 2 699 zł. Wizytówki 50 szt. z projektem i drukiem: od 369 zł, sam druk z Twojego pliku: od 129 zł. To kwoty do zapłaty. Wszystkie ceny są stałe. Podaję je przed startem, nie po.",
+        a: "Logo: od 1 299 zł. Logo z mini księgą znaku: 1 699 zł. Strona internetowa: od 2 699 zł. 100 wizytówek laminowanych z projektem: 299 zł, 50 sztuk z Twojego pliku: 99 zł. Tyle płacisz. Kwotę podaję przed startem, nie po.",
     },
     {
         q: "Czy obsługujesz firmy spoza Rzeszowa?",
-        a: "Tak. Siedzibę mam w Rzeszowie, ale pracuję z firmami z całej Polski. Projekt da się zrobić zdalnie tak samo dobrze jak na miejscu. Kontaktujemy się przez WhatsApp, Messengera albo e-mail (kontakt@wuyo.pl). Druk wysyłam kurierem.",
+        a: "Tak. Pracuję pod Rzeszowem i obsługuję firmy z Rzeszowa, Boguchwały, Łańcuta i całej Polski zdalnie. Kontaktujemy się przez WhatsApp, Messengera albo e-mail (kontakt@wuyo.pl). Druk wysyłam kurierem.",
     },
     {
         q: "Ile czekam na gotowy projekt?",
@@ -77,7 +77,7 @@ const faqs = [
     },
     {
         q: "Czy zrobisz też druk, czy muszę szukać drukarni?",
-        a: "Zrobię. Wizytówki, ulotki, naklejki i vouchery drukuję u siebie, od 50 sztuk. Koszulki z nadrukiem też robię sam. Banery i szyldy projektuję i przygotowuję plik gotowy do druku, który przyjmie każda drukarnia wielkoformatowa.",
+        a: "Zrobię. Wizytówki, ulotki, naklejki i vouchery drukuję u siebie, od 50 sztuk. Nadruki na koszulki i bluzy prasuję u siebie od 1 sztuki. Banery i szyldy projektuję i przygotowuję plik gotowy do druku, który przyjmie każda drukarnia wielkoformatowa.",
     },
     {
         q: "Jaka grafika jest potrzebna nowej firmie na start?",
@@ -113,7 +113,7 @@ const localOffer = [
     },
     {
         title: "Druk w Rzeszowie",
-        text: "Wizytówki, ulotki, naklejki i vouchery drukuję u siebie, od 50 sztuk. Sam druk wizytówek z Twojego pliku kosztuje od 129 zł. Wydruki odbierasz osobiście w Rzeszowie albo dostajesz kurierem.",
+        text: "Wizytówki, ulotki, naklejki i vouchery drukuję u siebie, od 50 sztuk. 50 wizytówek laminowanych z Twojego pliku kosztuje 99 zł, pakiet 100 sztuk z projektem 299 zł. Wydruki odbierasz osobiście w Rzeszowie albo dostajesz kurierem.",
         href: "/druk-rzeszow",
         link: "Druk w Rzeszowie",
     },
@@ -134,8 +134,8 @@ const localOffer = [
 // Współpraca na miejscu: kroki zgodne z procesem studia (wycena, zaliczka 50%, poprawki, odbiór).
 const localSteps = [
     { title: "Rozmowa", desc: "Dzwonisz, piszesz na WhatsApp albo mailem. Jesteś z Rzeszowa i wolisz porozmawiać na żywo? Umówimy się na spotkanie." },
-    { title: "Stała wycena w 24 godziny", desc: "Dostajesz kwotę, zakres i termin na piśmie. Zaliczka 50% na start, reszta po akceptacji." },
-    { title: "Projekt i poprawki", desc: "Pokazuję projekt i poprawiamy go do Twojej akceptacji. Przy druku dostajesz podgląd, zanim cokolwiek wydrukuję." },
+    { title: "Stała wycena w 24 godziny", desc: "Dostajesz kwotę, zakres i termin na piśmie. Przy większych zleceniach zaliczka 50% na start i reszta przy odbiorze, drobne opłacasz z góry." },
+    { title: "Projekt i poprawki", desc: "Pokazuję projekt i nanoszę poprawki w ramach ustalonego zakresu. Przy druku dostajesz podgląd, zanim cokolwiek wydrukuję." },
     { title: "Odbiór", desc: "Pliki dostajesz mailem. Wydruki i koszulki przekazuję Ci osobiście w Rzeszowie, w umówionym miejscu, albo wysyłam kurierem." },
 ];
 
@@ -154,14 +154,14 @@ const situations = [
         link: "Strony internetowe w Rzeszowie",
     },
     {
-        title: "Potrzebujesz ulotek albo wizytówek na już",
-        desc: "Targi, otwarcie, nowa usługa. Projektuję i drukuję u siebie małe nakłady, więc nie czekasz tygodnia na drukarnię i nie zamawiasz 1000 sztuk, gdy wystarczy 100.",
+        title: "Potrzebujesz małej liczby ulotek albo wizytówek",
+        desc: "Targi, otwarcie, nowa usługa. Projektuję i drukuję u siebie małe nakłady, więc nie zamawiasz 1000 sztuk, gdy wystarczy 100. Napisz, na kiedy, a sprawdzę kolejkę.",
         href: "/druk-rzeszow",
         link: "Druk w Rzeszowie",
     },
     {
         title: "Chcesz koszulki albo bluzy z logo",
-        desc: "Dla ekipy, na event albo do sprzedaży. Nadruk robię sam, od jednej sztuki, w pełnym kolorze. Grafikę przygotuję pod nadruk, żeby dobrze wyglądała na materiale.",
+        desc: "Dla ekipy, na event albo do sprzedaży. Nadruk prasuję u siebie, od jednej sztuki, w pełnym kolorze. Grafikę przygotuję pod nadruk, żeby dobrze wyglądała na materiale.",
         href: "/odziez",
         link: "Nadruki na odzieży",
     },
@@ -186,15 +186,15 @@ const services = [
     },
     {
         title: "Druk i papeteria",
-        price: "od 129 zł",
-        desc: "Mam własny sprzęt i drukuję u siebie, bez zewnętrznej drukarni. Już od 50 sztuk.",
+        price: "od 99 zł",
+        desc: "Małe nakłady drukuję u siebie, od 50 sztuk. Wizytówki zawsze laminuję dwustronnie.",
         href: "/druk",
-        items: ["Wizytówki, ulotki, vouchery, naklejki", "Projekt + druk w jednym miejscu", "Małe nakłady, od 50 sztuk", "Nawet na następny dzień"],
+        items: ["Wizytówki, ulotki, vouchery, naklejki", "Projekt + druk w jednym miejscu", "Małe nakłady, od 50 sztuk", "Termin potwierdzam przy zamówieniu"],
     },
     {
         title: "Grafika reklamowa",
-        price: "od 409 zł",
-        desc: "Banery, roll-upy, szyldy, posty i karuzele, opakowania, etykiety. Wszystko, żeby Twoja firma wyglądała spójnie na każdym materiale.",
+        price: "od 189 zł",
+        desc: "Banery od 439 zł za projekt, roll-upy 409 zł, posty i karuzele od 189 zł za grafikę.",
         href: "/banery-rzeszow",
         items: ["Posty, stories, karuzele", "Banery, roll-upy i szyldy", "Opakowania i etykiety", "Prezentacje i infografiki"],
     },
@@ -204,7 +204,7 @@ const reasons = [
     { n: "01", title: "Wiesz, co dostajesz, zanim zapłacisz", desc: "Przed każdym projektem dostajesz stałą wycenę. Nie stawkę godzinową i nie „zależy od zakresu”, tylko konkretną kwotę i termin. Jeśli coś zmienisz w trakcie, mówię Ci o tym od razu, a nie dopiero na fakturze." },
     { n: "02", title: "Piszesz do mnie, nie do firmy", desc: "Nie ma tu działu obsługi klienta ani project managera. Piszesz do mnie, ja odpisuję i ja projektuję. Dzięki temu idzie szybciej i nie ma nieporozumień, które zdarzają się w agencjach." },
     { n: "03", title: "Logo, strona i druk w jednym zleceniu", desc: "Większość firm potrzebuje tych trzech rzeczy naraz. Możesz zlecić wszystko jednej osobie i nie szukać osobno grafika, programisty i drukarni." },
-    { n: "04", title: "Małe nakłady drukuję u siebie", desc: "Wizytówki, ulotki i naklejki drukuję sam, bez zewnętrznej drukarni. Możesz zamówić 50 sztuk zamiast 500." },
+    { n: "04", title: "Małe nakłady drukuję u siebie", desc: "Wizytówki, ulotki i naklejki robię na własnym sprzęcie, od 50 sztuk. Możesz zamówić 50 sztuk zamiast 500." },
 ];
 
 export default function GrafikRzeszowPage() {
@@ -223,11 +223,11 @@ export default function GrafikRzeszowPage() {
                         Rzeszów · Podkarpacie · cała Polska
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Grafik i studio graficzne<br className="hidden md:block" />
-                        <span className="text-gold"> w&nbsp;Rzeszowie</span>
+                        Grafik i studio graficzne{" "}<br className="hidden md:block" />
+                        <span className="text-gold">w&nbsp;Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projektuję logo (od 1 299 zł), ulotki i menu (od 239 zł), wizytówki i grafiki do internetu dla firm z Rzeszowa i okolic. Wizytówki, vouchery i odzież z nadrukiem sam też drukuję. Cenę podaję przed startem, bez pośrednika: rozmawiasz ze mną i ja robię projekt.
+                        Projektuję logo od 1 299 zł, ulotki i menu od 239 zł, wizytówki i grafiki do internetu dla firm z Rzeszowa, Boguchwały, Łańcuta i okolic. Małe nakłady druku i nadruki na odzież robię u siebie. Cenę podaję przed startem, a rozmawiasz ze mną, nie z działem obsługi.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">
@@ -350,7 +350,7 @@ export default function GrafikRzeszowPage() {
                     <AnimatedSection className="text-center mb-12">
                         <p className="eyebrow mb-4">Na miejscu w Rzeszowie</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white">Jak wygląda współpraca na miejscu w Rzeszowie</h2>
-                        <p className="text-white/50 max-w-2xl mx-auto mt-4">Większość spraw załatwimy przez telefon i maila. Jeśli jesteś blisko, spotkamy się na rozmowę, a gotowe rzeczy przekażę Ci do ręki. Miejsce i godzinę ustalamy telefonicznie.</p>
+                        <p className="text-white/50 max-w-2xl mx-auto mt-4">Większość spraw załatwimy przez telefon i maila. Jeśli jesteś blisko, spotkamy się na rozmowę, a gotowe rzeczy przekażę Ci do ręki. Pracownia jest za Rzeszowem i nie ma lokalu z ladą. Spotkanie i odbiór umawiamy w wiadomości albo telefonicznie.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-4 gap-4">
                         {localSteps.map((step, i) => (

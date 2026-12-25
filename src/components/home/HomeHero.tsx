@@ -12,12 +12,16 @@ interface Props {
     lines: [string, string, string];
     tiles: { name: string; price: string; href: string }[];
     cta: { href: string; label: string };
+    /** Akapit pod nagłówkiem. Bez niego zostaje opis odzieży i druku (sklep). */
+    subtitle?: string;
+    /** Drugi przycisk. Bez niego prowadzi na WhatsApp. */
+    secondary?: { href: string; label: string };
     /** Sklep: bez pełnej wysokości ekranu, żeby produkty były bliżej. */
     shop?: boolean;
 }
 
 /** Hero strony głównej. Ten sam widok otwiera sklep, różni się tylko nagłówkiem, kafelkami i przyciskiem. */
-export function HomeHero({ lines, tiles, cta, shop = false }: Props) {
+export function HomeHero({ lines, tiles, cta, subtitle, secondary, shop = false }: Props) {
     return (
     <section className={`relative overflow-hidden ${shop ? "-mt-[var(--shop-top)]" : "md:min-h-[90vh] lg:min-h-screen"}`}>
         {/* Oliwkowa poświata u góry (Figma) */}
@@ -39,13 +43,13 @@ export function HomeHero({ lines, tiles, cta, shop = false }: Props) {
 
             {/* Tekst + CTA: na telefonie do lewej, na tablecie na środku, od xl obok bluzy */}
             <AnimatedSection className="text-left md:text-center xl:text-left min-w-0 w-full max-w-5xl" animateOnMount={true} hero={true}>
-                <h1 className="mb-6 text-[2.15rem] leading-[1.1] sm:text-5xl lg:text-6xl xl:text-[2.55rem] min-[1440px]:text-[2.8rem] 2xl:text-[3rem] lg:whitespace-nowrap font-bold text-white tracking-tight">
-                    <span className="hero-word block gold-flow">{lines[0]}</span>
-                    <span className="hero-word block" style={{ animationDelay: "0.06s" }}>{lines[1]}</span>
+                <h1 className="mb-6 text-[2.15rem] leading-[1.1] sm:text-5xl lg:text-[3.2rem] xl:text-[2.55rem] min-[1440px]:text-[2.8rem] 2xl:text-[3rem] lg:whitespace-nowrap font-bold text-white tracking-tight">
+                    <span className="hero-word block gold-flow">{lines[0]}</span>{" "}
+                    <span className="hero-word block" style={{ animationDelay: "0.06s" }}>{lines[1]}</span>{" "}
                     <span className="hero-word block text-white/85" style={{ animationDelay: "0.12s" }}>{lines[2]}</span>
                 </h1>
                 <p className="hero-word text-white/75 text-base md:text-lg leading-relaxed max-w-xl md:mx-auto xl:mx-0 mb-7" style={{ animationDelay: "0.16s" }}>
-                    Wysokiej jakości koszulki i bluzy z trwałego materiału. Wizytówki z laminatem błysk, mat albo soft-touch, do tego ulotki, vouchery i naklejki w stylu Twojej firmy.
+                    {subtitle ?? "Koszulki 200 g/m² i bluzy 320 g/m² z Twoim nadrukiem. Wizytówki z laminatem błysk, mat albo soft-touch, do tego ulotki, vouchery i naklejki w stylu Twojej firmy."}
                 </p>
                 {/* Ceny startowe z @/data/offer, jak w cenniku. Kafelki 2×2 na telefonie, 4 w rzędzie na komputerze. */}
                 <ul className="hero-word grid grid-cols-2 md:grid-cols-4 gap-2.5 max-w-3xl md:mx-auto xl:mx-0 xl:max-w-2xl mb-7 md:text-left" style={{ animationDelay: "0.2s" }} aria-label="Ceny startowe">
@@ -63,9 +67,15 @@ export function HomeHero({ lines, tiles, cta, shop = false }: Props) {
                         <span className="font-bold text-lg text-navy">{cta.label}</span>
                         <ArrowRight size={20} className="text-navy transition-transform group-hover:translate-x-1" aria-hidden />
                     </Link>
-                    <a href={whatsappLink("order")} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap px-8 py-4 rounded-full inline-flex items-center justify-center gap-2 border border-gold/40 font-bold text-lg text-white hover:border-gold hover:text-gold transition-colors">
-                        <MessageCircle size={20} className="text-gold" aria-hidden /> Napisz na WhatsApp
-                    </a>
+                    {secondary ? (
+                        <Link href={secondary.href} className="whitespace-nowrap px-8 py-4 rounded-full inline-flex items-center justify-center gap-2 border border-gold/40 font-bold text-lg text-white hover:border-gold hover:text-gold transition-colors">
+                            {secondary.label}
+                        </Link>
+                    ) : (
+                        <a href={whatsappLink("order")} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap px-8 py-4 rounded-full inline-flex items-center justify-center gap-2 border border-gold/40 font-bold text-lg text-white hover:border-gold hover:text-gold transition-colors">
+                            <MessageCircle size={20} className="text-gold" aria-hidden /> Napisz na WhatsApp
+                        </a>
+                    )}
                 </div>
                 <div className="hero-word flex flex-wrap items-center md:justify-center xl:justify-start gap-x-6 gap-y-1 text-sm" style={{ animationDelay: "0.28s" }}>
                     <a href="tel:+48725182053" className="inline-flex min-h-[44px] items-center gap-2 font-bold text-white hover:text-gold">

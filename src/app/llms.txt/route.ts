@@ -13,7 +13,7 @@ Kontakt: kontakt@wuyo.pl, +48 725 182 053. Pracownia za Rzeszowem, spotkania i o
 
 - [Projektowanie logo](https://wuyo.pl/logo): logo od 1 299 zł, logo z mini księgą znaku 1 699 zł, 3 koncepcje, pliki i prawa autorskie w cenie.
 - [Strony internetowe](https://wuyo.pl/strony-www): one-page od 2 699 zł, strona do 5 podstron 3 999 zł, sklep od 8 489 zł. Ceny to kwoty do zapłaty.
-- [Druk](https://wuyo.pl/druk): wizytówki 50 szt. z projektem od 369 zł, sam druk od 129 zł, wysyłka w całej Polsce.
+- [Druk](https://wuyo.pl/druk): wizytówki laminowane 50 szt. z gotowego pliku od 99 zł, 100 szt. z projektem 299 zł, wysyłka w całej Polsce.
 - [Odzież z nadrukiem](https://wuyo.pl/odziez): DTF od 1 sztuki, personalizacja, haft.
 - [Kalkulator cen](https://wuyo.pl/kalkulator)
 

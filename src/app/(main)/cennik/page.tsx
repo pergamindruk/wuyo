@@ -33,20 +33,20 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 const metadata: Metadata = {
-    title: "Cennik odzieży z nadrukiem, druku i grafiki w Rzeszowie",
-    description: "Koszulka z nadrukiem od 99 zł (60 zł od 20 szt.), wizytówki od 129 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny brutto, bez ukrytych dopłat.",
+    title: "Cennik: odzież z nadrukiem, druk, logo i strony",
+    description: "Koszulka z nadrukiem od 99 zł, wizytówki laminowane od 99 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny ostateczne, bez abonamentu. Rzeszów.",
     openGraph: {
         type: "website",
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Cennik | WUYO Dobra Grafa",
-        description: "Odzież z nadrukiem, wizytówki, vouchery, naklejki, projekty graficzne i strony WWW. Konkretne stawki brutto.",
+        title: "Cennik: odzież z nadrukiem, druk, logo i strony | WUYO",
+        description: "Koszulka z nadrukiem od 99 zł, wizytówki laminowane od 99 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny ostateczne, bez abonamentu. Rzeszów.",
         url: "https://wuyo.pl/cennik",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Cennik | WUYO Dobra Grafa",
-        description: "Koszulka z nadrukiem od 99 zł, wizytówki od 129 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny brutto.",
+        title: "Cennik: odzież z nadrukiem, druk, logo i strony | WUYO",
+        description: "Koszulka z nadrukiem od 99 zł, wizytówki laminowane od 99 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny ostateczne, bez abonamentu. Rzeszów.",
     },
     alternates: alternatesFor("pricing", "pl"),
 };
@@ -110,14 +110,15 @@ export default function PricingPage() {
                 <AnimatedSection animateOnMount>
                     <div className="mb-16">
                         <BackHomeButton className="mb-6" />
-                        <p className="eyebrow mb-2">cennik</p>
+                        <p className="eyebrow mb-2">tyle płacisz</p>
                         <h1 className="text-3xl md:text-5xl font-bold text-white max-w-3xl leading-tight">
-                            Konkretne stawki <span className="text-gold">bez zgadywania</span> i ukrytych dopłat
+                            Cennik
                         </h1>
                         <p className="mt-4 max-w-3xl text-white/70 leading-relaxed">
-                            Wszystkie ceny są brutto, czyli tyle płacisz. Koszulka z nadrukiem DTF od 99 zł, od 20 sztuk 60 zł.
-                            Nadruk na Twojej odzieży od 59 zł. 50 wizytówek od 129 zł. Logo od 1 299 zł. Strona jednostronicowa
-                            od 2 699 zł, do 5 podstron 3 999 zł. Bez abonamentów. Ceny aktualne na: grudzień 2026.
+                            Wszystkie ceny są cenami ostatecznymi, tyle płacisz. Koszulka z nadrukiem od 99 zł, od 20 sztuk 60 zł.
+                            Nadruk na Twojej odzieży od 59 zł. 50 wizytówek laminowanych od 99 zł, 100 sztuk z projektem 299 zł.
+                            Logo od 1 299 zł. Strona jednostronicowa od 2 699 zł, do 5 podstron 3 999 zł. Bez abonamentów.
+                            Ceny aktualne na grudzień 2026.
                         </p>
                         <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-4 py-2 text-sm text-white/80">
                             <ShieldCheck size={16} className="text-gold shrink-0" aria-hidden />
@@ -138,7 +139,7 @@ export default function PricingPage() {
                     <SectionTitle
                         eyebrow="Odzież z nadrukiem"
                         title="Koszulki, bluzy i nadruk na Twojej odzieży"
-                        lead={`Cena za sztukę z nadrukiem w pełnym kolorze. Drugi nadruk, np. logo na piersi i duży wzór na plecach, ${SHOP_LAUNCHED ? `kosztuje ${SECOND_PRINT_GROSZE / 100} zł za sztukę` : "wyceniam przy zamówieniu"}. Podgląd na koszulce dostajesz przed wydrukiem, za darmo. Drukuję na grubszych koszulkach 200 g/m², nie na najtańszych, więc nie tracą kształtu po kilku praniach.`}
+                        lead={`Cena za sztukę z nadrukiem w pełnym kolorze. Drugi nadruk, np. logo na piersi i duży wzór na plecach, ${SHOP_LAUNCHED ? `kosztuje ${SECOND_PRINT_GROSZE / 100} zł za sztukę` : "wyceniam przy zamówieniu"}. Podgląd na koszulce dostajesz przed prasowaniem, za darmo. Drukuję na grubszych koszulkach 200 g/m², nie na najtańszych, więc nie tracą kształtu po kilku praniach.`}
                     />
                     <AnimatedSection className="mb-5">
                         <div className="rounded-2xl border border-white/10 bg-navy-dark/80 overflow-x-auto" tabIndex={0} role="region" aria-label="Ceny odzieży z nadrukiem">
@@ -210,7 +211,7 @@ export default function PricingPage() {
                     <SectionTitle
                         eyebrow="Druk firmowy"
                         title="Mam gotowy plik czy potrzebuję projektu?"
-                        lead="Wybierz, co masz. Projekt zostaje u Ciebie, więc kolejny dodruk płacisz już jak za sam druk. Wizytówki i papeterię laminuję, więc wytrzymają lata."
+                        lead="Wybierz, co masz. Projekt zostaje u Ciebie, więc kolejny dodruk płacisz już jak za sam druk. Wizytówki laminuję dwustronnie: brzegi się nie strzępią, a kolory nie ścierają się w portfelu. Projekt wizytówki to 199 zł z dwiema rundami poprawek."
                     />
                     <AnimatedSection className="mb-6">
                         <PrintModeSwitch rows={rows} />

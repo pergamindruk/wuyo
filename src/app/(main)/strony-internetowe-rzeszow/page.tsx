@@ -15,7 +15,7 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Strony internetowe Rzeszów: od 2 699 zł, też WordPress",
-    description: "Strony internetowe w Rzeszowie: strona od 2 699 zł, do 5 podstron 3 999 zł, sklep od 8 489 zł. Domena i serwer na rok w cenie. Wycena w 24 h.",
+    description: "Strona dla firmy z Rzeszowa od 2 699 zł, do 5 podstron 3 999 zł. Domena i serwer na pierwszy rok w cenie, bez abonamentu. Wycena w 24 h.",
     keywords: [
         "strony internetowe Rzeszów",
         "strony internetowe Rzeszów cennik",
@@ -35,15 +35,15 @@ const metadata: Metadata = {
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Strony internetowe Rzeszów: cennik od 2 699 zł | WUYO",
-        description: "Cennik stron dla firm: od 2 699 zł, do 5 podstron 3 999 zł, sklep od 8 489 zł. Strona pisana od zera albo WordPress w tej samej cenie. Wycena w 24 h.",
+        title: "Strony internetowe Rzeszów: od 2 699 zł, też WordPress | WUYO",
+        description: "Strona dla firmy z Rzeszowa od 2 699 zł, do 5 podstron 3 999 zł. Domena i serwer na pierwszy rok w cenie, bez abonamentu. Wycena w 24 h.",
         url: "https://wuyo.pl/strony-internetowe-rzeszow",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Strony internetowe Rzeszów: cennik od 2 699 zł | WUYO",
-        description: "Strony dla firm: od 2 699 zł, do 5 podstron 3 999 zł, sklep od 8 489 zł. Też WordPress.",
+        title: "Strony internetowe Rzeszów: od 2 699 zł, też WordPress | WUYO",
+        description: "Strona dla firmy z Rzeszowa od 2 699 zł, do 5 podstron 3 999 zł. Domena i serwer na pierwszy rok w cenie, bez abonamentu. Wycena w 24 h.",
     },
     alternates: alternatesFor("websitesRzeszow", "pl"),
 };
@@ -88,15 +88,11 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Ile kosztuje strona internetowa w Rzeszowie? Jaki masz cennik?",
-        a: "Strona jednostronicowa (one-page) od 2 699 zł, strona firmowa do 5 podstron 3 999 zł, sklep internetowy od 8 489 zł. Dodatkowa sekcja na gotowej stronie od 129 zł. Domena i hosting na pierwszy rok są w cenie. To kwoty do zapłaty, na fakturze nic nie dochodzi. Cena jest stała. Znasz kwotę przed startem, bez stawki godzinowej i niespodzianek po fakturze.",
+        a: "Strona jednostronicowa (one-page) od 2 699 zł, strona firmowa do 5 podstron 3 999 zł, sklep internetowy od 8 489 zł. Dodatkowa sekcja na gotowej stronie od 129 zł. Domena i hosting na pierwszy rok są w cenie. To kwoty do zapłaty, na fakturze nic nie dochodzi. Kwotę znasz przed startem. Zmienia się tylko wtedy, gdy zmienisz zakres, i mówię o tym przed dalszą pracą.",
     },
     {
         q: "Czy robisz strony na WordPressie w Rzeszowie?",
         a: "Tak. Strona firmowa na WordPressie do 5 podstron kosztuje 3 999 zł, tyle samo co strona pisana od zera. Sklep na WooCommerce do 30 produktów od 8 489 zł. W cenie jest godzina szkolenia z panelu, nagrana dla Ciebie. Taka strona potrzebuje regularnych aktualizacji. Możesz robić je sam w panelu albo zlecić mi, wtedy wyceniam je osobno.",
-    },
-    {
-        q: "WordPress czy strona pisana od zera: czym się różnią?",
-        a: "WordPress ma panel. Logujesz się i sam zmieniasz teksty, zdjęcia albo produkty. Strona pisana od zera nie ma panelu, zmiany robię ja na Twoją prośbę. Za to ładuje się szybciej i nie wymaga cotygodniowych aktualizacji. Klient, który wchodzi na stronę, różnicy nie zobaczy. Wybierasz po jednym pytaniu: chcesz sam zmieniać treść czy wolisz, żebym robił to ja?",
     },
     {
         q: "Ile kosztuje domena i serwer po pierwszym roku?",
@@ -104,7 +100,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Czy po uruchomieniu strony mogę liczyć na pomoc?",
-        a: "Tak. Zanim oddam stronę, poprawiamy ją do Twojej akceptacji, bez dopłat. Po odbiorze dostajesz dane do domeny, serwera i panelu. Gdy później potrzebujesz zmiany, np. nowego cennika albo godzin otwarcia, piszesz do mnie. Wyceniam ją przed pracą, bez stałej opłaty co miesiąc.",
+        a: "Tak. Zanim oddam stronę, poprawki w ustalonym zakresie są w cenie. Po odbiorze dostajesz dane do domeny, serwera i panelu. Gdy później potrzebujesz zmiany, np. nowego cennika albo godzin otwarcia, piszesz do mnie. Wyceniam ją przed pracą, bez stałej opłaty co miesiąc.",
     },
     {
         q: "Czy strona i domena będą moje?",
@@ -120,11 +116,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Czy tworzysz strony dla firm spoza Rzeszowa?",
-        a: "Tak. Siedzibę mam w Rzeszowie, ale robię strony dla firm z całej Polski. Stronę da się zrobić w całości zdalnie. Kontaktujemy się przez WhatsApp, Messengera albo e-mail.",
-    },
-    {
-        q: "Czy mogę samodzielnie edytować treści?",
-        a: "Tak. Jeśli chcesz sam dodawać wpisy, realizacje albo produkty, zrobię stronę na WordPressie i pokażę Ci panel. Przy stronie na Next.js wystarczy napisać do mnie. Drobne zmiany wyceniam osobno, bez abonamentu.",
+        a: "Tak. Pracuję pod Rzeszowem i robię strony dla firm z całej Polski. Stronę da się zrobić w całości zdalnie. Kontaktujemy się przez WhatsApp, Messengera albo e-mail.",
     },
 ];
 
@@ -153,8 +145,8 @@ const compareRows: { label: string; values: [string, string, string] }[] = [
 
 const steps = [
     { title: "Piszesz albo dzwonisz", desc: "Mówisz, czym się zajmujesz i czego oczekujesz od strony. Kilka pytań, bez formularzy na pół godziny." },
-    { title: "Wycena w 24 godziny", desc: "Dostajesz stałą cenę i zakres. Zaliczka 50% na start, reszta po akceptacji." },
-    { title: "Projekt i poprawki", desc: "Pokazuję projekt, poprawiamy do Twojej akceptacji bez dopłat. Termin potwierdzam po uzgodnieniu zakresu prac." },
+    { title: "Wycena w 24 godziny", desc: "Dostajesz stałą cenę i zakres. Zaliczka 50% na start, reszta przy odbiorze." },
+    { title: "Projekt i poprawki", desc: "Pokazuję projekt. Poprawki w ustalonym zakresie są w cenie. Termin potwierdzam po uzgodnieniu zakresu prac." },
     { title: "Uruchomienie i Google", desc: "Podpinam domenę, zgłaszam stronę do Google przez Search Console i oddaję Ci dane dostępu." },
 ];
 
@@ -193,7 +185,7 @@ export default function StronyInternetowerRzeszowPage() {
                         Rzeszów · Podkarpacie · cała Polska
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Strony internetowe<br className="hidden md:block" />
+                        Strony internetowe{" "}<br className="hidden md:block" />
                         <span className="text-gold">dla firm z Rzeszowa</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -234,7 +226,7 @@ export default function StronyInternetowerRzeszowPage() {
                     <AnimatedSection className="text-center mb-14">
                         <p className="eyebrow mb-4">Cennik</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white">Strony internetowe Rzeszów: cennik 2026</h2>
-                        <p className="text-white/50 max-w-xl mx-auto mt-4">Wycena = cena końcowa. Bez stawki godzinowej, bez niespodzianek po fakturze.</p>
+                        <p className="text-white/50 max-w-xl mx-auto mt-4">Kwota z wyceny to kwota na fakturze. Jeśli zmienisz zakres, nową kwotę podaję przed dalszą pracą.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-2 gap-6">
                         {packages.map((pkg, i) => (
@@ -416,8 +408,8 @@ export default function StronyInternetowerRzeszowPage() {
                     </AnimatedSection>
                     <div className="grid md:grid-cols-3 gap-4">
                         {[
-                            { icon: <Zap size={20} className="text-gold" />, title: "Next.js: szybkie ładowanie", desc: <span>Każda dodatkowa sekunda ładowania to -7% konwersji. Sprawdź swoją aktualną stronę w <a href="https://pagespeed.web.dev" target="_blank" rel="noopener noreferrer" className="text-gold/70 hover:text-gold underline decoration-dotted">PageSpeed Insights</a>. Jeśli wynik jest niższy niż 90, czas coś zmienić.</span> },
-                            { icon: <Shield size={20} className="text-gold" />, title: "Next.js: nic do zhakowania", desc: <span>Nie ma bazy danych wystawionej na świat. <a href="https://nextjs.org" target="_blank" rel="noopener noreferrer" className="text-gold/70 hover:text-gold underline decoration-dotted">Next.js</a> generuje statyczne pliki, więc nie ma czego hakować ani aktualizować co tydzień.</span> },
+                            { icon: <Zap size={20} className="text-gold" />, title: "Next.js: szybkie ładowanie", desc: <span>Wolna strona na telefonie traci klientów, zanim zobaczą ofertę. Szybkość sprawdzam przed oddaniem i pokazuję Ci wynik. Sprawdź swoją aktualną stronę w <a href="https://pagespeed.web.dev" target="_blank" rel="noopener noreferrer" className="text-gold/70 hover:text-gold underline decoration-dotted">PageSpeed Insights</a>.</span> },
+                            { icon: <Shield size={20} className="text-gold" />, title: "Next.js: mniej do aktualizowania", desc: <span>Nie ma bazy danych wystawionej na świat. <a href="https://nextjs.org" target="_blank" rel="noopener noreferrer" className="text-gold/70 hover:text-gold underline decoration-dotted">Next.js</a> generuje gotowe pliki, więc nie ma wtyczek, które trzeba aktualizować co tydzień.</span> },
                             { icon: <PenLine size={20} className="text-gold" />, title: "WordPress: sam zmieniasz treść", desc: "Wpisy, realizacje, oferta albo sklep WooCommerce edytujesz w panelu. Aktualizacje możesz robić sam albo zlecić mi." },
                         ].map((item, i) => (
                             <AnimatedSection key={i} delay={i * 0.08}>
@@ -477,7 +469,7 @@ export default function StronyInternetowerRzeszowPage() {
                             <p className="eyebrow mb-4">Rzeszów i okolice</p>
                             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Strony dla firm z Rzeszowa i okolic</h2>
                             <p className="text-white/60 text-sm leading-relaxed mb-4">
-                                Pracuję z Rzeszowa, więc znam lokalny rynek. Klient z Drabinianki czy Słociny zwykle wpisuje w Google „hydraulik Rzeszów”, a nie nazwę dzielnicy. Dlatego każdą stronę ustawiam pod miasto i usługę, a przy firmach spoza Rzeszowa także pod ich miejscowość.
+                                Pracuję pod Rzeszowem i możemy spotkać się na rozmowę po umówieniu. Klient z Drabinianki czy Słociny zwykle wpisuje w Google „hydraulik Rzeszów”, a nie nazwę dzielnicy. Dlatego każdą stronę ustawiam pod miasto i usługę, a przy firmach spoza Rzeszowa także pod ich miejscowość.
                             </p>
                             <p className="text-white/60 text-sm leading-relaxed mb-5">
                                 Robię strony dla firm z całego powiatu i okolic:

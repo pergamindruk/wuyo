@@ -15,8 +15,8 @@ import { breadcrumbSchema } from "@/lib/breadcrumbs";
 // WUYO nie drukuje banerów i nie pośredniczy w druku (decyzja 3.12.2026).
 
 const metadata: Metadata = {
-    title: "Banery reklamowe Rzeszów: projekt od 439 zł, plik gotowy do druku",
-    description: "Baner, roll-up i szyld dla firmy z Rzeszowa. Projekt banera od 439 zł, roll-up 409 zł, szyld od 559 zł. Dostajesz plik gotowy do każdej drukarni.",
+    title: "Banery reklamowe Rzeszów: projekt od 439 zł",
+    description: "Projekt baneru do 3 m² za 439 zł, roll-upu 409 zł, szyldu od 559 zł. Dostajesz plik gotowy do druku w dowolnej drukarni. Rzeszów i okolice.",
     keywords: [
         "banery reklamowe Rzeszów",
         "banery Rzeszów",
@@ -30,15 +30,15 @@ const metadata: Metadata = {
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Banery reklamowe Rzeszów | WUYO",
-        description: "Projekt banerów, roll-upów i szyldów w Rzeszowie. Projekt baneru od 439 zł, roll-up 409 zł, szyld od 559 zł.",
+        title: "Banery reklamowe Rzeszów: projekt od 439 zł | WUYO",
+        description: "Projekt baneru do 3 m² za 439 zł, roll-upu 409 zł, szyldu od 559 zł. Dostajesz plik gotowy do druku w dowolnej drukarni. Rzeszów i okolice.",
         url: "https://wuyo.pl/banery-rzeszow",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Banery reklamowe Rzeszów | WUYO",
-        description: "Projekt baneru od 439 zł, roll-up 409 zł, szyld od 559 zł. Plik gotowy do druku w każdej drukarni.",
+        title: "Banery reklamowe Rzeszów: projekt od 439 zł | WUYO",
+        description: "Projekt baneru do 3 m² za 439 zł, roll-upu 409 zł, szyldu od 559 zł. Dostajesz plik gotowy do druku w dowolnej drukarni. Rzeszów i okolice.",
     },
     alternates: alternatesForPaths({ pl: "/banery-rzeszow" }, "pl"),
 };
@@ -69,13 +69,14 @@ const localSchema = {
 const priceRows = [
     { name: "Baner do 3 m², projekt od zera", price: "439 zł" },
     { name: "Baner 3–8 m²", price: "489 zł" },
-    { name: "Baner 8–15 m² (np. 520 × 250 cm)", price: "649 zł" },
+    { name: "Baner 8–15 m²", price: "649 zł" },
+    { name: "Baner 520 × 250 cm z wizualizacją na zdjęciu w cenie", price: "809 zł" },
     { name: "Baner ponad 15 m²", price: "od 809 zł" },
     { name: "Roll-up", price: "409 zł" },
     { name: "Szyld lub kaseton", price: "od 559 zł" },
     { name: "Oklejenie witryny, projekt", price: "od 489 zł" },
     { name: "Skład z Twoich gotowych materiałów", price: "od 329 zł" },
-    { name: "Wizualizacja na zdjęciu Twojego budynku", price: "249 zł" },
+    { name: "Wizualizacja na zdjęciu Twojego budynku, przy pozostałych rozmiarach", price: "249 zł" },
 ];
 
 const faqs = [
@@ -97,11 +98,11 @@ const faqs = [
     },
     {
         q: "Skąd mam wiedzieć, jak baner będzie wyglądał na budynku?",
-        a: "Robię wizualizację na zdjęciu Twojego budynku, ogrodzenia albo witryny za 249 zł. Widzisz baner na miejscu, zanim zapłacisz za druk. Przy banerze 520 × 250 cm wizualizacja jest już w cenie (809 zł z projektem).",
+        a: "Robię wizualizację na zdjęciu Twojego budynku, ogrodzenia albo witryny za 249 zł. Widzisz baner na miejscu, zanim zapłacisz za druk. Przy banerze 520 × 250 cm wizualizacja jest już w cenie (809 zł z projektem). Przy pozostałych rozmiarach doliczam ją osobno.",
     },
     {
         q: "Co dostaję poza samym banerem?",
-        a: "Plik gotowy do druku: właściwa skala, kolory do druku, spady, zapas na zgrzew i oczka. Litery dobieram tak, żeby dało się je przeczytać z 15–20 metrów. Jeśli drukarnia zgłosi uwagi do pliku, poprawiam bez dopłaty.",
+        a: "Plik gotowy do druku: właściwa skala, kolory do druku, spady, zapas na zgrzew i oczka. Litery dobieram do odległości, z jakiej baner ma być czytany. Przy banerze na ogrodzenie projektuję pod odczyt z ulicy, przy roll-upie pod odczyt z kilku metrów. Jeśli drukarnia zgłosi uwagi do pliku, poprawiam bez dopłaty.",
     },
 ];
 
@@ -116,10 +117,10 @@ const faqSchema = {
 };
 
 const products = [
-    { name: "Baner na ogrodzenie lub budynek", price: "od 439 zł", desc: "Najtańsza reklama, która działa całą dobę. Projekt czytelny z ulicy, a nie tylko z ekranu komputera.", items: ["Projekt od zera", "Zapas na zgrzew i oczka", "Czytelny z 15–20 m", "Plik do druku w cenie"] },
+    { name: "Baner na ogrodzenie lub budynek", price: "od 439 zł", desc: "Litery dobieram do odległości, z jakiej baner ma być czytany. Podajesz wymiar i miejsce, a ja projektuję pod odczyt z ulicy.", items: ["Projekt od zera", "Zapas na zgrzew i oczka", "Litery pod odczyt z ulicy", "Plik do druku w cenie"] },
     { name: "Roll-up", price: "409 zł", desc: "Na targi, do gabinetu, na stoisko w galerii. Składa się w minutę i mieści w bagażniku.", items: ["Projekt pod wysokość oczu", "Plik pod wymiar stojaka", "Czytelny z kilku metrów", "Gotowy na targi"] },
     { name: "Szyld i kaseton", price: "od 559 zł", desc: "Nazwa firmy nad wejściem. Projekt pod konkretne miejsce, żeby był widoczny z drogi.", items: ["Projekt pod wymiar elewacji", "Wizualizacja na zdjęciu", "Plik dla wykonawcy", "Logo w wersji na szyld"] },
-    { name: "Oklejenie witryny", price: "od 489 zł", desc: "Witryna, która mówi, co robisz i kiedy jesteś otwarty. Bez zasłaniania całego wnętrza.", items: ["Projekt pod wymiar szyby", "Godziny otwarcia i kontakt", "Wycinane litery albo pełny nadruk", "Wizualizacja przed montażem"] },
+    { name: "Oklejenie witryny", price: "od 489 zł", desc: "Projekt z ofertą, godzinami otwarcia i kontaktem, bez zasłaniania całego wnętrza. Wykonanie zamawiasz u wykonawcy oklejeń.", items: ["Projekt pod wymiar szyby", "Godziny otwarcia i kontakt", "Wycinane litery albo pełny nadruk", "Wizualizacja przed montażem"] },
 ];
 
 export default function BaneryRzeszowPage() {
@@ -138,11 +139,11 @@ export default function BaneryRzeszowPage() {
                         Rzeszów i okolice
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Banery reklamowe<br className="hidden md:block" />
+                        Banery reklamowe{" "}<br className="hidden md:block" />
                         <span className="text-gold">w Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projektuję banery, roll-upy i szyldy. Nie drukuję ich: dostajesz plik, który przyjmie każda drukarnia. Projekt baneru do 3 m² kosztuje 439 zł, roll-upu 409 zł, szyldu od 559 zł. Skład z Twoich materiałów od 329 zł.
+                        Projektuję banery, roll-upy i szyldy. Nie drukuję ich: dostajesz plik, który przyjmie każda drukarnia wielkoformatowa. Projekt baneru do 3 m² kosztuje 439 zł, roll-upu 409 zł, szyldu od 559 zł. Skład z Twoich gotowych materiałów od 329 zł.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block shadow-[0_0_20px_rgba(255,235,82,0.3)]">
@@ -162,7 +163,7 @@ export default function BaneryRzeszowPage() {
                         {[
                             { stat: "od 439 zł", label: "projekt baneru do 3 m²" },
                             { stat: "409 zł", label: "projekt roll-upu" },
-                            { stat: "15–20 m", label: "z takiej odległości czytelny" },
+                            { stat: "od 329 zł", label: "skład z Twoich materiałów" },
                         ].map((item, i) => (
                             <div key={i}>
                                 <p className="text-2xl md:text-3xl font-bold text-gold">{item.stat}</p>
@@ -259,7 +260,7 @@ export default function BaneryRzeszowPage() {
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Druk w Rzeszowie</p>
                                 <Link href="/druk-rzeszow" className="font-bold text-white hover:text-gold transition-colors text-sm">Wizytówki i ulotki →</Link>
-                                <p className="text-white/60 text-xs mt-1">odbiór na miejscu</p>
+                                <p className="text-white/60 text-xs mt-1">odbiór po umówieniu</p>
                             </div>
                             <div>
                                 <p className="text-white/50 text-xs uppercase tracking-widest mb-2">Grafik w Rzeszowie</p>

@@ -13,7 +13,7 @@ import { ShopDialog } from "@/components/shop/ShopDialog";
 import { TextDesigner } from "@/components/shop/TextDesigner";
 import { btnGhost, btnPrimary, h1, input as inputClass, kicker, textLink } from "@/components/shop/styles";
 import { CANCEL_DESIGN_LINE, CANCEL_LINE } from "@/data/shop/legal-lines";
-import { GARMENT_COLORS, PLACEMENTS, SIZE_TABLES, garmentColor, type ShopProduct } from "@/data/shop/products";
+import { GARMENT_COLORS, PLACEMENTS, SIZE_TABLES, garmentColor, variantAt, type ShopProduct } from "@/data/shop/products";
 import { ORDER_FILE_MAX_COUNT, formatGrosze } from "@/lib/print-order";
 import { addLines } from "@/lib/shop/cart";
 import { buildLines, initialConfig, piecesPicked, type ConfigError, type ProductConfig } from "@/lib/shop/configurator";
@@ -250,7 +250,7 @@ export function ProductConfigurator({ product }: { product: ShopProduct }) {
                             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                                 {product.variants.map((v) => (
                                     <RadioTile key={v.id} name="naklad" value={v.id} checked={c.variant === v.id} onChange={(variant) => set({ variant })}>
-                                        <span className="py-2 leading-tight"><strong className="block">{v.id}</strong><span className="text-sm">{formatGrosze(v.price)}</span></span>
+                                        <span className="py-2 leading-tight"><strong className="block">{v.id}</strong><span className="text-sm">{formatGrosze(variantAt(v, c.finish).price)}</span></span>
                                     </RadioTile>
                                 ))}
                             </div>
@@ -270,7 +270,7 @@ export function ProductConfigurator({ product }: { product: ShopProduct }) {
                     )}
 
                     {product.kind === "print" && product.finishes && (
-                        <OptionGroup legend="Laminat, w tej samej cenie">
+                        <OptionGroup legend="Laminat">
                             <div className="flex flex-wrap gap-2">
                                 {product.finishes.map((f) => (
                                     <RadioTile key={f} name="laminat" value={f} checked={c.finish === f} onChange={(finish) => set({ finish })} className="font-bold">{f}</RadioTile>
@@ -284,7 +284,8 @@ export function ProductConfigurator({ product }: { product: ShopProduct }) {
                             <div className="grid gap-2">
                                 {product.extras.map((e) => {
                                     const on = c.extras.includes(e.id);
-                                    const base = product.variants.find((v) => v.id === c.variant)?.price ?? 0;
+                                    const picked = product.variants.find((v) => v.id === c.variant);
+                                    const base = picked ? variantAt(picked, c.finish).price : 0;
                                     return (
                                         <CheckTile key={e.id} checked={on} title={e.label} hint={e.hint} price={`+${formatGrosze(percentUp(base, e.percent))}`} onChange={(v) => set({ extras: v ? [...c.extras, e.id] : c.extras.filter((x) => x !== e.id) })} />
                                     );
@@ -302,7 +303,7 @@ export function ProductConfigurator({ product }: { product: ShopProduct }) {
                                 <RadioTile name="projekt" value="od-zera" checked={c.design} onChange={() => set({ design: true })}>
                                     <span className="py-2 leading-tight">
                                         <strong className="block">Potrzebuję projektu</strong>
-                                        <span className="text-sm">+{formatGrosze(product.kind === "print" ? (product.variants.find((v) => v.id === c.variant)?.designFee ?? 0) : (product.designFee ?? 0))}</span>
+                                        <span className="text-sm">+{formatGrosze(product.kind === "print" ? (product.variants.filter((v) => v.id === c.variant).map((v) => variantAt(v, c.finish).designFee)[0] ?? 0) : (product.designFee ?? 0))}</span>
                                     </span>
                                 </RadioTile>
                             </div>

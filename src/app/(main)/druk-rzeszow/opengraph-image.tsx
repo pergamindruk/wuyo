@@ -5,5 +5,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-    return ogCard({ eyebrow: "Druk Rzeszów", title: "Wizytówki i ulotki drukowane na miejscu, odbiór w Rzeszowie po umówieniu", price: "od 129 zł" });
+    return ogCard({ eyebrow: "Druk Rzeszów", title: "Wizytówki laminowane i ulotki, odbiór w Rzeszowie po umówieniu", price: "od 99 zł" });
 }

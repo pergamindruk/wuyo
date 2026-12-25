@@ -16,19 +16,19 @@ import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 const metadata: Metadata = {
     title: "Projektowanie logo Rzeszów: od 1 299 zł, 3 koncepcje",
-    description: "Projekt logo dla firmy z Rzeszowa i okolic: 3 koncepcje, pliki do druku i internetu, prawa autorskie w cenie. Od 1 299 zł. Zobacz zakres i cennik.",
+    description: "Logo dla małej firmy od 1 299 zł: 3 koncepcje, pliki SVG, PNG i PDF, kolory CMYK i HEX, prawa autorskie na piśmie. Rzeszów i cała Polska.",
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Logo dla firmy od 1 299 zł | WUYO Rzeszów",
-        description: "Logo z procesem, plikami wektorowymi i prawami autorskimi. Od 1 299 zł. Termin potwierdzam po uzgodnieniu zakresu prac. Wycena w 24 godziny.",
+        title: "Projektowanie logo Rzeszów: od 1 299 zł, 3 koncepcje | WUYO",
+        description: "Logo dla małej firmy od 1 299 zł: 3 koncepcje, pliki SVG, PNG i PDF, kolory CMYK i HEX, prawa autorskie na piśmie. Rzeszów i cała Polska.",
         url: "https://wuyo.pl/logo",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Projektowanie Logo dla Firm | WUYO",
-        description: "Logo od 1 299 zł — pełen pakiet plików, CMYK, prawa autorskie. Rzeszów i cała Polska.",
+        title: "Projektowanie logo Rzeszów: od 1 299 zł, 3 koncepcje | WUYO",
+        description: "Logo dla małej firmy od 1 299 zł: 3 koncepcje, pliki SVG, PNG i PDF, kolory CMYK i HEX, prawa autorskie na piśmie. Rzeszów i cała Polska.",
     },
     alternates: alternatesFor("logo", "pl"),
     keywords: [
@@ -53,11 +53,11 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztuje zaprojektowanie logo?",
-        a: "Logotyp od 1 299 zł, logo z mini księgą znaku 1 699 zł, lifting istniejącego logo od 1 239 zł. Wizytówki z nowym logo zamówisz osobno w konfiguratorze druku, od 129 zł za sam druk. Cena jest stała i znasz ją przed startem, nie po.",
+        a: "Logotyp od 1 299 zł, logo z mini księgą znaku 1 699 zł, lifting istniejącego logo od 1 239 zł. Wizytówki z nowym logo zamówisz osobno w konfiguratorze druku: 50 sztuk z gotowego pliku od 99 zł. Cena jest stała i znasz ją przed startem, nie po.",
     },
     {
         q: "Ile trwa projekt logo?",
-        a: "Termin potwierdzam po uzgodnieniu zakresu prac. Dobry brief skraca ten czas. Im więcej wiem o Twojej firmie, tym lepiej trafiam pierwszą propozycją.",
+        a: "Termin potwierdzam po uzgodnieniu zakresu i briefie. Dobry brief skraca pracę, bo nie zgaduję, kim jest Twój klient. Konkretną datę dostajesz razem z wyceną.",
     },
     {
         q: "Co dostaję razem z logo?",
@@ -70,6 +70,11 @@ const faqs: FaqEntry[] = [
     {
         q: "Co jeśli drukarnia zwróci plik z uwagami?",
         a: "Poprawiam na swój koszt. Odpowiadam za to, żeby plik był przygotowany poprawnie: skala, spady, kolory, rozdzielczość. Nie dotyczy to zmian w treści, które zgłosisz po zaakceptowaniu projektu, bo to już nowa robota.",
+    },
+    {
+        q: "Czy logo z Canvy albo AI wystarczy?",
+        a: "Do internetu czasem tak. Do szyldu, haftu i druku zwykle potrzebujesz wektora i kolorów do druku. Jeśli masz logo z Canvy, mogę je przerysować do wektora od 149 zł albo zaprojektować nowe od zera.",
+        link: { href: "/poprawa-logo-z-canvy", label: "Poprawa logo z Canvy: szczegóły" },
     },
     {
         q: "Nie wiem, jakie logo chcę. Czy to problem?",
@@ -193,7 +198,7 @@ const process = [
     {
         n: "04",
         title: "Poprawki",
-        desc: "Poprawki wybranej koncepcji są w cenie. Pracujemy, aż zaakceptujesz projekt. Z dobrym briefem trafiam za pierwszym razem.",
+        desc: "Poprawki wybranej koncepcji są w cenie: kolory, proporcje, litery. Jeśli po akceptacji kierunku chcesz zupełnie inny znak, wyceniam go osobno i mówię o tym przed pracą, nie po.",
     },
     {
         n: "05",
@@ -216,10 +221,10 @@ export default function LogoPage() {
                 <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>
                     <p className="eyebrow mb-4">Rzeszów · Podkarpacie · cała Polska</p>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Projektowanie logo<br className="hidden md:block" /> <span className="text-gold">w Rzeszowie</span>
+                        Projektowanie logo{" "}<br className="hidden md:block" /><span className="text-gold">w Rzeszowie</span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projekt logo kosztuje u mnie od 1 299 zł, a logo z mini księgą znaku 1 699 zł. Dostajesz 3 kierunki do wyboru, poprawki do akceptacji i komplet plików: wektor do druku i szyldu, wersje do internetu. Każde logo projektuję od zera, bez szablonów.
+                        Projekt logo kosztuje od 1 299 zł, a logo z mini księgą znaku 1 699 zł. Dostajesz 3 kierunki do wyboru, poprawki wybranej koncepcji w cenie i komplet plików: wektor do druku i szyldu oraz wersje do internetu. Każde logo projektuję od zera, bez szablonów.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/#kontakt" className="btn-gold px-8 py-3.5 rounded-full font-bold inline-block">
@@ -307,7 +312,7 @@ export default function LogoPage() {
                     <AnimatedSection className="text-center mb-14">
                         <p className="eyebrow mb-4">Cennik</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Pakiety i ceny</h2>
-                        <p className="text-white/50 max-w-xl mx-auto">Wycena = cena końcowa. Bez ukrytych kosztów, bez niespodzianek po fakturze.</p>
+                        <p className="text-white/50 max-w-xl mx-auto">Kwota z wyceny to kwota na fakturze. Jeśli zmienisz zakres, nową kwotę podaję przed dalszą pracą.</p>
                     </AnimatedSection>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {packages.map((pkg, i) => (
@@ -343,8 +348,8 @@ export default function LogoPage() {
                         ))}
                     </div>
                     <p className="mt-8 text-center text-sm text-white/70">
-                        Wizytówki z nowym logo drukuję sam. Dobierzesz je w{" "}
-                        <Link href="/druk" className="text-gold font-bold underline underline-offset-4">konfiguratorze druku wizytówek</Link>, od 129 zł za 50 sztuk.
+                        Wizytówki z nowym logo też wydrukuję. Dobierzesz je w{" "}
+                        <Link href="/druk" className="text-gold font-bold underline underline-offset-4">konfiguratorze druku wizytówek</Link>, od 99 zł za 50 sztuk.
                     </p>
                 </div>
             </section>
@@ -358,8 +363,8 @@ export default function LogoPage() {
                             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Logo i wizytówki na start</h2>
                             <p className="text-white/65 leading-relaxed mb-4">
                                 Najpierw logo, potem wizytówki w tym samym stylu. Logo kosztuje od 1 299 zł. Wizytówki z nowym logo:
-                                50 sztuk z projektem 369 zł, 100 sztuk 439 zł, a jeśli projekt masz gotowy, sam druk od 129 zł.
-                                Wizytówki są dwustronne, na papierze 300 g z laminatem.
+                                pakiet 100 sztuk z projektem 299 zł, a jeśli projekt masz gotowy, 50 sztuk od 99 zł.
+                                Wizytówki są laminowane dwustronnie, więc brzegi się nie strzępią.
                             </p>
                             <p className="text-white/50 text-sm leading-relaxed mb-5">
                                 Zamawiasz kilka rzeczy naraz? Dostajesz jedną wspólną wycenę. Termin potwierdzam po uzgodnieniu zakresu prac.
@@ -472,7 +477,7 @@ export default function LogoPage() {
                             },
                             {
                                 title: "Logo od razu na wizytówkach",
-                                desc: "Wizytówki drukuję sam. Po akceptacji logo dobierzesz je w konfiguratorze druku, od 129 zł za 50 sztuk.",
+                                desc: "Małe nakłady drukuję u siebie. Po akceptacji logo dobierzesz wizytówki w konfiguratorze druku, od 99 zł za 50 sztuk.",
                             },
                             {
                                 title: "Cena znana przed startem",
@@ -503,14 +508,14 @@ export default function LogoPage() {
                 <div className="max-w-4xl mx-auto">
                     <AnimatedSection className="text-center mb-12">
                         <p className="eyebrow mb-4">Dla kogo</p>
-                        <h2 className="text-3xl font-bold text-white">Projektuję logo dla firm każdej wielkości</h2>
+                        <h2 className="text-3xl font-bold text-white">Kiedy firmy przychodzą po logo</h2>
                     </AnimatedSection>
                     <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                         {[
-                            { who: "Nowe firmy", desc: "Pierwsze logo, które przyciąga klientów, a nie ich odstrasza." },
-                            { who: "Freelancerzy", desc: "Marka osobista, którą możesz pokazać na wizytówce i LinkedInie." },
-                            { who: "Lokalne biznesy", desc: "Logo, które dobrze wygląda na szyldzie, samochodzie i stronie." },
-                            { who: "Sklepy i e-commerce", desc: "Znak, który budzi zaufanie przed pierwszym zakupem." },
+                            { who: "Nowe firmy", desc: "Rejestrujesz działalność i nie masz żadnych plików, które przyjmie drukarnia." },
+                            { who: "Freelancerzy", desc: "Wysyłasz klientom logo w PNG z białym tłem i widać je na każdej ofercie." },
+                            { who: "Lokalne biznesy", desc: "Masz szyld i auto do oklejenia, a wykonawca prosi o plik wektorowy." },
+                            { who: "Sklepy i e-commerce", desc: "Potrzebujesz znaku, który zmieści się na opakowaniu, metce i ikonie sklepu." },
                             { who: "Rebranding", desc: "Gdy firma wyrosła ze starego logo. Odświeżam markę tak, żeby klienci dalej ją rozpoznawali." },
                             { who: "Klienci zagraniczni", desc: "Projektuję dla firm z Europy i świata. Rozmawiamy po angielsku." },
                         ].map((item, i) => (

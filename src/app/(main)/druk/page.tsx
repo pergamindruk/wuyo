@@ -16,20 +16,20 @@ import { alternatesFor } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 const metadata: Metadata = {
-    title: "Wizytówki i ulotki z projektem, zamów online",
-    description: "Projekt i druk wizytówek, ulotek i voucherów z wysyłką w całej Polsce. Wizytówki 50 szt. z projektem od 369 zł, sam druk od 129 zł.",
+    title: "Wizytówki i ulotki z projektem, od 50 sztuk",
+    description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Ulotki, vouchery i naklejki od 50 sztuk.",
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Druk wizytówek i ulotek: projekt i druk | WUYO",
-        description: "Projekt i druk małej papeterii w jednym miejscu. Wizytówki z projektem od 369 zł, sam druk od 129 zł. Rzeszów i cała Polska.",
+        title: "Wizytówki i ulotki z projektem, od 50 sztuk | WUYO",
+        description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Ulotki, vouchery i naklejki od 50 sztuk.",
         url: "https://wuyo.pl/druk",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Druk wizytówek i ulotek: projekt i druk | WUYO",
-        description: "Wizytówki z projektem od 369 zł, sam druk od 129 zł. Projekt + druk w jednym miejscu.",
+        title: "Wizytówki i ulotki z projektem, od 50 sztuk | WUYO",
+        description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Ulotki, vouchery i naklejki od 50 sztuk.",
     },
     alternates: alternatesFor("print", "pl"),
 };
@@ -44,15 +44,15 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztują wizytówki z projektem?",
-        a: "Wizytówki 50 szt. od 129 zł, jeśli masz gotowy projekt. Z projektem graficznym od 369 zł, 100 szt. z projektem od 439 zł. W cenie druk dwustronny na papierze 300 g z laminatem na błysk.",
+        a: "Z gotowego pliku 50 sztuk kosztuje 99 zł, 100 sztuk 139 zł. Pakiet 100 sztuk z projektem to 299 zł. Projekt przy innym nakładzie kosztuje 199 zł, z dwiema rundami poprawek. W cenie druk dwustronny i laminat mat albo błysk z obu stron. Soft-touch: 129 zł za 50 sztuk, 179 zł za 100.",
     },
     {
         q: "Czy wizytówki są laminowane?",
-        a: "Tak. Wizytówki i papeterię laminuję, więc nie wycierają się w portfelu, nie łapią wilgoci od rąk i nie strzępią się na rogach. Wytrzymają lata. W wielu drukarniach dostaniesz wizytówki taniej, ale bez laminatu, i po kilku tygodniach noszenia to widać.",
+        a: "Tak, zawsze i z obu stron. Wizytówki są sztywne, brzegi się nie strzępią, a kolory nie ścierają się w portfelu. Wybierasz mat albo błysk w cenie, soft-touch za dopłatą. Wersji bez laminatu nie robię.",
     },
     {
         q: "Jak szybko dostanę wydruk?",
-        a: "Wizytówki i naklejki drukuję u siebie. Termin potwierdzam po uzgodnieniu zakresu prac. Wysyłka kurierem lub odbiór osobisty w Rzeszowie.",
+        a: "Wizytówki i naklejki drukuję u siebie. Termin potwierdzam po uzgodnieniu zakresu prac. Wysyłam kurierem albo umawiamy odbiór w Rzeszowie.",
     },
     {
         q: "Czy mogę zamówić mały nakład, np. 50 wizytówek?",
@@ -64,7 +64,7 @@ const faqs: FaqEntry[] = [
     },
     {
         q: "Kto drukuje i co, jeśli plik nie nadaje się do druku?",
-        a: "Drukuję sam, bez podwykonawców. Każdy plik sprawdzam przed drukiem: skalę, spady, kolory i rozdzielczość. Jeśli coś jest nie tak, mówię, co poprawić, albo poprawiam sam. Błąd w pliku, który przygotowałem ja, poprawiam na swój koszt. Zmiany w treści po akceptacji projektu to już nowa robota.",
+        a: "Małe nakłady drukuję u siebie i sam pilnuję wykończenia. Każdy plik sprawdzam przed drukiem: skalę, spady, kolory i rozdzielczość. Jeśli coś jest nie tak, mówię, co poprawić, albo poprawiam sam po uzgodnieniu ceny. Błąd w pliku, który przygotowałem ja, poprawiam na swój koszt.",
     },
 ];
 
@@ -82,7 +82,7 @@ const drukSchema = {
         { "@type": "Country", "name": "Polska" },
     ],
     "offers": [
-        { "@type": "Offer", "name": "Wizytówki – projekt + druk", "price": "369", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Wizytówki 100 szt. – projekt + druk", "price": "299", "priceCurrency": "PLN" },
         { "@type": "Offer", "name": "Ulotki – projekt + druk", "price": "519", "priceCurrency": "PLN" },
         { "@type": "Offer", "name": "Vouchery – projekt + druk", "price": "359", "priceCurrency": "PLN" },
     ],
@@ -91,38 +91,38 @@ const drukSchema = {
 const products = [
     {
         name: "Wizytówki",
-        desc: "Standard 85×55 mm, papier 300 g z laminatem błysk, mat albo soft-touch, wytrzyma lata. Projekt od zera, bez szablonów z internetu.",
-        price: "od 369 zł",
-        details: ["Projekt graficzny", "Druk dwustronny", "Papier 300 g/m²", "Laminat błysk, mat lub soft-touch", "Od 50 szt."],
+        desc: "85×55 mm, druk dwustronny, laminat mat albo błysk w cenie: 50 szt. 99 zł, 100 szt. 139 zł, 200 szt. 189 zł, 500 szt. 289 zł, 1000 szt. 429 zł. Soft-touch: 129 / 179 / 249 / 379 / 569 zł. Projekt 199 zł, pakiet 100 szt. z projektem 299 zł.",
+        price: "od 99 zł / 50 szt.",
+        details: ["Z Twojego pliku albo z projektem", "Druk dwustronny", "Laminat z obu stron", "Mat, błysk albo soft-touch", "Od 50 szt."],
     },
     {
         name: "Ulotki",
-        desc: "A5, A6 lub DL. Jednostronne i dwustronne. Projekt, który przyciąga wzrok i zachęca do działania.",
-        price: "od 519 zł",
+        desc: "A5, dwustronne, pełny kolor. 50 sztuk z projektem kosztuje 519 zł, 100 sztuk 559 zł. Sam druk z Twojego pliku od 149 zł. A6 i DL wyceniam po wiadomości.",
+        price: "od 519 zł / 50 szt.",
         details: ["Projekt graficzny", "Format A5 / A6 / DL", "Druk jednostronny lub dwustronny", "Kreda 130 g", "Od 50 szt."],
     },
     {
         name: "Vouchery",
-        desc: "Dobry prezent dla klientów. Voucher, który wygląda elegancko, a nie jak bilet parkingowy.",
-        price: "od 359 zł",
+        desc: "Bon podarunkowy dla salonu, gabinetu albo pracowni, z laminatem. 50 sztuk z projektem kosztuje 359 zł, sam druk z Twojego pliku 139 zł.",
+        price: "od 359 zł / 50 szt.",
         details: ["Projekt graficzny", "Format dowolny", "Perforacja lub bez", "Numeracja opcjonalna", "Min. 50 szt."],
     },
     {
         name: "Menu restauracyjne",
-        desc: "Karty dań, które sprzedają. Układ, który prowadzi wzrok klienta do dań z największą marżą.",
+        desc: "Karta dań z czytelnymi cenami i układem, który prowadzi wzrok gościa do dań, na których Ci zależy.",
         price: "od 499 zł",
         details: ["Projekt graficzny", "Format A4 / A5 lub niestandardowy", "Druk dwustronny", "Laminowanie opcjonalne", "Od 1 szt."],
     },
     {
         name: "Roll-up i baner (projekt)",
-        desc: "Na wydarzenia i targi. Projekt w stylu Twojej firmy, gotowy do druku w dużym formacie.",
+        desc: "Projekt baneru od 439 zł, roll-upu 409 zł, skład z Twoich materiałów od 329 zł. Dostajesz plik, a druk zamawiasz w drukarni wielkoformatowej.",
         price: "od 329 zł",
-        details: ["Projekt graficzny", "Plik gotowy do druku (300 dpi)", "Pomoc w doborze wymiarów", "Druk w dowolnej drukarni", "Termin po uzgodnieniu zakresu"],
+        details: ["Projekt albo skład", "Plik gotowy do druku", "Pomoc w doborze wymiarów", "Druk w dowolnej drukarni", "Termin po uzgodnieniu zakresu"],
     },
     {
         name: "Naklejki i etykiety",
-        desc: "Na produkty, opakowania, kopertowanie. Wycinane konturowo lub na arkuszach.",
-        price: "od 279 zł",
+        desc: "Na produkty, opakowania i koperty, cięte po obrysie. 50 sztuk z projektem kosztuje 279 zł, sam druk z Twojego pliku 119 zł.",
+        price: "od 279 zł / 50 szt.",
         details: ["Projekt graficzny", "Dowolny kształt i rozmiar", "Folie standardowe i premium", "Wersja do druku lokalnego", "Min. 50 szt."],
     },
 ];
@@ -142,14 +142,14 @@ export default function DrukPage() {
                 <AnimatedSection className="relative z-10 max-w-3xl" animateOnMount={true}>
                     <p className="eyebrow mb-4">Projekt + druk · wysyłka w całej Polsce</p>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                        Wizytówki, ulotki,<br />
+                        Wizytówki, ulotki,{" "}<br />
                         <span className="bg-gradient-to-r from-[#FFEB52] to-[#e5d34a] bg-clip-text text-transparent">
-                            vouchery i więcej.
+                            vouchery i naklejki
                         </span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projektuję i drukuję wizytówki, ulotki, vouchery i naklejki od 50 sztuk. 50 wizytówek z gotowego pliku kosztuje 129 zł, z projektem 369 zł, 100 sztuk z projektem 439 zł. Druk dwustronny, papier 300 g, laminat w cenie. Wysyłam w całej Polsce. Jesteś z Rzeszowa?{" "}
-                        <Link href="/druk-rzeszow" className="text-gold underline underline-offset-2">Odbierz wizytówki osobiście</Link>.
+                        Projektuję i drukuję od 50 sztuk. Wizytówki robię tylko laminowane dwustronnie: 50 sztuk z gotowego pliku 99 zł, 100 sztuk 139 zł, pakiet 100 sztuk z projektem 299 zł. Soft-touch dokupisz jako opcję. Wysyłam w całej Polsce, a w Rzeszowie{" "}
+                        <Link href="/druk-rzeszow" className="text-gold underline underline-offset-2">odbierzesz osobiście po umówieniu</Link>.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link
@@ -169,9 +169,9 @@ export default function DrukPage() {
                 <div className="section-glow" />
                 <div className="max-w-6xl mx-auto relative z-10">
                     <AnimatedSection className="text-center mb-16">
-                        <p className="eyebrow mb-4">Co drukujemy</p>
+                        <p className="eyebrow mb-4">Co drukuję</p>
                         <h2 className="text-3xl md:text-5xl font-bold text-white">
-                            Mała papeteria,<br />duże wrażenie
+                            Małe nakłady,<br />od 50 sztuk
                         </h2>
                     </AnimatedSection>
 
@@ -235,16 +235,16 @@ export default function DrukPage() {
                     <AnimatedSection className="text-center mb-14">
                         <p className="eyebrow mb-4">Prosty proces</p>
                         <h2 className="text-3xl md:text-4xl font-bold text-white">
-                            Od briefu do drzwi w kilku krokach
+                            Od pliku do paczki w trzech krokach
                         </h2>
                     </AnimatedSection>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
                         <div className="hidden md:block absolute top-7 left-[calc(16.5%+1rem)] right-[calc(16.5%+1rem)] h-px bg-gradient-to-r from-gold/30 via-white/10 to-gold/30" />
                         {[
-                            { num: "1", title: "Wypełniasz brief", desc: "Mówisz mi, co chcesz osiągnąć, ja pytam o resztę. Zajmuje to 15 minut." },
-                            { num: "2", title: "Projektuję i akceptujesz", desc: "Dostajesz projekt do wglądu. Poprawiam do skutku, bez liczenia rund." },
-                            { num: "3", title: "Drukuję i wysyłam", desc: "Drukuję gotowe pliki. Wydruki trafiają prosto do Twojej firmy." },
+                            { num: "1", title: "Wysyłasz plik albo opis", desc: "Gotowy PDF albo dwa zdania, co ma być na wizytówce. Plik sprawdzam przed drukiem za darmo." },
+                            { num: "2", title: "Akceptujesz projekt", desc: "Dostajesz podgląd. Poprawki w ramach ustalonego zakresu są w cenie." },
+                            { num: "3", title: "Drukuję i wysyłam", desc: "Termin potwierdzam przy zamówieniu. Odbiór w Rzeszowie po umówieniu albo kurier." },
                         ].map((step, i) => (
                             <AnimatedSection key={i} delay={i * 0.15} className="text-center">
                                 <div className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-bold text-xl mx-auto mb-4">
@@ -286,7 +286,7 @@ export default function DrukPage() {
             <PageFaq items={faqs} title="Pytania o projekt i druk" />
 
             <p className="px-6 pt-4 pb-2 text-center text-sm text-white/70">
-                Ceny wszystkich nakładów i papierów:{" "}
+                Ceny wszystkich nakładów:{" "}
                 <Link href="/cennik#druk" className="text-gold font-bold underline underline-offset-4">cennik druku</Link>
             </p>
             <Suspense fallback={null}>
