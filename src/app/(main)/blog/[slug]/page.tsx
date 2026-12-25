@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { getAllSlugs, getPost, getRelatedPosts, extractFaq, getBlogPairs } from "@/lib/blog";
 import { alternatesForPaths } from "@/lib/i18n";
+import { metaDescription } from "@/lib/meta-description";
 import { mdxComponents } from "@/components/blog/MDXComponents";
 import type { Metadata } from "next";
 import remarkGfm from "remark-gfm";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     try {
         const post = getPost(slug);
         const ogImage = post.image ?? "/og-image.webp";
-        const description = post.seoDescription ?? post.excerpt;
+        const description = metaDescription(post.seoDescription ?? post.excerpt);
         // Tytuł i opis może podmienić SEO-radca (/lab/seo) bez wdrożenia.
         return seoMeta(`/blog/${slug}`, {
             // Markę dokleja szablon z layoutu — tutaj byłaby drugi raz.

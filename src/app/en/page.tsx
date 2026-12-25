@@ -21,7 +21,7 @@ import { APPAREL_TIERS, BUSINESS_CARDS, formatPln } from "@/data/offer";
 export const metadata: Metadata = {
     title: { absolute: "WUYO: logo design, websites & print | Rzeszów, Poland" },
     description:
-        "Graphic designer in Rzeszów, Poland. Logos from 1,299 PLN, fast Next.js websites from 2,699 PLN, business cards and apparel printing. Clear prices, no surprises.",
+        "Graphic designer in Rzeszów, Poland. Logos from 1,299 PLN, websites from 2,699 PLN, business cards and apparel printing. Clear prices, no surprises.",
     alternates: alternatesFor("home", "en"),
     openGraph: {
         locale: "en_GB",

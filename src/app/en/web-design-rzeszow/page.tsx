@@ -15,7 +15,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "Web design in Rzeszów: websites from 2,699 PLN",
-    description: "Websites for businesses in Rzeszów, Poland: one-page from 2,699 PLN, up to 5 pages 3,999 PLN, online shop from 8,489 PLN. Domain and hosting for a year included.",
+    description: "Websites for businesses in Rzeszów, Poland: one-page from 2,699 PLN, up to 5 pages 3,999 PLN, online shop from 8,489 PLN. Domain and hosting for a year.",
     alternates: alternatesFor("websitesRzeszow", "en"),
     openGraph: {
         title: "Web design in Rzeszów | WUYO",

@@ -9,6 +9,7 @@ import { getAllSlugs, getPost, getRelatedPosts, extractFaq } from "@/lib/blog";
 import { mdxComponents } from "@/components/blog/MDXComponents";
 import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { alternatesForPaths, route } from "@/lib/i18n";
+import { metaDescription } from "@/lib/meta-description";
 import { PERSON_NAME } from "@/lib/business-schema";
 
 // Angielskie wpisy z src/content/blog-en. Każdy ma translationOf = slug polskiego
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     try {
         const post = getPost(slug, "en");
         const ogImage = post.image ?? "/og-image.webp";
-        const description = post.seoDescription ?? post.excerpt;
+        const description = metaDescription(post.seoDescription ?? post.excerpt);
         return {
             title: post.seoTitle ?? post.title,
             description,

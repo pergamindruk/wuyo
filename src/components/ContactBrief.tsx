@@ -521,7 +521,7 @@ export function ContactBrief({ order = false }: { order?: boolean }) {
 
 
                             <div>
-                                <label htmlFor="contact-note" className="brief-label">{t.cos}</label>
+                                <label htmlFor="contact-note" className="brief-label">{order ? "Coś jeszcze? (opcjonalne)" : t.cos}</label>
                                 <textarea id="contact-note" rows={2} className="brief-input w-full resize-none" placeholder={t.cosPh} value={data.note ?? ""} onChange={(e) => setData((d) => ({ ...d, note: e.target.value }))} />
                             </div>
 

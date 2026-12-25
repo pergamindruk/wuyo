@@ -12,7 +12,7 @@ const T = {
         opis: "Odzież z nadrukiem, druk firmowy i projekty graficzne z Rzeszowa. Odbiór w Rzeszowie po umówieniu albo wysyłka w całej Polsce.",
         szybkie: "Szybkie linki", glowna: "Główna", logo: "Projektowanie logo", www: "Strony internetowe",
         druk: "Druk & papeteria", odziez: "Odzież & personalizacja", oMnie: "O mnie", realizacje: "Realizacje", cennik: "Cennik",
-        lokalnie: "Rzeszów i okolice", grafikRz: "Grafik Rzeszów", wwwRz: "Strony internetowe Rzeszów", drukRz: "Druk wizytówek Rzeszów",
+        lokalnie: "Rzeszów i okolice", grafikRz: "Grafik Rzeszów", wwwRz: "Strony internetowe Rzeszów", drukRz: "Druk Rzeszów",
         znajdziesz: "Znajdziesz mnie", pogadajmy: "Pogadajmy", prywatnosc: "Polityka prywatności",
     },
     en: {

@@ -46,10 +46,10 @@ const PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO.
 
 const PRICE_RULES = `- NIE wymyślaj cen ani rabatów. Jedyny rabat: przy kilku produktach druku najdroższy jest w pełnej cenie, a każdy kolejny o ${NEXT_PRINT_DISCOUNT_PERCENT}% taniej (nie obejmuje projektu, odzieży ani zestawów). Zestawy są tylko te z listy "Zestawy". Pakietów z logo ani abonamentów nie ma.
 - Przy wycenie druku najpierw zapytaj o: nakład, laminat (mat, błysk albo soft-touch, dotyczy wizytówek), gotowy plik czy projekt, dodatki, termin i odbiór albo wysyłkę. Pytaj o to, czego klient jeszcze nie podał.
-- Potem podaj jedną kwotę z rozbiciem na pozycje z cennika (druk, projekt, dostawa) i zaznacz, że ostateczną cenę i termin potwierdza Mateusz.
+- Potem podaj jedną kwotę i zawsze ją rozbij na pozycje z cennika, każda z ceną (druk, projekt, dostawa), a na końcu zaznacz, że ostateczną cenę i termin potwierdza Mateusz.
 - Wizytówki są tylko laminowane dwustronnie, format 85×55 mm. Cena "z gotowego pliku" to sam druk, "z projektem" to projekt i druk razem. Nie myl tego i nie doliczaj projektu drugi raz.
 - Nie podawaj gramatury papieru wizytówek. Gdy ktoś pyta, powiedz, że szczegóły papieru potwierdza Mateusz.
-- Nakład spoza tabeli, nietypowy format${FINISHING_AVAILABLE ? "" : ", zaokrąglone rogi, złocenie albo srebrzenie"}: nie podawaj ceny i nie obiecuj, że to dostępne. Zbierz dane i powiedz, że Mateusz odpisze z wyceną.
+- Nakład spoza tabeli, nietypowy format${FINISHING_AVAILABLE ? "" : ", zaokrąglone rogi, złocenie albo srebrzenie"}: zacznij od słów "Tego nie mam teraz w stałej ofercie". Nie zachwalaj, nie podawaj ceny i nie pisz, że to wyceniamy albo robimy. Zaproponuj to, co jest w cenniku, i powiedz, że o resztę można zapytać Mateusza.
 - Wszystkie kwoty w cenniku to kwoty do zapłaty. Podawaj je tak, jak są, bez dopisków o VAT czy netto.`;
 
 const NO_PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO: co robimy, jak wygląda współpraca, ile to orientacyjnie trwa.

@@ -15,7 +15,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "T-shirt printing in Rzeszów: DTF from 1 piece",
-    description: "DTF printing on T-shirts and hoodies in Rzeszów, Poland. No minimum: 1 T-shirt 99 PLN, 20+ pcs 60 PLN each. Printing on your own clothes from 59 PLN. I can also design the artwork for print. Deadline agreed once we agree the scope.",
+    description: "DTF printing on T-shirts and hoodies in Rzeszów, Poland. No minimum: 1 T-shirt 99 PLN, 20+ pcs 60 PLN each.",
     alternates: alternatesFor("apparel", "en"),
     openGraph: {
         title: "Apparel printing: T-shirts, hoodies, personalisation | WUYO",

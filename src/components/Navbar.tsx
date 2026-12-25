@@ -8,6 +8,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { useMountTransition } from "@/lib/useMountTransition";
 import { counterpartPath, localeFromPath, route, type Locale } from "@/lib/i18n";
 import { ServiceIcon, type ServiceIconName } from "@/components/offer/ServiceIcon";
+import { useCart } from "@/lib/cart-store";
 import { CartNavButton } from "@/components/print/CartNavButton";
 import { SHOP_HOME, SHOP_LAUNCHED } from "@/lib/shop/config";
 
@@ -256,6 +257,7 @@ export function Navbar() {
     const t = TEKSTY[locale];
     const home = route("home", locale);
     const wSklepie = pathname.startsWith(SHOP_HOME);
+    const maKoszyk = useCart().length > 0;
 
     // Przejście PL ↔ EN bez przeładowania nie odpala ponownie skryptu z layoutu /en,
     // więc lang na <html> ustawiamy też tutaj (Navbar jest na każdej stronie publicznej).
@@ -367,7 +369,7 @@ export function Navbar() {
                         aria-label={t.logoLabel}
                         className={`logo-in absolute left-6 md:left-12 lg:left-10 xl:left-16 min-[1400px]:left-24 z-50 block cursor-pointer transition-[top,height,width] duration-300 ease-out origin-top-left ${scrolled
                             ? "top-3 md:top-4 h-14 w-14 md:h-14 md:w-14"
-                            : "top-4 md:top-6 h-16 w-32 md:h-32 md:w-44 lg:h-24 lg:w-48 xl:h-36 xl:w-72 min-[1400px]:h-40 min-[1400px]:w-[22rem]"
+                            : "top-4 md:top-6 h-16 w-32 max-[374px]:w-28 md:h-32 md:w-44 lg:h-24 lg:w-48 xl:h-36 xl:w-72 min-[1400px]:h-40 min-[1400px]:w-[22rem]"
                             }`}
                     >
                         {scrolled ? (
@@ -441,8 +443,8 @@ export function Navbar() {
                 <div className="flex-1 md:flex-none lg:flex-1 flex justify-end items-center gap-3 md:gap-4">
                     {/* Koszyk druku działa tylko po polsku (/druk). */}
                     {locale === "pl" && <CartNavButton />}
-                    {/* W sklepie koszyk jest widoczny zawsze, więc na telefonie język zostaje tylko w rozwijanym menu. */}
-                    <LanguageSwitch locale={locale} className={wSklepie ? "max-sm:hidden" : ""} />
+                    {/* Koszyk i język razem nie mieszczą się obok logo na telefonie, więc przy widocznym koszyku język zostaje w menu. */}
+                    <LanguageSwitch locale={locale} className={wSklepie || (locale === "pl" && maKoszyk) ? "max-sm:hidden" : ""} />
                     <a
                         href={`${home}#kontakt`}
                         onClick={(e) => handleAnchorClick(e, "kontakt")}

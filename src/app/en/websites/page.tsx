@@ -14,7 +14,7 @@ import { alternatesFor } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "Websites from 2,699 PLN: Next.js and WordPress, SEO",
-    description: "Business websites built with Next.js or WordPress: fast, with SEO from day one. WooCommerce shops too. One-page from 2,699 PLN, multi-page 3,999 PLN. Quote within 24h.",
+    description: "Business websites built with Next.js or WordPress: fast, with SEO from day one. One-page from 2,699 PLN, multi-page 3,999 PLN. Quote within 24h.",
     alternates: alternatesFor("websites", "en"),
     openGraph: {
         title: "Websites from 2,699 PLN | Next.js, WordPress, SEO | WUYO",

@@ -6,7 +6,7 @@ import { GOOGLE_PROFILE_URL } from "@/data/google-reviews-static";
  * Zmiana nazwy, telefonu albo liczby opinii = zmiana tylko tutaj.
  */
 export const BUSINESS_ID = "https://wuyo.pl/#business";
-export const BUSINESS_NAME = "WUYO Dobra Grafa";
+export const BUSINESS_NAME = "WUYO – Dobra Grafa";
 
 /** Miejscowości, w których firma działa na miejscu. Reszta Polski dostaje wysyłkę. */
 export const AREA_SERVED = ["Rzeszów", "Boguchwała", "Łańcut"].map((name) => ({ "@type": "City", name }));

@@ -15,7 +15,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "Logo design in Rzeszów, Poland: from 1,299 PLN",
-    description: "Logo design from scratch, no templates. 3 concepts, all files and full copyright included. Logo from 1,299 PLN, with a mini brand book 1,699 PLN. Quote within 24 hours.",
+    description: "Logo design from scratch: 3 concepts, all files and full copyright. Logo from 1,299 PLN, with a mini brand book 1,699 PLN. Quote within 24 hours.",
     alternates: alternatesFor("logo", "en"),
     openGraph: {
         title: "Logo design from 1,299 PLN | WUYO, Rzeszów",
