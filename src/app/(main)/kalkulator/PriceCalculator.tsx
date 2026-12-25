@@ -57,6 +57,7 @@ type Texts = {
     wyslij: string; odNowa: string; stopka: string;
 };
 
+const deliveryPln = (id: "paczkomat" | "kurier") => `${((deliveryPriceGrosze(id) ?? 0) / 100).toFixed(2)} PLN`;
 const wysylka = (id: "paczkomat" | "kurier") => formatGrosze(deliveryPriceGrosze(id) ?? 0);
 
 // Teksty w dwóch językach. Kwoty i liczenie: calc-price.ts.
@@ -126,7 +127,7 @@ const T: Record<Locale, Texts> = {
         dokladna: "Price-list price", orient: "Estimated price", waluta: "PLN", od: "from", liczby: "en-GB",
         finalnaDokladna: "This is what you pay for this scope. I confirm the deadline with your order.",
         finalna: "This is an estimate based on your answers. You get the exact price once I see the scope. If the scope stays the same, the quoted price is final.",
-        dostawa: "Delivery is extra: 13.99 PLN to an InPost locker, 17.99 PLN by courier, free pickup in Rzeszów by arrangement.",
+        dostawa: `Delivery is extra: ${deliveryPln("paczkomat")} to an InPost locker, ${deliveryPln("kurier")} by courier, free pickup in Rzeszów by arrangement.`,
         koszyk: "", wyslij: "Send an enquiry", odNowa: "Start again", stopka: "I usually reply within 24 hours on working days",
     },
 };

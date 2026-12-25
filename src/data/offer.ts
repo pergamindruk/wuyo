@@ -4,6 +4,9 @@
 
 import { PRINT_PRODUCTS, SOFT_TOUCH, priceFor, type PrintProductData } from "@/data/print-products";
 
+/** Od kiedy obowiązuje cennik. Zmieniasz ceny: popraw datę tutaj i w LAST_CHANGED w app/sitemap.ts. */
+export const PRICE_LIST_FROM = { pl: "25 grudnia 2026", en: "25 December 2026" };
+
 const NBSP = "\u00a0";
 
 /** 249900 → „2 499 zł” (twarde spacje, żeby kwota nie łamała się na dwie linie). */

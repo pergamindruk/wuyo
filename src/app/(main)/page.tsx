@@ -1,3 +1,4 @@
+import { CARD } from "@/data/price-tokens";
 import { Suspense } from "react";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { TrustedBySection } from "@/components/TrustedBySection";
@@ -257,7 +258,7 @@ export default function Home() {
                         eyebrow="Druk dla firmy"
                         title="Wizytówki, vouchery i naklejki od 50 sztuk"
                         gold="od 50 sztuk"
-                        lead="50 wizytówek laminowanych z Twojego pliku kosztuje 99 zł, 100 sztuk 139 zł. Z projektem pakiet 100 sztuk kosztuje 299 zł. Każdą wizytówkę laminuję dwustronnie, bo bez laminatu rogi i nadruk wycierają się w portfelu. Plik sprawdzam przed drukiem za darmo."
+                        lead={`50 wizytówek laminowanych z Twojego pliku kosztuje ${CARD.f50} zł, 100 sztuk ${CARD.f100} zł. Z projektem pakiet 100 sztuk kosztuje ${CARD.d100} zł. Każdą wizytówkę laminuję dwustronnie, bo bez laminatu rogi i nadruk wycierają się w portfelu. Plik sprawdzam przed drukiem za darmo.`}
                     />
 
                     {/* Gotowy plik vs projekt */}

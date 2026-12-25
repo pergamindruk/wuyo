@@ -9,7 +9,7 @@ import {
     type PrintVariantOption,
     type ShopProduct,
 } from "@/data/shop/products";
-import { NAME_PRINT_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT, SECOND_PRINT_GROSZE } from "@/lib/shop/config";
+import { NAME_PRINT_GROSZE, NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT, SECOND_PRINT_GROSZE } from "@/lib/shop/config";
 
 export type LineOptions = {
     color?: string;
@@ -210,9 +210,16 @@ function baseLine(input: LineInput, product: ShopProduct, piecesOf: (productId: 
 
 const isPrintKind = (p: ShopProduct) => p.kind === "print" || p.kind === "unit";
 
+/** Pakiet wizytówek z projektem: nie łączy się z rabatem na kolejny druk. */
+function isPackage(p: ShopProduct, o: LineOptions): boolean {
+    if (p.kind !== "print" || !o.design) return false;
+    const v = p.variants.find((x) => x.id === o.variant);
+    return v?.isPackage === true && !(o.finish && v.byFinish?.[o.finish]);
+}
+
 /**
  * Cały koszyk. Progi odzieży liczą się z sumy sztuk danego produktu (różne rozmiary i kolory razem).
- * Rabat na druk: najdroższy produkt w pełnej cenie, każdy kolejny taniej, nigdy od projektu.
+ * Rabat na druk od 199 zł zamówienia: najdroższy produkt w pełnej cenie, każdy kolejny taniej, nigdy od projektu ani pakietu.
  */
 export function priceCart(inputs: LineInput[], promoPercent = 0): PricedCart {
     const pieces = new Map<string, number>();
@@ -224,8 +231,9 @@ export function priceCart(inputs: LineInput[], promoPercent = 0): PricedCart {
         return { product, line: baseLine(input, product, (id) => pieces.get(id) ?? 0) };
     });
 
-    const print = base.filter((b) => isPrintKind(b.product)).sort((a, b) => b.line.goods - a.line.goods);
-    const discounted = new Set(print.slice(1).map((b) => b.line));
+    const orderValue = base.reduce((s, b) => s + b.line.goods + b.line.design, 0);
+    const print = base.filter((b) => isPrintKind(b.product) && !isPackage(b.product, b.line.input.options)).sort((a, b) => b.line.goods - a.line.goods);
+    const discounted = new Set(orderValue >= NEXT_PRINT_DISCOUNT_FROM_GROSZE ? print.slice(1).map((b) => b.line) : []);
 
     const lines: PricedLine[] = base.map(({ line }) => {
         const discount = discounted.has(line) ? Math.round((line.goods * NEXT_PRINT_DISCOUNT_PERCENT) / 100) : 0;

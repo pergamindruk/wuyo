@@ -8,9 +8,10 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import { useMountTransition } from "@/lib/useMountTransition";
 import { addToCart, removeFromCart, useCart, CART_OPEN_EVENT, type CartItem } from "@/lib/cart-store";
 import { addLines, legacyToLine } from "@/lib/shop/cart";
-import { CART_PATH, SHOP_LAUNCHED, TEAM_PATH } from "@/lib/shop/config";
+import { CARD } from "@/data/price-tokens";
+import { CART_PATH, NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT, SHOP_LAUNCHED, TEAM_PATH } from "@/lib/shop/config";
 import { CartDrawer, EMPTY_ORDER_FORM, type OrderForm } from "@/components/print/CartDrawer";
-import { PRINT_PRODUCTS, availableExtras, designFeeFor, priceFor, printPriceFor, type PrintProductData, type PrintVariant } from "@/data/print-products";
+import { PRINT_PRODUCTS, availableExtras, designFeeFor, priceFor, pricedLine, printPriceFor, type PrintProductData, type PrintVariant } from "@/data/print-products";
 
 // Pakiety biznesowe przeniesione do osobnej sekcji cennika (PricingSection / src/data/pricing.ts).
 
@@ -85,6 +86,13 @@ const productIcons: Record<string, React.ReactNode> = {
     koperty: <Mail size={44} />,
 };
 const printProducts: PrintProduct[] = PRINT_PRODUCTS.map((p) => ({ ...p, icon: productIcons[p.id] }));
+
+/** Koszyk zapisany w przeglądarce przed zmianą cennika dostaje dzisiejszą cenę. */
+function withCurrentPrice(item: CartItem): CartItem {
+    const line = pricedLine(item);
+    if (!line) return item;
+    return { ...item, priceNum: line.priceNum, designFee: line.designNum, price: line.priceNum === 0 ? "wycena indywidualna" : `${line.priceNum} zł` };
+}
 
 type Variant = PrintVariant;
 
@@ -303,7 +311,7 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
 // --- Main Section ---
 export function PackagesSection({ showButton = true, className = "py-28 px-6 md:px-12" }: { showButton?: boolean; className?: string }) {
     // Koszyk z localStorage: przetrwa odświeżenie i przejście na inne podstrony.
-    const cart = useCart();
+    const cart = useCart().map(withCurrentPrice);
     const [drawerOpen, setDrawerOpen] = useState(false);
     // Dane formularza poza szufladą, żeby zamknięcie jej nie kasowało wpisanych pól i wgranych plików.
     const [orderForm, setOrderForm] = useState<OrderForm>(EMPTY_ORDER_FORM);
@@ -387,10 +395,10 @@ export function PackagesSection({ showButton = true, className = "py-28 px-6 md:
                     </div>
                     <div>
                         <p className="font-bold text-base leading-snug">
-                            Zamów 2 lub więcej produktów, a każdy kolejny będzie 15% taniej.
+                            Przy zamówieniu od {NEXT_PRINT_DISCOUNT_FROM_GROSZE / 100} zł każdy kolejny produkt druku jest {NEXT_PRINT_DISCOUNT_PERCENT}% taniej.
                         </p>
                         <p className="font-medium text-sm mt-1 opacity-80">
-                            Najdroższy druk w pełnej cenie, każdy kolejny o 15% taniej. Koszyk liczy to sam. Projekt graficzny bez rabatu.
+                            Najdroższy druk jest w pełnej cenie. Koszyk liczy to sam. Rabat nie obejmuje projektu i nie łączy się z pakietami, np. 100 wizytówek z projektem za {CARD.d100} zł.
                         </p>
                     </div>
                 </div>

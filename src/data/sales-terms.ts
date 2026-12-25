@@ -3,7 +3,7 @@
 // żeby oba dokumenty mówiły to samo. Własne są punkty, w których zamawianie wygląda inaczej.
 
 import { COMPANY } from "@/lib/company";
-import { NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
+import { NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
 import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
 import { SERVICE_START, VAT_LINE } from "@/data/shop/legal-lines";
 import { SELLER_LINE, TERMS, type TermsSection } from "@/data/shop/terms";
@@ -52,7 +52,7 @@ const SECTIONS: TermsSection[] = [
         title: "Ceny i płatności",
         items: [
             `Ceny są podane w złotych polskich i są kwotami do zapłaty. ${VAT_LINE} Ceny są takie same dla wszystkich, strona nie dopasowuje ich automatycznie do osoby.`,
-            `Przy zamówieniu kilku produktów druku najdroższy jest w pełnej cenie, a każdy kolejny jest tańszy o ${NEXT_PRINT_DISCOUNT_PERCENT}%. Rabat nie obejmuje projektu graficznego, odzieży ani zestawów.`,
+            `Gdy wartość zamówienia przed rabatem wynosi co najmniej ${NEXT_PRINT_DISCOUNT_FROM_GROSZE / 100} zł (bez kosztu dostawy), przy kilku produktach druku najdroższy jest w pełnej cenie, a każdy kolejny jest tańszy o ${NEXT_PRINT_DISCOUNT_PERCENT}%. Rabat nie obejmuje projektu graficznego, odzieży, zestawów ani pakietu 100 wizytówek z projektem.`,
             "Klient płaci przelewem po potwierdzeniu zamówienia i terminu. Drobne zamówienia opłaca w całości przed realizacją, przy większych wpłaca 50% zaliczki, a resztę przy odbiorze.",
             "Klient dostaje dokument sprzedaży wymagany przepisami. Firma, która poda NIP, dostaje fakturę bez VAT.",
         ],

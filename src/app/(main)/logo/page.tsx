@@ -1,3 +1,4 @@
+import { CARD } from "@/data/price-tokens";
 import type { Metadata } from "next";
 import { BUSINESS_REF, SERVICE_IDS } from "@/lib/business-schema";
 import { seoMeta } from "@/lib/seo-overrides";
@@ -54,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztuje zaprojektowanie logo?",
-        a: "Logotyp od 1 299 zł, logo z mini księgą znaku 1 699 zł, lifting istniejącego logo od 1 239 zł. Wizytówki z nowym logo zamówisz osobno w konfiguratorze druku: 50 sztuk z gotowego pliku od 99 zł. Cena jest stała i znasz ją przed startem, nie po.",
+        a: `Logotyp od 1 299 zł, logo z mini księgą znaku 1 699 zł, lifting istniejącego logo od 1 239 zł. Wizytówki z nowym logo zamówisz osobno w konfiguratorze druku: 50 sztuk z gotowego pliku od ${CARD.f50} zł. Cena jest stała i znasz ją przed startem, nie po.`,
     },
     {
         q: "Ile trwa projekt logo?",
@@ -350,7 +351,7 @@ export default function LogoPage() {
                     </div>
                     <p className="mt-8 text-center text-sm text-white/70">
                         Wizytówki z nowym logo też wydrukuję. Dobierzesz je w{" "}
-                        <Link href="/druk" className="text-gold font-bold underline underline-offset-4">konfiguratorze druku wizytówek</Link>, od 99 zł za 50 sztuk.
+                        <Link href="/druk" className="text-gold font-bold underline underline-offset-4">konfiguratorze druku wizytówek</Link>, od {CARD.f50} zł za 50 sztuk.
                     </p>
                 </div>
             </section>
@@ -364,7 +365,7 @@ export default function LogoPage() {
                             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Logo i wizytówki na start</h2>
                             <p className="text-white/65 leading-relaxed mb-4">
                                 Najpierw logo, potem wizytówki w tym samym stylu. Logo kosztuje od 1 299 zł. Wizytówki z nowym logo:
-                                pakiet 100 sztuk z projektem 299 zł, a jeśli projekt masz gotowy, 50 sztuk od 99 zł.
+                                pakiet 100 sztuk z projektem {CARD.d100} zł, a jeśli projekt masz gotowy, 50 sztuk od {CARD.f50} zł.
                                 Wizytówki są laminowane dwustronnie, więc brzegi się nie strzępią.
                             </p>
                             <p className="text-white/50 text-sm leading-relaxed mb-5">
@@ -478,7 +479,7 @@ export default function LogoPage() {
                             },
                             {
                                 title: "Logo od razu na wizytówkach",
-                                desc: "Małe nakłady drukuję u siebie. Po akceptacji logo dobierzesz wizytówki w konfiguratorze druku, od 99 zł za 50 sztuk.",
+                                desc: `Małe nakłady drukuję u siebie. Po akceptacji logo dobierzesz wizytówki w konfiguratorze druku, od ${CARD.f50} zł za 50 sztuk.`,
                             },
                             {
                                 title: "Cena znana przed startem",

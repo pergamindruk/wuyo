@@ -1,3 +1,4 @@
+import { CARD } from "@/data/price-tokens";
 import type { Metadata } from "next";
 import { seoMeta } from "@/lib/seo-overrides";
 import { PageFaq, type FaqEntry } from "@/components/PageFaq";
@@ -21,19 +22,19 @@ import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 const metadata: Metadata = {
     title: "Wizytówki i ulotki z projektem, od 50 sztuk",
-    description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Ulotki, vouchery i naklejki od 50 sztuk.",
+    description: `Wizytówki laminowane dwustronnie od ${CARD.f50} zł za 50 sztuk, pakiet 100 sztuk z projektem ${CARD.d100} zł. Ulotki, vouchery i naklejki od 50 sztuk.`,
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
         title: "Wizytówki i ulotki z projektem, od 50 sztuk | WUYO",
-        description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Ulotki, vouchery i naklejki od 50 sztuk.",
+        description: `Wizytówki laminowane dwustronnie od ${CARD.f50} zł za 50 sztuk, pakiet 100 sztuk z projektem ${CARD.d100} zł. Ulotki, vouchery i naklejki od 50 sztuk.`,
         url: "https://wuyo.pl/druk",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
         title: "Wizytówki i ulotki z projektem, od 50 sztuk | WUYO",
-        description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Ulotki, vouchery i naklejki od 50 sztuk.",
+        description: `Wizytówki laminowane dwustronnie od ${CARD.f50} zł za 50 sztuk, pakiet 100 sztuk z projektem ${CARD.d100} zł. Ulotki, vouchery i naklejki od 50 sztuk.`,
     },
     alternates: alternatesFor("print", "pl"),
 };
@@ -48,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const faqs: FaqEntry[] = [
     {
         q: "Ile kosztują wizytówki z projektem?",
-        a: "Z gotowego pliku 50 sztuk kosztuje 99 zł, 100 sztuk 139 zł. Pakiet 100 sztuk z projektem to 299 zł. Projekt przy innym nakładzie kosztuje 199 zł, z dwiema rundami poprawek. W cenie druk dwustronny i laminat mat albo błysk z obu stron. Soft-touch: 129 zł za 50 sztuk, 179 zł za 100.",
+        a: `Z gotowego pliku 50 sztuk kosztuje ${CARD.f50} zł, 100 sztuk ${CARD.f100} zł. Pakiet 100 sztuk z projektem to ${CARD.d100} zł. Projekt przy innym nakładzie kosztuje ${CARD.fee} zł, z dwiema rundami poprawek. W cenie druk dwustronny i laminat mat albo błysk z obu stron. Soft-touch: ${CARD.s50} zł za 50 sztuk, ${CARD.s100} zł za 100.`,
     },
     {
         q: "Czy wizytówki są laminowane?",
@@ -86,7 +87,7 @@ const drukSchema = {
         { "@type": "Country", "name": "Polska" },
     ],
     "offers": [
-        { "@type": "Offer", "name": "Wizytówki 100 szt. – projekt + druk", "price": "299", "priceCurrency": "PLN" },
+        { "@type": "Offer", "name": "Wizytówki 100 szt. – projekt + druk", "price": `${CARD.d100}`, "priceCurrency": "PLN" },
         { "@type": "Offer", "name": "Ulotki – projekt + druk", "price": "519", "priceCurrency": "PLN" },
         { "@type": "Offer", "name": "Vouchery – projekt + druk", "price": "359", "priceCurrency": "PLN" },
     ],
@@ -95,7 +96,7 @@ const drukSchema = {
 const products = [
     {
         name: "Wizytówki",
-        desc: "85×55 mm, druk dwustronny, laminat mat albo błysk w cenie: 50 szt. 99 zł, 100 szt. 139 zł, 200 szt. 239 zł. Soft-touch: 129 / 179 / 299 zł. Od 500 szt. wyceniam osobno. Projekt 199 zł, pakiet 100 szt. z projektem 299 zł."
+        desc: "85×55 mm, druk dwustronny, laminat mat albo błysk w cenie: 50 szt. 99 zł, 100 szt. 139 zł, 200 szt. 189 zł, 500 szt. 289 zł, 1000 szt. 429 zł. Soft-touch: 129 / 179 / 249 / 379 / 569 zł. Projekt 199 zł, pakiet 100 szt. z projektem 299 zł."
             + (FINISHING_AVAILABLE ? ` ${PRINT_EXTRAS.map((e) => `${e.label} ${e.priceLabel}`).join(". ")}.` : ""),
         price: "od 99 zł / 50 szt.",
         details: ["Z Twojego pliku albo z projektem", "Druk dwustronny", "Laminat z obu stron", "Mat, błysk albo soft-touch", "Od 50 szt."],
@@ -108,7 +109,7 @@ const products = [
     },
     {
         name: "Vouchery",
-        desc: "Bon podarunkowy dla salonu, gabinetu albo pracowni, z laminatem. 50 sztuk z projektem kosztuje 359 zł, sam druk z Twojego pliku 139 zł.",
+        desc: `Bon podarunkowy dla salonu, gabinetu albo pracowni, z laminatem. 50 sztuk z projektem kosztuje 359 zł, sam druk z Twojego pliku 139 zł.`,
         price: "od 359 zł / 50 szt.",
         details: ["Projekt graficzny", "Format dowolny", "Perforacja lub bez", "Numeracja opcjonalna", "Min. 50 szt."],
     },
@@ -154,7 +155,7 @@ export default function DrukPage() {
                         </span>
                     </h1>
                     <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Projektuję i drukuję od 50 sztuk. Wizytówki robię tylko laminowane dwustronnie: 50 sztuk z gotowego pliku 99 zł, 100 sztuk 139 zł, pakiet 100 sztuk z projektem 299 zł. Soft-touch dokupisz jako opcję. Wysyłam w całej Polsce, a w Rzeszowie{" "}
+                        Projektuję i drukuję od 50 sztuk. Wizytówki robię tylko laminowane dwustronnie: 50 sztuk z gotowego pliku {CARD.f50} zł, 100 sztuk {CARD.f100} zł, pakiet 100 sztuk z projektem {CARD.d100} zł. Soft-touch dokupisz jako opcję. Wysyłam w całej Polsce, a w Rzeszowie{" "}
                         <Link href="/druk-rzeszow" className="text-gold underline underline-offset-2">odbierzesz osobiście po umówieniu</Link>.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">

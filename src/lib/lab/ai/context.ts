@@ -1,5 +1,7 @@
 // Wspólny kontekst dla narzędzi AI w /lab: głos Mateusza, cennik, zasady studia.
-// Cennik przepisany z CENNIK.md część 3B/3C, kwoty BRUTTO jak na wuyo.pl (aktualizacja 21.12.2026). Zmiana w CENNIK.md = zmiana tutaj.
+// Cennik przepisany z CENNIK.md część 3B/3C, kwoty BRUTTO jak na wuyo.pl (aktualizacja 21.12.2026). Zmiana w CENNIK.md = zmiana tutaj. Wizytówki czytamy z kodu.
+
+import { CARD } from "@/data/price-tokens"
 
 export const VOICE = `GŁOS (piszesz jako Mateusz, grafik i twórca stron z Rzeszowa, WUYO):
 - Luźno i bezpośrednio, jak w rozmowie. Krótkie zdania. Pierwsza osoba ("zrobię", "podeślę").
@@ -40,7 +42,7 @@ PAKIETY: wszystkie pakiety łączone (Marka Mini, Marka Start, Firma w Interneci
   Zestaw Start Punktu / Salonu (100 wizytówek + 50 voucherów z projektem): 579 zł (osobno 658 zł). Zestaw Ekipa w Terenie (5 koszulek + 100 wizytówek z projektem): 629 zł (osobno 699 zł).
 LOGO: od 1 299 zł (pierwsza koncepcja + 2 alternatywne kierunki, dopracowanie do akceptacji, wersja pozioma, pionowa, mono);
   logo + mini księga 1 699 zł; lifting logo od 1 239 zł; mini księga osobno 729 zł; stopka mailowa 309 zł; papier firmowy 179 zł; teczka A4 279 zł.
-PROJEKT DRUKU: wizytówka 199 zł (1-str.) / 299 zł (2-str.); ulotka A6/DL 239/299 zł; A5 329/369 zł; A4 lub składana DL 409 zł;
+PROJEKT DRUKU: wizytówka ${CARD.fee} zł (jedno- albo dwustronna, dwie rundy poprawek); ulotka A6/DL 239/299 zł; A5 329/369 zł; A4 lub składana DL 409 zł;
   plakat A3-A2 439 zł; voucher 279 zł; certyfikat 259 zł; menu A4 349 zł; katalog/menu do 8 str. od 599 zł; naklejki od 199 zł;
   etykieta produktowa od 229 zł; opakowanie od 499 zł; magnes 169 zł; koperta 139 zł.
 REKLAMA ZEWNĘTRZNA (tylko projekt, bez druku): baner do 3 m² od 439 zł; skład baneru z kompletnych materiałów klienta od 329 zł; 3-8 m² 489 zł, 8-15 m² 649 zł, ponad 15 m² od 809 zł; roll-up 409 zł;
@@ -50,10 +52,10 @@ SOCIAL MEDIA: grafika 189 zł; karuzela do 6 slajdów od 279 zł; miniaturka YT 
 WESELA: plan stołów 279 zł, menu weselne 229 zł, winietki 149 zł, zaproszenie 279 zł, tabliczka 119 zł, komplet 729 zł (z drukiem 849 zł).
 SKŁAD z materiałów klienta: 50% ceny projektu, min. 249 zł.
 PRACA GODZINOWA: 169 zł/h, minimum 2 h; minimum zlecenia z projektem 369 zł, sam druk od 99 zł.
-ZESTAWY PROJEKT + DRUK: wizytówki laminowane mat/błysk 50/100/200 szt. 298/299/438 zł (pakiet 100 szt. 299 zł), od 500 szt. wycena indywidualna; ulotki A5 50/100/150/300 szt. 519/559/669/729 zł;
+ZESTAWY PROJEKT + DRUK: wizytówki laminowane mat/błysk 50/100/200/500/1000 szt. ${CARD.d50}/${CARD.d100}/${CARD.d200}/${CARD.d500}/${CARD.d1000} zł (pakiet 100 szt. ${CARD.d100} zł); ulotki A5 50/100/150/300 szt. 519/559/669/729 zł;
   vouchery 50/100 szt. 359/449 zł; naklejki 50/100/200 szt. 279/349/479 zł; magnesy 50/100 szt. 449/629 zł; koperty 25/50 szt. 229/289 zł;
   menu projekt + druk od 499 zł.
-SAM DRUK (tylko z gotowego pliku): wizytówki laminowane dwustronnie 50/100/200 szt. mat/błysk 99/139/239 zł, soft-touch 129/179/299 zł, od 500 szt. wycena indywidualna; ulotki A5 50/100/150/300 szt. 149/239/299/449 zł;
+SAM DRUK (tylko z gotowego pliku): wizytówki laminowane dwustronnie 50/100/200/500/1000 szt. mat/błysk ${CARD.f50}/${CARD.f100}/${CARD.f200}/${CARD.f500}/${CARD.f1000} zł, soft-touch ${CARD.s50}/${CARD.s100}/${CARD.s200}/${CARD.s500}/${CARD.s1000} zł; ulotki A5 50/100/150/300 szt. 149/239/299/449 zł;
   naklejki 50/100/200 szt. 119/189/289 zł; vouchery 50/100 szt. 139/229 zł; magnesy 50/100 szt. 289/469 zł; koperty 25/50 szt. 89/149 zł;
   plakat A4 od 39 zł/szt., A3 od 49 zł/szt.
 ODZIEŻ (nadruk DTF, pełny kolor, od 1 szt.): koszulka 1 szt. 99 zł, od 5 szt. 80 zł, od 20 szt. 60 zł; bluza z kapturem 249/210/170 zł;

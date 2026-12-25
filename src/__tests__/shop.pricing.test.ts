@@ -49,12 +49,17 @@ describe("ceny w sklepie", () => {
         expect(priceCart([print("naklejki", "50 szt.", { extras: ["wodoodporna", "laminat"] })]).total).toBe(11900 + 3000 + 2400);
     });
     it("najdroższy druk w pełnej cenie, każdy kolejny 15% taniej, projekt nigdy", () => {
-        const c = priceCart([print("naklejki", "50 szt."), print("wizytowki", "100 szt.", { design: true })]);
+        const c = priceCart([print("naklejki", "50 szt."), print("wizytowki", "200 szt.", { design: true })]);
         const [stickers, cards] = c.lines;
         expect(cards.discount).toBe(0);
         expect(stickers.discount).toBe(Math.round(11900 * 0.15));
-        expect(c.total).toBe(13900 + cards.design + 11900 - 1785);
+        expect(c.total).toBe(18900 + cards.design + 11900 - 1785);
         expect(cards.design).toBeGreaterThan(0);
+    });
+    it("rabat od 199 zł zamówienia i nie z pakietem", () => {
+        expect(priceCart([print("wizytowki", "50 szt."), print("koperty", "25 szt.")]).multiDiscount).toBe(0); // 188 zł
+        expect(priceCart([print("wizytowki", "50 szt."), print("naklejki", "50 szt.")]).multiDiscount).toBe(1485); // 218 zł
+        expect(priceCart([print("wizytowki", "100 szt.", { design: true }), print("naklejki", "50 szt.")]).multiDiscount).toBe(0);
     });
     it("odzież i zestaw nie dostają rabatu na druk i go nie uruchamiają", () => {
         const bundle = line("zestaw-ekipa", 1, { color: "czarny", sizesNote: "5 × L" });

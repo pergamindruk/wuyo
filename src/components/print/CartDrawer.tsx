@@ -7,9 +7,9 @@ import Link from "next/link";
 import { Tag, X, Loader2, CheckCircle, AlertCircle, Phone, MessageCircle } from "lucide-react";
 import { trackOrderSubmit } from "@/lib/tracking";
 import { COMPANY } from "@/lib/company";
-import { SALES_TERMS_PATH } from "@/lib/shop/config";
+import { NEXT_PRINT_DISCOUNT_PERCENT, SALES_TERMS_PATH } from "@/lib/shop/config";
 import { clearCart, type CartItem } from "@/lib/cart-store";
-import { PRINT_EXTRAS, nextPrintDiscountGrosze } from "@/data/print-products";
+import { PRINT_EXTRAS, nextPrintDiscountGrosze, pricedLine } from "@/data/print-products";
 import {
     FULFILLMENT_OPTIONS,
     ORDER_STEPS,
@@ -148,7 +148,7 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
     const itemsTotal = items.reduce((s, i) => s + i.priceNum, 0) * 100;
     const design = items.reduce((s, i) => s + (i.priceNum > 0 ? i.designFee : 0), 0) * 100;
     const products = itemsTotal - design;
-    const discount = nextPrintDiscountGrosze(items.map((i) => ({ priceNum: i.priceNum, designNum: i.designFee })));
+    const discount = nextPrintDiscountGrosze(items.map((i) => pricedLine(i) ?? { priceNum: i.priceNum, designNum: i.designFee }));
     const delivery = form.fulfillment ? deliveryPriceGrosze(form.fulfillment) ?? 0 : null;
     const total = itemsTotal - discount + (delivery ?? 0);
     const hasCustom = items.some((i) => i.priceNum === 0);
@@ -357,7 +357,7 @@ export function CartDrawer({ items, form, onFormChange, onRemove, onClose, widoc
                                 </div>
                                 {discount > 0 && (
                                     <div className="flex justify-between text-[#ffeb52]">
-                                        <dt className="flex items-center gap-1.5"><Tag size={14} aria-hidden="true" /> Rabat 15% na kolejny druk</dt>
+                                        <dt className="flex items-center gap-1.5"><Tag size={14} aria-hidden="true" /> Rabat {NEXT_PRINT_DISCOUNT_PERCENT}% na kolejny druk</dt>
                                         <dd>-{formatGrosze(discount)}</dd>
                                     </div>
                                 )}

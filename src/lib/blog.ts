@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import type { Locale } from "@/lib/i18n";
+import { fillPrices } from "@/data/price-tokens";
 
 // Wpisy polskie w content/blog, angielskie w content/blog-en. Angielski wpis ma w nagłówku
 // translationOf: <slug polskiego>, z tego biorą się pary hreflang i przełącznik języka.
@@ -96,7 +97,7 @@ export function getAllPosts(locale: Locale = "pl"): PostMeta[] {
     return files
         .map((file) => {
             const slug = file.replace(".mdx", "");
-            const raw = fs.readFileSync(path.join(POSTS_DIR, file), "utf-8");
+            const raw = fillPrices(fs.readFileSync(path.join(POSTS_DIR, file), "utf-8"), locale);
             const { data } = matter(raw);
             return { slug, ...data } as PostMeta;
         })
@@ -105,7 +106,7 @@ export function getAllPosts(locale: Locale = "pl"): PostMeta[] {
 
 export function getPost(slug: string, locale: Locale = "pl"): Post {
     const file = path.join(POSTS_DIRS[locale], `${slug}.mdx`);
-    const raw = fs.readFileSync(file, "utf-8");
+    const raw = fillPrices(fs.readFileSync(file, "utf-8"), locale);
     const { data, content } = matter(raw);
     const post = { slug, ...data, content } as Post;
     if (post.image) post.imageSize = getImageSize(post.image);

@@ -1,3 +1,6 @@
+import { CARD } from "@/data/price-tokens";
+import { PRICE_LIST_FROM } from "@/data/offer";
+import { NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Tag } from "lucide-react";
@@ -9,7 +12,7 @@ import { alternatesFor, route } from "@/lib/i18n";
 
 export const metadata: Metadata = {
     title: "Pricing: design, print and websites in Rzeszów",
-    description: "Public price ranges: logo 1,299–1,699 PLN, 100 business cards with design 299 PLN, print only from 99 PLN, websites from 2,699 PLN. All final prices.",
+    description: `Public price ranges: logo 1,299–1,699 PLN, 100 business cards with design ${CARD.d100} PLN, print only from ${CARD.f50} PLN, websites from 2,699 PLN. All final prices.`,
     alternates: alternatesFor("pricing", "en"),
     openGraph: {
         title: "Pricing | WUYO Dobra Grafa",
@@ -61,7 +64,7 @@ export default function PricingEnPage() {
                             <div>
                                 <p className="eyebrow mb-2">pricing</p>
                                 <h1 className="text-3xl md:text-5xl font-bold text-white">Cards <span className="text-gold">on the table</span>.</h1>
-                                <p className="text-white/50 mt-3 max-w-xl text-sm md:text-base">No surprises on the invoice. Prices in PLN, final, what you pay.</p>
+                                <p className="text-white/50 mt-3 max-w-xl text-sm md:text-base">No surprises on the invoice. Prices in PLN, final, what you pay. Valid from {PRICE_LIST_FROM.en}.</p>
                             </div>
                             <Link href={contact} className="btn-gold px-8 py-3 rounded-full font-bold text-sm shrink-0 self-start md:self-auto shadow-[0_0_25px_rgba(255,235,82,0.25)]">
                                 Ask for a quote →
@@ -89,8 +92,8 @@ export default function PricingEnPage() {
                     <div className="bg-[#ffeb52] text-[#1c1b17] rounded-2xl p-5 flex items-start gap-4 mt-8">
                         <div className="shrink-0 mt-0.5"><Tag size={22} /></div>
                         <div>
-                            <p className="font-bold text-base leading-snug">Order 2 or more products and each additional one is 15% off.</p>
-                            <p className="font-medium text-sm mt-1 opacity-80">Visually consistent designs, printed in one batch, one contact.</p>
+                            <p className="font-bold text-base leading-snug">On orders from {NEXT_PRINT_DISCOUNT_FROM_GROSZE / 100} PLN each additional print product is {NEXT_PRINT_DISCOUNT_PERCENT}% off.</p>
+                            <p className="font-medium text-sm mt-1 opacity-80">The most expensive print stays at full price. Not combined with packages. Visually consistent designs, printed in one batch, one contact.</p>
                         </div>
                     </div>
                 </AnimatedSection>

@@ -1,3 +1,4 @@
+import { CARD } from "@/data/price-tokens";
 import { BackHomeButton } from "@/components/BackHomeButton";
 import type { Metadata } from "next";
 import { seoMeta } from "@/lib/seo-overrides";
@@ -245,7 +246,7 @@ export default function OmniePage() {
                     <AnimatedSection className="mt-6">
                         <div className="rounded-2xl border border-gold/20 bg-gold/5 px-8 py-6 flex flex-col sm:flex-row items-center gap-4">
                             <p className="text-white/70 text-sm flex-1 text-center sm:text-left">
-                                <strong className="text-white">100 wizytówek laminowanych z projektem: 299 zł.</strong> Sam druk z Twojego pliku: 139 zł.
+                                <strong className="text-white">100 wizytówek laminowanych z projektem: {CARD.d100} zł.</strong> Sam druk z Twojego pliku: {CARD.f100} zł.
                             </p>
                             <Link href="/druk" className="btn-gold px-6 py-2.5 text-sm font-bold shrink-0 whitespace-nowrap">
                                 Oferta druku →

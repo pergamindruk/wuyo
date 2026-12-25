@@ -1,3 +1,4 @@
+import { CARD } from "@/data/price-tokens";
 export type Project = {
     id: number;
     title: string;
@@ -14,8 +15,8 @@ type ServiceLink = { pl: { href: string; label: string }; en: { href: string; la
 
 const SERVICES = {
     wizytowki: {
-        pl: { href: "/wizytowki-laminowane", label: "Wizytówki od 99 zł za 50 sztuk" },
-        en: { href: "/en/printing", label: "Business cards from 99 PLN for 50 pcs" },
+        pl: { href: "/wizytowki-laminowane", label: `Wizytówki od ${CARD.f50} zł za 50 sztuk` },
+        en: { href: "/en/printing", label: `Business cards from ${CARD.f50} PLN for 50 pcs` },
     },
     naklejki: {
         pl: { href: "/druk", label: "Naklejki i etykiety od 119 zł za 50 sztuk" },

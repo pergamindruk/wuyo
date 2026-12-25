@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail, FROM_NOTIFICATION, FROM_CLIENT, TO_MATEUSZ } from "@/lib/email";
-import { shopDemo } from "@/lib/shop/config";
+import { NEXT_PRINT_DISCOUNT_PERCENT, shopDemo } from "@/lib/shop/config";
 import { salesTermsAttachmentHtml } from "@/lib/shop/email";
 import { SERVICE_START } from "@/data/shop/legal-lines";
 import { rateLimit, getClientIp, LIMITS } from "@/lib/rate-limit";
@@ -90,7 +90,7 @@ function buildDetailsBase(d: Omit<OrderData, "orderNo">): string {
     const lines = d.items.map((i) => `${i.productName} (${variantLabel(i)}): ${priceLabel(i)}`).join("; ");
     const t = totalsOf(d.items, d.deliveryGrosze);
     const sum = t.total > 0 ? `${formatGrosze(t.total)}${t.hasCustom ? " + pozycje z wyceną indywidualną" : ""}` : "do wyceny";
-    const rabat = t.discount > 0 ? ` | Rabat 15% na kolejny druk (policzony w sumie): -${formatGrosze(t.discount)}` : "";
+    const rabat = t.discount > 0 ? ` | Rabat ${NEXT_PRINT_DISCOUNT_PERCENT}% na kolejny druk (policzony w sumie): -${formatGrosze(t.discount)}` : "";
     const pliki = d.files.length ? d.files.map((f) => f.path).join(", ") : "brak";
     return (
         `Pozycje: ${lines} | Suma orientacyjna: ${sum}${rabat} | Telefon: ${d.phone} | ` +
@@ -110,7 +110,7 @@ function sumRowsHtml(t: Totals, color: string, muted: string): string {
     return `<table style="width:100%; border-collapse:collapse; margin: 0 0 8px 0;">
         ${row("Druk", t.products > 0 ? formatGrosze(t.products) : "do wyceny")}
         ${row("Projekt", formatGrosze(t.design))}
-        ${t.discount > 0 ? row("Rabat 15% na kolejny druk", `-${formatGrosze(t.discount)}`) : ""}
+        ${t.discount > 0 ? row(`Rabat ${NEXT_PRINT_DISCOUNT_PERCENT}% na kolejny druk`, `-${formatGrosze(t.discount)}`) : ""}
         ${row("Dostawa", formatGrosze(t.delivery))}
         ${row("Razem", t.total > 0 ? `${formatGrosze(t.total)}${t.hasCustom ? " + wycena" : ""}` : "do wyceny", true)}
     </table>`;

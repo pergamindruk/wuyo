@@ -3,7 +3,7 @@
 // Druk i odzież liczymy z tych samych danych co /cennik i /druk, więc wynik jest dokładny.
 
 import { APPAREL_TIERS, OWN_GARMENT } from "@/data/offer";
-import { PRINT_PRODUCTS, availableExtras, priceFor, type PrintProductData, type PrintVariant } from "@/data/print-products";
+import { CARD_DESIGN_FEE, PRINT_PRODUCTS, availableExtras, priceFor, type PrintProductData, type PrintVariant } from "@/data/print-products";
 
 export type ServiceKey = "logo" | "www" | "druk" | "odziez" | "social";
 export type TimelineKey = "standard" | "express";
@@ -55,7 +55,7 @@ const WWW: Record<"onepage" | "large" | "shop", Range> = {
 const WWW_SMALL = 3999;
 /** Sam projekt, bez druku u mnie. */
 const DESIGN_ONLY: Partial<Record<DrukType, Estimate>> = {
-    wizytowki: exact(199),
+    wizytowki: exact(CARD_DESIGN_FEE),
     ulotki: about([239, 409]),
     plakaty: exact(439),
     banner: about([409, 809]),

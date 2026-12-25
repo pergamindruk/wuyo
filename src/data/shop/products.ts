@@ -3,6 +3,7 @@
 // Bez marek i modeli odzieży (decyzja właściciela): podajemy tylko skład i gramaturę.
 
 import { APPAREL_TIERS, COMBO_PACKAGES, OWN_GARMENT } from "@/data/offer";
+import { CARD } from "@/data/price-tokens";
 import { PRINT_PRODUCTS, designFeeFor, printPriceFor } from "@/data/print-products";
 
 export type ShopCategoryId = "bluzy" | "koszulki" | "druk" | "vouchery";
@@ -39,7 +40,7 @@ export const SHOP_CATEGORIES: ShopCategory[] = [
         heading: "Druk dla firmy",
         intro: "Wizytówki, ulotki, naklejki i plakaty w małych nakładach. Każdy plik oglądam przed drukiem ja, a nie automat.",
         seoTitle: "Druk dla firm: wizytówki, ulotki, naklejki",
-        seoDescription: "Wizytówki z laminatem od 99 zł, naklejki od 119 zł, ulotki A5 od 149 zł. Małe nakłady od 50 sztuk, z projektem albo z Twojego pliku.",
+        seoDescription: `Wizytówki z laminatem od ${CARD.f50} zł, naklejki od 119 zł, ulotki A5 od 149 zł. Małe nakłady od 50 sztuk, z projektem albo z Twojego pliku.`,
     },
     {
         id: "vouchery",
@@ -111,6 +112,8 @@ export type PrintVariantOption = {
     designFee: number;
     /** Wykończenia droższe niż standard (grosze). */
     byFinish?: Partial<Record<string, { price: number; designFee: number }>>;
+    /** Pakiet z projektem przy standardowym laminacie: bez rabatu na kolejny druk. */
+    isPackage?: boolean;
 };
 
 /** Cena druku i projektu przy wybranym wykończeniu. */
@@ -187,6 +190,7 @@ function printVariants(id: string): PrintVariantOption[] {
             id: v.qty,
             price: v.priceNum * 100,
             designFee: designFeeFor(p, v) * 100,
+            ...(v.isPackage ? { isPackage: true } : {}),
             ...(v.byFinish
                 ? {
                       byFinish: Object.fromEntries(

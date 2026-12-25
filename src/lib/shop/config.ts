@@ -28,6 +28,9 @@ export const FREE_DELIVERY_FROM_GROSZE: number | null = 29000;
 /** Każdy kolejny produkt druku taniej o tyle procent (obietnica z /druk i /cennik). Nigdy od projektu. */
 export const NEXT_PRINT_DISCOUNT_PERCENT = 15;
 
+/** Rabat na kolejny druk działa od tej wartości zamówienia: wszystkie pozycje z projektami, przed rabatem i bez dostawy. */
+export const NEXT_PRINT_DISCOUNT_FROM_GROSZE = 19900;
+
 /** Imię, ksywka albo numer na sztuce odzieży, w groszach. */
 export const NAME_PRINT_GROSZE = 1900;
 

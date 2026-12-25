@@ -2,6 +2,8 @@
 // Zmiana ceny = zmiana w pricing.ts, tutaj i w CENNIK.md.
 // Abonamenty opieki wycofane 21.12.2026, tak jak w wersji polskiej.
 
+import { CARD } from "@/data/price-tokens";
+import { NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
 import type { PriceRangeGroup } from "@/data/pricing";
 
 export const priceRangesEn: PriceRangeGroup[] = [
@@ -20,9 +22,9 @@ export const priceRangesEn: PriceRangeGroup[] = [
     },
     {
         title: "Print and stationery",
-        note: "Print only from a ready file. With design: business cards from 298 PLN (100 for 299 PLN), flyers from 519 PLN, stickers from 279 PLN. Order 2+ products and each additional one is 15% off.",
+        note: `Print only from a ready file. With design: business cards from ${CARD.d50} PLN (100 for ${CARD.d100} PLN), flyers from 519 PLN, stickers from 279 PLN. On orders from ${NEXT_PRINT_DISCOUNT_FROM_GROSZE / 100} PLN each additional print product is ${NEXT_PRINT_DISCOUNT_PERCENT}% off, packages excluded.`,
         items: [
-            { name: "Laminated business cards, print only (50 – 200 pcs)", price: "99 – 299 PLN" },
+            { name: "Laminated business cards, print only (50 – 1000 pcs)", price: `${CARD.f50} – ${CARD.s1000} PLN` },
             { name: "A5 flyers, print only (50 – 300 pcs)", price: "149 – 449 PLN" },
             { name: "Stickers and labels, print only (50 – 200 pcs)", price: "119 – 289 PLN" },
             { name: "Vouchers, magnets, envelopes", price: "89 – 469 PLN" },

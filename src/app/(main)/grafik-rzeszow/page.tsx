@@ -1,3 +1,4 @@
+import { CARD } from "@/data/price-tokens";
 import type { Metadata } from "next";
 import { seoMeta } from "@/lib/seo-overrides";
 import Link from "next/link";
@@ -14,7 +15,7 @@ import { faqPageSchema } from "@/lib/faq-schema";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
     title: "Grafik Rzeszów: logo, strony, druk i koszulki",
-    description: "Grafik z Rzeszowa dla małych firm: logo od 1 299 zł, strona od 2 699 zł, wizytówki laminowane od 99 zł, koszulki z nadrukiem od 99 zł. Wycena w 24 h.",
+    description: `Grafik z Rzeszowa dla małych firm: logo od 1 299 zł, strona od 2 699 zł, wizytówki laminowane od ${CARD.f50} zł, koszulki z nadrukiem od 99 zł. Wycena w 24 h.`,
     keywords: [
         "grafika Rzeszów",
         "grafik Rzeszów",
@@ -32,14 +33,14 @@ const metadata: Metadata = {
         locale: "pl_PL",
         siteName: "WUYO",
         title: "Grafik Rzeszów: logo, strony, druk i koszulki | WUYO",
-        description: "Grafik z Rzeszowa dla małych firm: logo od 1 299 zł, strona od 2 699 zł, wizytówki laminowane od 99 zł, koszulki z nadrukiem od 99 zł. Wycena w 24 h.",
+        description: `Grafik z Rzeszowa dla małych firm: logo od 1 299 zł, strona od 2 699 zł, wizytówki laminowane od ${CARD.f50} zł, koszulki z nadrukiem od 99 zł. Wycena w 24 h.`,
         url: "https://wuyo.pl/grafik-rzeszow",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
         title: "Grafik Rzeszów: logo, strony, druk i koszulki | WUYO",
-        description: "Grafik z Rzeszowa dla małych firm: logo od 1 299 zł, strona od 2 699 zł, wizytówki laminowane od 99 zł, koszulki z nadrukiem od 99 zł. Wycena w 24 h.",
+        description: `Grafik z Rzeszowa dla małych firm: logo od 1 299 zł, strona od 2 699 zł, wizytówki laminowane od ${CARD.f50} zł, koszulki z nadrukiem od 99 zł. Wycena w 24 h.`,
     },
     alternates: alternatesFor("designerRzeszow", "pl"),
 };
@@ -61,7 +62,7 @@ const localSchema = {
 const faqs = [
     {
         q: "Ile kosztuje grafik w Rzeszowie?",
-        a: "Logo: od 1 299 zł. Logo z mini księgą znaku: 1 699 zł. Strona internetowa: od 2 699 zł. 100 wizytówek laminowanych z projektem: 299 zł, 50 sztuk z Twojego pliku: 99 zł. Tyle płacisz. Kwotę podaję przed startem, nie po.",
+        a: `Logo: od 1 299 zł. Logo z mini księgą znaku: 1 699 zł. Strona internetowa: od 2 699 zł. 100 wizytówek laminowanych z projektem: ${CARD.d100} zł, 50 sztuk z Twojego pliku: ${CARD.f50} zł. Tyle płacisz. Kwotę podaję przed startem, nie po.`,
     },
     {
         q: "Czy obsługujesz firmy spoza Rzeszowa?",

@@ -6,7 +6,7 @@
 // żeby suma równała się kwocie „z projektem” z CZĘŚCI 3B. Domyślna wartość
 // produktu: cena projektu z CZĘŚCI 1.2 w brutto (3C).
 
-import { NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
+import { NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
 
 /** Cena druku i projektu przy wykończeniu droższym niż standardowe. */
 export type FinishPrice = { priceNum: number; designFee: number };
@@ -18,6 +18,8 @@ export type PrintVariant = {
     designFee?: number;
     /** Wykończenia z inną ceną niż `priceNum`. Reszta kosztuje tyle, co standard. */
     byFinish?: Partial<Record<string, FinishPrice>>;
+    /** Z projektem i standardowym laminatem to pakiet w niższej cenie: rabat na kolejny druk go nie obejmuje. */
+    isPackage?: boolean;
 };
 
 export type PrintProductData = {
@@ -42,7 +44,7 @@ export type PrintExtraId = "rogi" | "zlocenie";
 
 export const PRINT_EXTRAS: { id: PrintExtraId; label: string; priceLabel: string }[] = [
     { id: "rogi", label: "Zaokrąglone rogi", priceLabel: "+29 zł do zamówienia" },
-    { id: "zlocenie", label: "Złocenie albo srebrzenie jednej strony", priceLabel: "+149 zł przy 50–100 szt., +199 zł przy 200 szt." },
+    { id: "zlocenie", label: "Złocenie albo srebrzenie jednej strony", priceLabel: "+149 zł przy 50–100 szt., +199 zł przy 200–500 szt." },
 ];
 
 /** Dopłata w złotych przy danym nakładzie. null = tego wykończenia przy tym nakładzie nie ma w cenniku. */
@@ -71,10 +73,10 @@ export const PRINT_PRODUCTS: PrintProductData[] = [
         extras: ["rogi", "zlocenie"],
         variants: [
             { qty: "50 szt.", price: "99 zł", priceNum: 99, byFinish: softTouch(129) },
-            { qty: "100 szt.", price: "139 zł", priceNum: 139, designFee: 160, byFinish: softTouch(179) },
-            // Materiał to ok. 0,90 zł/szt. i nie tanieje z nakładem, więc od 500 szt. jest wycena zamiast stałej ceny.
-            { qty: "200 szt.", price: "239 zł", priceNum: 239, byFinish: softTouch(299) },
-            { qty: "500+ szt.", price: "wycena indywidualna", priceNum: 0 },
+            { qty: "100 szt.", price: "139 zł", priceNum: 139, designFee: 160, isPackage: true, byFinish: softTouch(179) },
+            { qty: "200 szt.", price: "189 zł", priceNum: 189, byFinish: softTouch(249) },
+            { qty: "500 szt.", price: "289 zł", priceNum: 289, byFinish: softTouch(379) },
+            { qty: "1000 szt.", price: "429 zł", priceNum: 429, byFinish: softTouch(569) },
         ],
     },
     {
@@ -151,13 +153,21 @@ export function availableExtras(product: PrintProductData, variant: PrintVariant
     });
 }
 
+/** Pakiet, czyli 100 wizytówek mat albo błysk z projektem. Soft-touch ma zwykłą cenę druku i projektu. */
+export function isPackageLine(variant: PrintVariant, withDesign: boolean, finish?: string): boolean {
+    return withDesign && variant.isPackage === true && !finishPrice(variant, finish);
+}
+
 /**
  * Rabat w groszach: najdroższy druk w pełnej cenie, każdy kolejny o 15% taniej, projekt bez rabatu.
+ * Działa od 199 zł wartości zamówienia przed rabatem. Pakiet liczy się do tej wartości, ale sam rabatu
+ * nie dostaje i nie uruchamia go dla innych pozycji.
  * Ta sama zasada co w sklepie (lib/shop/pricing.ts) i w regulaminie. Używa jej podgląd w koszyku i /api/order.
  */
-export function nextPrintDiscountGrosze(lines: { priceNum: number; designNum: number }[]): number {
+export function nextPrintDiscountGrosze(lines: { priceNum: number; designNum: number; isPackage?: boolean }[]): number {
+    if (lines.reduce((sum, l) => sum + l.priceNum, 0) * 100 < NEXT_PRINT_DISCOUNT_FROM_GROSZE) return 0;
     return lines
-        .filter((l) => l.priceNum > 0)
+        .filter((l) => l.priceNum > 0 && !l.isPackage)
         .map((l) => (l.priceNum - l.designNum) * 100)
         .sort((a, b) => b - a)
         .slice(1)
@@ -176,6 +186,8 @@ export type PricedLine = {
     priceNum: number;
     /** Część ceny za projekt (0 bez projektu albo przy wycenie indywidualnej). */
     designNum: number;
+    /** Pakiet z projektem, bez rabatu na kolejny druk. */
+    isPackage?: boolean;
 };
 
 /**
@@ -203,5 +215,6 @@ export function pricedLine(raw: unknown): PricedLine | null {
         ...(extras.length ? { extras: extras.map((e) => e.label) } : {}),
         priceNum: priceFor(product, variant, withDesign, finish) + extras.reduce((s, e) => s + e.price, 0),
         designNum: withDesign && variant.priceNum > 0 ? designFeeFor(product, variant, finish) : 0,
+        ...(isPackageLine(variant, withDesign, finish) ? { isPackage: true } : {}),
     };
 }

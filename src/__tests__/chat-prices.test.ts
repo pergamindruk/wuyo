@@ -24,8 +24,8 @@ describe("ceny w czacie zgodne z cennikiem", () => {
 
     it("wizytówki: kwoty z decyzji 25.12.2026", () => {
         const cards = printRows().filter((r) => r.name.startsWith("Wizytówki"));
-        expect(cards.filter((r) => !r.name.includes("soft-touch")).map((r) => r.fileOnly / 100)).toEqual([99, 139, 239]);
-        expect(cards.filter((r) => r.name.includes("soft-touch")).map((r) => r.fileOnly / 100)).toEqual([129, 179, 299]);
+        expect(cards.filter((r) => !r.name.includes("soft-touch")).map((r) => r.fileOnly / 100)).toEqual([99, 139, 189, 289, 429]);
+        expect(cards.filter((r) => r.name.includes("soft-touch")).map((r) => r.fileOnly / 100)).toEqual([129, 179, 249, 379, 569]);
     });
 
     it("dostawa, menu z drukiem i jedyny rabat z cennika", () => {

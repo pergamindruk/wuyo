@@ -1,3 +1,4 @@
+import { CARD } from "@/data/price-tokens";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
@@ -14,8 +15,8 @@ import { seoMeta } from "@/lib/seo-overrides";
 import { whatsappLink } from "@/lib/whatsapp";
 
 const PATH = "/wizytowki-laminowane";
-const TITLE = "Wizytówki laminowane: mat, błysk, soft-touch od 99 zł";
-const DESCRIPTION = "Wizytówki laminowane z obu stron: 50 szt. 99 zł, 100 szt. 139 zł, 100 szt. z projektem 299 zł. Odbiór w Rzeszowie po umówieniu albo wysyłka.";
+const TITLE = `Wizytówki laminowane: mat, błysk, soft-touch od ${CARD.f50} zł`;
+const DESCRIPTION = `Wizytówki laminowane z obu stron: 50 szt. ${CARD.f50} zł, 100 szt. ${CARD.f100} zł, 100 szt. z projektem ${CARD.d100} zł. Odbiór w Rzeszowie po umówieniu albo wysyłka.`;
 
 // Tylko po polsku: angielska oferta wizytówek jest na /en/printing.
 const metadata: Metadata = {
@@ -32,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Wszystkie kwoty z konfiguratora (print-products.ts), więc strona nie rozjedzie się z koszykiem.
 const CARDS = PRINT_PRODUCTS.find((p) => p.id === "wizytowki")!;
-const ROWS = CARDS.variants.filter((v) => v.priceNum > 0).map((v) => ({
+const ROWS = CARDS.variants.map((v) => ({
     qty: v.qty,
     standard: priceFor(CARDS, v, false, "mat"),
     standardDesign: priceFor(CARDS, v, true, "mat"),
@@ -55,7 +56,7 @@ const faqs: FaqEntry[] = [
         a: `Z gotowego pliku 50 sztuk kosztuje ${zl(ROWS[0].standard)}, 100 sztuk ${zl(ROWS[1].standard)}, a 200 sztuk ${zl(ROWS[2].standard)}. Laminat mat albo błysk z obu stron jest w cenie. To pełne kwoty do zapłaty, dolicz tylko wysyłkę, jeśli nie odbierasz w Rzeszowie.`,
     },
     {
-        q: "Co jest w pakiecie za 299 zł?",
+        q: `Co jest w pakiecie za ${CARD.d100} zł?`,
         a: "Projekt wizytówki od zera z dwiema rundami poprawek i 100 sztuk z drukiem dwustronnym, z laminatem mat albo błysk. Projekt zostaje u Ciebie, więc kolejny dodruk płacisz jak za sam druk.",
     },
     {
@@ -159,7 +160,7 @@ export default function LaminatedCardsPage() {
                         </dl>
                     )}
                     <p className="text-sm text-white/65">
-                        Ceny brutto, do zapłaty. Projekt kosztuje {zl(CARD_DESIGN_FEE)}, w pakiecie {PACK.qty} {zl(PACK.standardDesign - PACK.standard)}. W cenie projektu są dwie rundy poprawek. Od 500 sztuk wyceniam osobno i mówię wprost, jeśli taniej wyjdzie w dużej drukarni.
+                        Ceny brutto, do zapłaty. Projekt kosztuje {zl(CARD_DESIGN_FEE)}, w pakiecie {PACK.qty} {zl(PACK.standardDesign - PACK.standard)}. W cenie projektu są dwie rundy poprawek.
                     </p>
                 </div>
             </section>

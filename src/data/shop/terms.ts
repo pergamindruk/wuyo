@@ -5,7 +5,7 @@
 import { CREW_DAYS } from "@/lib/shop/crew";
 import { COMPANY } from "@/lib/company";
 import { VAT_LINE } from "@/data/shop/legal-lines";
-import { FREE_DELIVERY_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT, SECOND_PRINT_GROSZE, WITHDRAWAL_PATH } from "@/lib/shop/config";
+import { FREE_DELIVERY_FROM_GROSZE, NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT, SECOND_PRINT_GROSZE, WITHDRAWAL_PATH } from "@/lib/shop/config";
 import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
 
 export const TERMS_UPDATED = "25 grudnia 2026";
@@ -71,7 +71,7 @@ export const TERMS: TermsSection[] = [
             `Ceny są podane w złotych polskich i są kwotami do zapłaty. ${VAT_LINE} Ceny są takie same dla wszystkich, sklep nie dopasowuje ich automatycznie do osoby.`,
             "Przy odzieży cena za sztukę zależy od łącznej liczby sztuk tego samego produktu w zamówieniu. Progi są podane na stronie produktu.",
             `Jedno miejsce nadruku jest w cenie koszulki i bluzy. Drugie kosztuje ${formatGrosze(SECOND_PRINT_GROSZE)} za sztukę.`,
-            `Przy zamówieniu kilku produktów druku najdroższy jest w pełnej cenie, a każdy kolejny jest tańszy o ${NEXT_PRINT_DISCOUNT_PERCENT}%. Rabat nie obejmuje projektu graficznego, odzieży ani zestawów.`,
+            `Gdy wartość zamówienia przed rabatem wynosi co najmniej ${NEXT_PRINT_DISCOUNT_FROM_GROSZE / 100} zł (bez kosztu dostawy), przy kilku produktach druku najdroższy jest w pełnej cenie, a każdy kolejny jest tańszy o ${NEXT_PRINT_DISCOUNT_PERCENT}%. Rabat nie obejmuje projektu graficznego, odzieży, zestawów ani pakietu 100 wizytówek z projektem.`,
             "Płatność online obsługuje Paynow, usługa mElements S.A. i mBanku S.A. (obie spółki: ul. Prosta 18, 00-850 Warszawa): BLIK, szybki przelew, karta, Google Pay i Apple Pay, zależnie od urządzenia. Sprzedawca nie widzi danych karty ani konta.",
             "Jeśli płatność online jest chwilowo niedostępna, Klient dostaje link do płatności mailem, po sprawdzeniu pliku. Czas na płatność to 7 dni od otrzymania linku. Jeśli wpłaty nie ma, Sprzedawca wysyła przypomnienie i wyznacza kolejne 7 dni, a potem może odstąpić od umowy.",
             "Klient dostaje dokument sprzedaży wymagany przepisami. Firma, która poda NIP, dostaje fakturę bez VAT.",

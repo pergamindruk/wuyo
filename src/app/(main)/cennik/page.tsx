@@ -1,4 +1,5 @@
-import { SECOND_PRINT_GROSZE, SHOP_LAUNCHED } from "@/lib/shop/config";
+import { CARD } from "@/data/price-tokens";
+import { NEXT_PRINT_DISCOUNT_FROM_GROSZE, NEXT_PRINT_DISCOUNT_PERCENT, SECOND_PRINT_GROSZE, SHOP_LAUNCHED } from "@/lib/shop/config";
 import { BackHomeButton } from "@/components/BackHomeButton";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, FileCheck2, QrCode, ShieldCheck, Tag } from "lucide-react";
@@ -7,6 +8,7 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import { PageFaq } from "@/components/PageFaq";
 import { PrintModeSwitch } from "@/components/home/PrintModeSwitch";
 import { DrawnIcon } from "@/components/home/DrawnIcon";
+import { PRICE_LIST_FROM } from "@/data/offer";
 import { FINISHING_AVAILABLE, PRINT_EXTRAS } from "@/data/print-products";
 import { DeliveryPayment } from "@/components/DeliveryPayment";
 import { faqPageSchema } from "@/lib/faq-schema";
@@ -36,19 +38,19 @@ import { breadcrumbSchema } from "@/lib/breadcrumbs";
 import { PauseOffscreenAnimations } from "@/components/home/PauseOffscreenAnimations";
 const metadata: Metadata = {
     title: "Cennik: odzież z nadrukiem, druk, logo i strony",
-    description: "Koszulka z nadrukiem od 99 zł, wizytówki laminowane od 99 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny ostateczne, bez abonamentu. Rzeszów.",
+    description: `Koszulka z nadrukiem od 99 zł, wizytówki laminowane od ${CARD.f50} zł, logo od 1 299 zł, strona od 2 699 zł. Ceny ostateczne, bez abonamentu. Rzeszów.`,
     openGraph: {
         type: "website",
         locale: "pl_PL",
         siteName: "WUYO",
         title: "Cennik: odzież z nadrukiem, druk, logo i strony | WUYO",
-        description: "Koszulka z nadrukiem od 99 zł, wizytówki laminowane od 99 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny ostateczne, bez abonamentu. Rzeszów.",
+        description: `Koszulka z nadrukiem od 99 zł, wizytówki laminowane od ${CARD.f50} zł, logo od 1 299 zł, strona od 2 699 zł. Ceny ostateczne, bez abonamentu. Rzeszów.`,
         url: "https://wuyo.pl/cennik",
     },
     twitter: {
         card: "summary_large_image",
         title: "Cennik: odzież z nadrukiem, druk, logo i strony | WUYO",
-        description: "Koszulka z nadrukiem od 99 zł, wizytówki laminowane od 99 zł, logo od 1 299 zł, strona od 2 699 zł. Ceny ostateczne, bez abonamentu. Rzeszów.",
+        description: `Koszulka z nadrukiem od 99 zł, wizytówki laminowane od ${CARD.f50} zł, logo od 1 299 zł, strona od 2 699 zł. Ceny ostateczne, bez abonamentu. Rzeszów.`,
     },
     alternates: alternatesFor("pricing", "pl"),
 };
@@ -118,9 +120,9 @@ export default function PricingPage() {
                         </h1>
                         <p className="mt-4 max-w-3xl text-white/70 leading-relaxed">
                             Wszystkie ceny są cenami ostatecznymi, tyle płacisz. Koszulka z nadrukiem od 99 zł, od 20 sztuk 60 zł.
-                            Nadruk na Twojej odzieży od 59 zł. 50 wizytówek laminowanych od 99 zł, 100 sztuk z projektem 299 zł.
+                            Nadruk na Twojej odzieży od 59 zł. 50 wizytówek laminowanych od {CARD.f50} zł, 100 sztuk z projektem {CARD.d100} zł.
                             Logo od 1 299 zł. Strona jednostronicowa od 2 699 zł, do 5 podstron 3 999 zł. Bez abonamentów.
-                            Ceny aktualne na grudzień 2026.
+                            Cennik obowiązuje od {PRICE_LIST_FROM.pl}.
                         </p>
                         <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-4 py-2 text-sm text-white/80">
                             <ShieldCheck size={16} className="text-gold shrink-0" aria-hidden />
@@ -213,7 +215,7 @@ export default function PricingPage() {
                     <SectionTitle
                         eyebrow="Druk firmowy"
                         title="Mam gotowy plik czy potrzebuję projektu?"
-                        lead="Wybierz, co masz. Projekt zostaje u Ciebie, więc kolejny dodruk płacisz już jak za sam druk. Wizytówki laminuję dwustronnie: brzegi się nie strzępią, a kolory nie ścierają się w portfelu. Projekt wizytówki to 199 zł z dwiema rundami poprawek."
+                        lead={`Wybierz, co masz. Projekt zostaje u Ciebie, więc kolejny dodruk płacisz już jak za sam druk. Wizytówki laminuję dwustronnie: brzegi się nie strzępią, a kolory nie ścierają się w portfelu. Projekt wizytówki to ${CARD.fee} zł z dwiema rundami poprawek.`}
                     />
                     <AnimatedSection className="mb-6">
                         <PrintModeSwitch rows={rows} />
@@ -283,8 +285,8 @@ export default function PricingPage() {
                     <div className="bg-[#ffeb52] text-[#1c1b17] rounded-2xl p-5 flex items-start gap-4">
                         <Tag size={22} className="shrink-0 mt-0.5" aria-hidden />
                         <div>
-                            <p className="font-bold text-base leading-snug">Zamów 2 lub więcej produktów, a każdy kolejny będzie 15% taniej.</p>
-                            <p className="font-medium text-sm mt-1 opacity-80">Nie łączy się z pakietami. Projekty spójne wizualnie, druk w jednej partii, jeden kontakt.</p>
+                            <p className="font-bold text-base leading-snug">Przy zamówieniu od {NEXT_PRINT_DISCOUNT_FROM_GROSZE / 100} zł każdy kolejny produkt druku jest {NEXT_PRINT_DISCOUNT_PERCENT}% taniej.</p>
+                            <p className="font-medium text-sm mt-1 opacity-80">Najdroższy druk jest w pełnej cenie. Rabat nie łączy się z pakietami. Projekty spójne wizualnie, druk w jednej partii, jeden kontakt.</p>
                         </div>
                     </div>
                 </AnimatedSection>
