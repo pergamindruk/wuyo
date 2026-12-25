@@ -15,7 +15,7 @@ async function loadOverrides(): Promise<Map<string, Override['after']>> {
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY
     if (!url || !key) return new Map()
     try {
-        const res = await fetch(`${url}/rest/v1/seo_changes?select=path,after&status=in.(aktywna,utrzymana)&kind=eq.meta`, {
+        const res = await fetch(`${url}/rest/v1/seo_changes?select=path,after&status=in.(aktywna,utrzymana)&kind=eq.meta&order=path`, {
             headers: { apikey: key, Authorization: `Bearer ${key}` },
             next: { tags: [SEO_TAG], revalidate: 86_400 },
             signal: AbortSignal.timeout(3_000),
