@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { useMountTransition } from "@/lib/useMountTransition";
 import { Odslona } from "@/components/Odslona";
 import { X, ExternalLink, Maximize2, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
-import { TABS, projects as projectsPl, categoryLabel, localizeProject, tabLabel, type Project } from "@/lib/projects";
+import { TABS, projects as projectsPl, categoryLabel, localizeProject, projectService, tabLabel, type Project } from "@/lib/projects";
 import type { Locale } from "@/lib/i18n";
 
 const T = {
@@ -228,6 +229,7 @@ export function PortfolioGallery({
                         const szeroki = index === 0;
                         const prawy = !szeroki && (index - 1) % 2 === 1;
                         const [branza] = (project.desc ?? "").split(" · ");
+                        const usluga = projectService(project.id, locale);
                         const nr = String(index + 1).padStart(2, "0");
                         return (
                             <div
@@ -287,6 +289,11 @@ export function PortfolioGallery({
                                             </span>
                                         </div>
                                     </button>
+                                    {usluga && (
+                                        <Link href={usluga.href} className="mt-3 inline-flex min-h-[44px] items-center px-1 text-sm font-semibold text-white/80 underline decoration-gold/60 underline-offset-4 hover:text-gold">
+                                            {usluga.label}
+                                        </Link>
+                                    )}
                                 </Odslona>
                             </div>
                         );

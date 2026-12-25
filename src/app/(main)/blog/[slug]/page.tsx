@@ -9,7 +9,7 @@ import { alternatesForPaths } from "@/lib/i18n";
 import { mdxComponents } from "@/components/blog/MDXComponents";
 import type { Metadata } from "next";
 import remarkGfm from "remark-gfm";
-import { BUSINESS_REF, PERSON_REF } from "@/lib/business-schema";
+import { BUSINESS_REF, PERSON_NAME, PERSON_REF } from "@/lib/business-schema";
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 
 function formatDate(date: string): string {
@@ -140,6 +140,8 @@ export default async function ArticlePage({ params }: Props) {
                     </Link>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-6">
                         <span className="eyebrow text-xs">{post.category}</span>
+                        <span className="text-white/20" aria-hidden="true">·</span>
+                        <Link href="/o-mnie" rel="author" className="text-white/80 text-xs underline underline-offset-4 hover:text-gold">{PERSON_NAME}</Link>
                         <span className="text-white/20" aria-hidden="true">·</span>
                         <span className="text-white/60 text-xs">{post.readTime} czytania</span>
                         <span className="text-white/20" aria-hidden="true">·</span>

@@ -1694,6 +1694,18 @@ body {
   animation-play-state: paused !important;
 }
 
+/* Bezpiecznik dla „ogranicz ruch”: każda animacja od razu pokazuje stan końcowy, żadna się nie zapętla.
+   Wyjątek: kółko wysyłania, bo mówi, że coś się dzieje. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.animate-spin),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 /* Nitki WebGL w hero wchodzą łagodnie, bo startują po pierwszym ruchu myszką. */
 .nitki-wejscie { animation: nitki-wejscie 1.2s ease-out both; }
 @keyframes nitki-wejscie { from { opacity: 0; } to { opacity: 1; } }

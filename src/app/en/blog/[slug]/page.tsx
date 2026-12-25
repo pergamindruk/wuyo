@@ -9,6 +9,7 @@ import { getAllSlugs, getPost, getRelatedPosts, extractFaq } from "@/lib/blog";
 import { mdxComponents } from "@/components/blog/MDXComponents";
 import { BUSINESS_ID, BUSINESS_NAME } from "@/lib/business-schema";
 import { alternatesForPaths, route } from "@/lib/i18n";
+import { PERSON_NAME } from "@/lib/business-schema";
 
 // Angielskie wpisy z src/content/blog-en. Każdy ma translationOf = slug polskiego
 // oryginału, z tego są pary hreflang (i przełącznik języka bierze je z <head>).
@@ -110,8 +111,10 @@ export default async function ArticleEnPage({ params }: Props) {
                     <Link href={BLOG} className="inline-flex items-center gap-2 text-white/60 hover:text-gold transition-colors text-sm mb-8">
                         <ArrowLeft size={14} aria-hidden="true" /> Back to blog
                     </Link>
-                    <div className="flex items-center gap-3 mb-6">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-6">
                         <span className="eyebrow text-xs">{post.category}</span>
+                        <span className="text-white/20" aria-hidden="true">·</span>
+                        <Link href={route("about", "en")} rel="author" className="text-white/80 text-xs underline underline-offset-4 hover:text-gold">{PERSON_NAME}</Link>
                         <span className="text-white/20" aria-hidden="true">·</span>
                         <span className="text-white/60 text-xs">{post.readTime} read</span>
                         <span className="text-white/20" aria-hidden="true">·</span>

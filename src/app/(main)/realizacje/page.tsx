@@ -5,6 +5,9 @@ import { ArrowLeft } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 import { projects } from "@/lib/projects";
+import { staticGoogleReviews } from "@/data/google-reviews-static";
+import { odmienOpinie } from "@/lib/polish-format";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { portfolioCollectionSchema } from "@/lib/portfolio-schema";
 import { alternatesFor } from "@/lib/i18n";
 
@@ -31,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const portfolioSchema = portfolioCollectionSchema(projects);
 
 const stats = [
-    { value: "5,0", label: "ocena w Google" },
+    { value: staticGoogleReviews.rating.toFixed(1).replace(".", ","), label: `ocena w Google, ${staticGoogleReviews.total} ${odmienOpinie(staticGoogleReviews.total)}` },
     { value: "24h", label: "na wycenę" },
     { value: "100%", label: "praw do projektu dla Ciebie" },
 ];
@@ -66,7 +69,7 @@ export default function RealizacjePage() {
                             Realizacje
                         </h1>
                         <p className="text-white/60 text-lg max-w-2xl leading-relaxed mb-12">
-                            Każda karta to prawdziwe zlecenie: co klient zamówił i co dostał. Wybierz kategorię i kliknij, żeby zobaczyć szczegóły.
+                            Każda karta to prawdziwe zlecenie: co klient zamówił i co dostał. Kliknij, żeby zobaczyć więcej zdjęć. Pod kartą jest link do usługi z dzisiejszą ceną.
                         </p>
 
                         {/* Statystyki */}
@@ -89,6 +92,8 @@ export default function RealizacjePage() {
 
             {/* ── Galeria – wszystkie projekty od razu ── */}
             <PortfolioGallery initialVisible={projects.length} hideHeader naPierwszymEkranie />
+
+            <TestimonialsSection />
 
             {/* ── CTA ── */}
             <section className="py-24 px-6 md:px-12">

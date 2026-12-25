@@ -10,6 +10,50 @@ export type Project = {
     cardObjectPosition?: string;
 };
 
+type ServiceLink = { pl: { href: string; label: string }; en: { href: string; label: string } };
+
+const SERVICES = {
+    wizytowki: {
+        pl: { href: "/wizytowki-laminowane", label: "Wizytówki od 99 zł za 50 sztuk" },
+        en: { href: "/en/printing", label: "Business cards from 99 PLN for 50 pcs" },
+    },
+    naklejki: {
+        pl: { href: "/druk", label: "Naklejki i etykiety od 119 zł za 50 sztuk" },
+        en: { href: "/en/printing", label: "Stickers and labels from 119 PLN for 50 pcs" },
+    },
+    druk: {
+        pl: { href: "/druk", label: "Druk od 50 sztuk, z projektem albo z pliku" },
+        en: { href: "/en/printing", label: "Print from 50 pcs, with design or from your file" },
+    },
+    baner: {
+        pl: { href: "/banery-rzeszow", label: "Projekt baneru od 439 zł" },
+        en: { href: "/en/printing", label: "Banner design from 439 PLN" },
+    },
+    logo: {
+        pl: { href: "/logo", label: "Logo od 1 299 zł" },
+        en: { href: "/en/logo-design", label: "Logo from 1,299 PLN" },
+    },
+    www: {
+        pl: { href: "/strony-www", label: "Strona od 2 699 zł" },
+        en: { href: "/en/websites", label: "Website from 2,699 PLN" },
+    },
+    odziez: {
+        pl: { href: "/odziez", label: "Koszulka z nadrukiem od 1 sztuki, 99 zł" },
+        en: { href: "/en/apparel-printing", label: "Printed T-shirt from 1 piece, 99 PLN" },
+    },
+} as const satisfies Record<string, ServiceLink>;
+
+/** Usługa pod kartą realizacji: dzisiejsza cena z cennika, a nie cena tamtego zlecenia. */
+const PROJECT_SERVICE: Record<number, keyof typeof SERVICES> = {
+    1: "naklejki", 2: "wizytowki", 3: "logo", 4: "logo", 6: "odziez", 7: "wizytowki", 8: "www", 10: "wizytowki",
+    11: "naklejki", 12: "druk", 13: "baner", 14: "druk", 15: "wizytowki", 16: "logo", 17: "baner",
+};
+
+export function projectService(id: number, locale: "pl" | "en") {
+    const key = PROJECT_SERVICE[id];
+    return key ? SERVICES[key][locale] : null;
+}
+
 export const TABS = [
     { id: "Wszystkie", label: "Wszystkie" },
     { id: "Logotypy/Branding", label: "Grafika i logo" },

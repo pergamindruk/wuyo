@@ -92,7 +92,6 @@ export function HeroProducts() {
                                     width={it.w}
                                     height={it.h}
                                     sizes={`${Math.round(it.width * 7.4 * 1.15)}px`}
-                                    quality={90}
                                     className="h-auto w-full drop-shadow-[0_20px_22px_rgba(0,0,0,0.55)]"
                                 />
                                 {it.shine && (

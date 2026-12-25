@@ -97,40 +97,6 @@ const faqs = [
     },
 ];
 
-// Co robię dla firm z Rzeszowa: treść do czytania, z linkami do podstron usług.
-const localOffer = [
-    {
-        title: "Logo i identyfikacja",
-        text: "Logo od 1 299 zł, zaprojektowane od zera. Dostajesz pliki do drukarni, na stronę i do mediów społecznościowych oraz prawa autorskie. Termin potwierdzam po uzgodnieniu zakresu prac.",
-        href: "/logo",
-        link: "Projektowanie logo",
-    },
-    {
-        title: "Strony internetowe",
-        text: "Strona jednostronicowa od 2 699 zł, strona do 5 podstron 3 999 zł. Piszę ją od zera albo robię na WordPressie, jeśli chcesz sam zmieniać treść. Domena i serwer na pierwszy rok są w cenie.",
-        href: "/strony-www",
-        link: "Strony internetowe",
-    },
-    {
-        title: "Druk w Rzeszowie",
-        text: "Wizytówki, ulotki, naklejki i vouchery drukuję u siebie, od 50 sztuk. 50 wizytówek laminowanych z Twojego pliku kosztuje 99 zł, pakiet 100 sztuk z projektem 299 zł. Wydruki odbierasz osobiście w Rzeszowie albo dostajesz kurierem.",
-        href: "/druk-rzeszow",
-        link: "Druk w Rzeszowie",
-    },
-    {
-        title: "Odzież z nadrukiem DTF",
-        text: "Koszulki i bluzy z logo dla ekipy, na event albo do sprzedaży. Nadruk w pełnym kolorze, bez minimum. Jedna koszulka z nadrukiem kosztuje 99 zł, przy 20 sztukach 60 zł za sztukę.",
-        href: "/odziez",
-        link: "Nadruki na odzieży",
-    },
-    {
-        title: "Banery, roll-upy i szyldy",
-        text: "Projektuję baner, roll-up albo szyld i przygotowuję plik, który przyjmie każda drukarnia wielkoformatowa. Projekt baneru od 439 zł, roll-up 409 zł. Drukarnię wybierasz sam i płacisz jej bezpośrednio.",
-        href: "/banery-rzeszow",
-        link: "Banery w Rzeszowie",
-    },
-];
-
 // Współpraca na miejscu: kroki zgodne z procesem studia (wycena, zaliczka 50%, poprawki, odbiór).
 const localSteps = [
     { title: "Rozmowa", desc: "Dzwonisz, piszesz na WhatsApp albo mailem. Jesteś z Rzeszowa i wolisz porozmawiać na żywo? Umówimy się na spotkanie." },
@@ -188,7 +154,7 @@ const services = [
         title: "Druk i papeteria",
         price: "od 99 zł",
         desc: "Małe nakłady drukuję u siebie, od 50 sztuk. Wizytówki zawsze laminuję dwustronnie.",
-        href: "/druk",
+        href: "/druk-rzeszow",
         items: ["Wizytówki, ulotki, vouchery, naklejki", "Projekt + druk w jednym miejscu", "Małe nakłady, od 50 sztuk", "Termin potwierdzam przy zamówieniu"],
     },
     {
@@ -313,30 +279,6 @@ export default function GrafikRzeszowPage() {
                                     <Link href={s.href} className="mt-4 inline-flex items-center gap-1.5 text-gold text-xs font-bold hover:gap-2.5 transition-all">
                                         {s.link} <ArrowRight size={12} />
                                     </Link>
-                                </div>
-                            </AnimatedSection>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ── CO ROBIĘ DLA FIRM Z RZESZOWA ── */}
-            <section className="py-20 px-6 md:px-12">
-                <div className="max-w-4xl mx-auto">
-                    <AnimatedSection className="text-center mb-12">
-                        <p className="eyebrow mb-4">Grafik w Rzeszowie</p>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white">Co robię dla firm z Rzeszowa</h2>
-                        <p className="text-white/50 max-w-2xl mx-auto mt-4">Pięć rzeczy, które możesz u mnie zamówić. Ceny to kwoty do zapłaty, takie same dla firm z Rzeszowa i z reszty Polski.</p>
-                    </AnimatedSection>
-                    <div className="space-y-4">
-                        {localOffer.map((item, i) => (
-                            <AnimatedSection key={item.href} delay={i * 0.05}>
-                                <div className="glass-card p-6">
-                                    <h3 className="font-bold text-white mb-2">{item.title}</h3>
-                                    <p className="text-white/60 text-sm leading-relaxed">
-                                        {item.text}{" "}
-                                        <Link href={item.href} className="text-gold hover:underline whitespace-nowrap">{item.link} →</Link>
-                                    </p>
                                 </div>
                             </AnimatedSection>
                         ))}

@@ -20,7 +20,6 @@ export function SectionVisual({ parts, tall = false }: { parts: VisualPart[]; ta
                             width={p.w}
                             height={p.h}
                             sizes="(min-width: 1024px) 300px, 60vw"
-                            quality={90}
                             className="h-full w-auto max-w-none drop-shadow-[0_16px_18px_rgba(0,0,0,0.55)] transition-transform duration-500 group-hover:scale-105"
                         />
                     </div>
