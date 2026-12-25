@@ -73,7 +73,7 @@ export const PRINT_PRODUCTS: PrintProductData[] = [
             { qty: "50 szt.", price: "99 zł", priceNum: 99, byFinish: softTouch(129) },
             { qty: "100 szt.", price: "139 zł", priceNum: 139, designFee: 160, byFinish: softTouch(179) },
             // Materiał to ok. 0,90 zł/szt. i nie tanieje z nakładem, więc od 500 szt. jest wycena zamiast stałej ceny.
-            { qty: "200 szt.", price: "189 zł", priceNum: 189, byFinish: softTouch(249) },
+            { qty: "200 szt.", price: "239 zł", priceNum: 239, byFinish: softTouch(299) },
             { qty: "500+ szt.", price: "wycena indywidualna", priceNum: 0 },
         ],
     },

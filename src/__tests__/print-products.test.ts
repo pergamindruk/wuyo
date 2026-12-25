@@ -13,17 +13,17 @@ describe("cennik wizytówek", () => {
     });
 
     it.each(["mat", "błysk"])("laminat %s: sam druk i z projektem", (finish) => {
-        expect(prices(false, finish)).toEqual([99, 139, 189, 0]);
-        expect(prices(true, finish)).toEqual([298, 299, 388, 0]);
+        expect(prices(false, finish)).toEqual([99, 139, 239, 0]);
+        expect(prices(true, finish)).toEqual([298, 299, 438, 0]);
     });
 
     it("soft-touch jest droższy, a projekt kosztuje 199 zł", () => {
-        expect(prices(false, "soft-touch")).toEqual([129, 179, 249, 0]);
-        expect(prices(true, "soft-touch")).toEqual([328, 378, 448, 0]);
+        expect(prices(false, "soft-touch")).toEqual([129, 179, 299, 0]);
+        expect(prices(true, "soft-touch")).toEqual([328, 378, 498, 0]);
     });
 
     it("serwer liczy pozycję z koszyka według laminatu", () => {
-        expect(pricedLine({ productId: "wizytowki", qty: "200 szt.", withDesign: true, finish: "soft-touch" })).toMatchObject({ priceNum: 448, designNum: 199 });
+        expect(pricedLine({ productId: "wizytowki", qty: "200 szt.", withDesign: true, finish: "soft-touch" })).toMatchObject({ priceNum: 498, designNum: 199 });
     });
 
     it("stary nakład spoza cennika odpada", () => {

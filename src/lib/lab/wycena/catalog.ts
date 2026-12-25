@@ -92,16 +92,16 @@ const ROWS: Row[] = [
     ['sklad-baner', 'projekt', 'Skład baneru z materiałów klienta', 'szt.', 250, 2],
 
     // 2.x Druk (sam druk z gotowego pliku). Materiał: notatka z CENNIK.md 2.1, ok. 0,90 zł/szt.
-    // Wizytówki (25.12.2026): netto dobrane tak, żeby koncowa() dała 99/139/189, soft-touch 129/179/249.
+    // Wizytówki (25.12.2026): netto dobrane tak, żeby koncowa() dała 99/139/239, soft-touch 129/179/299.
     // Od 500 szt. na stronie jest wycena indywidualna. Tu punkt wyjścia: materiał 0,90 zł/szt. plus robocizna.
     ['d-wiz-50', 'druk', 'Wizytówki 50 szt. mat/błysk (druk)', 'nakład', 80, 0.5, { koszt: [{ key: 'druk_wizytowka', ile: 50 }] }],
     ['d-wiz-100', 'druk', 'Wizytówki 100 szt. mat/błysk (druk)', 'nakład', 113, 0.7, { koszt: [{ key: 'druk_wizytowka', ile: 100 }] }],
-    ['d-wiz-200', 'druk', 'Wizytówki 200 szt. mat/błysk (druk)', 'nakład', 153, 0.9, { koszt: [{ key: 'druk_wizytowka', ile: 200 }] }],
+    ['d-wiz-200', 'druk', 'Wizytówki 200 szt. mat/błysk (druk)', 'nakład', 194, 0.9, { koszt: [{ key: 'druk_wizytowka', ile: 200 }] }],
     ['d-wiz-500', 'druk', 'Wizytówki 500 szt. mat/błysk (druk)', 'nakład', 530, 1.7, { koszt: [{ key: 'druk_wizytowka', ile: 500 }] }],
     ['d-wiz-1000', 'druk', 'Wizytówki 1000 szt. mat/błysk (druk)', 'nakład', 1000, 3, { koszt: [{ key: 'druk_wizytowka', ile: 1000 }] }],
     ['d-wiz-st-50', 'druk', 'Wizytówki 50 szt. soft-touch (druk)', 'nakład', 104, 0.5, { koszt: [{ key: 'druk_wizytowka', ile: 50 }] }],
     ['d-wiz-st-100', 'druk', 'Wizytówki 100 szt. soft-touch (druk)', 'nakład', 145, 0.7, { koszt: [{ key: 'druk_wizytowka', ile: 100 }] }],
-    ['d-wiz-st-200', 'druk', 'Wizytówki 200 szt. soft-touch (druk)', 'nakład', 202, 0.9, { koszt: [{ key: 'druk_wizytowka', ile: 200 }] }],
+    ['d-wiz-st-200', 'druk', 'Wizytówki 200 szt. soft-touch (druk)', 'nakład', 243, 0.9, { koszt: [{ key: 'druk_wizytowka', ile: 200 }] }],
     ['d-wiz-st-500', 'druk', 'Wizytówki 500 szt. soft-touch (druk)', 'nakład', 580, 1.7, { koszt: [{ key: 'druk_wizytowka', ile: 500 }] }],
     ['d-wiz-st-1000', 'druk', 'Wizytówki 1000 szt. soft-touch (druk)', 'nakład', 1080, 3, { koszt: [{ key: 'druk_wizytowka', ile: 1000 }] }],
     ['d-ul-50', 'druk', 'Ulotki A5 50 szt. (druk)', 'nakład', 119, 0.5, { koszt: [{ key: 'druk_ulotka_a5', ile: 50 }] }],
