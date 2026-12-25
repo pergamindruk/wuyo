@@ -298,7 +298,7 @@ export default function DrukPage() {
             <PageFaq items={faqs} title="Pytania o projekt i druk" />
 
             <p className="px-6 pt-4 pb-2 text-center text-sm text-white/70">
-                Ceny wszystkich nakładów:{" "}
+                Same wizytówki: <Link href="/wizytowki-laminowane" className="text-gold font-bold underline underline-offset-4">laminaty i cennik nakładów</Link>. Reszta druku:{" "}
                 <Link href="/cennik#druk" className="text-gold font-bold underline underline-offset-4">cennik druku</Link>
             </p>
             <Suspense fallback={null}>

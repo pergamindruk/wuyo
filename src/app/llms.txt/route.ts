@@ -16,6 +16,7 @@ Kontakt: kontakt@wuyo.pl, +48 725 182 053. Pracownia za Rzeszowem, spotkania i o
 - [Druk](https://wuyo.pl/druk): wizytówki laminowane 50 szt. z gotowego pliku od 99 zł, 100 szt. z projektem 299 zł, wysyłka w całej Polsce.
 - [Odzież z nadrukiem](https://wuyo.pl/odziez): DTF od 1 sztuki, personalizacja, haft.
 - [Kalkulator cen](https://wuyo.pl/kalkulator)
+- [Wizytówki laminowane](https://wuyo.pl/wizytowki-laminowane)
 
 ## Lokalnie, Rzeszów
 

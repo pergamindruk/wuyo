@@ -59,7 +59,7 @@ const CO_NAPISAC = [
     "Co zamawiasz: koszulki, wizytówki, logo, stronę albo coś innego.",
     "Ile sztuk albo jaki zakres: nakład, rozmiary, liczba podstron.",
     "Na kiedy potrzebujesz gotowej rzeczy.",
-    "Czy masz plik, logo albo zdjęcie wzoru. Możesz wysłać je od razu na WhatsApp.",
+    "Czy masz plik, logo albo zdjęcie wzoru. Dołączysz je w formularzu niżej albo wyślesz na WhatsApp.",
 ];
 
 const USLUGI = [
@@ -146,7 +146,7 @@ export default function KontaktPage() {
             </section>
             <DeliveryPayment className="px-6 md:px-12 pb-12" />
             <Suspense fallback={null}>
-                <ContactBrief />
+                <ContactBrief order />
             </Suspense>
         </>
     );

@@ -217,7 +217,7 @@ export default function PricingPage() {
                     />
                     <AnimatedSection className="mb-6">
                         <PrintModeSwitch rows={rows} />
-                        <p className="text-white/60 text-xs mt-3">Plakaty A4 od 39 zł/szt., A3 od 49 zł/szt. Większe nakłady wyceniam po jednej wiadomości.</p>
+                        <p className="text-white/60 text-xs mt-3">Plakaty A4 od 39 zł/szt., A3 od 49 zł/szt. Większe nakłady wyceniam po jednej wiadomości. Laminaty porównasz na stronie <Link href="/wizytowki-laminowane" className="text-gold underline underline-offset-4">wizytówki laminowane</Link>.</p>
                     </AnimatedSection>
                     {FINISHING_AVAILABLE && (
                         <AnimatedSection className="mb-6">

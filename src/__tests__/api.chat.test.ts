@@ -251,6 +251,15 @@ describe("/api/brief", () => {
         );
     });
 
+    it("TC-3b formularz z /kontakt: usługa, nakład, termin i telefon trafiają do bazy, zły telefon i obca ścieżka pliku odpadają", async () => {
+        const brief = { path: "quick", name: "Ola", email: "ola@test.pl", quickMessage: "Wizytówki", service: "druk", quantity: "100 sztuk", deadline: "do piątku", phone: "600 100 200" };
+        expect((await POST(makeReq(brief, "/api/brief"))).status).toBe(200);
+        const details = mockInsert.mock.calls.at(-1)?.[0][0].details as string;
+        for (const s of ["Usługa: Wizytówki, ulotki i inny druk", "Nakład albo zakres: 100 sztuk", "Na kiedy: do piątku", "Telefon: "]) expect(details).toContain(s);
+        expect((await POST(makeReq({ ...brief, phone: "123" }, "/api/brief"))).status).toBe(400);
+        expect((await POST(makeReq({ ...brief, files: [{ path: "../cudze/plik.pdf", name: "a.pdf" }] }, "/api/brief"))).status).toBe(400);
+    });
+
     it("TC-4 zwraca 429 gdy rate limit przekroczony", async () => {
         const { rateLimit } = await import("@/lib/rate-limit");
         vi.mocked(rateLimit).mockResolvedValueOnce(false);

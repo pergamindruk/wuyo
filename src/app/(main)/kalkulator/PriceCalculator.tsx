@@ -221,7 +221,7 @@ export function PriceCalculator({ locale = "pl" }: { locale?: Locale }) {
         }
     }
 
-    const query = sel.service ? `?usluga=${encodeURIComponent(t.services[sel.service][0])}&opis=${encodeURIComponent(summary())}` : "";
+    const query = sel.service ? `?usluga=${sel.service}&opis=${encodeURIComponent(summary())}` : "";
     const formHref = locale === "pl" ? `/kontakt${query}#kontakt` : `${route("home", locale)}${query}#kontakt`;
     const inCart = locale === "pl" && withPrint && sel.timeline === "standard";
 

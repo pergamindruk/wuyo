@@ -5,6 +5,9 @@ import { shopDemo } from "@/lib/shop/config";
 import { rateLimit, getClientIp, LIMITS } from "@/lib/rate-limit";
 import { escapeHtml, isValidEmail, isHoneypotTripped, normalizeEmail } from "@/lib/sanitize";
 import { sourceForVisitor, visitorId } from "@/lib/visitor";
+import { BRIEF_SERVICES, isBriefService } from "@/data/brief-services";
+import { isValidPhone, normalizePhone } from "@/lib/print-order";
+import { resolveFiles, type OrderFile } from "@/lib/order-server";
 import { BRIEF_MARKETING_CONSENT, type ConsentLocale } from "@/data/marketing-consent";
 
 // Technical update to trigger Vercel redeploy with new Env Vars
@@ -22,6 +25,12 @@ interface BriefData {
     name?: string;
     email?: string;
     note?: string;
+    /** Pola z formularza na /kontakt. Przychodzą z sieci, więc sprawdza je readOrder. */
+    service?: unknown;
+    quantity?: unknown;
+    deadline?: unknown;
+    phone?: unknown;
+    files?: unknown;
     budget?: string;
     hp?: string; // honeypot — puste pole niewidoczne dla ludzi
     /** Osobne, nieobowiązkowe pole wyboru. Tylko dosłowne true oznacza zgodę. */
@@ -41,6 +50,19 @@ function readConsent(d: BriefData): MarketingConsent {
 
 function consentLine(c: MarketingConsent): string {
     return c.given ? ` | Zgoda na maile z poradami i ofertami: TAK (${c.at}): „${c.text}”` : "";
+}
+
+const shortText = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, 100) : "");
+
+/** Usługa, nakład, termin i telefon jako wiersze do maila i bazy. Puste pola odpadają. */
+function orderRows(d: BriefData): [string, string][] {
+    const rows: [string, string][] = [
+        ["Usługa", isBriefService(d.service) ? BRIEF_SERVICES[d.service] : ""],
+        ["Nakład albo zakres", shortText(d.quantity)],
+        ["Na kiedy", shortText(d.deadline)],
+        ["Telefon", isValidPhone(d.phone) ? normalizePhone(d.phone as string) : ""],
+    ];
+    return rows.filter(([, v]) => v);
 }
 
 const siteTypeLabel: Record<string, string> = {
@@ -80,7 +102,7 @@ function pathRows(d: BriefData): [string, string][] {
         ];
     }
     if (d.path === "quick") {
-        return [["Wiadomość", d.quickMessage ?? "—"]];
+        return [["Wiadomość", d.quickMessage ?? "—"], ...orderRows(d)];
     }
     return [];
 }
@@ -89,19 +111,19 @@ function pathRows(d: BriefData): [string, string][] {
 // jest jedyną kopią, więc musi zawierać to, co klient faktycznie napisał.
 const DETAILS_MAX = 2000;
 
-function buildDetails(d: BriefData, consent: MarketingConsent): string {
+function buildDetails(d: BriefData, consent: MarketingConsent, files: OrderFile[]): string {
     // String(): dane przychodzą z sieci, typ z interfejsu nie jest gwarancją.
     const extra = pathRows(d)
         .map(([k, v]): [string, string] => [k, String(v ?? "").trim()])
         .filter(([, v]) => v && v !== "—")
         .map(([k, v]) => ` | ${k}: ${v}`)
-        .join("");
+        .join("") + (files.length ? ` | Pliki: ${files.map((f) => `${f.name} (${f.path})`).join(", ")}` : "");
     // Dowód zgody na końcu i nigdy nie ucinany: przycinamy treść, nie zgodę.
     const zgoda = consentLine(consent);
     return `Budżet: ${d.budget || 'Brak'}. Notatka: ${d.note || 'Brak'}${extra}`.slice(0, DETAILS_MAX - zgoda.length) + zgoda;
 }
 
-function buildHtml(d: BriefData, consent: MarketingConsent): string {
+function buildHtml(d: BriefData, consent: MarketingConsent, files: OrderFile[]): string {
     const rows = pathRows(d);
 
     rows.push(["Budżet orientacyjny", d.budget ?? "Nie podano"]);
@@ -136,6 +158,7 @@ function buildHtml(d: BriefData, consent: MarketingConsent): string {
                 <table style="width:100%; border-collapse:collapse; border-radius:8px; overflow:hidden;">
                     ${tableRows}
                 </table>
+                ${files.length ? `<p style="color:#aaa; font-size:14px;">Pliki (linki ważne 7 dni):<br/>${files.map((f) => `<a href="${escapeHtml(f.url)}" style="color:#FFD700;">${escapeHtml(f.name)}</a>`).join("<br/>")}</p>` : ""}
             </div>
             <div style="padding: 20px 40px; border-top: 1px solid #2a2a2a; text-align: center;">
                 <p style="color:#444; font-size:11px; margin:0;">Brief wysłany przez formularz na wuyo.pl &nbsp;·&nbsp; ${new Date().toLocaleString("pl-PL")}</p>
@@ -270,6 +293,12 @@ export async function POST(req: NextRequest) {
         }
         // Klienci wklejają adresy ze spacją na końcu albo wielkimi literami.
         data.email = normalizeEmail(data.email);
+        if (shortText(data.phone) && !isValidPhone(data.phone)) {
+            return NextResponse.json({ error: "Sprawdź numer telefonu, np. 600 100 200." }, { status: 400 });
+        }
+        const resolved = await resolveFiles(supabase, data.files);
+        if ("error" in resolved) return NextResponse.json({ error: resolved.error }, { status: 400 });
+        const { files } = resolved;
         const consent = readConsent(data);
 
         const typeLabel: Record<string, string> = {
@@ -287,7 +316,7 @@ export async function POST(req: NextRequest) {
                         name: data.name,
                         email: data.email,
                         type: typeLabel[data.path] || data.path,
-                        details: buildDetails(data, consent),
+                        details: buildDetails(data, consent, files),
                         visitor,
                         source: await sourceForVisitor(supabase, visitor),
                     }]);
@@ -309,7 +338,7 @@ export async function POST(req: NextRequest) {
             to: TO_MATEUSZ,
             replyTo: data.email,
             subject: `📋 Nowy Brief: ${pathNames[data.path] ?? data.path} — ${data.name}`,
-            html: buildHtml(data, consent),
+            html: buildHtml(data, consent, files),
         }, "brief-powiadomienie", data.name);
 
         // Powiadomienie już doszło, więc zgłoszenie jest przyjęte. Błąd potwierdzenia

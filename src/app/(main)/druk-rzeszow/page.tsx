@@ -12,8 +12,8 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
-    title: "Wizytówki laminowane Rzeszów: odbiór osobisty, od 99 zł",
-    description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Odbiór w Rzeszowie po umówieniu albo kurier.",
+    title: "Druk Rzeszów: ulotki, vouchery, naklejki od 50 sztuk",
+    description: "Mały druk w Rzeszowie od 50 sztuk: ulotki od 149 zł, vouchery od 139 zł, naklejki od 119 zł, wizytówki od 99 zł. Odbiór po umówieniu albo wysyłka.",
     keywords: [
         "druk wizytówek Rzeszów",
         "druk ulotek Rzeszów",
@@ -27,15 +27,15 @@ const metadata: Metadata = {
     openGraph: {
         locale: "pl_PL",
         siteName: "WUYO",
-        title: "Wizytówki laminowane Rzeszów: odbiór osobisty, od 99 zł | WUYO",
-        description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Odbiór w Rzeszowie po umówieniu albo kurier.",
+        title: "Druk Rzeszów: ulotki, vouchery, naklejki od 50 sztuk | WUYO",
+        description: "Mały druk w Rzeszowie od 50 sztuk: ulotki od 149 zł, vouchery od 139 zł, naklejki od 119 zł, wizytówki od 99 zł. Odbiór po umówieniu albo wysyłka.",
         url: "https://wuyo.pl/druk-rzeszow",
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Wizytówki laminowane Rzeszów: odbiór osobisty, od 99 zł | WUYO",
-        description: "Wizytówki laminowane dwustronnie od 99 zł za 50 sztuk, pakiet 100 sztuk z projektem 299 zł. Odbiór w Rzeszowie po umówieniu albo kurier.",
+        title: "Druk Rzeszów: ulotki, vouchery, naklejki od 50 sztuk | WUYO",
+        description: "Mały druk w Rzeszowie od 50 sztuk: ulotki od 149 zł, vouchery od 139 zł, naklejki od 119 zł, wizytówki od 99 zł. Odbiór po umówieniu albo wysyłka.",
     },
     alternates: alternatesFor("printRzeszow", "pl"),
 };
@@ -190,6 +190,8 @@ export default function DrukRzeszowPage() {
                         ))}
                     </div>
                     <p className="text-center text-white/55 text-sm mt-10">
+                        Wszystkie nakłady i laminaty wizytówek znajdziesz na stronie{" "}
+                        <Link href="/wizytowki-laminowane" className="text-gold hover:underline">wizytówki laminowane</Link>.
                         Potrzebujesz też koszulek albo bluz z logo? Robię{" "}
                         <Link href="/odziez" className="text-gold hover:underline">
                             nadruki na koszulki w Rzeszowie

@@ -9,6 +9,9 @@ import { usePathname } from "next/navigation";
 import { localeFromPath, route } from "@/lib/i18n";
 import Link from "next/link";
 import { BRIEF_MARKETING_CONSENT } from "@/data/marketing-consent";
+import { BriefOrderFields, type OrderFields } from "@/components/BriefOrderFields";
+import { isBriefService } from "@/data/brief-services";
+import { isValidPhone } from "@/lib/print-order";
 
 /* ─ Linki kontaktowe ─ */
 const WA_LINK = "https://wa.me/48725182053";
@@ -72,7 +75,7 @@ const T = {
         audience: ["Women 25–45", "Men 25–45", "Businesses (B2B)", "Local (food, services)", "Premium clients", "Young / Gen Z"],
         errName: "Please enter your name", errEmail: "Please enter your email", errEmailBad: "That email address doesn't look right", errMsg: "Leave a short message",
         errNetwork: "Something went wrong while sending. Please email me directly at kontakt@wuyo.pl 😅",
-        sentTitle: "Message sent! 🎉", sentA: "I'll reply to", sentB: "usually within a few hours.",
+        sentTitle: "Message sent! 🎉", sentA: "I'll reply to", sentB: "usually within 24 hours on working days.",
         eyebrow: "Send a brief", h2: "Tell me what you need",
         lead: "Pick what interests you and send it. I'll reply with questions or a quote. Feel free to write in English.",
         szybko: "Prefer something quicker?", typBriefu: "Brief type",
@@ -107,12 +110,15 @@ const T = {
 /** Komunikat z serwera, który klient może przeczytać i poprawić. */
 class BriefError extends Error {}
 
-export function ContactBrief() {
+/** order: dodatkowe pola (usługa, nakład, termin, telefon, plik) w zakładce „Wiadomość”. Tylko polskie /kontakt. */
+export function ContactBrief({ order = false }: { order?: boolean }) {
     const locale = localeFromPath(usePathname());
     const t = T[locale];
     const audienceOptions = t.audience;
     const [path, setPath] = useState<Path>("quick");
     const [data, setData] = useState<BriefData>({ path: "quick", audience: [] });
+    const [orderData, setOrderData] = useState<OrderFields>({ files: [] });
+    const [uploading, setUploading] = useState(false);
     const [honeypot, setHoneypot] = useState("");
     const [submitted, setSubmitted] = useState(false);
     const [sending, setSending] = useState(false);
@@ -126,7 +132,7 @@ export function ContactBrief() {
             window.setTimeout(() => setSkopiowano(false), 2000);
         }).catch(() => {});
     };
-    const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+    const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; message?: string; phone?: string }>({});
 
     const searchParams = useSearchParams();
     const router = useRouter();
@@ -154,6 +160,15 @@ export function ContactBrief() {
             router.replace(`${route("home", locale)}#kontakt`, { scroll: false });
         }
     }, [searchParams]);
+
+    // Link z kalkulatora: ?usluga=druk&opis=... Wypełnia wiadomość tym, co klient policzył.
+    useEffect(() => {
+        const opis = searchParams.get("opis")?.slice(0, 300);
+        if (!opis) return;
+        const usluga = searchParams.get("usluga");
+        if (isBriefService(usluga)) setOrderData((prev) => ({ ...prev, service: usluga }));
+        setData((prev) => ({ ...prev, quickMessage: locale === "en" ? `From the calculator: ${opis}. ` : `Z kalkulatora: ${opis}. ` }));
+    }, [searchParams, locale]);
 
     // Wejście z innej strony na /#kontakt (np. przycisk we wpisie bloga): formularz renderuje się
     // dopiero w przeglądarce, więc przeglądarka nie znajduje kotwicy. Przewijamy sami,
@@ -207,6 +222,8 @@ export function ContactBrief() {
         if (!data.email?.trim()) errs.email = t.errEmail
         else if (!EMAIL_RE.test(data.email)) errs.email = t.errEmailBad
         if (path === "quick" && !data.quickMessage?.trim()) errs.message = t.errMsg
+        const withOrder = order && path === "quick"
+        if (withOrder && orderData.phone?.trim() && !isValidPhone(orderData.phone)) errs.phone = "Sprawdź numer, np. 600 100 200"
 
         if (Object.keys(errs).length > 0) {
             setFieldErrors(errs)
@@ -219,7 +236,7 @@ export function ContactBrief() {
             const res = await fetch("/api/brief", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ ...data, note: locale === "en" ? `[EN, odpisz po angielsku] ${data.note ?? ""}`.trim() : data.note, hp: honeypot, marketingConsent, lang: locale }),
+                body: JSON.stringify({ ...data, ...(withOrder ? orderData : {}), note: locale === "en" ? `[EN, odpisz po angielsku] ${data.note ?? ""}`.trim() : data.note, hp: honeypot, marketingConsent, lang: locale }),
             });
             if (!res.ok) {
                 // Przy 400 serwer mówi konkretnie, co poprawić (np. zły adres) —
@@ -388,6 +405,14 @@ export function ContactBrief() {
                                         {fieldErrors.message && <p id="error-message" className="text-red-400 text-xs mt-1" role="alert">{fieldErrors.message}</p>}
                                     </BriefField>
                                 )}
+                                {path === "quick" && order && (
+                                    <BriefOrderFields
+                                        value={orderData}
+                                        onChange={(patch) => { setOrderData((prev) => ({ ...prev, ...patch })); setFieldErrors((p) => ({ ...p, phone: undefined })); }}
+                                        onBusyChange={setUploading}
+                                        phoneError={fieldErrors.phone}
+                                    />
+                                )}
 
                                 {path === "branding" && (
                                     <>
@@ -524,10 +549,10 @@ export function ContactBrief() {
                                 </div>
                                 <button
                                     onClick={handleSubmit}
-                                    disabled={sending}
+                                    disabled={sending || uploading}
                                     className="btn-gold px-10 py-4 flex items-center justify-center gap-3 font-bold text-base rounded-full disabled:opacity-50 min-w-[220px] shadow-[0_0_20px_rgba(255,215,0,0.2)] hover:shadow-[0_0_30px_rgba(255,215,0,0.4)] w-full md:w-auto"
                                 >
-                                    {sending ? t.wysylam : <><Send size={18} /> {t.wyslij}</>}
+                                    {uploading ? "Czekam na plik..." : sending ? t.wysylam : <><Send size={18} /> {t.wyslij}</>}
                                 </button>
                             </div>
                         </div>

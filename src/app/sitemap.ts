@@ -47,6 +47,7 @@ const LAST_CHANGED: Record<string, string> = {
     "/strony-internetowe-rzeszow": "2026-12-25",
     "/druk-rzeszow": "2026-12-25",
     "/kontakt": "2026-12-25",
+    "/wizytowki-laminowane": "2026-12-25",
     "/banery-rzeszow": "2026-12-25",
     "/poprawa-logo-z-canvy": "2026-12-25",
     "/regulamin": "2026-12-25",
@@ -69,10 +70,11 @@ const lastChanged = (path: string) => (LAST_CHANGED[path] ? { lastModified: new 
 
 /**
  * Strony świadomie tylko po polsku, więc bez hreflang: kontakt ma na stronach /en własny
- * formularz (#kontakt), a banery i poprawa logo z Canvy odpowiadają na polskie frazy.
+ * formularz (#kontakt), wizytówki są na /en/printing, a banery i poprawa logo z Canvy odpowiadają na polskie frazy.
  */
 const PL_ONLY: { path: string; priority: number }[] = [
     { path: "/kontakt", priority: 0.7 },
+    { path: "/wizytowki-laminowane", priority: 0.9 },
     { path: "/banery-rzeszow", priority: 0.8 },
     { path: "/poprawa-logo-z-canvy", priority: 0.8 },
     { path: SALES_TERMS_PATH, priority: 0.2 },

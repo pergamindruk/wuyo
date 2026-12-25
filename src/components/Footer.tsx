@@ -32,7 +32,7 @@ export function Footer({ locale = "pl" }: { locale?: Locale }) {
         ...(SHOP_LAUNCHED && locale === "pl" ? ([[SHOP_HOME, "Sklep"], [TERMS_PATH, "Regulamin sklepu"]] as [string, string][]) : []),
         [r("apparel"), t.odziez], [r("print"), t.druk], [r("logo"), t.logo], [r("websites"), t.www],
         [r("pricing"), t.cennik], [r("portfolio"), t.realizacje], [r("blog"), "Blog"], [r("about"), t.oMnie],
-        ...(locale === "pl" ? ([["/kontakt", "Kontakt"], [r("calculator"), "Kalkulator wyceny"]] as [string, string][]) : []),
+        ...(locale === "pl" ? ([["/wizytowki-laminowane", "Wizytówki laminowane"], ["/kontakt", "Kontakt"], [r("calculator"), "Kalkulator wyceny"]] as [string, string][]) : []),
     ];
     // Strony lokalne zostają w stopce, bo walczą o frazy z „rzeszów”.
     const lokalne: [string, string][] = [

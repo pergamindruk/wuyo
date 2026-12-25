@@ -32,6 +32,22 @@ describe("ContactBrief", () => {
         expect(screen.getByRole("button", { name: /Wyślij, załatwione/i })).toBeInTheDocument();
     });
 
+    it("TC-1b pola zamówienia są tylko na /kontakt, a zły telefon zatrzymuje wysyłkę", async () => {
+        const { unmount } = renderBrief();
+        expect(screen.queryByLabelText("Usługa")).toBeNull();
+        unmount();
+        render(<Suspense fallback={null}><ContactBrief order /></Suspense>);
+        const user = userEvent.setup();
+        await user.selectOptions(screen.getByLabelText("Usługa"), "druk");
+        await user.type(screen.getByLabelText(/Telefon/), "12");
+        await user.type(screen.getByLabelText(/Imię \*/i), "Jan");
+        await user.type(screen.getByLabelText(/E-mail \*/i), "jan@test.pl");
+        await user.type(screen.getByPlaceholderText(/Hej Wuyo/i), "Wizytówki");
+        await user.click(screen.getByRole("button", { name: /Wyślij, załatwione/i }));
+        expect(await screen.findByText(/Sprawdź numer/)).toBeInTheDocument();
+        expect(global.fetch).not.toHaveBeenCalled();
+    });
+
     it("TC-2 pokazuje błędy walidacji przy pustym formularzu (path=quick)", async () => {
         renderBrief();
         const user = userEvent.setup();
