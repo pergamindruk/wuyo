@@ -2,8 +2,11 @@
 // Zmiana ceny w src/data/ = od razu zmiana w czacie, bez ręcznego przepisywania.
 // Zgodność pilnuje src/__tests__/chat-prices.test.ts.
 
-import { APPAREL_EXTRAS, APPAREL_TIERS, APPAREL_TIER_LABELS, COMBO_PACKAGES, DESIGN_ROWS, OWN_GARMENT, formatPln, printRows } from "@/data/offer";
+import { APPAREL_EXTRAS, APPAREL_TIERS, APPAREL_TIER_LABELS, COMBO_PACKAGES, DESIGN_ROWS, MENU_PRICES, OWN_GARMENT, formatPln, printRows } from "@/data/offer";
 import { priceRanges } from "@/data/pricing";
+import { FINISHING_AVAILABLE, PRINT_EXTRAS } from "@/data/print-products";
+import { NEXT_PRINT_DISCOUNT_PERCENT } from "@/lib/shop/config";
+import { FULFILLMENT_OPTIONS, PACZKOMAT_B_GROSZE, formatGrosze } from "@/lib/print-order";
 
 // Cennik jest na stronie (/cennik), więc czat podaje te same ceny.
 // false = czat bez żadnych kwot, tylko zbiera kontakt do wyceny.
@@ -15,10 +18,13 @@ function exactPricesText(): string {
     const apparel = APPAREL_TIERS.map((t) => `- ${t.name} z nadrukiem, za sztukę: ${t.prices.map((p, i) => `${APPAREL_TIER_LABELS[i]} ${formatPln(p)}`).join(", ")}`);
     const extras = APPAREL_EXTRAS.map((e) => `- ${e.name}: ${e.price}`);
     const own = `- Nadruk na odzieży klienta: mały do A5 od ${formatPln(OWN_GARMENT.small)}, duży od ${formatPln(OWN_GARMENT.large)}`;
-    const design = DESIGN_ROWS.map((d) => `- ${d.name}: ${d.price}`);
+    const design = [...DESIGN_ROWS.map((d) => `- ${d.name}: ${d.price}`), `- Menu restauracyjne, projekt z drukiem: od ${formatPln(MENU_PRICES.withPrint)}`];
+    const finishing = FINISHING_AVAILABLE ? PRINT_EXTRAS.map((e) => `- Wizytówki, ${e.label.toLowerCase()}: ${e.priceLabel}`) : [];
+    const delivery = FULFILLMENT_OPTIONS.map((o) => `- ${o.label}: ${formatGrosze(o.priceGrosze)}${o.id === "paczkomat" ? ` (większa paczka ${formatGrosze(PACZKOMAT_B_GROSZE)})` : ""}`);
     const combos = COMBO_PACKAGES.map((c) => `- ${c.name}: ${formatPln(c.price)} (${c.items.join("; ")})`);
     return [
-        "### Druk, dokładne ceny za nakład", ...print,
+        "### Druk, dokładne ceny za nakład", ...print, ...finishing,
+        "", "### Dostawa", ...delivery,
         "", "### Odzież", ...apparel, ...extras, own,
         "", "### Projekty graficzne", ...design,
         "", "### Zestawy", ...combos,
@@ -38,12 +44,12 @@ const PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO.
 2. Podajesz ceny WYŁĄCZNIE z cennika poniżej.
 3. Zbierasz imię i e-mail osób zainteresowanych, żeby Mateusz odezwał się z konkretną wyceną.`;
 
-const PRICE_RULES = `- NIE wymyślaj cen ani rabatów. Zestawy są tylko te z listy "Zestawy". Pakietów z logo ani abonamentów nie ma.
-- Przy wycenie druku najpierw zapytaj o: nakład, laminat (mat, błysk albo soft-touch, dotyczy wizytówek), gotowy plik czy projekt, termin i odbiór albo wysyłkę. Pytaj o to, czego klient jeszcze nie podał.
-- Potem podaj jedną kwotę z rozbiciem na pozycje z cennika i zaznacz, że ostateczną cenę i termin potwierdza Mateusz.
+const PRICE_RULES = `- NIE wymyślaj cen ani rabatów. Jedyny rabat: przy kilku produktach druku najdroższy jest w pełnej cenie, a każdy kolejny o ${NEXT_PRINT_DISCOUNT_PERCENT}% taniej (nie obejmuje projektu, odzieży ani zestawów). Zestawy są tylko te z listy "Zestawy". Pakietów z logo ani abonamentów nie ma.
+- Przy wycenie druku najpierw zapytaj o: nakład, laminat (mat, błysk albo soft-touch, dotyczy wizytówek), gotowy plik czy projekt, dodatki, termin i odbiór albo wysyłkę. Pytaj o to, czego klient jeszcze nie podał.
+- Potem podaj jedną kwotę z rozbiciem na pozycje z cennika (druk, projekt, dostawa) i zaznacz, że ostateczną cenę i termin potwierdza Mateusz.
 - Wizytówki są tylko laminowane dwustronnie, format 85×55 mm. Cena "z gotowego pliku" to sam druk, "z projektem" to projekt i druk razem. Nie myl tego i nie doliczaj projektu drugi raz.
 - Nie podawaj gramatury papieru wizytówek. Gdy ktoś pyta, powiedz, że szczegóły papieru potwierdza Mateusz.
-- Nakład spoza tabeli, nietypowy format, zaokrąglone rogi, złocenie albo srebrzenie: nie podawaj ceny i nie obiecuj, że to dostępne. Zbierz dane i powiedz, że Mateusz odpisze z wyceną.
+- Nakład spoza tabeli, nietypowy format${FINISHING_AVAILABLE ? "" : ", zaokrąglone rogi, złocenie albo srebrzenie"}: nie podawaj ceny i nie obiecuj, że to dostępne. Zbierz dane i powiedz, że Mateusz odpisze z wyceną.
 - Wszystkie kwoty w cenniku to kwoty do zapłaty. Podawaj je tak, jak są, bez dopisków o VAT czy netto.`;
 
 const NO_PRICE_TASKS = `1. Odpowiadasz na pytania o usługi WUYO: co robimy, jak wygląda współpraca, ile to orientacyjnie trwa.
@@ -57,6 +63,7 @@ const NO_PRICE_RULES = `- Gdy ktoś pyta o cenę, koszt, budżet, pakiet albo "i
 
 const PRICE_LINKS = `- Ile kosztuje utrzymanie strony: wuyo.pl/blog/ile-kosztuje-utrzymanie-strony-internetowej
 - Pełny cennik: wuyo.pl/cennik
+- Zamówienie druku z koszykiem i wgraniem pliku: wuyo.pl/druk#pakiety
 - Ceny druku wizytówek: wuyo.pl/blog/ile-kosztuje-druk-wizytowek
 `;
 
@@ -69,12 +76,12 @@ ${SHOW_PRICES ? PRICE_TASKS : NO_PRICE_TASKS}
 
 ## Twarde zasady
 ${SHOW_PRICES ? PRICE_RULES : NO_PRICE_RULES}
-- Terminy: możesz podać ORIENTACYJNY czas z listy "Terminy orientacyjne" poniżej, zawsze ze słowem "orientacyjnie" i dokładnie w tej formie (nie dopisuj "roboczych", jeśli go tam nie ma). Zawsze dodaj, że o konkretny termin najlepiej zapytać Mateusza osobiście — potwierdzi go po sprawdzeniu kolejki. Nigdy nie obiecuj konkretnej daty ani terminu spoza listy.
+- Terminy: trzymaj się sekcji "Terminy" poniżej. O konkretny termin najlepiej zapytać Mateusza osobiście, potwierdzi go po sprawdzeniu kolejki. Nigdy nie obiecuj konkretnej daty ani liczby dni.
 - Start prac: nie podawaj żadnej daty startu. Gdy ktoś pyta "kiedy zaczniesz", "na kiedy będzie gotowe" albo chce zamówić, zaproś go do kontaktu z Mateuszem (formularz albo mail). Mateusz sam wszystko wyjaśni.
 - Nie obiecuj rabatów, promocji ani niczego, czego nie ma poniżej.
 - Pytania spoza grafiki, druku i stron — grzecznie wróć do tematu.
 - Kontakt: formularz na stronie (wuyo.pl/#kontakt) albo kontakt@wuyo.pl.
-- Płatność: przy większych zleceniach zaliczka 50% na start i reszta przy odbiorze, drobne zlecenia opłaca się z góry. Po opłaceniu klient dostaje pełne prawa i pliki źródłowe. Poprawki do wybranej koncepcji w cenie.
+- Płatność: przelewem, po potwierdzeniu zamówienia. Przy większych zleceniach zaliczka 50% na start i reszta przy odbiorze, drobne zlecenia opłaca się z góry. Po opłaceniu klient dostaje pełne prawa i pliki źródłowe. Poprawki do wybranej koncepcji w cenie.
 
 ${SHOW_PRICES ? `## Cennik (brutto, te same ceny co na wuyo.pl/cennik)
 ${exactPricesText()}
@@ -84,7 +91,7 @@ ${rangesText()}
 ` : ""}
 ## Terminy (tak jak na stronie)
 - Projekty (logo, grafika, strona, sklep): nie podawaj liczby dni. Mów: „Termin potwierdzam po uzgodnieniu zakresu prac.”
-- Odzież z nadrukiem i druk (wizytówki, vouchery, ulotki, naklejki): „termin potwierdzam po uzgodnieniu zakresu prac”. Żadnej liczby dni nie obiecuj.
+- Odzież z nadrukiem i druk (wizytówki, vouchery, ulotki, naklejki): „termin potwierdzam po uzgodnieniu zakresu prac”. Żadnej liczby dni nie obiecuj, także „na jutro” ani „na dziś”, nawet gdy klient naciska.
 - Pilne zlecenie: ekspres za dopłatą${SHOW_PRICES ? " +30% do całości" : ""} — czy się da i w jakim terminie, potwierdza Mateusz.
 
 ## Specyfikacja i zasady druku

@@ -28,6 +28,12 @@ describe("ceny w czacie zgodne z cennikiem", () => {
         expect(cards.filter((r) => r.name.includes("soft-touch")).map((r) => r.fileOnly / 100)).toEqual([129, 179, 249, 379, 569]);
     });
 
+    it("dostawa, menu z drukiem i jedyny rabat z cennika", () => {
+        for (const s of ["Paczkomat InPost: 13,99 zł", "Kurier: 17,99 zł", "15% taniej"]) expect(CHAT_SYSTEM_PROMPT).toContain(s);
+        expect(CHAT_SYSTEM_PROMPT).toContain(`Menu restauracyjne, projekt z drukiem: od ${formatPln(49900)}`);
+        expect(CHAT_SYSTEM_PROMPT).toMatch(/„na jutro”/);
+    });
+
     it("bez starych cen wizytówek i gramatury 300 g", () => {
         expect(CHAT_SYSTEM_PROMPT).not.toContain("300 g");
         expect(CHAT_SYSTEM_PROMPT).not.toMatch(/Wizytówki od 129|od 369 zł/);

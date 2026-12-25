@@ -5,12 +5,12 @@ import { alternatesFor } from "@/lib/i18n";
 
 import { breadcrumbSchema } from "@/lib/breadcrumbs";
 const metadata: Metadata = {
-    title: "Kalkulator cen: logo, strona, druk i grafiki",
-    description: "Odpowiedz na kilka pytań i zobacz orientacyjną cenę projektu. Dokładną wycenę z terminem dostajesz zwykle w ciągu 24 godzin w dni robocze.",
+    title: "Kalkulator cen: odzież, druk, logo i strony",
+    description: "Druk i odzież z nadrukiem policzysz co do złotówki, logo i stronę orientacyjnie. Wybierz usługę i nakład, a cenę zobaczysz od razu.",
     alternates: alternatesFor("calculator", "pl"),
     openGraph: {
-        title: "Kalkulator cen: logo, strona, druk i grafiki | WUYO",
-        description: "Odpowiedz na kilka pytań i zobacz orientacyjną cenę projektu. Dokładną wycenę z terminem dostajesz zwykle w ciągu 24 godzin w dni robocze.",
+        title: "Kalkulator cen: odzież, druk, logo i strony | WUYO",
+        description: "Druk i odzież z nadrukiem policzysz co do złotówki, logo i stronę orientacyjnie. Wybierz usługę i nakład, a cenę zobaczysz od razu.",
         images: ["/og-image.webp"],
         url: "https://wuyo.pl/kalkulator",
     },
@@ -32,7 +32,7 @@ export default function KalkulatorPage() {
                         Kalkulator cen
                     </h1>
                     <p className="text-white/60 text-lg leading-relaxed max-w-xl mx-auto">
-                        Wybierz usługę i odpowiedz na kilka pytań. Od razu zobaczysz orientacyjną cenę. Dokładną kwotę i termin potwierdzam po krótkiej rozmowie, zwykle w ciągu 24 godzin w dni robocze.
+                        Wybierz usługę i odpowiedz na kilka pytań. Ceny druku i odzieży są dokładne, przy logo i większych stronach orientacyjne. Kwotę i termin potwierdzam po krótkiej rozmowie, zwykle w ciągu 24 godzin w dni robocze.
                     </p>
                 </div>
                 <PriceCalculator />
