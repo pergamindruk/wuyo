@@ -40,6 +40,13 @@ export const DOWNLOADS: DownloadFile[] = [
         desc: '2 strony: co musi mieć strona małej firmy, żeby klient zadzwonił. Pierwszy ekran, treść, kontakt, telefon, Google, prawo i własność domeny.',
         article: '/blog/jak-stworzyc-strone-internetowa-dla-firmy',
     },
+    {
+        slug: 'wzor-ksiegi-znaku',
+        file: 'wzor-ksiegi-znaku-wuyo.pdf',
+        title: 'Wzór księgi znaku (PDF)',
+        desc: '8 stron do wydrukowania i wypełnienia: wersje logo, kolory z kodami, kroje pisma, pole ochronne, logo na różnych tłach, lista błędów i lista plików.',
+        article: '/blog/ksiega-znaku-co-to-jest-ile-kosztuje',
+    },
 ]
 
 export const findDownload = (slug: string) => DOWNLOADS.find((d) => d.slug === slug)
